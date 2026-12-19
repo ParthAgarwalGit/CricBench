@@ -62,6 +62,14 @@ def main():
         if len(records) != expected:
             print(f"WARNING: {len(records)} of {expected} instances scored; the run is incomplete "
                   f"(rerun run_eval.py with --resume)")
+    if any("truncated" in r for r in records):
+        n_cut = sum(1 for r in records if r.get("truncated"))
+        print(f"{n_cut} of {len(records)} responses hit max_output_tokens"
+              + (" (cut off; consider raising codex.max_output_tokens)" if n_cut else ""))
+    if any("output_tokens" in r for r in records):
+        avg = lambda k: sum(r.get(k) or 0 for r in records) / len(records)
+        print(f"avg tokens per instance: {avg('input_tokens'):.0f} in, {avg('output_tokens'):.0f} out "
+              f"({avg('reasoning_tokens'):.0f} of them reasoning)")
     print(f"95% CIs: cluster bootstrap over {'base questions' if cluster else 'items'}, "
           f"{boot['n_resamples']} resamples, seed {boot['seed']}\n")
 

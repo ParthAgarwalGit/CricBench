@@ -47,6 +47,15 @@ cric_languages:
   - telugu
   - punjabi
 
+# Generation settings for --client codex (OpenAI Responses API; also OpenRouter),
+# used by run_eval.py and agentic_eval.py. max_output_tokens includes the model's
+# hidden reasoning tokens. It was 512 (hard-coded), which cut off gpt-6-luna's SQL
+# mid-query; GPT-5.4-mini never reached it, so raising it does not change its results.
+# Responses that still hit the limit are recorded with "truncated": true.
+codex:
+  max_output_tokens: 4096
+  reasoning_effort: "low"
+
 # Retry logic
 retry:
   max_attempts: 3

@@ -19,7 +19,6 @@ Run from scripts/, after run_eval.py has produced the non-agentic records:
 from __future__ import annotations
 
 import argparse
-import functools
 import json
 import logging
 import time
@@ -107,9 +106,22 @@ def main():
     gen = engine.generator
     backend = gen.agent.backend
     backend._client = backend._client.with_options(max_retries=cfg["retry"]["max_attempts"])
+    # Same per-call settings as run_eval's codex client (config.yaml "codex" section).
+    # Calls that stop at the output cap (finish_reason "length") are counted per question.
+    codex_cfg = cfg.get("codex", {})
+    max_out, effort = codex_cfg.get("max_output_tokens", 512), codex_cfg.get("reasoning_effort", "low")
+    logger.info(f"max_output_tokens={max_out}, reasoning_effort={effort} per model call")
     completions = backend._client.chat.completions
-    completions.create = functools.partial(  # same per-call settings as codex_client.call_codex
-        completions.create, reasoning_effort="low", max_completion_tokens=512)
+    _create = completions.create
+    cut_calls = []
+
+    def _create_with_settings(*a, **kw):
+        resp = _create(*a, reasoning_effort=effort, max_completion_tokens=max_out, **kw)
+        if resp.choices and resp.choices[0].finish_reason == "length":
+            cut_calls.append(1)
+        return resp
+
+    completions.create = _create_with_settings
 
     @event.listens_for(engine.db.engine, "before_cursor_execute")
     def _deadline(conn, *_):  # same limit as db_exec; the agent sees "SQL Error: interrupted"
@@ -147,6 +159,7 @@ def main():
         try:
             # TextSQL.ask() split into its three steps so the messages can be counted;
             # the tracer does not store the number of model calls.
+            cut_calls.clear()
             gen.tracer.start_query(user_prompt)
             msgs = gen.agent.invoke({"messages": [{"role": "user", "content": user_prompt}]})["messages"]
             gen._parse_result(user_prompt, msgs)
@@ -172,12 +185,14 @@ def main():
                    input_tokens=tr.input_tokens, output_tokens=tr.output_tokens,
                    llm_calls=sum(m.type == "ai" for m in msgs), retries=tr.sql_errors,
                    tool_calls=tr.total_tool_calls, schema_queries=tr.schema_queries,
-                   hit_iteration_cap=capped, latency_s=round(time.monotonic() - started, 2))
+                   hit_iteration_cap=capped, truncated=bool(cut_calls), truncated_calls=len(cut_calls),
+                   latency_s=round(time.monotonic() - started, 2))
         with open(results_path, "a", encoding="utf-8") as f:
             f.write(json.dumps(rec, ensure_ascii=False) + "\n")
         records.append(rec)
         log_instance(n, label, f"EX={rec['ex_correct']} DMA={rec['dma_correct']}", started,
                      f"calls={rec['llm_calls']} tools={rec['tool_calls']} retries={rec['retries']}"
+                     + (f" CUT{len(cut_calls)}" if cut_calls else "")
                      + (" CAP" if capped else ""))
 
     # ---------------- comparison ----------------
@@ -188,11 +203,14 @@ def main():
 
     ag = load(results_path, "agentic")
     na = load(args.non_agentic_results, "non_agentic")
-    # one model call per question, no tools, no retries; tokens only if the records have them
+    # one model call per question, no tools, no retries; tokens and truncation only if the
+    # records have them (run_eval records them for --client codex)
     na = na.assign(llm_calls=1, retries=0, tool_calls=0, schema_queries=0, hit_iteration_cap=False)
-    for c in ("input_tokens", "output_tokens", "latency_s"):
-        if c not in na:
-            na[c] = float("nan")
+    # records from older runs lack these fields: shown as n/a
+    for d in (na, ag):
+        for c in ("input_tokens", "output_tokens", "latency_s", "truncated"):
+            if c not in d:
+                d[c] = float("nan")
     expected = {(i["base_question_id"], i["language"], i.get("variant_num") or 0) for i in instances}
     for name, d in (("non-agentic", na), ("agentic", ag)):
         missing = expected - set(map(tuple, d[KEY].values.tolist()))
@@ -226,7 +244,9 @@ def main():
                 "sum total tok": "n/a" if g["total_tokens"].isna().all() else int(g["total_tokens"].sum()),
                 "avg LLM calls": num(g["llm_calls"], 2), "avg retries": num(g["retries"], 2),
                 "avg tool calls": num(g["tool_calls"], 2), "avg schema queries": num(g["schema_queries"], 2),
-                "cap hits": int(g["hit_iteration_cap"].sum()), "avg latency s": num(g["latency_s"], 1),
+                "cap hits": int(g["hit_iteration_cap"].sum()),
+                "cut off": "n/a" if g["truncated"].isna().all() else int(g["truncated"].fillna(False).astype(bool).sum()),
+                "avg latency s": num(g["latency_s"], 1),
             })
         g = paired[(paired["language"] == lang) | (lang == "all")]
         if not g.empty:

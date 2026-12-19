@@ -256,6 +256,16 @@ def evaluate_benchmark(
 
     client_impl = _get_client_impl(client)
     call_model = client_impl["call"]
+    # codex returns (text, meta) with token usage and a truncation flag; its output cap
+    # and reasoning effort come from config.yaml (512/low when the section is absent)
+    call_kwargs = {}
+    if client == "codex":
+        codex_cfg = config.get("codex", {})
+        call_kwargs = {"max_output_tokens": codex_cfg.get("max_output_tokens", 512),
+                       "reasoning_effort": codex_cfg.get("reasoning_effort", "low"),
+                       "return_meta": True}
+        logger.info(f"  max_output_tokens={call_kwargs['max_output_tokens']}, "
+                    f"reasoning_effort={call_kwargs['reasoning_effort']}")
     check_auth = client_impl["check"]
     limit_error = client_impl["limit_error"]
     if model_slug is None:
@@ -437,6 +447,7 @@ def evaluate_benchmark(
             if gold_rows is None:
                 gold_rows = []  # Treat failure as empty result
               
+            meta = {}
             if dry_run:
                 raw_response = "SELECT 1"
                 logger.debug("[DRY-RUN] Stubbed response")
@@ -452,7 +463,10 @@ def evaluate_benchmark(
                             timeout_sec=config["timeouts"]["claude_subprocess_sec"],
                             max_retries=config["retry"]["max_attempts"],
                             backoff_factor=config["retry"]["backoff_factor"],
+                            **call_kwargs,
                         )
+                        if isinstance(raw_response, tuple):
+                            raw_response, meta = raw_response
                         break
                     except limit_error as e:
                         limit_waits += 1
@@ -481,12 +495,13 @@ def evaluate_benchmark(
             # Extract SQL
             extracted_sql = clean_sql(raw_response)
 
-            # Execute predicted SQL
+            # Execute predicted SQL. No SQL counts as a failure: SQLite runs an
+            # empty string without error and returns [], which would score as EX=1.
             pred_rows = execute_sql(
                 db_path,
                 extracted_sql,
                 timeout_sec=config["timeouts"]["sql_execution_sec"],
-            )
+            ) if extracted_sql and extracted_sql.strip() else None
 
             # Score
             scores = score_instance(pred_rows, gold_rows)
@@ -496,9 +511,11 @@ def evaluate_benchmark(
                 **({"base_question_id": instance["base_question_id"], "language": instance["language"],
                     "variant_num": instance.get("variant_num")}
                    if benchmark in CRIC_FORMATS else {"question_id": instance["question_id"]}),
-                "raw_response": raw_response[:500] if raw_response else None,  # Truncate for storage
-                "extracted_sql": extracted_sql[:500] if extracted_sql else None,
+                # stored in full: a clipped copy hides whether the model stopped early
+                "raw_response": raw_response,
+                "extracted_sql": extracted_sql,
                 **scores,
+                **meta,  # codex: truncated, input_tokens, output_tokens, reasoning_tokens
                 "timestamp": time.time(),
             }
 
@@ -506,7 +523,8 @@ def evaluate_benchmark(
             append_checkpoint(str(raw_checkpoint), record)
             new_processed += 1
             last_error, repeated_errors = None, 0
-            log_instance(label, f"EX={scores['ex_correct']} DMA={scores['dma_correct']}", started)
+            log_instance(label, f"EX={scores['ex_correct']} DMA={scores['dma_correct']}"
+                         + (" CUT" if meta.get("truncated") else ""), started)
 
         except Exception as e:
             errors += 1
@@ -523,6 +541,11 @@ def evaluate_benchmark(
     logger.info(f"Evaluation complete: {len(records)} scored, {errors} errors")
     agg = aggregate_scores(records)
     logger.info(f"Final {benchmark.upper()} DMA accuracy: {agg['dma_accuracy']:.3f}")
+    n_cut = sum(1 for r in records if r.get("truncated"))
+    if n_cut:
+        logger.warning(f"{n_cut} of {len(records)} responses hit max_output_tokens and were cut off "
+                       f"(marked CUT above, \"truncated\": true in the records); consider raising "
+                       f"codex.max_output_tokens in config.yaml")
 
     records_file.parent.mkdir(parents=True, exist_ok=True)
     with open(records_file, "w") as f:

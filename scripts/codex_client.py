@@ -150,6 +150,20 @@ def _request_responses(
         raise _RetryableError(str(e)) from e
 
 
+def _response_meta(response: dict) -> dict:
+    """Token usage and whether the response stopped at max_output_tokens
+    (Responses API: status "incomplete", incomplete_details.reason "max_output_tokens")."""
+    usage = (response or {}).get("usage") or {}
+    details = (response or {}).get("incomplete_details") or {}
+    return {
+        "truncated": (response or {}).get("status") == "incomplete"
+        and details.get("reason") == "max_output_tokens",
+        "input_tokens": usage.get("input_tokens") or 0,
+        "output_tokens": usage.get("output_tokens") or 0,
+        "reasoning_tokens": (usage.get("output_tokens_details") or {}).get("reasoning_tokens") or 0,
+    }
+
+
 def _extract_response_text(response: dict) -> str:
     if not isinstance(response, dict):
         return ""
@@ -207,7 +221,24 @@ def call_codex(
     timeout_sec: float = 120.0,
     max_retries: int = 3,
     backoff_factor: float = 2.0,
-) -> Optional[str]:
+    max_output_tokens: int = 512,
+    reasoning_effort: str = "low",
+    return_meta: bool = False,
+):
+    """
+    Returns the response text, or None on an infrastructure failure.
+
+    max_output_tokens includes the model's reasoning tokens. With return_meta=True,
+    returns (text, meta) instead: meta has "truncated" (the response stopped at
+    max_output_tokens) and input/output/reasoning token counts summed over attempts.
+    A truncated response is returned as is, even if empty: it is the model's answer
+    within the budget, and retrying would hit the same limit.
+    """
+    meta = {"truncated": False, "input_tokens": 0, "output_tokens": 0, "reasoning_tokens": 0}
+
+    def done(text):
+        return (text, meta) if return_meta else text
+
     for attempt in range(max_retries):
         try:
             logger.debug(f"Call attempt {attempt + 1}/{max_retries}")
@@ -216,50 +247,58 @@ def call_codex(
                 system_prompt=system_prompt,
                 model_slug=model_slug,
                 timeout_sec=timeout_sec,
-                max_output_tokens=512,
-                reasoning_effort="low",
+                max_output_tokens=max_output_tokens,
+                reasoning_effort=reasoning_effort,
             )
             response_text = _extract_response_text(response)
+            call_meta = _response_meta(response)
+            for k in ("input_tokens", "output_tokens", "reasoning_tokens"):
+                meta[k] += call_meta[k]
+            if call_meta["truncated"]:
+                meta["truncated"] = True
+                logger.warning(f"Response hit max_output_tokens={max_output_tokens} "
+                               f"({call_meta['reasoning_tokens']} reasoning tokens)")
+                return done(response_text)
             if response_text:
                 logger.info(f"Success on attempt {attempt + 1}")
-                return response_text
+                return done(response_text)
 
             logger.error(f"Empty response (attempt {attempt + 1})")
             if attempt < max_retries - 1:
                 _sleep_with_backoff(attempt, backoff_factor)
                 continue
-            return None
+            return done(None)
 
         except SessionLimitError:
             raise
 
         except _AuthError as e:
             logger.error(f"OpenAI auth error: {e}")
-            return None
+            return done(None)
 
         except _RetryableError as e:
             logger.warning(f"Retryable OpenAI error: {e}")
             if attempt < max_retries - 1:
                 _sleep_with_backoff(attempt, backoff_factor)
                 continue
-            return None
+            return done(None)
 
         except urllib.error.HTTPError as e:
             logger.error(f"HTTP error: {getattr(e, 'code', 'unknown')} {e}")
             if attempt < max_retries - 1:
                 _sleep_with_backoff(attempt, backoff_factor)
                 continue
-            return None
+            return done(None)
 
         except Exception as e:
             logger.error(f"Exception: {type(e).__name__}: {e}")
             if attempt < max_retries - 1:
                 _sleep_with_backoff(attempt, backoff_factor)
                 continue
-            return None
+            return done(None)
 
     logger.error("All retries exhausted")
-    return None
+    return done(None)
 
 
 def _sleep_with_backoff(attempt: int, factor: float = 2.0) -> None:
