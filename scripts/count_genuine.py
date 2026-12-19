@@ -5,6 +5,8 @@ import argparse
 import json
 from pathlib import Path
 
+from run_eval import BENCHMARK_ALIASES, output_stem
+
 
 def _record_key(record: dict, benchmark: str):
     if benchmark == "bird":
@@ -36,16 +38,19 @@ def main():
     parser.add_argument("--model", default="claude-haiku-4-5")
     parser.add_argument(
         "--benchmark",
-        choices=["bird", "cricbench", "odi", "t20i", "test"],
-        default="cricbench",
+        choices=["bird", "ipl", "odi", "t20i", "test", *BENCHMARK_ALIASES],
+        default="ipl",
     )
+    parser.add_argument("--stratified", action="store_true")
     parser.add_argument("--dk", action="store_true")
     args = parser.parse_args()
+    args.benchmark = BENCHMARK_ALIASES.get(args.benchmark, args.benchmark)
 
-    suffix = "_dk" if args.dk else ""
+    # same file naming as run_eval.py
+    suffix = ("_stratified" if args.stratified else "") + ("_dk" if args.dk else "")
     checkpoint = args.checkpoint
     if checkpoint is None:
-        checkpoint = f"outputs/raw/{args.model}_{args.benchmark}{suffix}.jsonl"
+        checkpoint = f"outputs/raw/{output_stem(args.model, args.benchmark, suffix)}.jsonl"
 
     print(count_genuine(checkpoint, args.benchmark))
 

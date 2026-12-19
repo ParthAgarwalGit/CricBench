@@ -7,7 +7,7 @@ The agentic side is text2sql-framework's own loop and tracer.
 
 Defaults mirror run_eval.py: the database and gold file come from config.yaml
 (--stratified picks the stratified gold file), and the non-agentic records are read
-from outputs/records/<model>_<benchmark>[_stratified].json, the file run_eval writes.
+from outputs/records/<model>_<format>[_stratified].json, the file run_eval writes.
 
 Run from scripts/, after run_eval.py has produced the non-agentic records:
   pip install "text2sql-framework[openai] @ git+https://github.com/Text2SqlAgent/text2sql-framework" pandas tabulate numpy pyyaml huggingface_hub
@@ -33,8 +33,8 @@ from bootstrap_ci import bootstrap_metric, load_results
 from cric_loader import load_cricbench
 from db_exec import execute_sql
 from prompt_builder import build_prompts, get_schema_ddl
-from run_eval import (CRIC_FORMATS, MAX_REPEATED_ERRORS, _fmt_duration, get_gold_rows, load_config,
-                      resolve_db_path)
+from run_eval import (BENCHMARK_ALIASES, CRIC_FORMATS, MAX_REPEATED_ERRORS, _fmt_duration, get_gold_rows,
+                      load_config, output_stem, resolve_db_path)
 from scorer import aggregate_scores, score_instance
 from sql_extractor import clean_sql
 
@@ -45,8 +45,8 @@ KEY = ["base_question_id", "language", "variant_num"]
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--benchmark", default="cricbench", choices=list(CRIC_FORMATS),
-                    help="as in run_eval.py (cricbench = IPL)")
+    ap.add_argument("--benchmark", default="ipl", choices=[*CRIC_FORMATS, *BENCHMARK_ALIASES],
+                    help="as in run_eval.py (cricbench = ipl)")
     ap.add_argument("--stratified", action="store_true",
                     help="use the stratified gold file and *_stratified non-agentic records, as in run_eval.py")
     ap.add_argument("--model", default="openai/gpt-6-luna",
@@ -59,7 +59,7 @@ def main():
                     help="override the run_eval records file (JSON array or JSONL checkpoint)")
     ap.add_argument("--agentic-schema", action="store_true",
                     help="also give the agent the live schema DDL up front")
-    ap.add_argument("--out", help="output folder (default outputs/agentic/<model>_<benchmark>[_stratified])")
+    ap.add_argument("--out", help="output folder (default outputs/agentic/<model>_<format>[_stratified])")
     ap.add_argument("--fresh", action="store_true", help="discard earlier agentic results in --out")
     args = ap.parse_args()
 
@@ -70,19 +70,20 @@ def main():
     boot = {k: cfg["bootstrap"][k] for k in ("n_resamples", "seed", "alpha")}
 
     # Same paths and file naming as run_eval.py
+    args.benchmark = BENCHMARK_ALIASES.get(args.benchmark, args.benchmark)
     fmt = CRIC_FORMATS[args.benchmark]
     suffix = "_stratified" if args.stratified else ""
     outputs = Path(cfg["paths"]["outputs"])
     args.queries = args.queries or cfg["paths"][fmt["stratified_gold_key" if args.stratified else "gold_key"]]
     args.non_agentic_results = (args.non_agentic_results
-                                or outputs / "records" / f"{args.model}_{args.benchmark}{suffix}.json")
+                                or outputs / "records" / f"{output_stem(args.model, args.benchmark, suffix)}.json")
     if not Path(args.non_agentic_results).is_file():  # check before spending any API calls
         raise SystemExit(f"Non-agentic records not found: {args.non_agentic_results}\n"
                          f"Run run_eval.py --benchmark {args.benchmark} --model-slug {args.model}"
                          f"{' --stratified' if args.stratified else ''} first, or pass --non-agentic-results.")
     limit = args.limit or float("inf")
 
-    out = Path(args.out) if args.out else outputs / "agentic" / f"{args.model}_{args.benchmark}{suffix}"
+    out = Path(args.out) if args.out else outputs / "agentic" / output_stem(args.model, args.benchmark, suffix)
     out.mkdir(parents=True, exist_ok=True)
     results_path = out / "agentic_records.jsonl"
     if args.fresh:

@@ -147,7 +147,7 @@ def append_checkpoint(checkpoint_path: str, record: dict) -> None:
 # CricBench-shaped benchmarks: same loader (4-language variants, base_question_id
 # clustering), same instance-key/record shape, just different db/gold/dk-prompt paths.
 CRIC_FORMATS = {
-    "cricbench": {"db_key": "cric_db", "gold_key": "cric_gold", "dk_key": "dk_prompt_cric",
+    "ipl": {"db_key": "cric_db", "gold_key": "cric_gold", "dk_key": "dk_prompt_cric",
                   "stratified_gold_key": "cric_gold_stratified"},
     "odi": {"db_key": "odi_db", "gold_key": "odi_gold", "dk_key": "dk_prompt_odi",
             "stratified_gold_key": "odi_gold_stratified"},
@@ -156,6 +156,16 @@ CRIC_FORMATS = {
     "test": {"db_key": "test_db", "gold_key": "test_gold", "dk_key": "dk_prompt_test",
              "stratified_gold_key": "test_gold_stratified"},
 }
+# Older name for the IPL format, still accepted on the command line.
+BENCHMARK_ALIASES = {"cricbench": "ipl"}
+
+
+def output_stem(model_slug: str, benchmark: str, suffix: str = "") -> str:
+    """File name (without extension) for a run: <model>_<format>[_stratified][_dk],
+    the convention used in results/. Only the model part of a provider-prefixed slug
+    is used ("openai/gpt-6-luna" gives "gpt-6-luna_ipl"), and ":" becomes "-" since
+    Windows does not allow it in file names ("llama3.1:8b" gives "llama3.1-8b_ipl")."""
+    return f"{model_slug.rsplit('/', 1)[-1].replace(':', '-')}_{benchmark}{suffix}"
 
 CLIENT_IMPLS = {
     "claude": {
@@ -229,7 +239,7 @@ def evaluate_benchmark(
     Evaluate one benchmark (CricBench or BIRD).
 
     Args:
-        benchmark: "cricbench" or "bird"
+        benchmark: "ipl", "odi", "t20i", "test" or "bird" ("cricbench" = "ipl")
         config: Loaded config dict
         dry_run: If True, stub claude_client calls
         resume: If True, skip completed items from checkpoint
@@ -238,6 +248,7 @@ def evaluate_benchmark(
         stratified: If True, use the stratified ~50% gold file for this format
             (config paths.<format>_gold_stratified) and write *_stratified outputs.
     """
+    benchmark = BENCHMARK_ALIASES.get(benchmark, benchmark)
     if stratified and benchmark not in CRIC_FORMATS:
         raise ValueError("--stratified applies to CricBench formats only (BIRD already uses its N=400 subset)")
     logger.info(f"Starting {benchmark.upper()} evaluation")
@@ -276,8 +287,8 @@ def evaluate_benchmark(
         logger.info(f"Domain-knowledge mode ON -> prompt: {dk_prompt_path}")
 
     if benchmark in CRIC_FORMATS:
-        raw_checkpoint = outputs_dir / f"raw/{model_slug}_{benchmark}{suffix}.jsonl"
-        records_file = outputs_dir / f"records/{model_slug}_{benchmark}{suffix}.json"
+        raw_checkpoint = outputs_dir / "raw" / f"{output_stem(model_slug, benchmark, suffix)}.jsonl"
+        records_file = outputs_dir / "records" / f"{output_stem(model_slug, benchmark, suffix)}.json"
         db_path = resolve_db_path(config["paths"][CRIC_FORMATS[benchmark]["db_key"]])
         logger.info(f"Database: {db_path}")
         gold_key = CRIC_FORMATS[benchmark]["stratified_gold_key" if stratified else "gold_key"]
@@ -291,8 +302,8 @@ def evaluate_benchmark(
         logger.info(f"Loaded {len(instances)} {benchmark.upper()} instances")
 
     elif benchmark == "bird":
-        raw_checkpoint = outputs_dir / f"raw/{model_slug}_bird{suffix}.jsonl"
-        records_file = outputs_dir / f"records/{model_slug}_bird{suffix}.json"
+        raw_checkpoint = outputs_dir / "raw" / f"{output_stem(model_slug, 'bird', suffix)}.jsonl"
+        records_file = outputs_dir / "records" / f"{output_stem(model_slug, 'bird', suffix)}.json"
 
         # Load and filter BIRD data
         dev_path = config["paths"]["bird_dev"]
@@ -527,12 +538,12 @@ def evaluate_benchmark(
     if (
         not domain_knowledge
         and not stratified
-        and benchmark == "cricbench"
+        and benchmark == "ipl"
         and client == "claude"
         and model_slug == config["model"]["slug"]
     ):
-        cric_records = records_file.parent / f"{model_slug}_cricbench.json"
-        bird_records = records_file.parent / f"{model_slug}_bird.json"
+        cric_records = records_file.parent / f"{output_stem(model_slug, 'ipl')}.json"
+        bird_records = records_file.parent / f"{output_stem(model_slug, 'bird')}.json"
         if cric_records.exists() and bird_records.exists():
             logger.info("Both benchmarks complete, generating report...")
             generate_report(str(cric_records), str(bird_records), str(outputs_dir), model_name=model_slug)
@@ -545,7 +556,7 @@ def main():
     )
     parser.add_argument(
         "--benchmark",
-        choices=["bird", "cricbench", "odi", "t20i", "test"],
+        choices=["bird", "ipl", "odi", "t20i", "test", *BENCHMARK_ALIASES],
         required=True,
         help="Which benchmark to evaluate",
     )

@@ -47,7 +47,7 @@ def build_prompts(
     Args:
         question: The natural language question
         db_path: Path to database (schema extracted live from this)
-        benchmark: "cricbench" or "bird"
+        benchmark: "ipl" (or its older name "cricbench"), "odi", "t20i", "test" or "bird"
         dk_prompt_path: If set, the system prompt is loaded from this
             domain-knowledge template file and its "{schema_ddl}" placeholder
             is replaced with the live schema. When None, the built-in
@@ -73,7 +73,7 @@ def build_prompts(
         return system_prompt, user_prompt
 
     # System prompt (benchmark-specific)
-    if benchmark in ("cricbench", "odi", "t20i", "test"):
+    if benchmark in ("ipl", "cricbench", "odi", "t20i", "test"):
         system_prompt = f"""You are a SQL expert. Write a SQLite query using ONLY this schema:
 
 {schema_ddl}

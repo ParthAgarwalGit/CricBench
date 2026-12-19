@@ -7,11 +7,15 @@ set -uo pipefail
 cd "$(dirname "$0")" || exit 1
 
 MODEL="${1:?Usage: ./run_dk_local.sh <model-slug>}"
+# File-name form of the model, as run_eval.output_stem builds it: last part of the
+# slug, ":" replaced by "-" (e.g. llama3.1:8b -> llama3.1-8b)
+STEM="${MODEL##*/}"
+STEM="${STEM//:/-}"
 LOG="outputs/dk_local_run_${MODEL//[:\/]/_}.log"
 
 # benchmark:target_instances
 JOBS=(
-  "cricbench:922"
+  "ipl:922"
   "odi:256"
   "t20i:779"
   "test:676"
@@ -20,7 +24,7 @@ JOBS=(
 echo "=== RUN start: model=$MODEL $(date '+%F %T') ===" | tee -a "$LOG"
 
 # --- Step 0: confirm the local server is reachable before spending any time ---
-python run_eval.py --benchmark cricbench --dry-run --resume --limit 1 \
+python run_eval.py --benchmark ipl --dry-run --resume --limit 1 \
   --dk --client local --model-slug "$MODEL" >> "$LOG" 2>&1
 if [ $? -ne 0 ]; then
   echo "FAIL: dry-run wiring check failed. See $LOG" | tee -a "$LOG"
@@ -31,7 +35,7 @@ echo "OK: dry-run wiring check passed for all formats (schema/prompts load fine)
 # --- Step 1: wipe the dry-run's stub records so --resume doesn't skip real work ---
 for job in "${JOBS[@]}"; do
   IFS=':' read -r benchmark target <<< "$job"
-  rm -f "outputs/raw/${MODEL}_${benchmark}_dk.jsonl" "outputs/records/${MODEL}_${benchmark}_dk.json"
+  rm -f "outputs/raw/${STEM}_${benchmark}_dk.jsonl" "outputs/records/${STEM}_${benchmark}_dk.json"
 done
 echo "Cleaned dry-run artifacts for model=$MODEL" | tee -a "$LOG"
 
@@ -54,10 +58,10 @@ for job in "${JOBS[@]}"; do
 
   # Per-condition summary CSV
   python summarize_condition.py \
-    --records "outputs/records/${MODEL}_${benchmark}_dk.json" \
+    --records "outputs/records/${STEM}_${benchmark}_dk.json" \
     --model "$MODEL" --benchmark "$benchmark" --dk >> "$LOG" 2>&1
 done
 
 echo "=== ALL DK JOBS FINISHED for model=$MODEL $(date '+%F %T') ===" | tee -a "$LOG"
-echo "Per-condition results are in outputs/results/${MODEL}_*_dk_results.csv"
+echo "Per-condition results are in outputs/results/${STEM}_*_dk_results.csv"
 echo "Full log: $LOG"

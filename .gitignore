@@ -1,7 +1,12 @@
-# Databases (built locally from Cricsheet via scripts/ingest.py)
+# Databases (downloaded from the Hugging Face dataset navya-1927/cricbench_databases;
+# see scripts/config.yaml)
 *.db
 *.sqlite
 *.sqlite3
+
+# Harness working files (checkpoints, records, logs). Finished runs are copied
+# into results/<model>/.
+scripts/outputs/
 
 # Python
 __pycache__/
