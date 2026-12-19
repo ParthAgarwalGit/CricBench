@@ -2061,7 +2061,7 @@
     "question_english": "In T20Is, how many times has a team scored 220+ when the opposition used only five bowlers and still lost the match? Return the teams, scores, and oppositions.",
     "question_hindi": "टी20I में, कितनी बार किसी टीम ने 220 या उससे अधिक रन बनाए जब विपक्ष ने केवल पांच गेंदबाज़ों का उपयोग किया और फिर भी मैच हार गया? टीमों, स्कोर और विपक्षी टीमों को बताइए।",
     "question_punjabi": "T20I ਵਿੱਚ, ਕਿੰਨੀ ਵਾਰ ਕਿਸੇ ਟੀਮ ਨੇ 220 ਜਾਂ ਵੱਧ ਰਨ ਬਣਾਏ ਜਦੋਂ ਵਿਰੋਧੀ ਟੀਮ ਨੇ ਸਿਰਫ਼ ਪੰਜ ਗੇਂਦਬਾਜ਼ਾਂ ਦੀ ਵਰਤੋਂ ਕੀਤੀ ਅਤੇ ਫਿਰ ਵੀ ਮੈਚ ਹਾਰ ਗਈ? ਟੀਮਾਂ, ਸਕੋਰ ਅਤੇ ਵਿਰੋਧੀ ਟੀਮਾਂ ਦੱਸੋ?",
-    "question_telugu": "",
+    "question_telugu": "T20I లలో, ప్రత్యర్థి జట్టు కేవలం ఐదుగురు బౌలర్లను మాత్రమే ఉపయోగించినప్పటికీ, ఒక జట్టు 220 లేదా అంతకంటే ఎక్కువ పరుగులు చేసి కూడా మ్యాచ్ ఓడిపోయిన సందర్భాలు ఎన్ని? ఆ జట్లు, వాటి స్కోర్లు మరియు ప్రత్యర్థి జట్లను తెలియజేయండి.",
     "column_names": [
       "grand_total_instances",
       "team",
