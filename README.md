@@ -26,10 +26,17 @@ schema, no formulas or few-shot examples) and **schema+domain-knowledge (DK)** p
 ```
 CricBench/
 ├── data/                # Gold datasets (NL questions + gold SQL), one file per format
-│   ├── test.json        #  169 base questions
-│   ├── odi.json         #  100 base questions
-│   ├── t20i.json        #  200 base questions
-│   └── ipl.json         #  200 base questions (+ extra code-mixed HI/TE variants)
+│   ├── full_datasets/
+│   │   ├── test.json        #  169 base questions
+│   │   ├── odi.json         #  100 base questions
+│   │   ├── t20i.json        #  161 base questions
+│   │   └── ipl.json         #  200 base questions (+ extra code-mixed HI/TE variants)
+│   └── stratified_datasets/ #  Subsets of the original datasets, used to evaluate frontier models
+│       ├── test.json        #  85 base questions
+│       ├── odi.json         #  50 base questions
+│       ├── t20i.json        #  81 base questions
+│       ├── manifest_stratified_seed42.json    #  maps the queries to their IDs in full_datasets/
+│       └── ipl.json         #  100 base questions (+ extra code-mixed HI/TE variants)
 ├── schemas/             # SQLite DDL
 │   ├── schema_odi_wc.sql #  ODI WC schema
 │   ├── schema_tests.sql # Tests schema
@@ -74,7 +81,7 @@ code-mixed Hindi/Telugu variants = 2,642.
 
 ### JSON format
 
-Each record in a `data/*.json` file contains:
+Each record in a `data/full_datasets/*.json` file contains:
 
 | Field | Description |
 |-------|-------------|

@@ -1,0 +1,4821 @@
+[
+  {
+    "db_id": "tests",
+    "question": "Which fielder has taken the most catches off Harbhajan Singh's bowling in Test matches?",
+    "query": "SELECT p_fielder.player_name, COUNT(*) as catches FROM FielderDismissals fd JOIN Deliveries d ON fd.delivery_id = d.delivery_id JOIN Players p_bowler ON d.bowler_id = p_bowler.player_id JOIN Players p_fielder ON fd.fielder_id = p_fielder.player_id WHERE p_bowler.player_name = 'Harbhajan Singh' AND d.wicket_type = 'caught' GROUP BY p_fielder.player_id ORDER BY catches DESC LIMIT 1",
+    "question_english": "Which fielder has taken the most catches off Harbhajan Singh's bowling in Test matches?",
+    "question_hindi_1": "टेस्ट मैचों में हरभजन सिंह की गेंदबाज़ी पर सबसे ज़्यादा कैच पकड़ने वाले फील्डर कौन हैं?",
+    "question_punjabi": "ਟੈਸਟ ਮੈਚਾਂ ਵਿਚ Harbhajan singh ਦੀ ਗੇਂਦਬਾਜ਼ੀ 'ਤੇ ਕਿਸ ਫੀਲਡਰ ਨੇ ਸਭ ਤੋਂ ਵੱਧ ਕੈਚ ਲਏ ਹਨ?",
+    "question_telugu": "టెస్ట్ మ్యాచులలో హర్భజన్ సింగ్ యొక్క బౌలింగ్ అప్పుడు ఏ ఫీల్డర్ అన్నిటికన్నా ఎక్కువ క్యాచులు పట్టుకున్నాడు?",
+    "column_names": [
+      "player_name",
+      "catches"
+    ],
+    "answer": [
+      [
+        "R Dravid",
+        28
+      ]
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "db_id": "tests",
+    "question": "Find the striker, non-striker, and bowler for the delivery that ended the 2001 Test match in Bangalore.",
+    "query": "SELECT p_s.player_name, p_ns.player_name, p_b.player_name FROM Deliveries d JOIN Players p_s ON d.striker_id = p_s.player_id JOIN Players p_ns ON d.non_striker_id = p_ns.player_id JOIN Players p_b ON d.bowler_id = p_b.player_id JOIN Matches m ON d.match_id = m.match_id WHERE m.venue LIKE '%Bangalore%' AND m.season = '2001/02' AND m.match_type_number = 3 ORDER BY d.delivery_id DESC LIMIT 1",
+    "question_english": "Find the striker, non-striker, and bowler for the delivery that ended the 2001 Test match in Bangalore.",
+    "question_hindi_1": "बैंगलोर में 2001 टेस्ट मैच के अंतिम ओवर में स्ट्राइकर, नॉन-स्ट्राइकर और गेंदबाज़ कौन थे?",
+    "question_punjabi": "Bangalore ਵਿੱਚ 2001 ਦੇ ਟੈਸਟ ਮੈਚ ਦੀ ਸਮਾਪਤੀ ਲਈ ਸਟ੍ਰਾਈਕਰ, ਨਾਨ-ਸਟ੍ਰਾਈਕਰ ਅਤੇ ਗੇਂਦਬਾਜ਼ ਲੱਭੋ।",
+    "question_telugu": "బెంగళూరులో 2001 టెస్ట్ మ్యాచ్ యొక్క ఆఖరి ఓవర్లో స్ట్రయికర్, నాన్ స్ట్రయికర్ మరియు బౌలర్ ఎవరు?",
+    "column_names": [
+      "player_name",
+      "player_name",
+      "player_name"
+    ],
+    "answer": [
+      [
+        "ME Trescothick",
+        "MA Butcher",
+        "Harbhajan Singh"
+      ]
+    ],
+    "difficulty": "Hard"
+  },
+  {
+    "db_id": "tests",
+    "question": "List the players who scored a century in their debut Test match.",
+    "query": "SELECT p.player_name FROM Players p JOIN (SELECT striker_id, match_id, SUM(runs_scored) as match_runs FROM Deliveries GROUP BY striker_id, match_id HAVING match_runs >= 100) cent ON p.player_id = cent.striker_id JOIN (SELECT player_id, MIN(start_date) as debut_date FROM Matches m JOIN PlayerInMatch pim ON m.match_id = pim.match_id GROUP BY player_id) deb ON p.player_id = deb.player_id JOIN Matches m_first ON cent.match_id = m_first.match_id WHERE m_first.start_date = deb.debut_date",
+    "question_english": "List the players who scored a century in their debut Test match.",
+    "question_hindi_1": "अपने पदार्पण टेस्ट मैच में शतक लगाने वाले खिलाड़ियों की सूची बनाएं।",
+    "question_punjabi": "ਉਨ੍ਹਾਂ ਖਿਡਾਰੀਆਂ ਦੀ ਸੂਚੀ ਬਣਾਓ ਜਿਨ੍ਹਾਂ ਨੇ ਆਪਣੇ ਪਹਿਲੇ ਟੈਸਟ ਮੈਚ ਵਿੱਚ ਸੈਂਕੜਾ ਲਗਾਇਆ।",
+    "question_telugu": "అతన మొదటి టెస్ట్ మ్యాచ్లో ఏ క్రీడాకార్లు శతకం కొట్టారు?",
+    "column_names": [
+      "player_name"
+    ],
+    "answer": [
+      [
+        "MA Agarwal"
+      ],
+      [
+        "JL Jonassen"
+      ],
+      [
+        "HD Rutherford"
+      ],
+      [
+        "S Dhawan"
+      ],
+      [
+        "CL Cairns"
+      ],
+      [
+        "L Ronchi"
+      ],
+      [
+        "MJ Prior"
+      ],
+      [
+        "SC Cook"
+      ],
+      [
+        "Fakhar Zaman"
+      ],
+      [
+        "SK Raina"
+      ],
+      [
+        "TT Samaraweera"
+      ],
+      [
+        "TA Blundell"
+      ],
+      [
+        "KJ O'Brien"
+      ],
+      [
+        "L Vincent"
+      ],
+      [
+        "MC Henriques"
+      ],
+      [
+        "F du Plessis"
+      ],
+      [
+        "AN Davidson-Richards"
+      ],
+      [
+        "Kamran Ghulam"
+      ],
+      [
+        "RR Sarwan"
+      ],
+      [
+        "AJ Doolan"
+      ],
+      [
+        "L Tucker"
+      ],
+      [
+        "KP Pietersen"
+      ],
+      [
+        "Tamim Iqbal"
+      ],
+      [
+        "MH Richardson"
+      ],
+      [
+        "MEK Hussey"
+      ],
+      [
+        "MD Bell"
+      ],
+      [
+        "Nazimuddin"
+      ],
+      [
+        "CMG Atkins"
+      ],
+      [
+        "SE Marsh"
+      ],
+      [
+        "GP Thorpe"
+      ],
+      [
+        "MDK Perera"
+      ],
+      [
+        "SB Styris"
+      ],
+      [
+        "NE Bonner"
+      ],
+      [
+        "HT Tector"
+      ],
+      [
+        "OJ Phillips"
+      ],
+      [
+        "Abul Hasan"
+      ],
+      [
+        "Abid Ali"
+      ],
+      [
+        "LG Pretorius"
+      ],
+      [
+        "WW Hinds"
+      ],
+      [
+        "MA Vermeulen"
+      ],
+      [
+        "W Jaffer"
+      ],
+      [
+        "Fawad Alam"
+      ],
+      [
+        "JM Fields"
+      ],
+      [
+        "M Kapp"
+      ],
+      [
+        "AK Markram"
+      ],
+      [
+        "LC Sthalekar"
+      ],
+      [
+        "YBK Jaiswal"
+      ],
+      [
+        "KR Mayers"
+      ],
+      [
+        "RG Sharma"
+      ],
+      [
+        "Haris Sohail"
+      ],
+      [
+        "KK Jennings"
+      ],
+      [
+        "SS Iyer"
+      ],
+      [
+        "AC Voges"
+      ],
+      [
+        "JH Kallis"
+      ],
+      [
+        "S Chanderpaul"
+      ],
+      [
+        "PP Shaw"
+      ],
+      [
+        "LD Chandimal"
+      ],
+      [
+        "P Nissanka"
+      ],
+      [
+        "JD Ryder"
+      ],
+      [
+        "JDS Neesham"
+      ],
+      [
+        "JL Langer"
+      ],
+      [
+        "JP Inglis"
+      ],
+      [
+        "MJ North"
+      ],
+      [
+        "AC Agar"
+      ],
+      [
+        "W Madhevere"
+      ],
+      [
+        "AJ Stewart"
+      ],
+      [
+        "IJL Trott"
+      ],
+      [
+        "AJ Finch"
+      ],
+      [
+        "LR Johnson"
+      ],
+      [
+        "ME Bouchier"
+      ],
+      [
+        "KS Williamson"
+      ],
+      [
+        "KA Edwards"
+      ],
+      [
+        "Saud Shakeel"
+      ],
+      [
+        "DPMD Jayawardene"
+      ],
+      [
+        "AB Barath"
+      ],
+      [
+        "CM Edwards"
+      ],
+      [
+        "BC Lara"
+      ],
+      [
+        "RL Haynes"
+      ],
+      [
+        "ML Hayden"
+      ],
+      [
+        "Shafali Verma"
+      ],
+      [
+        "DP Conway"
+      ],
+      [
+        "AN Petersen"
+      ],
+      [
+        "DE Bernard"
+      ],
+      [
+        "A Chopra"
+      ],
+      [
+        "Zakir Hasan"
+      ],
+      [
+        "MN Waller"
+      ],
+      [
+        "SN Khan"
+      ],
+      [
+        "MDKJ Perera"
+      ],
+      [
+        "AN Cook"
+      ],
+      [
+        "S van Zyl"
+      ],
+      [
+        "CD McMillan"
+      ],
+      [
+        "Abdullah Shafique"
+      ],
+      [
+        "Umar Akmal"
+      ],
+      [
+        "BT Foakes"
+      ],
+      [
+        "H Hameed"
+      ]
+    ],
+    "difficulty": "Hard"
+  },
+  {
+    "db_id": "tests",
+    "question": "Which player was the non-striker when Brian Lara scored his 400th run?",
+    "query": "SELECT p_ns.player_name FROM (SELECT d.delivery_id, d.non_striker_id, SUM(d.runs_scored) OVER (PARTITION BY d.match_id, d.inning, d.striker_id ) AS cum_runs FROM Deliveries d JOIN Players p ON d.striker_id = p.player_id WHERE p.player_name = 'BC Lara') t JOIN Players p_ns ON t.non_striker_id = p_ns.player_id WHERE t.cum_runs >= 400 ORDER BY t.delivery_id ASC LIMIT 1",
+    "question_english": "Which player was the non-striker when Brian Lara scored his 400th run?",
+    "question_hindi_1": "ब्रायन लारा के 400वें रन के समय नॉन-स्ट्राइकर पर कौन था?",
+    "question_punjabi": "Brian Lara ਦੇ ਆਪਣੀ 400ਵੀਂ ਰਨ ਬਣਾਉਣ ਵੇਲੇ ਕਿਹੜਾ ਖਿਡਾਰੀ ਨਾਨ-ਸਟ੍ਰਾਈਕਰ ਸੀ?",
+    "question_telugu": "బ్రాయన్ లారా అతన 400వ పరుగు సంపాదించినప్పుడు నాన్ స్ట్రయికర్ ఎవరు?",
+    "column_names": [
+      "player_name"
+    ],
+    "answer": [
+      [
+        "CH Gayle"
+      ]
+    ],
+    "difficulty": "Hard"
+  },
+  {
+    "db_id": "tests",
+    "question": "Find the wicketkeepers who have taken more than 5 stumpings in a single series.",
+    "query": "SELECT p.player_name, COUNT(*) as stumpings FROM FielderDismissals fd JOIN Deliveries d ON fd.delivery_id = d.delivery_id JOIN Matches m ON d.match_id = m.match_id JOIN Players p ON fd.fielder_id = p.player_id WHERE d.wicket_type = 'stumped' GROUP BY p.player_id, m.series_name HAVING stumpings > 5",
+    "question_english": "Find the wicketkeepers who have taken more than 5 stumpings in a single series.",
+    "question_hindi_1": "एक सीरीज़ में 5 से ज़्यादा स्टम्पिंग करने वाले विकेटकीपरों को खोजें।",
+    "question_punjabi": "ਉਨ੍ਹਾਂ wicketkeepers ਨੂੰ ਲੱਭੋ ਜਿਨ੍ਹਾਂ ਨੇ ਇੱਕ ਲੜੀ ਵਿੱਚ 5 ਤੋਂ ਵੱਧ ਸਟੰਪਿੰਗ ਕੀਤੇ ਹਨ।",
+    "question_telugu": "ఒక సిరీస్లో 5 కన్నా ఎక్కువ స్టంపింగ్లు చేసిన వికకెట్కీపర్లు ఎవరు?",
+    "column_names": [
+      "player_name",
+      "stumpings"
+    ],
+    "answer": [
+      [
+        "Sarfraz Ahmed",
+        7
+      ],
+      [
+        "HAPW Jayawardene",
+        7
+      ],
+      [
+        "MS Dhoni",
+        13
+      ],
+      [
+        "AT Carey",
+        6
+      ],
+      [
+        "BT Foakes",
+        7
+      ]
+    ],
+    "difficulty": "Hard"
+  },
+  {
+    "db_id": "tests",
+    "question": "Who was the leading wicket-taker for England in the 2010/11 Ashes in Australia?",
+    "query": "SELECT p.player_name, COUNT(*) as wickets FROM Deliveries d JOIN Players p ON d.bowler_id = p.player_id JOIN Matches m ON d.match_id = m.match_id WHERE m.series_name LIKE '%Ashes%' AND m.season = '2010/11' AND d.bowling_team = 'England' AND d.wicket_type IS NOT NULL AND d.wicket_type NOT IN ('run out','retired hurt','obstructing the field') AND d.wicket_type NOT IN ('run out','retired hurt','obstructing the field') AND d.wicket_type NOT IN ('run out','retired hurt','obstructing the field') AND d.wicket_type NOT IN ('run out','retired hurt','obstructing the field') GROUP BY p.player_id ORDER BY wickets DESC LIMIT 1",
+    "question_english": "Who was the leading wicket-taker for England in the 2010/11 Ashes in Australia?",
+    "question_hindi_1": "2010/11 ऑस्ट्रेलिया में ऐशेज़ में इंग्लैंड का सबसे ज़्यादा विकेट लेने वाला गेंदबाज़ कौन था?",
+    "question_punjabi": "Australia ਵਿੱਚ 2010/11 ਏਸ਼ੇਜ਼ ਵਿੱਚ England ਲਈ ਸਭ ਤੋਂ ਵੱਧ ਵਿਕਟ ਲੈਣ ਵਾਲਾ ਗੇਂਦਬਾਜ਼ ਕੌਣ ਸੀ?",
+    "question_telugu": "ఆస్ట్రేలియాలో 2010/11 యాషెస్ టెస్ట్లో ఇంగ్లండ్ నుంచి ఎవరు అన్నిటికన్నా ఎక్కువ వికెట్లు తీసుకున్నారు?",
+    "column_names": [
+      "player_name",
+      "wickets"
+    ],
+    "answer": [
+      [
+        "JM Anderson",
+        24
+      ]
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "db_id": "tests",
+    "question": "How many double centuries were scored in Test matches in 2023?",
+    "query": "SELECT COUNT(*) FROM (SELECT d.match_id, d.inning, d.striker_id, SUM(d.runs_scored) as match_runs FROM Deliveries d JOIN Matches m ON d.match_id = m.match_id WHERE m.season = '2023' GROUP BY d.match_id, d.inning, d.striker_id HAVING match_runs >= 200)",
+    "question_english": "How many double centuries were scored in Test matches in 2023?",
+    "question_hindi_1": "2023 में टेस्ट मैचों में कितने दोहरे शतक लगाए गए?",
+    "question_punjabi": "2023 ਵਿੱਚ ਟੈਸਟ ਮੈਚਾਂ ਵਿੱਚ ਕਿੰਨੇ Double ਸੈਂਕੜੇ ਬਣਾਏ ਗਏ ਸਨ?",
+    "question_telugu": "2023 లో టెస్ట్ మ్యాచులలో ఎన్ని డబల్ శతకాలు నమోదయ్యాయి?",
+    "column_names": [
+      "COUNT(*)"
+    ],
+    "answer": [
+      [
+        6
+      ]
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "db_id": "tests",
+    "question": "Who was the fielder who took the catch to dismiss Ricky Ponting in his last Test innings?",
+    "query": "SELECT p_f.player_name FROM FielderDismissals fd JOIN Deliveries d ON fd.delivery_id = d.delivery_id JOIN Players p_s ON d.striker_id = p_s.player_id JOIN Players p_f ON fd.fielder_id = p_f.player_id JOIN Matches m ON d.match_id = m.match_id WHERE p_s.player_name = 'RT Ponting' AND m.start_date = (SELECT MAX(start_date) FROM Matches m2 JOIN PlayerInMatch pim ON m2.match_id = pim.match_id JOIN Players p2 ON pim.player_id = p2.player_id WHERE p2.player_name = 'RT Ponting') AND d.wicket_type = 'caught' ORDER BY d.inning DESC LIMIT 1",
+    "question_english": "Who was the fielder who took the catch to dismiss Ricky Ponting in his last Test innings?",
+    "question_hindi_1": "रिकी पॉन्टिंग की आखिरी टेस्ट पारी में उन्हें कैच आउट करने वाला फील्डर कौन था?",
+    "question_punjabi": "ਉਹ ਫੀਲਡਰ ਕੌਣ ਸੀ ਜਿਸ ਨੇ ਆਪਣੀ ਆਖਰੀ ਟੈਸਟ ਪਾਰੀ ਵਿੱਚ Ricky Ponting ਨੂੰ ਆਊਟ ਕਰਨ ਲਈ ਕੈਚ ਲਿਆ ਸੀ?",
+    "question_telugu": "రికీ పోంటింగ్ యొక్క ఆఖరి టెస్ట్ ఇన్నింగ్స్లో అతనని క్యాచ్ అవుట్ చేసిన ఫీల్డర్ ఎవరు?",
+    "column_names": [
+      "player_name"
+    ],
+    "answer": [
+      [
+        "JH Kallis"
+      ]
+    ],
+    "difficulty": "Hard"
+  },
+  {
+    "db_id": "tests",
+    "question": "List the bowlers who have taken a wicket with the very first ball of a Test match.",
+    "query": "SELECT DISTINCT p.player_name FROM Deliveries d JOIN Players p ON d.bowler_id = p.player_id WHERE d.inning = 1 AND d.over_number = 1 AND d.ball_number = 1 AND d.wicket_type IS NOT NULL AND d.wicket_type NOT IN ('run out','retired hurt','obstructing the field') AND d.wicket_type NOT IN ('run out','retired hurt','obstructing the field') AND d.wicket_type NOT IN ('run out','retired hurt','obstructing the field')",
+    "question_english": "List the bowlers who have taken a wicket with the very first ball of a Test match.",
+    "question_hindi_1": "वे गेंदबाज़ सूचीबद्ध करें जिन्होंने टेस्ट मैच की पहली गेंद पर विकेट लिया।",
+    "question_punjabi": "ਉਨ੍ਹਾਂ ਗੇਂਦਬਾਜ਼ਾਂ ਦੀ ਸੂਚੀ ਬਣਾਓ ਜਿਨ੍ਹਾਂ ਨੇ ਟੈਸਟ ਮੈਚ ਦੀ ਪਹਿਲੀ ਗੇਂਦ ਨਾਲ ਵਿਕਟ ਲਈ ਹੈ।",
+    "question_telugu": "ఏ బౌలర్లు టెస్ట్ మ్యాచ్ యొక్క మొదటి బంతిలో వికెట్ తీసుకున్నారు?",
+    "column_names": [
+      "player_name"
+    ],
+    "answer": [
+      [
+        "Sohail Tanvir"
+      ],
+      [
+        "I Sharma"
+      ],
+      [
+        "SCJ Broad"
+      ],
+      [
+        "Mohammed Siraj"
+      ],
+      [
+        "TL Moreki"
+      ],
+      [
+        "MJ Henry"
+      ],
+      [
+        "AM Fernando"
+      ]
+    ],
+    "difficulty": "Hard"
+  },
+  {
+    "db_id": "tests",
+    "question": "How many times did a player score a century in each of their first two Test matches?",
+    "query": "SELECT COUNT(*) FROM (SELECT player_id FROM (SELECT pim.player_id, m.start_date, SUM(d.runs_scored) AS match_runs, ROW_NUMBER() OVER (PARTITION BY pim.player_id ORDER BY m.start_date) AS rn FROM PlayerInMatch pim JOIN Matches m ON pim.match_id = m.match_id JOIN Deliveries d ON pim.match_id = d.match_id AND pim.player_id = d.striker_id GROUP BY pim.player_id, pim.match_id, m.start_date) AS inner_runs WHERE rn <= 2 GROUP BY player_id HAVING COUNT(*) = 2 AND SUM(CASE WHEN match_runs >= 100 THEN 1 ELSE 0 END) = 2) AS final_count",
+    "question_english": "How many times did a player score a century in each of their first two Test matches?",
+    "question_hindi_1": "कितनी बार किसी खिलाड़ी ने अपने पहले दो टेस्ट मैचों में शतक लगाया?",
+    "question_punjabi": "ਇੱਕ ਖਿਡਾਰੀ ਨੇ ਆਪਣੇ ਪਹਿਲੇ ਦੋ ਟੈਸਟ ਮੈਚਾਂ ਵਿੱਚ ਕਿੰਨੀ ਵਾਰ ਸੈਂਕੜਾ ਲਗਾਇਆ?",
+    "question_telugu": "ఎన్ని సార్లు ఒక క్రీడాకారుడు అతన మొదటి 2 టెస్ట్ మ్యాచులలో శతకాలు కొట్టాడు?",
+    "column_names": [
+      "COUNT(*)"
+    ],
+    "answer": [
+      [
+        15
+      ]
+    ],
+    "difficulty": "Hard",
+    "flags": [
+      "FIRST_TWO_MATCHES_NOT_ENFORCED"
+    ]
+  },
+  {
+    "db_id": "tests",
+    "question": "Which player has the most Test ducks against Australia?",
+    "query": "SELECT p.player_name, COUNT(*) as ducks FROM (  SELECT d.match_id, d.inning, d.player_out_id   FROM Deliveries d   WHERE d.bowling_team = 'Australia'   GROUP BY d.match_id, d.inning, d.player_out_id   HAVING SUM(d.runs_scored) = 0     AND SUM(CASE WHEN d.wicket_type IS NOT NULL AND d.wicket_type NOT IN ('run out','retired hurt','obstructing the field') AND d.wicket_type NOT IN ('run out','retired hurt','obstructing the field') AND d.wicket_type NOT IN ('run out','retired hurt','obstructing the field') THEN 1 ELSE 0 END) > 0) duck_innings JOIN Players p ON duck_innings.player_out_id = p.player_id GROUP BY p.player_id ORDER BY ducks DESC LIMIT 1",
+    "question_english": "Which player has the most Test ducks against Australia?",
+    "question_hindi_1": "ऑस्ट्रेलिया के खिलाफ सबसे ज़्यादा टेस्ट डक किस खिलाड़ी के नाम हैं?",
+    "question_punjabi": "ਕਿਸ ਖਿਡਾਰੀ ਨੇ Australia ਦੇ ਖਿਲਾਫ ਸਭ ਤੋਂ ਵੱਧ ਟੈਸਟ ਡੱਕ ਖੇਡੇ ਹਨ?",
+    "question_telugu": "ఆస్ట్రేలియా కి వ్యతిరేకంగా అన్నిటికన్నా కన్నా ఎక్కువ టెస్ట్ డక్కులు ఏ క్రీడాకారుడు దగ్గర ఉన్నాయి?",
+    "column_names": [
+      "player_name",
+      "ducks"
+    ],
+    "answer": [
+      [
+        "JE Root",
+        68
+      ]
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "db_id": "tests",
+    "question": "Who was the non-striker during the largest partnership of the 2004 series between India and Pakistan?",
+    "query": "SELECT p_ns.player_name FROM Deliveries d JOIN Players p_ns ON d.non_striker_id = p_ns.player_id JOIN Matches m ON d.match_id = m.match_id WHERE m.series_name LIKE '%India%Pakistan%' AND m.season = '2003/04' GROUP BY d.match_id, d.inning, d.striker_id, d.non_striker_id HAVING SUM(d.runs_scored + d.extra_runs) = (SELECT MAX(part) FROM (SELECT SUM(d2.runs_scored + d2.extra_runs) AS part FROM Deliveries d2 JOIN Matches m2 ON d2.match_id = m2.match_id WHERE m2.series_name LIKE '%India%Pakistan%' AND m2.season = '2003/04' GROUP BY d2.match_id, d2.inning, d2.striker_id, d2.non_striker_id)) LIMIT 1",
+    "question_english": "Who was the non-striker during the largest partnership of the 2004 series between India and Pakistan?",
+    "question_hindi_1": "2004 भारत-पाकिस्तान सीरीज़ की सबसे बड़ी साझेदारी के दौरान नॉन-स्ट्राइकर पर कौन था?",
+    "question_punjabi": "India ਅਤੇ Pakistan ਵਿਚਾਲੇ 2004 ਸੀਰੀਜ਼ ਦੀ ਸਭ ਤੋਂ ਵੱਡੀ ਸਾਂਝੇਦਾਰੀ ਦੌਰਾਨ ਨਾਨ-ਸਟਰਾਈਕਰ ਕੌਣ ਸੀ?",
+    "question_telugu": "2004 ఇండియా-పాకిస్థాన్ సేరీస్లో అన్నిటికన్నా పెద్ద పార్ట్నర్షిప్లో నవం స్ట్రయికర్ ఎవరు?",
+    "column_names": [
+      "player_name"
+    ],
+    "answer": [
+      [
+        "R Dravid"
+      ]
+    ],
+    "difficulty": "Hard"
+  },
+  {
+    "db_id": "tests",
+    "question": "Identify the batsman who scored a century in both innings of a Test match and still lost the match.",
+    "query": "SELECT p.player_name FROM Players p JOIN (SELECT match_id, striker_id FROM Deliveries WHERE inning IN (1,2) GROUP BY match_id, striker_id HAVING SUM(runs_scored) >= 100 INTERSECT SELECT match_id, striker_id FROM Deliveries WHERE inning IN (3,4) GROUP BY match_id, striker_id HAVING SUM(runs_scored) >= 100) twin ON p.player_id = twin.striker_id JOIN Matches m ON twin.match_id = m.match_id JOIN PlayerInMatch pim ON m.match_id = pim.match_id AND p.player_id = pim.player_id WHERE m.match_winner IS NOT NULL AND pim.team_name != m.match_winner",
+    "question_english": "Identify the batsman who scored a century in both innings of a Test match and still lost the match.",
+    "question_hindi_1": "वह बल्लेबाज़ कौन है जिसने टेस्ट मैच की दोनों पारियों में शतक लगाया और फिर भी मैच हारा?",
+    "question_punjabi": "ਉਸ ਬੱਲੇਬਾਜ਼ ਦੀ ਪਛਾਣ ਕਰੋ ਜਿਸ ਨੇ ਟੈਸਟ ਮੈਚ ਦੀਆਂ ਦੋਵੇਂ ਪਾਰੀਆਂ ਵਿੱਚ ਸੈਂਕੜਾ ਲਗਾਇਆ ਅਤੇ ਫਿਰ ਵੀ ਮੈਚ ਹਾਰ ਗਿਆ।",
+    "question_telugu": "ఏ బ్యాట్స్మ్యాన్ ఒక టెస్ట్ మ్యాచ్లో రెండు ఇన్నింగ్స్లో శతకం కొట్టిన సరే మ్యాచ్ ఓడిపోయాడు?",
+    "column_names": [
+      "player_name"
+    ],
+    "answer": [
+      [
+        "AJ Strauss"
+      ],
+      [
+        "HM Amla"
+      ],
+      [
+        "V Kohli"
+      ],
+      [
+        "BRM Taylor"
+      ],
+      [
+        "RR Pant"
+      ]
+    ],
+    "difficulty": "Hard"
+  },
+  {
+    "db_id": "tests",
+    "question": "Who was the leading run-scorer for Australia in the 2003/04 season?",
+    "query": "SELECT p.player_name, SUM(d.runs_scored) as total_runs FROM Deliveries d JOIN Players p ON d.striker_id = p.player_id JOIN Matches m ON d.match_id = m.match_id WHERE d.batting_team = 'Australia' AND m.season = '2003/04' GROUP BY p.player_id ORDER BY total_runs DESC LIMIT 1",
+    "question_english": "Who was the leading run-scorer for Australia in the 2003/04 season?",
+    "question_hindi_1": "2003/04 सीज़न में ऑस्ट्रेलिया के लिए सबसे ज़्यादा रन बनाने वाला बल्लेबाज़ कौन था?",
+    "question_punjabi": "2003/04 ਸੀਜ਼ਨ ਵਿੱਚ Australia ਲਈ ਸਭ ਤੋਂ ਵੱਧ ਰਨ ਬਣਾਉਣ ਵਾਲਾ ਖਿਡਾਰੀ ਕੌਣ ਸੀ?",
+    "question_telugu": "2003/04 సీజన్లో ఆస్ట్రేలియా కోసం ఎవరు అన్నిటికన్నా ఎక్కువ పరుగులు సంపాదించాడు?",
+    "column_names": [
+      "player_name",
+      "total_runs"
+    ],
+    "answer": [
+      [
+        "ML Hayden",
+        905
+      ]
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "db_id": "tests",
+    "question": "Identify the match where a team won by 1 wicket.",
+    "query": "SELECT m.match_id, m.venue FROM Matches m WHERE m.result_type = 'wickets' AND m.result_margin = 1",
+    "question_english": "Identify the match where a team won by 1 wicket.",
+    "question_hindi_1": "वह मैच पहचानें जिसमें किसी टीम ने 1 विकेट से जीत दर्ज की।",
+    "question_punjabi": "ਉਸ ਮੈਚ ਦੀ ਪਛਾਣ ਕਰੋ ਜਿੱਥੇ ਇੱਕ ਟੀਮ 1 ਵਿਕਟ ਨਾਲ ਜਿੱਤੀ ਸੀ।",
+    "question_telugu": "ఏ మ్యాచ్లో ఒక టీం ఒక వికెట్ తో గెలిచారు?",
+    "column_names": [
+      "match_id",
+      "venue"
+    ],
+    "answer": [
+      [
+        64045,
+        "Multan Cricket Stadium"
+      ],
+      [
+        249194,
+        "P Sara Oval"
+      ],
+      [
+        464526,
+        "Punjab Cricket Association Stadium, Mohali"
+      ],
+      [
+        1144164,
+        "Kingsmead"
+      ],
+      [
+        1152848,
+        "Headingley"
+      ],
+      [
+        1263169,
+        "Sabina Park, Kingston, Jamaica"
+      ]
+    ],
+    "difficulty": "Easy"
+  },
+  {
+    "db_id": "tests",
+    "question": "Which ground has hosted the most matches between England and Australia?",
+    "query": "SELECT venue, COUNT(*) as match_count FROM Matches WHERE ((team1 = 'England' AND team2 = 'Australia') OR (team1 = 'Australia' AND team2 = 'England')) GROUP BY venue ORDER BY match_count DESC LIMIT 1",
+    "question_english": "Which ground has hosted the most matches between England and Australia?",
+    "question_hindi_1": "इंग्लैंड और ऑस्ट्रेलिया के बीच सबसे ज़्यादा मैचों की मेज़बानी किस मैदान ने की है?",
+    "question_punjabi": "ਕਿਸ ਮੈਦਾਨ ਨੇ England ਅਤੇ Australia ਵਿਚਕਾਰ ਸਭ ਤੋਂ ਵੱਧ ਮੈਚਾਂ ਦੀ ਮੇਜ਼ਬਾਨੀ ਕੀਤੀ ਹੈ?",
+    "question_telugu": "ఇంగ్లండ్ మరియు ఆస్ట్రేలియా కి వ్యతిరేకంగా అన్నిటికన్నా ఎక్కువ మ్యాచులు ఎక్కడ జరిగాయి?",
+    "column_names": [
+      "venue",
+      "match_count"
+    ],
+    "answer": [
+      [
+        "Melbourne Cricket Ground",
+        8
+      ]
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "db_id": "tests",
+    "question": "Which team has the highest run rate in the first 10 overs of a Test innings?",
+    "query": "SELECT batting_team, AVG(run_rate) as avg_rr FROM (SELECT match_id, inning, batting_team, (SUM(runs_scored + extra_runs) * 6.0 / COUNT(*)) as run_rate FROM Deliveries WHERE over_number < 10 GROUP BY match_id, inning, batting_team) GROUP BY batting_team ORDER BY avg_rr DESC LIMIT 1",
+    "question_english": "Which team has the highest run rate in the first 10 overs of a Test innings?",
+    "question_hindi_1": "टेस्ट पारी के पहले 10 ओवर में सबसे ज़्यादा रन रेट किस टीम का है?",
+    "question_punjabi": "ਕਿਸ ਟੀਮ ਦੀ ਟੈਸਟ ਪਾਰੀ ਦੇ ਪਹਿਲੇ 10 ਓਵਰਾਂ ਵਿੱਚ ਸਭ ਤੋਂ ਵੱਧ ਰਨ ਰੇਟ ਹੈ?",
+    "question_telugu": "టెస్ట్ ఇన్నింగ్స్ యొక్క మొదటి 10 ఓవర్లలో అన్నిటికన్నా ఎక్కువ రన్ రేట్ ఎవరిది?",
+    "column_names": [
+      "batting_team",
+      "avg_rr"
+    ],
+    "answer": [
+      [
+        "ICC World XI",
+        3.65
+      ]
+    ],
+    "difficulty": "Hard"
+  },
+  {
+    "db_id": "tests",
+    "question": "List the umpires who have stood in matches involving Pakistan and India since 2000.",
+    "query": "SELECT DISTINCT umpire_name FROM (SELECT umpire1 as umpire_name FROM Matches WHERE ((team1 = 'India' AND team2 = 'Pakistan') OR (team1 = 'Pakistan' AND team2 = 'India')) AND start_date >= '2000-01-01' UNION SELECT umpire2 FROM Matches WHERE ((team1 = 'India' AND team2 = 'Pakistan') OR (team1 = 'Pakistan' AND team2 = 'India')) AND start_date >= '2000-01-01')",
+    "question_english": "List the umpires who have stood in matches involving Pakistan and India since 2000.",
+    "question_hindi_1": "2000 से भारत और पाकिस्तान के बीच मैचों में अंपायरिंग करने वाले अंपायरों की सूची बनाएं।",
+    "question_punjabi": "ਉਨ੍ਹਾਂ ਅੰਪਾਇਰਾਂ ਦੀ ਸੂਚੀ ਬਣਾਓ ਜੋ 2000 ਤੋਂ ਬਾਅਦ Pakistan ਅਤੇ India ਦੇ ਮੈਚਾਂ ਵਿੱਚ ਖੜੇ ਹੋਏ ਹਨ।",
+    "question_telugu": "2000 నుంచి ఇండియా vs పాకిస్థాన్ మ్యాచులలో ఎవరు అంపైరింగ్ చేశారు?",
+    "column_names": [
+      "umpire_name"
+    ],
+    "answer": [
+      [
+        "BR Doctrove"
+      ],
+      [
+        "DJ Harper"
+      ],
+      [
+        "DR Shepherd"
+      ],
+      [
+        "RE Koertzen"
+      ],
+      [
+        "SJA Taufel"
+      ]
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "db_id": "tests",
+    "question": "What is the highest fourth innings total successfully chased in India?",
+    "query": "SELECT SUM(runs_scored + extra_runs) as chase FROM Deliveries d JOIN Matches m ON d.match_id = m.match_id WHERE (m.team1 = 'India' OR m.team2 = 'India') AND d.inning = 4 AND m.match_winner = d.batting_team GROUP BY m.match_id, batting_team ORDER BY chase DESC LIMIT 1",
+    "question_english": "What is the highest fourth innings total successfully chased in India?",
+    "question_hindi_1": "भारत में सफलतापूर्वक पीछा किया गया सबसे बड़ा चौथी पारी का स्कोर क्या है?",
+    "question_punjabi": "India ਵਿੱਚ ਸਫਲਤਾਪੂਰਵਕ ਪਿੱਛਾ ਕੀਤੀ ਗਈ ਸਭ ਤੋਂ ਉੱਚੀ ਚੌਥੀ ਪਾਰੀ ਕੀ ਹੈ?",
+    "question_telugu": "ఇండియాలో విజయవంతంగా చేస్ చేసిన అన్నిటికన్నా పెద్ద 4వ ఇన్నింగ్స్ తోటల్ ఏమిటి?",
+    "column_names": [
+      "chase"
+    ],
+    "answer": [
+      [
+        387
+      ]
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "db_id": "tests",
+    "question": "How many lbw dismissals were made by Ravichandran Ashwin in home Tests?",
+    "query": "SELECT COUNT(*) FROM Deliveries d JOIN Players p ON d.bowler_id = p.player_id JOIN Matches m ON d.match_id = m.match_id WHERE p.player_name = 'R Ashwin' AND d.wicket_type = 'lbw' AND (m.team1 = 'India' OR m.team2 = 'India')",
+    "question_english": "How many lbw dismissals were made by Ravichandran Ashwin in home Tests?",
+    "question_hindi_1": "घरेलू टेस्ट में रविचंद्रन अश्विन ने कितने एलबीडब्ल्यू विकेट लिए?",
+    "question_punjabi": "ਘਰੇਲੂ ਟੈਸਟਾਂ ਵਿੱਚ Ravichandran Ashwin ਨੇ ਕਿੰਨੇ lbw ਆਊਟ ਕੀਤੇ?",
+    "question_telugu": "ఇంటి మైదానంలో జరిగిన టెస్ట్ మ్యాచ్చులలో రవిచంద్రన్ అశ్విన్ ఎన్ని LBW వికెట్లు తీసుకున్నాడు?",
+    "column_names": [
+      "COUNT(*)"
+    ],
+    "answer": [
+      [
+        116
+      ]
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "db_id": "tests",
+    "question": "Which team has the best win percentage at the WACA, Perth?",
+    "query": "SELECT team_name, (CAST(wins AS FLOAT) / total) * 100 as win_pc FROM (SELECT team_name, COUNT(*) as total, SUM(CASE WHEN match_winner = team_name THEN 1 ELSE 0 END) as wins FROM (SELECT team1 as team_name, match_winner FROM Matches WHERE venue LIKE '%Perth%' UNION ALL SELECT team2 as team_name, match_winner FROM Matches WHERE venue LIKE '%Perth%') GROUP BY team_name) GROUP BY team_name ORDER BY win_pc DESC LIMIT 1",
+    "question_english": "Which team has the best win percentage at the WACA, Perth?",
+    "question_hindi_1": "पर्थ के WACA में सबसे अच्छी जीत प्रतिशत किस टीम की है?",
+    "question_punjabi": "WACA, ਪਰਥ ਵਿੱਚ ਕਿਹੜੀ ਟੀਮ ਦੀ ਜਿੱਤ ਦੀ ਸਭ ਤੋਂ ਵਧੀਆ ਪ੍ਰਤੀਸ਼ਤਤਾ ਹੈ?",
+    "question_telugu": "పెర్త్ యొక్క WACA లో అన్నిటికన్నా మంచి విజయ శాతం ఏ టీముది?",
+    "column_names": [
+      "team_name",
+      "win_pc"
+    ],
+    "answer": [
+      [
+        "Australia",
+        87.5
+      ]
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "db_id": "tests",
+    "question": "List the venues where Australia has never lost a Test match (min 5 matches).",
+    "query": "SELECT venue FROM Matches WHERE (team1 = 'Australia' OR team2 = 'Australia') GROUP BY venue HAVING COUNT(*) >= 5 AND SUM(CASE WHEN match_winner != 'Australia' AND match_winner IS NOT NULL THEN 1 ELSE 0 END) = 0",
+    "question_english": "List the venues where Australia has never lost a Test match (min 5 matches).",
+    "question_hindi_1": "वे स्थल सूचीबद्ध करें जहाँ ऑस्ट्रेलिया ने कभी कोई टेस्ट मैच नहीं हारा (न्यूनतम 5 मैच)।",
+    "question_punjabi": "ਉਹਨਾਂ ਸਥਾਨਾਂ ਦੀ ਸੂਚੀ ਬਣਾਓ ਜਿੱਥੇ Australia ਕਦੇ ਵੀ ਟੈਸਟ ਮੈਚ ਨਹੀਂ ਹਾਰਿਆ (ਘੱਟੋ-ਘੱਟ 5 ਮੈਚ)।",
+    "question_telugu": "ఏ స్థానాల్లో ఆస్ట్రేలియా ఒక టెస్ట్ మ్యాచ్ లో కూడా ఒడిపోలేదు? (కనీసం 5 మ్యాచులు)",
+    "column_names": [
+      "venue"
+    ],
+    "answer": [
+      [
+        "Brisbane Cricket Ground, Woolloongabba"
+      ]
+    ],
+    "difficulty": "Hard"
+  },
+  {
+    "db_id": "tests",
+    "question": "Which ground has seen the most Test runs scored without a single century?",
+    "query": "SELECT m.venue, SUM(d.runs_scored) as total_runs FROM Matches m JOIN Deliveries d ON m.match_id = d.match_id WHERE m.match_id NOT IN (SELECT match_id FROM Deliveries GROUP BY match_id, striker_id HAVING SUM(runs_scored) >= 100) GROUP BY m.venue ORDER BY total_runs DESC LIMIT 1",
+    "question_english": "Which ground has seen the most Test runs scored without a single century?",
+    "question_hindi_1": "किस मैदान पर एक भी शतक के बिना सबसे ज़्यादा टेस्ट रन बने हैं?",
+    "question_punjabi": "ਕਿਸ ਮੈਦਾਨ 'ਤੇ ਇਕ ਵੀ ਸੈਂਕੜੇ ਦੇ ਬਿਨਾਂ ਸਭ ਤੋਂ ਵੱਧ ਟੈਸਟ ਰਨ ਬਣਾਏ ਗਏ ਹਨ?",
+    "question_telugu": "ఏ మైదానంలో ఒక శతకం కూడా లేకుండా అన్నిటికన్నా ఎక్కువ టెస్ట్ పరుగులు నమోదయ్యాయి?",
+    "column_names": [
+      "venue",
+      "total_runs"
+    ],
+    "answer": [
+      [
+        "Lord's",
+        1967
+      ]
+    ],
+    "difficulty": "Hard"
+  },
+  {
+    "db_id": "tests",
+    "question": "Who was the bowler when Virat Kohli scored his first Test century?",
+    "query": "SELECT p_bowler.player_name FROM (SELECT d.delivery_id, d.bowler_id, d.match_id, d.inning, SUM(d.runs_scored) OVER (PARTITION BY d.match_id, d.inning, d.striker_id ) AS cum_runs FROM Deliveries d JOIN Players p ON d.striker_id = p.player_id WHERE p.player_name = 'V Kohli') t JOIN Matches m ON t.match_id = m.match_id JOIN Players p_bowler ON t.bowler_id = p_bowler.player_id WHERE t.cum_runs >= 100 AND m.start_date = (SELECT MIN(m2.start_date) FROM Matches m2 JOIN Deliveries d2 ON m2.match_id = d2.match_id JOIN Players p2 ON d2.striker_id = p2.player_id WHERE p2.player_name = 'V Kohli' GROUP BY m2.match_id, d2.inning HAVING SUM(d2.runs_scored) >= 100 ) ORDER BY t.delivery_id ASC LIMIT 1",
+    "question_english": "Who was the bowler when Virat Kohli scored his first Test century?",
+    "question_hindi_1": "विराट कोहली के पहले टेस्ट शतक के समय गेंदबाज़ कौन था?",
+    "question_punjabi": "ਜਦੋਂ Virat Kohli ਨੇ ਆਪਣਾ ਪਹਿਲਾ ਟੈਸਟ ਸੈਂਕੜਾ ਲਗਾਇਆ ਤਾਂ ਗੇਂਦਬਾਜ਼ ਕੌਣ ਸੀ?",
+    "question_telugu": "విరాట కోహ్లీ అతన మొదటి టెస్ట్ శతకం సంపాదించినప్పుడు బౌలర్ ఎవరు?",
+    "column_names": [
+      "player_name"
+    ],
+    "answer": [
+      [
+        "PM Siddle"
+      ]
+    ],
+    "difficulty": "Hard"
+  },
+  {
+    "db_id": "tests",
+    "question": "List the players who have taken a wicket with their very first ball in Test cricket.",
+    "query": "SELECT DISTINCT p.player_name FROM Players p JOIN (SELECT d.bowler_id, MIN(m.start_date) as debut_date FROM Deliveries d JOIN Matches m ON d.match_id = m.match_id GROUP BY d.bowler_id) deb ON p.player_id = deb.bowler_id JOIN Deliveries d_first ON p.player_id = d_first.bowler_id JOIN Matches m_first ON d_first.match_id = m_first.match_id WHERE m_first.start_date = deb.debut_date AND d_first.over_number = 1 AND d_first.ball_number = 1 AND d_first.wicket_type IS NOT NULL AND d_first.wicket_type NOT IN ('run out','retired hurt','obstructing the field')",
+    "question_english": "List the players who have taken a wicket with their very first ball in Test cricket.",
+    "question_hindi_1": "वे खिलाड़ी सूचीबद्ध करें जिन्होंने टेस्ट क्रिकेट में अपनी पहली ही गेंद पर विकेट लिया।",
+    "question_punjabi": "ਉਨ੍ਹਾਂ ਖਿਡਾਰੀਆਂ ਦੀ ਸੂਚੀ ਬਣਾਓ ਜਿਨ੍ਹਾਂ ਨੇ ਟੈਸਟ ਕ੍ਰਿਕਟ ਵਿੱਚ ਆਪਣੀ ਪਹਿਲੀ ਗੇਂਦ ਨਾਲ ਵਿਕਟ ਲਈ ਹੈ।",
+    "question_telugu": "ఏ క్రీడాకార్లు టెస్ట్ క్రీకెట్లో వాళ్ళ మొదటి బంతితోనే వికెట్ తీసుకున్నారు?",
+    "column_names": [
+      "player_name"
+    ],
+    "answer": [
+      [
+        "NW Bracken"
+      ],
+      [
+        "TL Moreki"
+      ]
+    ],
+    "difficulty": "Hard"
+  },
+  {
+    "db_id": "tests",
+    "question": "List the players who have taken 5 catches in a single Test innings.",
+    "query": "SELECT p.player_name, COUNT(*) as catches FROM FielderDismissals fd JOIN Players p ON fd.fielder_id = p.player_id JOIN Deliveries d ON fd.delivery_id = d.delivery_id WHERE d.wicket_type = 'caught' GROUP BY d.match_id, d.inning, p.player_id HAVING catches >= 5",
+    "question_english": "List the players who have taken 5 catches in a single Test innings.",
+    "question_hindi_1": "वे खिलाड़ी सूचीबद्ध करें जिन्होंने एक टेस्ट पारी में 5 कैच लिए।",
+    "question_punjabi": "ਉਨ੍ਹਾਂ ਖਿਡਾਰੀਆਂ ਦੀ ਸੂਚੀ ਬਣਾਓ ਜਿਨ੍ਹਾਂ ਨੇ ਇੱਕ ਟੈਸਟ ਪਾਰੀ ਵਿੱਚ 5 ਕੈਚ ਲਏ ਹਨ।",
+    "question_telugu": "ఏ క్రీడాకార్లు ఒక టెస్ట్ ఇన్నింగ్స్లో 5 క్యాచులు తీసుకున్నారు?",
+    "column_names": [
+      "player_name",
+      "catches"
+    ],
+    "answer": [
+      [
+        "CMW Read",
+        5
+      ],
+      [
+        "MV Boucher",
+        6
+      ],
+      [
+        "GO Jones",
+        6
+      ],
+      [
+        "GO Jones",
+        5
+      ],
+      [
+        "GO Jones",
+        5
+      ],
+      [
+        "MV Boucher",
+        5
+      ],
+      [
+        "CMW Read",
+        6
+      ],
+      [
+        "AC Gilchrist",
+        5
+      ],
+      [
+        "CMW Read",
+        5
+      ],
+      [
+        "MJ Prior",
+        5
+      ],
+      [
+        "MS Dhoni",
+        5
+      ],
+      [
+        "MV Boucher",
+        5
+      ],
+      [
+        "BB McCullum",
+        5
+      ],
+      [
+        "MV Boucher",
+        5
+      ],
+      [
+        "MS Dhoni",
+        6
+      ],
+      [
+        "MV Boucher",
+        5
+      ],
+      [
+        "CAK Walton",
+        5
+      ],
+      [
+        "D Ramdin",
+        5
+      ],
+      [
+        "BJ Haddin",
+        5
+      ],
+      [
+        "BB McCullum",
+        5
+      ],
+      [
+        "MJ Prior",
+        6
+      ],
+      [
+        "MJ Prior",
+        5
+      ],
+      [
+        "MV Boucher",
+        5
+      ],
+      [
+        "MS Dhoni",
+        5
+      ],
+      [
+        "Adnan Akmal",
+        6
+      ],
+      [
+        "MV Boucher",
+        6
+      ],
+      [
+        "BJ Haddin",
+        5
+      ],
+      [
+        "AB de Villiers",
+        5
+      ],
+      [
+        "MJ Prior",
+        5
+      ],
+      [
+        "MS Dhoni",
+        5
+      ],
+      [
+        "BB McCullum",
+        5
+      ],
+      [
+        "BJ Haddin",
+        5
+      ],
+      [
+        "BJ Haddin",
+        5
+      ],
+      [
+        "AB de Villiers",
+        6
+      ],
+      [
+        "AB de Villiers",
+        5
+      ],
+      [
+        "MJ Prior",
+        5
+      ],
+      [
+        "GC Smith",
+        5
+      ],
+      [
+        "Mushfiqur Rahim",
+        5
+      ],
+      [
+        "AB de Villiers",
+        5
+      ],
+      [
+        "HAPW Jayawardene",
+        5
+      ],
+      [
+        "BJ Watling",
+        5
+      ],
+      [
+        "BJ Watling",
+        6
+      ],
+      [
+        "BJ Watling",
+        5
+      ],
+      [
+        "DJG Sammy",
+        5
+      ],
+      [
+        "Q de Kock",
+        5
+      ],
+      [
+        "BJ Watling",
+        5
+      ],
+      [
+        "D Ramdin",
+        5
+      ],
+      [
+        "DM Bravo",
+        5
+      ],
+      [
+        "D Ramdin",
+        5
+      ],
+      [
+        "N Dickwella",
+        5
+      ],
+      [
+        "N Dickwella",
+        5
+      ],
+      [
+        "BJ Haddin",
+        6
+      ],
+      [
+        "JC Buttler",
+        5
+      ],
+      [
+        "JM Bairstow",
+        6
+      ],
+      [
+        "BJ Haddin",
+        5
+      ],
+      [
+        "LD Chandimal",
+        5
+      ],
+      [
+        "AM Rahane",
+        5
+      ],
+      [
+        "Sarfraz Ahmed",
+        5
+      ],
+      [
+        "JM Bairstow",
+        5
+      ],
+      [
+        "Sarfraz Ahmed",
+        5
+      ],
+      [
+        "BJ Watling",
+        6
+      ],
+      [
+        "J Blackwood",
+        5
+      ],
+      [
+        "Q de Kock",
+        5
+      ],
+      [
+        "Imrul Kayes",
+        5
+      ],
+      [
+        "Q de Kock",
+        5
+      ],
+      [
+        "WP Saha",
+        5
+      ],
+      [
+        "SPD Smith",
+        5
+      ],
+      [
+        "JM Bairstow",
+        5
+      ],
+      [
+        "Sarfraz Ahmed",
+        5
+      ],
+      [
+        "JM Bairstow",
+        5
+      ],
+      [
+        "RR Pant",
+        5
+      ],
+      [
+        "WP Saha",
+        5
+      ],
+      [
+        "WP Saha",
+        5
+      ],
+      [
+        "Q de Kock",
+        5
+      ],
+      [
+        "Sarfraz Ahmed",
+        5
+      ],
+      [
+        "Sarfraz Ahmed",
+        5
+      ],
+      [
+        "RR Pant",
+        6
+      ],
+      [
+        "RR Pant",
+        5
+      ],
+      [
+        "BJ Watling",
+        5
+      ],
+      [
+        "TD Paine",
+        5
+      ],
+      [
+        "TD Paine",
+        5
+      ],
+      [
+        "Q de Kock",
+        6
+      ],
+      [
+        "Q de Kock",
+        5
+      ],
+      [
+        "BA Stokes",
+        5
+      ],
+      [
+        "SD Hope",
+        5
+      ],
+      [
+        "BJ Watling",
+        5
+      ],
+      [
+        "RW Chakabva",
+        5
+      ],
+      [
+        "TD Paine",
+        5
+      ],
+      [
+        "Q de Kock",
+        5
+      ],
+      [
+        "JC Buttler",
+        5
+      ],
+      [
+        "HDRL Thirimanne",
+        5
+      ],
+      [
+        "N Dickwella",
+        5
+      ],
+      [
+        "AT Carey",
+        5
+      ],
+      [
+        "SW Billings",
+        5
+      ],
+      [
+        "AE Jones",
+        6
+      ],
+      [
+        "K Verreynne",
+        5
+      ],
+      [
+        "AT Carey",
+        6
+      ],
+      [
+        "SPD Smith",
+        5
+      ],
+      [
+        "J Da Silva",
+        7
+      ],
+      [
+        "AT Carey",
+        5
+      ],
+      [
+        "AT Carey",
+        5
+      ],
+      [
+        "RR Pant",
+        5
+      ],
+      [
+        "Mohammad Rizwan",
+        6
+      ],
+      [
+        "DM de Silva",
+        5
+      ],
+      [
+        "AT Carey",
+        5
+      ],
+      [
+        "AK Markram",
+        5
+      ]
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "db_id": "tests",
+    "question": "List the bowlers who have taken 8 or more wickets in a single Test innings in the 21st century.",
+    "query": "SELECT DISTINCT p.player_name FROM Deliveries d JOIN Players p ON d.bowler_id = p.player_id JOIN Matches m ON d.match_id = m.match_id WHERE m.start_date >= '2000-01-01' AND d.wicket_type IS NOT NULL AND d.wicket_type NOT IN ('run out','retired hurt','obstructing the field') AND d.wicket_type NOT IN ('run out','retired hurt','obstructing the field') AND d.wicket_type NOT IN ('run out','retired hurt','obstructing the field') AND d.wicket_type NOT IN ('run out','retired hurt','obstructing the field') GROUP BY d.match_id, d.inning, d.bowler_id HAVING COUNT(*) >= 8",
+    "question_english": "List the bowlers who have taken 8 or more wickets in a single Test innings in the 21st century.",
+    "question_hindi_1": "21वीं सदी में एक टेस्ट पारी में 8 या उससे ज़्यादा विकेट लेने वाले गेंदबाज़ों की सूची बनाएं।",
+    "question_punjabi": "ਉਨ੍ਹਾਂ ਗੇਂਦਬਾਜ਼ਾਂ ਦੀ ਸੂਚੀ ਬਣਾਓ ਜਿਨ੍ਹਾਂ ਨੇ 21ਵੀਂ ਸਦੀ ਵਿੱਚ ਇੱਕ ਟੈਸਟ ਪਾਰੀ ਵਿੱਚ 8 ਜਾਂ ਵੱਧ ਵਿਕਟਾਂ ਲਈਆਂ ਹਨ।",
+    "question_telugu": "21వ శతాబ్దంలో ఒక టెస్ట్ ఇన్నింగ్స్లో 8 లేదా దానికన్నా ఎక్కువ వికెట్లు తీసుకున్న బౌలర్లు ఎవరు?",
+    "column_names": [
+      "player_name"
+    ],
+    "answer": [
+      [
+        "A Kumble"
+      ],
+      [
+        "GD McGrath"
+      ],
+      [
+        "M Muralitharan"
+      ],
+      [
+        "SCG MacGill"
+      ],
+      [
+        "JJ Krejza"
+      ],
+      [
+        "MG Johnson"
+      ],
+      [
+        "SCJ Broad"
+      ],
+      [
+        "HMRKB Herath"
+      ],
+      [
+        "Taijul Islam"
+      ],
+      [
+        "D Bishoo"
+      ],
+      [
+        "NM Lyon"
+      ],
+      [
+        "ST Gabriel"
+      ],
+      [
+        "KA Maharaj"
+      ],
+      [
+        "Yasir Shah"
+      ],
+      [
+        "RL Chase"
+      ],
+      [
+        "Sajid Khan"
+      ],
+      [
+        "AY Patel"
+      ],
+      [
+        "A Gardner"
+      ],
+      [
+        "S Rana"
+      ],
+      [
+        "Nauman Ali"
+      ]
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "db_id": "tests",
+    "question": "Which team has the best win percentage in Test matches played in Pakistan?",
+    "query": "SELECT team_name, (CAST(wins AS FLOAT) / total) * 100 as win_pc FROM (SELECT team_name, COUNT(*) as total, SUM(CASE WHEN match_winner = team_name THEN 1 ELSE 0 END) as wins FROM (SELECT team1 as team_name, match_winner FROM Matches WHERE city IN ('Lahore', 'Karachi', 'Rawalpindi', 'Multan', 'Peshawar', 'Faisalabad') UNION ALL SELECT team2 as team_name, match_winner FROM Matches WHERE city IN ('Lahore', 'Karachi', 'Rawalpindi', 'Multan', 'Peshawar', 'Faisalabad')) GROUP BY team_name) GROUP BY team_name ORDER BY win_pc DESC LIMIT 1",
+    "question_english": "Which team has the best win percentage in Test matches played in Pakistan?",
+    "question_hindi_1": "पाकिस्तान में खेले गए टेस्ट मैचों में सबसे अच्छी जीत प्रतिशत किस टीम की है?",
+    "question_punjabi": "Pakistan ਵਿੱਚ ਖੇਡੇ ਗਏ ਟੈਸਟ ਮੈਚਾਂ ਵਿੱਚ ਕਿਹੜੀ ਟੀਮ ਦੀ ਜਿੱਤ ਦੀ ਪ੍ਰਤੀਸ਼ਤਤਾ ਸਭ ਤੋਂ ਵਧੀਆ ਹੈ?",
+    "question_telugu": "పాకిస్తానలో ఆడిన టెస్ట్ మ్యాచులలో అన్నిటికన్నా మంచి విజయ శాతం ఏ టీముది?",
+    "column_names": [
+      "team_name",
+      "win_pc"
+    ],
+    "answer": [
+      [
+        "England",
+        50.0
+      ]
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "db_id": "tests",
+    "question": "How many lbw dismissals were made by James Anderson in home Tests?",
+    "query": "SELECT COUNT(*) FROM Deliveries d JOIN Players p ON d.bowler_id = p.player_id JOIN Matches m ON d.match_id = m.match_id WHERE p.player_name = 'JM Anderson' AND d.wicket_type = 'lbw' AND m.venue LIKE '%Lord%' OR m.venue LIKE '%Oval%' OR m.venue LIKE '%Headingley%' OR m.venue LIKE '%Trent Bridge%' OR m.venue LIKE '%Edgbaston%'",
+    "question_english": "How many lbw dismissals were made by James Anderson in home Tests?",
+    "question_hindi_1": "घरेलू टेस्ट में जेम्स एंडर्सन ने कितने एलबीडब्ल्यू विकेट लिए?",
+    "question_punjabi": "ਘਰੇਲੂ ਟੈਸਟਾਂ ਵਿੱਚ James Anderson ਨੇ ਕਿੰਨੇ lbw ਆਊਟ ਕੀਤੇ?",
+    "question_telugu": "ఇంటి టెస్టులలో జేమ్స్ ఆండర్సన్ ఎన్ని LBW వికెట్లు తీసుకున్నాడు?",
+    "column_names": [
+      "COUNT(*)"
+    ],
+    "answer": [
+      [
+        347633
+      ]
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "db_id": "tests",
+    "question": "Which bowler has dismissed Brian Lara the most times in Test matches?",
+    "query": "SELECT p.player_name, COUNT(*) AS dismissals FROM Deliveries d JOIN Players p ON d.bowler_id = p.player_id JOIN Players p_s ON d.striker_id = p_s.player_id WHERE p_s.player_name = 'BC Lara' AND d.player_out_id = p_s.player_id AND d.wicket_type IS NOT NULL AND d.wicket_type NOT IN ('run out','retired hurt','obstructing the field') AND d.wicket_type NOT IN ('run out','retired hurt','obstructing the field') AND d.wicket_type NOT IN ('run out','retired hurt','obstructing the field') AND d.wicket_type NOT IN ('run out','retired hurt','obstructing the field') GROUP BY p.player_id ORDER BY dismissals DESC LIMIT 1",
+    "question_english": "Which bowler has dismissed Brian Lara the most times in Test matches?",
+    "question_hindi_1": "टेस्ट मैचों में किस गेंदबाज़ ने ब्रायन लारा को सबसे ज़्यादा बार आउट किया?",
+    "question_punjabi": "ਕਿਸ ਗੇਂਦਬਾਜ਼ ਨੇ Brian Lara ਨੂੰ ਟੈਸਟ ਮੈਚਾਂ ਵਿੱਚ ਸਭ ਤੋਂ ਵੱਧ ਵਾਰ ਆਊਟ ਕੀਤਾ ਹੈ?",
+    "question_telugu": "టెస్ట్ మ్యాచులలో ఏ బౌలర్ బ్రాయన్ లారా ని అన్నిటికన్నా ఎక్కువ సార్లు అవుట్ చేశాడు?",
+    "column_names": [
+      "player_name",
+      "dismissals"
+    ],
+    "answer": [
+      [
+        "MM Patel",
+        3
+      ]
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "db_id": "tests",
+    "question": "Who was the non-striker when Alastair Cook scored his double century against Australia in 2010?",
+    "query": "SELECT p_ns.player_name FROM Deliveries d JOIN Players p_s ON d.striker_id = p_s.player_id JOIN Players p_ns ON d.non_striker_id = p_ns.player_id JOIN Matches m ON d.match_id = m.match_id WHERE p_s.player_name = 'AN Cook' AND m.series_name LIKE '%Ashes%' AND m.season = '2010/11' AND d.runs_scored > 0 GROUP BY d.match_id, d.inning, d.striker_id HAVING SUM(d.runs_scored) >= 200 LIMIT 1",
+    "question_english": "Who was the non-striker when Alastair Cook scored his double century against Australia in 2010?",
+    "question_hindi_1": "2010 ऑस्ट्रेलिया के खिलाफ अलस्टेयर कुक के दोहरे शतक के समय नॉन-स्ट्राइकर पर कौन था?",
+    "question_punjabi": "2010 ਵਿੱਚ ਜਦੋਂ Alastair Cook ਨੇ Australia ਦੇ ਖਿਲਾਫ ਆਪਣਾ ਦੋਹਰਾ ਸੈਂਕੜਾ ਲਗਾਇਆ ਸੀ ਤਾਂ ਗੈਰ-ਸਟਰਾਈਕਰ ਕੌਣ ਸੀ?",
+    "question_telugu": "2010 లో ఆస్ట్రేలియా కి వ్యతిరేకంగా అలస్టయిర్ కుక్ అతన డబల్ శతకం సంపాదించినప్పుడు నాన్ స్ట్రయికర్ ఎవరు?",
+    "column_names": [
+      "player_name"
+    ],
+    "answer": [
+      [
+        "AJ Strauss"
+      ]
+    ],
+    "difficulty": "Hard"
+  },
+  {
+    "db_id": "tests",
+    "question": "Who has the highest average first innings score for New Zealand in Test matches?",
+    "query": "SELECT p.player_name, AVG(inning_runs) AS avg_score FROM (SELECT match_id, inning, striker_id, SUM(runs_scored) AS inning_runs FROM Deliveries WHERE batting_team = 'New Zealand' AND inning IN (1, 2) GROUP BY match_id, inning, striker_id) runs JOIN Players p ON runs.striker_id = p.player_id GROUP BY p.player_id ORDER BY avg_score DESC LIMIT 1",
+    "question_english": "Who has the highest average first innings score for New Zealand in Test matches?",
+    "question_hindi_1": "टेस्ट मैचों में न्यूज़ीलैंड के लिए पहली पारी का सबसे ज़्यादा औसत स्कोर किसका है?",
+    "question_punjabi": "ਟੈਸਟ ਮੈਚਾਂ ਵਿੱਚ New Zealand ਲਈ ਪਹਿਲੀ ਪਾਰੀ ਵਿੱਚ ਸਭ ਤੋਂ ਵੱਧ ਔਸਤ ਸਕੋਰ ਕਿਸ ਦਾ ਹੈ?",
+    "question_telugu": "టెస్ట్ మ్యాచులలో న్యూ జిలెండ్ కోసం మొదటి ఇన్నింగ్స్లో అన్నిటికన్నా ఎక్కువ ఆవెరేజ్ స్కోర్ ఏమిటి?",
+    "column_names": [
+      "player_name",
+      "avg_score"
+    ],
+    "answer": [
+      [
+        "CL Cairns",
+        113.5
+      ]
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "db_id": "tests",
+    "question": "List the players who have taken a wicket with their very first ball in a Test innings.",
+    "query": "SELECT DISTINCT p.player_name FROM Deliveries d JOIN Players p ON d.bowler_id = p.player_id WHERE d.over_number = 1 AND d.ball_number = 1 AND d.wicket_type IS NOT NULL AND d.wicket_type NOT IN ('run out','retired hurt','obstructing the field') AND d.wicket_type NOT IN ('run out','retired hurt','obstructing the field') AND d.wicket_type NOT IN ('run out','retired hurt','obstructing the field')",
+    "question_english": "List the players who have taken a wicket with their very first ball in a Test innings.",
+    "question_hindi_1": "वे खिलाड़ी सूचीबद्ध करें जिन्होंने टेस्ट पारी में अपनी पहली ही गेंद पर विकेट लिया।",
+    "question_punjabi": "ਉਨ੍ਹਾਂ ਖਿਡਾਰੀਆਂ ਦੀ ਸੂਚੀ ਬਣਾਓ ਜਿਨ੍ਹਾਂ ਨੇ ਇੱਕ ਟੈਸਟ ਪਾਰੀ ਵਿੱਚ ਆਪਣੀ ਪਹਿਲੀ ਗੇਂਦ ਨਾਲ ਵਿਕਟ ਲਈ ਹੈ।",
+    "question_telugu": "ఏ క్రీడాకార్లు టెస్ట్ ఇన్నింగ్స్లో వాళ్ళ మొదటి బంతితోనే వికెట్ తీసుకున్నారు?",
+    "column_names": [
+      "player_name"
+    ],
+    "answer": [
+      [
+        "AM Blignaut"
+      ],
+      [
+        "NW Bracken"
+      ],
+      [
+        "M Zondeki"
+      ],
+      [
+        "M Ntini"
+      ],
+      [
+        "MJ Hoggard"
+      ],
+      [
+        "SL Malinga"
+      ],
+      [
+        "Shahadat Hossain"
+      ],
+      [
+        "Sohail Tanvir"
+      ],
+      [
+        "DW Steyn"
+      ],
+      [
+        "JE Taylor"
+      ],
+      [
+        "I Sharma"
+      ],
+      [
+        "M Morkel"
+      ],
+      [
+        "TG Southee"
+      ],
+      [
+        "SCJ Broad"
+      ],
+      [
+        "Mohammad Hafeez"
+      ],
+      [
+        "DAJ Bracewell"
+      ],
+      [
+        "RAS Lakmal"
+      ],
+      [
+        "UT Yadav"
+      ],
+      [
+        "RA Jadeja"
+      ],
+      [
+        "K Rabada"
+      ],
+      [
+        "MDK Perera"
+      ],
+      [
+        "Hasan Ali"
+      ],
+      [
+        "KA Jamieson"
+      ],
+      [
+        "Khaled Ahmed"
+      ],
+      [
+        "Mir Hamza"
+      ],
+      [
+        "Mohammed Siraj"
+      ],
+      [
+        "NM Lyon"
+      ],
+      [
+        "MVT Fernando"
+      ],
+      [
+        "JR Hazlewood"
+      ],
+      [
+        "TL Moreki"
+      ],
+      [
+        "MJ Henry"
+      ],
+      [
+        "AM Fernando"
+      ],
+      [
+        "K Sinclair"
+      ],
+      [
+        "ZGF Foulkes"
+      ]
+    ],
+    "difficulty": "Hard"
+  },
+  {
+    "db_id": "tests",
+    "question": "Identify the match where a team lost despite scoring 500+ runs in their first innings.",
+    "query": "SELECT DISTINCT m.match_id, m.venue FROM Matches m JOIN Deliveries d ON m.match_id = d.match_id WHERE d.inning = 1 AND m.match_winner IS NOT NULL AND m.match_winner != d.batting_team GROUP BY m.match_id, batting_team, d.inning HAVING SUM(d.runs_scored + d.extra_runs) >= 500",
+    "question_english": "Identify the match where a team lost despite scoring 500+ runs in their first innings.",
+    "question_hindi_1": "वह मैच पहचानें जिसमें किसी टीम ने पहली पारी में 500 से ज़्यादा रन बनाने के बाद भी हार गई।",
+    "question_punjabi": "ਉਸ ਮੈਚ ਦੀ ਪਛਾਣ ਕਰੋ ਜਿੱਥੇ ਇੱਕ ਟੀਮ ਆਪਣੀ ਪਹਿਲੀ ਪਾਰੀ ਵਿੱਚ 500+ ਰਨ ਬਣਾਉਣ ਦੇ ਬਾਵਜੂਦ ਹਾਰ ਗਈ ਸੀ।",
+    "question_telugu": "ఏ మ్యాచ్లో ఒక టీం మొదటి ఇన్నింగ్స్లో 500 కన్నా ఎక్కువ పరుగులు సంపాదించినా మ్యాచ్ ఓడిపోయింది?",
+    "column_names": [
+      "match_id",
+      "venue"
+    ],
+    "answer": [
+      [
+        249223,
+        "Adelaide Oval"
+      ],
+      [
+        1019985,
+        "Basin Reserve"
+      ],
+      [
+        1276902,
+        "Trent Bridge, Nottingham"
+      ],
+      [
+        1442215,
+        "Multan Cricket Stadium"
+      ]
+    ],
+    "difficulty": "Hard"
+  },
+  {
+    "db_id": "tests",
+    "question": "How many maidens did Muttiah Muralitharan bowl in the 2000s?",
+    "query": "SELECT COUNT(*) FROM (SELECT d.match_id, d.inning, d.over_number FROM Deliveries d JOIN Players p ON d.bowler_id = p.player_id JOIN Matches m ON d.match_id = m.match_id WHERE p.player_name = 'M Muralitharan' AND m.start_date BETWEEN '2000-01-01' AND '2009-12-31' GROUP BY d.match_id, d.inning, d.over_number HAVING SUM(d.runs_scored + d.extra_runs) = 0)",
+    "question_english": "How many maidens did Muttiah Muralitharan bowl in the 2000s?",
+    "question_hindi_1": "2000 के दशक में मुत्तया मुरलीधरन ने कितने मेडन ओवर डाले?",
+    "question_punjabi": "2000 ਦੇ ਦਹਾਕੇ ਵਿੱਚ Muttiah Muralitharan ਨੇ ਕਿੰਨੀਆਂ ਮੇਡਨਜ਼ ਨੂੰ ਗੇਂਦਬਾਜ਼ੀ ਕੀਤੀ ਸੀ?",
+    "question_telugu": "2000లలో ముత్తయ్య మురళితరన్ ఎన్ని మైదేన ఓవర్లు విసిరాడు?",
+    "column_names": [
+      "COUNT(*)"
+    ],
+    "answer": [
+      [
+        367
+      ]
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "db_id": "tests",
+    "question": "Who was the bowler when Michael Clarke scored his triple century against India?",
+    "query": "SELECT p_bowler.player_name FROM (SELECT d.delivery_id, d.bowler_id, SUM(d.runs_scored) OVER (PARTITION BY d.match_id, d.inning, d.striker_id ) AS cum_runs FROM Deliveries d JOIN Players p ON d.striker_id = p.player_id WHERE p.player_name = 'MJ Clarke') t JOIN Players p_bowler ON t.bowler_id = p_bowler.player_id WHERE t.cum_runs >= 300 ORDER BY t.delivery_id ASC LIMIT 1",
+    "question_english": "Who was the bowler when Michael Clarke scored his triple century against India?",
+    "question_hindi_1": "भारत के खिलाफ अपने तिहरे शतक के समय माइकल क्लार्क के खिलाफ गेंदबाज़ कौन था?",
+    "question_punjabi": "ਜਦੋਂ Michael Clarke ਨੇ India ਦੇ ਖਿਲਾਫ triple ਸੈਂਕੜਾ ਲਗਾਇਆ ਤਾਂ ਉਹ ਗੇਂਦਬਾਜ਼ ਕੌਣ ਸੀ?",
+    "question_telugu": "ఇండియా కి వ్యతిరేకంగా అతన ట్రిపల్ శతకం అప్పుడు మైఖేల్ క్లార్క్ కి వ్యతిరేకంగా బౌలర్ ఎవరు?",
+    "column_names": [
+      "player_name"
+    ],
+    "answer": [
+      [
+        "Z Khan"
+      ]
+    ],
+    "difficulty": "Hard"
+  },
+  {
+    "db_id": "tests",
+    "question": "Which team has the highest run rate in the fourth innings of a Test match (min 10 matches)?",
+    "query": "SELECT batting_team, AVG(run_rate) as avg_rr FROM (SELECT match_id, batting_team, (SUM(runs_scored + extra_runs) * 6.0 / COUNT(*)) as run_rate FROM Deliveries WHERE inning = 4 GROUP BY match_id, batting_team) GROUP BY batting_team HAVING COUNT(*) >= 10 ORDER BY avg_rr DESC LIMIT 1",
+    "question_english": "Which team has the highest run rate in the fourth innings of a Test match (min 10 matches)?",
+    "question_hindi_1": "टेस्ट मैच की चौथी पारी में सबसे ज़्यादा रन रेट किस टीम का है (न्यूनतम 10 मैच)?",
+    "question_punjabi": "ਟੈਸਟ ਮੈਚ ਦੀ ਚੌਥੀ ਪਾਰੀ (ਘੱਟੋ-ਘੱਟ 10 ਮੈਚ) ਵਿੱਚ ਕਿਹੜੀ ਟੀਮ ਦੀ ਸਭ ਤੋਂ ਵੱਧ ਰਨ ਰੇਟ ਹੈ?",
+    "question_telugu": "టెస్ట్ మ్యాచ్ యొక్క నాలుగవ ఇన్నింగ్స్లో అన్నిటికన్నా ఎక్కువ రన్ రేట్ ఏ టీముది? (కనీసం 10 మ్యాచులు)",
+    "column_names": [
+      "batting_team",
+      "avg_rr"
+    ],
+    "answer": [
+      [
+        "Australia",
+        4.047014503523442
+      ]
+    ],
+    "difficulty": "Hard"
+  },
+  {
+    "db_id": "tests",
+    "question": "List all players who have been dismissed 'LBW' more than 50 times in Test matches.",
+    "query": "SELECT p.player_name, COUNT(*) as lbw_count FROM Deliveries d JOIN Players p ON d.player_out_id = p.player_id WHERE d.wicket_type = 'lbw' GROUP BY p.player_id HAVING lbw_count > 50 ORDER BY lbw_count DESC",
+    "question_english": "List all players who have been dismissed 'LBW' more than 50 times in Test matches.",
+    "question_hindi_1": "टेस्ट मैचों में 50 से ज़्यादा बार एलबीडब्ल्यू आउट होने वाले सभी खिलाड़ियों की सूची बनाएं।",
+    "question_punjabi": "ਟੈਸਟ ਮੈਚਾਂ ਵਿੱਚ 50 ਤੋਂ ਵੱਧ ਵਾਰ 'lbw' ਆਊਟ ਹੋਏ ਸਾਰੇ ਖਿਡਾਰੀਆਂ ਦੀ ਸੂਚੀ ਬਣਾਓ।",
+    "question_telugu": "టెస్ట్ మ్యాచులలో 50 కన్నా ఎక్కువ సార్లు LBW ద్వారా ఎవరు అవుట్ అయ్యారు?",
+    "column_names": [
+      "player_name",
+      "lbw_count"
+    ],
+    "answer": [
+      [
+        "AN Cook",
+        54
+      ],
+      [
+        "JE Root",
+        53
+      ]
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "db_id": "tests",
+    "question": "Which team has the highest percentage of drawn matches away from home?",
+    "query": "SELECT away_team, (CAST(draws AS FLOAT) / total) * 100 as draw_pc FROM (SELECT team2 as away_team, COUNT(*) as total, SUM(CASE WHEN result_type = 'draw' THEN 1 ELSE 0 END) as draws FROM Matches GROUP BY team2) ORDER BY draw_pc DESC LIMIT 1",
+    "question_english": "Which team has the highest percentage of drawn matches away from home?",
+    "question_hindi_1": "घर से बाहर सबसे ज़्यादा ड्रॉ मैच प्रतिशत किस टीम का है?",
+    "question_punjabi": "ਘਰ ਤੋਂ ਦੂਰ ਡਰਾਅ ਮੈਚਾਂ ਦੀ ਸਭ ਤੋਂ ਵੱਧ ਪ੍ਰਤੀਸ਼ਤਤਾ ਕਿਸ ਟੀਮ ਕੋਲ ਹੈ?",
+    "question_telugu": "ఇంటి బయిట అన్నీటికన్న ఎక్కువ డ్రా మ్యాచుల శాతం ఏ టీముది?",
+    "column_names": [
+      "away_team",
+      "draw_pc"
+    ],
+    "answer": [
+      [
+        "India",
+        27.67857142857143
+      ]
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "db_id": "tests",
+    "question": "List the wickets taken by Anil Kumble where the fielder was Rahul Dravid.",
+    "query": "SELECT m.start_date, p_out.player_name, d.wicket_type FROM FielderDismissals fd JOIN Deliveries d ON fd.delivery_id = d.delivery_id JOIN Players p_bowler ON d.bowler_id = p_bowler.player_id JOIN Players p_fielder ON fd.fielder_id = p_fielder.player_id JOIN Players p_out ON d.player_out_id = p_out.player_id JOIN Matches m ON d.match_id = m.match_id WHERE p_bowler.player_name = 'A Kumble' AND p_fielder.player_name = 'R Dravid'",
+    "question_english": "List the wickets taken by Anil Kumble where the fielder was Rahul Dravid.",
+    "question_hindi_1": "अनिल कुंबले के वे विकेट जहाँ फील्डर राहुल द्रविड़ थे।",
+    "question_punjabi": "Anil Kumble ਦੁਆਰਾ ਲਈਆਂ ਗਈਆਂ ਵਿਕਟਾਂ ਦੀ ਸੂਚੀ ਬਣਾਓ ਜਿੱਥੇ ਫੀਲਡਰ Rahul Dravid ਸਨ।",
+    "question_telugu": "అనిల్ కుంబ్లే తీసుకున్న వికెట్లలో, ఫీల్డర్ రాహుల్ ద్రావిడ్ ఉన్నవి ఏవి?",
+    "column_names": [
+      "start_date",
+      "player_name",
+      "wicket_type"
+    ],
+    "answer": [
+      [
+        "2004-01-02",
+        "ML Hayden",
+        "caught"
+      ],
+      [
+        "2004-04-13",
+        "Mohammad Sami",
+        "caught"
+      ],
+      [
+        "2004-10-14",
+        "JL Langer",
+        "caught"
+      ],
+      [
+        "2004-11-28",
+        "SM Pollock",
+        "caught"
+      ],
+      [
+        "2004-11-28",
+        "M Ntini",
+        "caught"
+      ],
+      [
+        "2004-12-10",
+        "Tapash Baisya",
+        "caught"
+      ],
+      [
+        "2005-09-13",
+        "HH Streak",
+        "caught"
+      ],
+      [
+        "2006-03-09",
+        "MS Panesar",
+        "caught"
+      ],
+      [
+        "2006-03-09",
+        "PD Collingwood",
+        "caught"
+      ],
+      [
+        "2006-03-01",
+        "KP Pietersen",
+        "caught"
+      ],
+      [
+        "2006-06-02",
+        "CH Gayle",
+        "caught"
+      ],
+      [
+        "2006-06-02",
+        "S Chanderpaul",
+        "caught"
+      ],
+      [
+        "2006-06-10",
+        "DJ Bravo",
+        "caught"
+      ],
+      [
+        "2007-07-19",
+        "AJ Strauss",
+        "caught"
+      ],
+      [
+        "2007-07-19",
+        "RJ Sidebottom",
+        "caught"
+      ],
+      [
+        "2007-07-27",
+        "MJ Prior",
+        "caught"
+      ],
+      [
+        "2008-01-02",
+        "GB Hogg",
+        "caught"
+      ],
+      [
+        "2008-01-02",
+        "MJ Clarke",
+        "caught"
+      ],
+      [
+        "2008-01-16",
+        "A Symonds",
+        "caught"
+      ],
+      [
+        "2007-11-22",
+        "Salman Butt",
+        "caught"
+      ],
+      [
+        "2007-11-30",
+        "Sohail Tanvir",
+        "caught"
+      ],
+      [
+        "2008-03-26",
+        "HM Amla",
+        "caught"
+      ]
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "db_id": "tests",
+    "question": "How many double centuries did Kumar Sangakkara score against Pakistan?",
+    "query": "SELECT COUNT(*) FROM (SELECT d.match_id, SUM(d.runs_scored) as match_runs FROM Deliveries d JOIN Players p ON d.striker_id = p.player_id WHERE p.player_name = 'KC Sangakkara' AND d.bowling_team = 'Pakistan' GROUP BY d.match_id, d.inning HAVING match_runs >= 200)",
+    "question_english": "How many double centuries did Kumar Sangakkara score against Pakistan?",
+    "question_hindi_1": "पाकिस्तान के खिलाफ कुमार संगकारा ने कितने दोहरे शतक लगाए?",
+    "question_punjabi": "ਕੁਮਾਰ ਸੰਗਾਕਾਰਾ ਨੇ Pakistan ਖਿਲਾਫ ਕਿੰਨੇ ਦੋਹਰੇ ਸੈਂਕੜੇ ਬਣਾਏ?",
+    "question_telugu": "పాకిస్థాన్ కి వ్యతిరేకంగా కుమార్ సంగక్కర ఎన్ని డబల్ శతకాలు కొట్టాడు?",
+    "column_names": [
+      "COUNT(*)"
+    ],
+    "answer": [
+      [
+        2
+      ]
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "db_id": "tests",
+    "question": "List the players who have taken 10 catches in a single series.",
+    "query": "SELECT p.player_name, m.series_name, COUNT(*) as catches FROM FielderDismissals fd JOIN Players p ON fd.fielder_id = p.player_id JOIN Deliveries d ON fd.delivery_id = d.delivery_id JOIN Matches m ON d.match_id = m.match_id WHERE d.wicket_type = 'caught' GROUP BY p.player_id, m.series_name HAVING catches >= 10",
+    "question_english": "List the players who have taken atleast 10 catches in a single series.",
+    "question_hindi_1": "वे खिलाड़ी जिन्होंने एक ही सीरीज़ में कम से कम 10 कैच लिए हैं।",
+    "question_punjabi": "ਉਨ੍ਹਾਂ ਖਿਡਾਰੀਆਂ ਦੀ ਸੂਚੀ ਬਣਾਓ ਜਿਨ੍ਹਾਂ ਨੇ ਇੱਕ ਲੜੀ ਵਿੱਚ 10 ਕੈਚ ਲਏ ਹਨ।",
+    "question_telugu": "ఏ క్రీడాకార్లు ఒకే సేరీస్లో కనీసం 10 క్యాచులు తీసుకున్నారు?",
+    "column_names": [
+      "player_name",
+      "series_name",
+      "catches"
+    ],
+    "answer": [
+      [
+        "R Dravid",
+        "Border-Gavaskar Trophy",
+        11
+      ],
+      [
+        "Liton Das",
+        "Sri Lanka tour of Bangladesh",
+        19
+      ],
+      [
+        "Adnan Akmal",
+        "Pakistan in New Zealand Test Series",
+        11
+      ],
+      [
+        "Adnan Akmal",
+        "Pakistan v South Africa Test Series",
+        11
+      ],
+      [
+        "Adnan Akmal",
+        "Pakistan v Sri Lanka Test Series",
+        15
+      ],
+      [
+        "JO Holder",
+        "West Indies tour of England",
+        13
+      ],
+      [
+        "MJ Prior",
+        "Bangladesh in England Test Series",
+        10
+      ],
+      [
+        "MJ Prior",
+        "Basil D'Oliveira Trophy",
+        20
+      ],
+      [
+        "MJ Prior",
+        "England in New Zealand Test Series",
+        10
+      ],
+      [
+        "MJ Prior",
+        "India tour of Ireland, England and Scotland",
+        12
+      ],
+      [
+        "MJ Prior",
+        "Pakistan in England Test Series",
+        12
+      ],
+      [
+        "MJ Prior",
+        "Pataudi Trophy",
+        28
+      ],
+      [
+        "MJ Prior",
+        "Sri Lanka in England Test Series",
+        25
+      ],
+      [
+        "MJ Prior",
+        "The Ashes",
+        62
+      ],
+      [
+        "MJ Prior",
+        "The Wisden Trophy",
+        13
+      ],
+      [
+        "TG Southee",
+        "Trans-Tasman Trophy",
+        10
+      ],
+      [
+        "DM Bravo",
+        "The Frank Worrell Trophy",
+        11
+      ],
+      [
+        "CS Baugh",
+        "India in West Indies Test Series",
+        10
+      ],
+      [
+        "SD Hope",
+        "Australia tour of West Indies",
+        13
+      ],
+      [
+        "Azhar Ali",
+        "Pakistan in Sri Lanka Test Series",
+        10
+      ],
+      [
+        "TA Blundell",
+        "England tour of New Zealand",
+        12
+      ],
+      [
+        "TA Blundell",
+        "New Zealand tour of England",
+        18
+      ],
+      [
+        "TA Blundell",
+        "New Zealand tour of India",
+        15
+      ],
+      [
+        "TA Blundell",
+        "South Africa tour of New Zealand",
+        15
+      ],
+      [
+        "GP Swann",
+        "The Ashes",
+        16
+      ],
+      [
+        "Sarfraz Ahmed",
+        "New Zealand tour of United Arab Emirates",
+        10
+      ],
+      [
+        "Sarfraz Ahmed",
+        "Pakistan in Australia Test Series",
+        13
+      ],
+      [
+        "Sarfraz Ahmed",
+        "Pakistan in England Test Series",
+        15
+      ],
+      [
+        "Sarfraz Ahmed",
+        "Pakistan in Sri Lanka Test Series",
+        13
+      ],
+      [
+        "Sarfraz Ahmed",
+        "Pakistan tour of Ireland, England and Scotland",
+        12
+      ],
+      [
+        "Sarfraz Ahmed",
+        "Pakistan tour of South Africa",
+        18
+      ],
+      [
+        "AM Rahane",
+        "Freedom Trophy",
+        10
+      ],
+      [
+        "AM Rahane",
+        "India in Sri Lanka Test Series",
+        10
+      ],
+      [
+        "AM Rahane",
+        "India tour of Australia",
+        12
+      ],
+      [
+        "AC Gilchrist",
+        "Australia tour of England and Scotland",
+        16
+      ],
+      [
+        "AC Gilchrist",
+        "Australia tour of South Africa",
+        11
+      ],
+      [
+        "AC Gilchrist",
+        "Border-Gavaskar Trophy",
+        17
+      ],
+      [
+        "AC Gilchrist",
+        "England tour of Australia",
+        32
+      ],
+      [
+        "AC Gilchrist",
+        "India tour of Australia",
+        10
+      ],
+      [
+        "AC Gilchrist",
+        "Sri Lanka tour of Australia",
+        10
+      ],
+      [
+        "MJ Guptill",
+        "Trans-Tasman Trophy",
+        11
+      ],
+      [
+        "GO Jones",
+        "Australia tour of England and Scotland",
+        11
+      ],
+      [
+        "GO Jones",
+        "England tour of Pakistan",
+        10
+      ],
+      [
+        "GO Jones",
+        "Pakistan tour of England and Scotland",
+        11
+      ],
+      [
+        "GO Jones",
+        "Sri Lanka tour of England",
+        16
+      ],
+      [
+        "RW Chakabva",
+        "Zimbabwe tour of Bangladesh",
+        16
+      ],
+      [
+        "Mohammad Rizwan",
+        "Pakistan tour of South Africa",
+        13
+      ],
+      [
+        "Mohammad Rizwan",
+        "Pakistan tour of Sri Lanka",
+        12
+      ],
+      [
+        "Mohammad Rizwan",
+        "Pakistan tour of West Indies",
+        11
+      ],
+      [
+        "Mohammad Rizwan",
+        "South Africa tour of Pakistan",
+        11
+      ],
+      [
+        "SPD Smith",
+        "Border-Gavaskar Trophy",
+        14
+      ],
+      [
+        "SPD Smith",
+        "England tour of Australia and New Zealand",
+        10
+      ],
+      [
+        "SPD Smith",
+        "India tour of Australia",
+        18
+      ],
+      [
+        "SPD Smith",
+        "Pakistan in Australia Test Series",
+        13
+      ],
+      [
+        "SPD Smith",
+        "The Ashes",
+        60
+      ],
+      [
+        "SPD Smith",
+        "Trans-Tasman Trophy",
+        17
+      ],
+      [
+        "SPD Smith",
+        "Warne-Muralitharan Trophy",
+        10
+      ],
+      [
+        "SPD Smith",
+        "West Indies tour of Australia",
+        11
+      ],
+      [
+        "AJ Healy",
+        "Women's Ashes",
+        14
+      ],
+      [
+        "D Elgar",
+        "Basil D'Oliveira Trophy",
+        12
+      ],
+      [
+        "IR Bell",
+        "Pataudi Trophy",
+        11
+      ],
+      [
+        "IR Bell",
+        "The Ashes",
+        17
+      ],
+      [
+        "UT Khawaja",
+        "India tour of Australia",
+        14
+      ],
+      [
+        "UT Khawaja",
+        "The Ashes",
+        12
+      ],
+      [
+        "Younis Khan",
+        "Pakistan in Sri Lanka Test Series",
+        10
+      ],
+      [
+        "Younis Khan",
+        "Pakistan in West Indies Test Series",
+        10
+      ],
+      [
+        "Q de Kock",
+        "Australia tour of South Africa",
+        18
+      ],
+      [
+        "Q de Kock",
+        "Basil D'Oliveira Trophy",
+        40
+      ],
+      [
+        "Q de Kock",
+        "India tour of South Africa",
+        24
+      ],
+      [
+        "Q de Kock",
+        "Pakistan tour of South Africa",
+        17
+      ],
+      [
+        "Q de Kock",
+        "South Africa in Australia Test Series",
+        11
+      ],
+      [
+        "Q de Kock",
+        "South Africa in New Zealand Test Series",
+        13
+      ],
+      [
+        "Q de Kock",
+        "South Africa in Sri Lanka Test Series",
+        14
+      ],
+      [
+        "Q de Kock",
+        "South Africa tour of England",
+        11
+      ],
+      [
+        "Q de Kock",
+        "Sri Lanka in South Africa Test Series",
+        15
+      ],
+      [
+        "Q de Kock",
+        "Sri Lanka tour of South Africa",
+        20
+      ],
+      [
+        "KP Pietersen",
+        "The Ashes",
+        14
+      ],
+      [
+        "SR Watson",
+        "The Ashes",
+        16
+      ],
+      [
+        "N Dickwella",
+        "England tour of Sri Lanka",
+        10
+      ],
+      [
+        "N Dickwella",
+        "Pakistan in Sri Lanka Test Series",
+        12
+      ],
+      [
+        "N Dickwella",
+        "Sri Lanka tour of Bangladesh",
+        16
+      ],
+      [
+        "N Dickwella",
+        "Sri Lanka tour of India",
+        10
+      ],
+      [
+        "N Dickwella",
+        "Sri Lanka tour of South Africa",
+        16
+      ],
+      [
+        "N Dickwella",
+        "Sri Lanka tour of West Indies",
+        19
+      ],
+      [
+        "MEK Hussey",
+        "Border-Gavaskar Trophy",
+        20
+      ],
+      [
+        "MEK Hussey",
+        "The Ashes",
+        11
+      ],
+      [
+        "MEK Hussey",
+        "The Frank Worrell Trophy",
+        13
+      ],
+      [
+        "MEK Hussey",
+        "Warne-Muralitharan Trophy",
+        11
+      ],
+      [
+        "HAPW Jayawardene",
+        "New Zealand in Sri Lanka Test Series",
+        11
+      ],
+      [
+        "HAPW Jayawardene",
+        "Pakistan v Sri Lanka Test Series",
+        19
+      ],
+      [
+        "HAPW Jayawardene",
+        "Sri Lanka in England Test Series",
+        10
+      ],
+      [
+        "MS Dhoni",
+        "Border-Gavaskar Trophy",
+        56
+      ],
+      [
+        "MS Dhoni",
+        "England in India Test Series",
+        14
+      ],
+      [
+        "MS Dhoni",
+        "India in New Zealand Test Series",
+        18
+      ],
+      [
+        "MS Dhoni",
+        "India in South Africa Test Series",
+        16
+      ],
+      [
+        "MS Dhoni",
+        "India in West Indies Test Series",
+        12
+      ],
+      [
+        "MS Dhoni",
+        "India tour of West Indies",
+        13
+      ],
+      [
+        "MS Dhoni",
+        "New Zealand in India Test Series",
+        10
+      ],
+      [
+        "MS Dhoni",
+        "Pataudi Trophy",
+        30
+      ],
+      [
+        "MS Dhoni",
+        "Sri Lanka in India Test Series",
+        10
+      ],
+      [
+        "MS Dhoni",
+        "West Indies in India Test Series",
+        15
+      ],
+      [
+        "HC Brook",
+        "India tour of England",
+        11
+      ],
+      [
+        "HC Brook",
+        "The Ashes",
+        14
+      ],
+      [
+        "M Vijay",
+        "Border-Gavaskar Trophy",
+        11
+      ],
+      [
+        "GJ Bailey",
+        "The Ashes",
+        10
+      ],
+      [
+        "TD Paine",
+        "Australia tour of South Africa",
+        15
+      ],
+      [
+        "TD Paine",
+        "England tour of Australia and New Zealand",
+        25
+      ],
+      [
+        "TD Paine",
+        "India tour of Australia",
+        33
+      ],
+      [
+        "TD Paine",
+        "MCC Spirit of Cricket Test Series",
+        11
+      ],
+      [
+        "TD Paine",
+        "Pakistan in Australia Test Series",
+        13
+      ],
+      [
+        "TD Paine",
+        "Sri Lanka tour of Australia",
+        10
+      ],
+      [
+        "TD Paine",
+        "The Ashes",
+        20
+      ],
+      [
+        "TD Paine",
+        "Trans-Tasman Trophy",
+        13
+      ],
+      [
+        "TM Dilshan",
+        "Pakistan in Sri Lanka Test Series",
+        13
+      ],
+      [
+        "BKG Mendis",
+        "Sri Lanka tour of Bangladesh",
+        15
+      ],
+      [
+        "BKG Mendis",
+        "Sri Lanka tour of South Africa",
+        13
+      ],
+      [
+        "BM Duckett",
+        "The Ashes",
+        12
+      ],
+      [
+        "AT Carey",
+        "Australia tour of New Zealand",
+        14
+      ],
+      [
+        "AT Carey",
+        "Australia tour of West Indies",
+        11
+      ],
+      [
+        "AT Carey",
+        "India tour of Australia",
+        20
+      ],
+      [
+        "AT Carey",
+        "Pakistan tour of Australia",
+        12
+      ],
+      [
+        "AT Carey",
+        "South Africa tour of Australia",
+        13
+      ],
+      [
+        "AT Carey",
+        "The Ashes",
+        71
+      ],
+      [
+        "AT Carey",
+        "West Indies tour of Australia",
+        18
+      ],
+      [
+        "AK Markram",
+        "South Africa tour of India",
+        12
+      ],
+      [
+        "GC Smith",
+        "Basil D'Oliveira Trophy",
+        22
+      ],
+      [
+        "GC Smith",
+        "South Africa in Australia Test Series",
+        17
+      ],
+      [
+        "RG Sharma",
+        "England tour of India",
+        11
+      ],
+      [
+        "RT Ponting",
+        "Border-Gavaskar Trophy",
+        15
+      ],
+      [
+        "RT Ponting",
+        "The Ashes",
+        15
+      ],
+      [
+        "RT Ponting",
+        "Trans-Tasman Trophy",
+        14
+      ],
+      [
+        "JH Kallis",
+        "Australia in South Africa Test Series",
+        11
+      ],
+      [
+        "JH Kallis",
+        "Basil D'Oliveira Trophy",
+        15
+      ],
+      [
+        "JH Kallis",
+        "South Africa in Australia Test Series",
+        11
+      ],
+      [
+        "JH Kallis",
+        "Sri Lanka in South Africa Test Series",
+        10
+      ],
+      [
+        "V Sehwag",
+        "Border-Gavaskar Trophy",
+        14
+      ],
+      [
+        "LD Chandimal",
+        "Pakistan in Sri Lanka Test Series",
+        11
+      ],
+      [
+        "LD Chandimal",
+        "Sri Lanka in South Africa Test Series",
+        18
+      ],
+      [
+        "RR Pant",
+        "India in West Indies Test Series",
+        11
+      ],
+      [
+        "RR Pant",
+        "India tour of Australia",
+        53
+      ],
+      [
+        "RR Pant",
+        "India tour of England",
+        25
+      ],
+      [
+        "RR Pant",
+        "India tour of Ireland and England",
+        15
+      ],
+      [
+        "RR Pant",
+        "India tour of South Africa",
+        13
+      ],
+      [
+        "Z Crawley",
+        "India tour of England",
+        12
+      ],
+      [
+        "Z Crawley",
+        "The Ashes",
+        21
+      ],
+      [
+        "BJ Watling",
+        "Bangladesh in New Zealand Test Series",
+        12
+      ],
+      [
+        "BJ Watling",
+        "England in New Zealand Test Series",
+        17
+      ],
+      [
+        "BJ Watling",
+        "India in New Zealand Test Series",
+        27
+      ],
+      [
+        "BJ Watling",
+        "New Zealand in South Africa Test Series",
+        11
+      ],
+      [
+        "BJ Watling",
+        "New Zealand in West Indies Test Series",
+        13
+      ],
+      [
+        "BJ Watling",
+        "New Zealand tour of United Arab Emirates",
+        10
+      ],
+      [
+        "BJ Watling",
+        "Pakistan in New Zealand Test Series",
+        10
+      ],
+      [
+        "BJ Watling",
+        "Pakistan tour of New Zealand",
+        14
+      ],
+      [
+        "BJ Watling",
+        "South Africa in New Zealand Test Series",
+        10
+      ],
+      [
+        "BJ Watling",
+        "Sri Lanka in New Zealand Test Series",
+        25
+      ],
+      [
+        "BJ Watling",
+        "Sri Lanka tour of New Zealand",
+        10
+      ],
+      [
+        "BJ Watling",
+        "Trans-Tasman Trophy",
+        23
+      ],
+      [
+        "BJ Watling",
+        "West Indies in New Zealand Test Series",
+        13
+      ],
+      [
+        "NM Lyon",
+        "The Ashes",
+        14
+      ],
+      [
+        "JC Buttler",
+        "Basil D'Oliveira Trophy",
+        14
+      ],
+      [
+        "JC Buttler",
+        "England tour of Sri Lanka",
+        12
+      ],
+      [
+        "JC Buttler",
+        "India tour of England",
+        18
+      ],
+      [
+        "JC Buttler",
+        "Pataudi Trophy",
+        11
+      ],
+      [
+        "JC Buttler",
+        "The Ashes",
+        29
+      ],
+      [
+        "JC Buttler",
+        "The Wisden Trophy",
+        13
+      ],
+      [
+        "JC Buttler",
+        "West Indies tour of England",
+        12
+      ],
+      [
+        "TR Ambrose",
+        "England in New Zealand Test Series",
+        11
+      ],
+      [
+        "TR Ambrose",
+        "New Zealand in England Test Series",
+        10
+      ],
+      [
+        "PM Nevill",
+        "The Ashes",
+        17
+      ],
+      [
+        "PM Nevill",
+        "Trans-Tasman Trophy",
+        19
+      ],
+      [
+        "PM Nevill",
+        "Warne-Muralitharan Trophy",
+        10
+      ],
+      [
+        "JE Root",
+        "Basil D'Oliveira Trophy",
+        11
+      ],
+      [
+        "JE Root",
+        "England tour of India",
+        11
+      ],
+      [
+        "JE Root",
+        "India tour of England",
+        14
+      ],
+      [
+        "JE Root",
+        "South Africa tour of England",
+        11
+      ],
+      [
+        "JE Root",
+        "The Ashes",
+        40
+      ],
+      [
+        "JE Root",
+        "West Indies tour of England",
+        10
+      ],
+      [
+        "PD Collingwood",
+        "Basil D'Oliveira Trophy",
+        12
+      ],
+      [
+        "PD Collingwood",
+        "The Ashes",
+        13
+      ],
+      [
+        "PD Collingwood",
+        "The Wisden Trophy",
+        10
+      ],
+      [
+        "AJ Stewart",
+        "South Africa tour of England and Ireland",
+        13
+      ],
+      [
+        "Mushfiqur Rahim",
+        "Zimbabwe in Bangladesh Test Series",
+        10
+      ],
+      [
+        "JM Bairstow",
+        "Basil D'Oliveira Trophy",
+        27
+      ],
+      [
+        "JM Bairstow",
+        "England in India Test Series",
+        14
+      ],
+      [
+        "JM Bairstow",
+        "England tour of Australia and New Zealand",
+        19
+      ],
+      [
+        "JM Bairstow",
+        "India tour of England",
+        10
+      ],
+      [
+        "JM Bairstow",
+        "India tour of Ireland and England",
+        14
+      ],
+      [
+        "JM Bairstow",
+        "Pakistan in England Test Series",
+        14
+      ],
+      [
+        "JM Bairstow",
+        "South Africa tour of England",
+        16
+      ],
+      [
+        "JM Bairstow",
+        "Sri Lanka in England Test Series",
+        19
+      ],
+      [
+        "JM Bairstow",
+        "The Ashes",
+        56
+      ],
+      [
+        "MS Wade",
+        "Border-Gavaskar Trophy",
+        10
+      ],
+      [
+        "MS Wade",
+        "Pakistan in Australia Test Series",
+        10
+      ],
+      [
+        "MS Wade",
+        "South Africa in Australia Test Series",
+        14
+      ],
+      [
+        "MS Wade",
+        "Warne-Muralitharan Trophy",
+        14
+      ],
+      [
+        "AE Jones",
+        "Women's Ashes",
+        11
+      ],
+      [
+        "BJ Haddin",
+        "Australia in South Africa Test Series",
+        32
+      ],
+      [
+        "BJ Haddin",
+        "Border-Gavaskar Trophy",
+        56
+      ],
+      [
+        "BJ Haddin",
+        "Pakistan in Australia Test Series",
+        17
+      ],
+      [
+        "BJ Haddin",
+        "The Ashes",
+        79
+      ],
+      [
+        "BJ Haddin",
+        "The Frank Worrell Trophy",
+        36
+      ],
+      [
+        "BJ Haddin",
+        "Trans-Tasman Trophy",
+        22
+      ],
+      [
+        "BJ Haddin",
+        "Warne-Muralitharan Trophy",
+        10
+      ],
+      [
+        "KL Rahul",
+        "India in West Indies Test Series",
+        10
+      ],
+      [
+        "KL Rahul",
+        "India tour of Ireland and England",
+        14
+      ],
+      [
+        "KL Rahul",
+        "India tour of South Africa",
+        10
+      ],
+      [
+        "PA Patel",
+        "England in India Test Series",
+        11
+      ],
+      [
+        "PA Patel",
+        "India tour of South Africa",
+        10
+      ],
+      [
+        "LRPL Taylor",
+        "England in New Zealand Test Series",
+        13
+      ],
+      [
+        "LRPL Taylor",
+        "India in New Zealand Test Series",
+        10
+      ],
+      [
+        "LRPL Taylor",
+        "New Zealand in England Test Series",
+        11
+      ],
+      [
+        "LRPL Taylor",
+        "New Zealand in Sri Lanka Test Series",
+        13
+      ],
+      [
+        "LRPL Taylor",
+        "Pakistan in New Zealand Test Series",
+        12
+      ],
+      [
+        "LRPL Taylor",
+        "Trans-Tasman Trophy",
+        17
+      ],
+      [
+        "AJ Strauss",
+        "The Ashes",
+        12
+      ],
+      [
+        "AJ Strauss",
+        "The Wisden Trophy",
+        10
+      ],
+      [
+        "BB McCullum",
+        "Bangladesh in New Zealand Test Series",
+        10
+      ],
+      [
+        "BB McCullum",
+        "England in New Zealand Test Series",
+        15
+      ],
+      [
+        "BB McCullum",
+        "India in New Zealand Test Series",
+        11
+      ],
+      [
+        "BB McCullum",
+        "New Zealand in England Test Series",
+        13
+      ],
+      [
+        "BB McCullum",
+        "New Zealand tour of South Africa",
+        14
+      ],
+      [
+        "BB McCullum",
+        "Pakistan in New Zealand Test Series",
+        17
+      ],
+      [
+        "BB McCullum",
+        "Sri Lanka tour of New Zealand",
+        11
+      ],
+      [
+        "BB McCullum",
+        "Trans-Tasman Trophy",
+        19
+      ],
+      [
+        "V Kohli",
+        "Border-Gavaskar Trophy",
+        11
+      ],
+      [
+        "V Kohli",
+        "India in West Indies Test Series",
+        14
+      ],
+      [
+        "V Kohli",
+        "India tour of Australia",
+        14
+      ],
+      [
+        "J Da Silva",
+        "Bangladesh tour of West Indies",
+        20
+      ],
+      [
+        "J Da Silva",
+        "Pakistan tour of West Indies",
+        12
+      ],
+      [
+        "J Da Silva",
+        "South Africa tour of West Indies",
+        16
+      ],
+      [
+        "J Da Silva",
+        "West Indies tour of Australia",
+        14
+      ],
+      [
+        "J Da Silva",
+        "West Indies tour of South Africa",
+        14
+      ],
+      [
+        "CAK Walton",
+        "Bangladesh in West Indies Test Series",
+        10
+      ],
+      [
+        "CMW Read",
+        "England tour of Australia",
+        11
+      ],
+      [
+        "CMW Read",
+        "England tour of Bangladesh",
+        10
+      ],
+      [
+        "K Verreynne",
+        "India tour of South Africa",
+        23
+      ],
+      [
+        "DJG Sammy",
+        "The Frank Worrell Trophy",
+        11
+      ],
+      [
+        "DJG Sammy",
+        "West Indies in India Test Series",
+        10
+      ],
+      [
+        "AB de Villiers",
+        "Australia in South Africa Test Series",
+        19
+      ],
+      [
+        "AB de Villiers",
+        "Australia tour of South Africa",
+        17
+      ],
+      [
+        "AB de Villiers",
+        "Basil D'Oliveira Trophy",
+        28
+      ],
+      [
+        "AB de Villiers",
+        "India in South Africa Test Series",
+        19
+      ],
+      [
+        "AB de Villiers",
+        "India tour of South Africa",
+        11
+      ],
+      [
+        "AB de Villiers",
+        "New Zealand tour of South Africa",
+        11
+      ],
+      [
+        "AB de Villiers",
+        "Pakistan in South Africa Test Series",
+        17
+      ],
+      [
+        "AB de Villiers",
+        "South Africa in Australia Test Series",
+        14
+      ],
+      [
+        "AB de Villiers",
+        "Zimbabwe tour of South Africa",
+        10
+      ],
+      [
+        "JL Smith",
+        "India tour of England",
+        20
+      ],
+      [
+        "JL Smith",
+        "The Ashes",
+        15
+      ],
+      [
+        "JL Smith",
+        "West Indies tour of England",
+        14
+      ],
+      [
+        "JM Anderson",
+        "Pakistan v England Test Series",
+        10
+      ],
+      [
+        "JM Anderson",
+        "The Ashes",
+        17
+      ],
+      [
+        "D Ramdin",
+        "Bangladesh in West Indies Test Series",
+        11
+      ],
+      [
+        "D Ramdin",
+        "New Zealand in West Indies Test Series",
+        19
+      ],
+      [
+        "D Ramdin",
+        "Sir Vivian Richards Trophy",
+        11
+      ],
+      [
+        "D Ramdin",
+        "Sri Lanka in West Indies Test Series",
+        10
+      ],
+      [
+        "D Ramdin",
+        "The Frank Worrell Trophy",
+        34
+      ],
+      [
+        "D Ramdin",
+        "The Wisden Trophy",
+        29
+      ],
+      [
+        "D Ramdin",
+        "West Indies tour of England and Ireland",
+        11
+      ],
+      [
+        "DPMD Jayawardene",
+        "Bangladesh tour of Sri Lanka",
+        10
+      ],
+      [
+        "DPMD Jayawardene",
+        "India in Sri Lanka Test Series",
+        13
+      ],
+      [
+        "DPMD Jayawardene",
+        "Pakistan in Sri Lanka Test Series",
+        13
+      ],
+      [
+        "BC Lara",
+        "India tour of West Indies",
+        13
+      ],
+      [
+        "ML Hayden",
+        "England tour of Australia",
+        10
+      ],
+      [
+        "SO Dowrich",
+        "Pakistan in West Indies Test Series",
+        11
+      ],
+      [
+        "SO Dowrich",
+        "Sri Lanka tour of West Indies",
+        13
+      ],
+      [
+        "SO Dowrich",
+        "West Indies tour of England",
+        16
+      ],
+      [
+        "DA Warner",
+        "Border-Gavaskar Trophy",
+        11
+      ],
+      [
+        "DA Warner",
+        "The Ashes",
+        27
+      ],
+      [
+        "DA Warner",
+        "Trans-Tasman Trophy",
+        11
+      ],
+      [
+        "VVS Laxman",
+        "Border-Gavaskar Trophy",
+        14
+      ],
+      [
+        "BA Stokes",
+        "Basil D'Oliveira Trophy",
+        17
+      ],
+      [
+        "BA Stokes",
+        "The Ashes",
+        22
+      ],
+      [
+        "HM Amla",
+        "Basil D'Oliveira Trophy",
+        10
+      ],
+      [
+        "TWM Latham",
+        "West Indies tour of New Zealand",
+        17
+      ],
+      [
+        "OJ Pope",
+        "England tour of India",
+        11
+      ],
+      [
+        "OJ Pope",
+        "England tour of New Zealand",
+        15
+      ],
+      [
+        "OJ Pope",
+        "England tour of Pakistan",
+        17
+      ],
+      [
+        "OJ Pope",
+        "The Ashes",
+        12
+      ],
+      [
+        "C Green",
+        "The Ashes",
+        12
+      ],
+      [
+        "TA Imlach",
+        "West Indies tour of New Zealand",
+        13
+      ],
+      [
+        "MV Boucher",
+        "Australia in South Africa Test Series",
+        13
+      ],
+      [
+        "MV Boucher",
+        "Australia tour of South Africa",
+        11
+      ],
+      [
+        "MV Boucher",
+        "Basil D'Oliveira Trophy",
+        34
+      ],
+      [
+        "MV Boucher",
+        "India in South Africa Test Series",
+        14
+      ],
+      [
+        "MV Boucher",
+        "India tour of South Africa",
+        15
+      ],
+      [
+        "MV Boucher",
+        "New Zealand tour of South Africa",
+        13
+      ],
+      [
+        "MV Boucher",
+        "Pakistan tour of South Africa",
+        15
+      ],
+      [
+        "MV Boucher",
+        "South Africa in Bangladesh Test Series",
+        12
+      ],
+      [
+        "MV Boucher",
+        "South Africa in New Zealand Test Series",
+        11
+      ],
+      [
+        "MV Boucher",
+        "South Africa in West Indies Test Series",
+        10
+      ],
+      [
+        "MV Boucher",
+        "South Africa tour of England and Ireland",
+        15
+      ],
+      [
+        "MV Boucher",
+        "South Africa tour of Pakistan",
+        10
+      ],
+      [
+        "MV Boucher",
+        "Sri Lanka in South Africa Test Series",
+        17
+      ],
+      [
+        "MV Boucher",
+        "Zimbabwe tour of South Africa",
+        12
+      ],
+      [
+        "AN Cook",
+        "Basil D'Oliveira Trophy",
+        15
+      ],
+      [
+        "AN Cook",
+        "England in New Zealand Test Series",
+        12
+      ],
+      [
+        "AN Cook",
+        "India tour of Ireland and England",
+        13
+      ],
+      [
+        "AN Cook",
+        "Pataudi Trophy",
+        15
+      ],
+      [
+        "AN Cook",
+        "The Ashes",
+        35
+      ],
+      [
+        "MJ Clarke",
+        "Australia in South Africa Test Series",
+        10
+      ],
+      [
+        "MJ Clarke",
+        "Border-Gavaskar Trophy",
+        20
+      ],
+      [
+        "MJ Clarke",
+        "The Ashes",
+        29
+      ],
+      [
+        "MJ Clarke",
+        "The Frank Worrell Trophy",
+        14
+      ],
+      [
+        "MJ Clarke",
+        "Trans-Tasman Trophy",
+        12
+      ],
+      [
+        "M Labuschagne",
+        "The Ashes",
+        19
+      ],
+      [
+        "BT Foakes",
+        "England tour of India",
+        16
+      ],
+      [
+        "BT Foakes",
+        "England tour of West Indies",
+        10
+      ],
+      [
+        "BT Foakes",
+        "New Zealand tour of England",
+        12
+      ],
+      [
+        "BT Foakes",
+        "South Africa tour of England",
+        14
+      ],
+      [
+        "WP Saha",
+        "Border-Gavaskar Trophy",
+        15
+      ],
+      [
+        "WP Saha",
+        "India tour of South Africa",
+        10
+      ],
+      [
+        "WP Saha",
+        "South Africa in India Test Series",
+        11
+      ],
+      [
+        "EJM Cowan",
+        "Border-Gavaskar Trophy",
+        12
+      ],
+      [
+        "Kamran Akmal",
+        "India tour of Pakistan",
+        10
+      ],
+      [
+        "Kamran Akmal",
+        "Pakistan in England Test Series",
+        17
+      ],
+      [
+        "Kamran Akmal",
+        "Pakistan in New Zealand Test Series",
+        12
+      ],
+      [
+        "Kamran Akmal",
+        "Pakistan in Sri Lanka Test Series",
+        13
+      ],
+      [
+        "Kamran Akmal",
+        "Pakistan tour of England and Scotland",
+        14
+      ],
+      [
+        "Kamran Akmal",
+        "Pakistan tour of India",
+        10
+      ],
+      [
+        "Kamran Akmal",
+        "Pakistan tour of South Africa",
+        13
+      ]
+    ],
+    "difficulty": "Hard"
+  },
+  {
+    "db_id": "tests",
+    "question": "Which team has the highest percentage of away wins in the 21st century?",
+    "query": "SELECT team_name, (CAST(wins AS FLOAT) / total) * 100 as win_pc FROM (SELECT team2 as team_name, COUNT(*) as total, SUM(CASE WHEN match_winner = team2 THEN 1 ELSE 0 END) as wins FROM Matches WHERE start_date >= '2000-01-01' GROUP BY team2) ORDER BY win_pc DESC LIMIT 1",
+    "question_english": "Which team has the highest percentage of away wins in the 21st century?",
+    "question_hindi_1": "21वीं सदी में घर से बाहर सबसे ज़्यादा जीत प्रतिशत किस टीम का है?",
+    "question_punjabi": "21ਵੀਂ ਸਦੀ ਵਿੱਚ ਕਿਹੜੀ ਟੀਮ ਦੀ ਦੂਰ ਜਿੱਤ ਦੀ ਸਭ ਤੋਂ ਵੱਧ ਪ੍ਰਤੀਸ਼ਤਤਾ ਹੈ?",
+    "question_telugu": "21వ శతాబ్దంలో ఇంటి బయిట అన్నిటికన్నా మంచి విజయ శాతం ఏ టీం దగ్గర ఉన్నది?",
+    "column_names": [
+      "team_name",
+      "win_pc"
+    ],
+    "answer": [
+      [
+        "Australia",
+        50.427350427350426
+      ]
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "db_id": "tests",
+    "question": "List the wickets taken by Glenn McGrath where the fielder was Shane Warne.",
+    "query": "SELECT m.start_date, p_out.player_name, d.wicket_type FROM FielderDismissals fd JOIN Deliveries d ON fd.delivery_id = d.delivery_id JOIN Players p_bowler ON d.bowler_id = p_bowler.player_id JOIN Players p_fielder ON fd.fielder_id = p_fielder.player_id JOIN Players p_out ON d.player_out_id = p_out.player_id JOIN Matches m ON d.match_id = m.match_id WHERE p_bowler.player_name = 'GD McGrath' AND p_fielder.player_name = 'SK Warne'",
+    "question_english": "List the wickets taken by Glenn McGrath where the fielder was Shane Warne.",
+    "question_hindi_1": "ग्लेन मैक्ग्रा के वे विकेट जहाँ फील्डर शेन वॉर्न थे।",
+    "question_punjabi": "ਗਲੇਨ ਮੈਕਗ੍ਰਾ ਦੁਆਰਾ ਲਈਆਂ ਗਈਆਂ ਵਿਕਟਾਂ ਦੀ ਸੂਚੀ ਬਣਾਓ ਜਿੱਥੇ ਫੀਲਡਰ ਸ਼ੇਨ ਵਾਰਨ ਸਨ।",
+    "question_telugu": "గ్లెన్ మెక్గ్రా తీసుకున్న విక్కెట్లలో, ఫీల్డర్ షేన్ వార్న్ ఉన్నవి ఏవి?",
+    "column_names": [
+      "start_date",
+      "player_name",
+      "wicket_type"
+    ],
+    "answer": [
+      [
+        "2004-12-16",
+        "Shoaib Akhtar",
+        "caught"
+      ],
+      [
+        "2004-12-16",
+        "Younis Khan",
+        "caught"
+      ],
+      [
+        "2005-07-21",
+        "AJ Strauss",
+        "caught"
+      ],
+      [
+        "2005-07-21",
+        "SP Jones",
+        "caught"
+      ],
+      [
+        "2005-09-08",
+        "A Flintoff",
+        "caught"
+      ],
+      [
+        "2005-09-08",
+        "IR Bell",
+        "caught"
+      ],
+      [
+        "2006-11-23",
+        "AN Cook",
+        "caught"
+      ]
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "db_id": "tests",
+    "question": "Which ground has seen the most Test runs scored by Australian batsmen?",
+    "query": "SELECT m.venue, SUM(d.runs_scored) as total_runs FROM Matches m JOIN Deliveries d ON m.match_id = d.match_id WHERE d.batting_team = 'Australia' GROUP BY m.venue ORDER BY total_runs DESC LIMIT 1",
+    "question_english": "Which ground has seen the most Test runs scored by Australian batsmen?",
+    "question_hindi_1": "किस मैदान पर ऑस्ट्रेलियाई बल्लेबाज़ों ने सबसे ज़्यादा टेस्ट रन बनाए हैं?",
+    "question_punjabi": "ਕਿਸ ਮੈਦਾਨ 'ਤੇ Australian ਬੱਲੇਬਾਜ਼ਾਂ ਦੁਆਰਾ ਸਭ ਤੋਂ ਵੱਧ ਟੈਸਟ ਰਨ ਬਣਾਏ ਗਏ ਹਨ?",
+    "question_telugu": "ఏ మైదానంలో ఆస్ట్రేలియా యొక్క బ్యాట్స్మెన్ అన్నిటికన్నా ఎక్కువ టెస్ట్ పరుగులు సంపాదించారు?",
+    "column_names": [
+      "venue",
+      "total_runs"
+    ],
+    "answer": [
+      [
+        "Sydney Cricket Ground",
+        14155
+      ]
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "db_id": "tests",
+    "question": "Which ground has seen the most Test match results decided by 'runs'?",
+    "query": "SELECT venue, COUNT(*) as run_results FROM Matches WHERE result_type = 'runs' GROUP BY venue ORDER BY run_results DESC LIMIT 1",
+    "question_english": "Which ground has seen the most Test match results decided by 'runs'?",
+    "question_hindi_1": "रन से तय होने वाले सबसे ज़्यादा टेस्ट मैच किस मैदान पर हुए हैं?",
+    "question_punjabi": "ਕਿਸ ਮੈਦਾਨ 'ਤੇ ਸਭ ਤੋਂ ਵੱਧ ਟੈਸਟ ਮੈਚ ਦੇ ਨਤੀਜੇ 'ਰਨਾਂ' ਦੁਆਰਾ ਲਏ ਗਏ ਹਨ?",
+    "question_telugu": "పరుగులుతో నిర్ణయించిన అన్నిటికన్నా ఎక్కువ టెస్ట్ మ్యాచులు ఏ గ్రౌండ్లో జరిగాయి?",
+    "column_names": [
+      "venue",
+      "run_results"
+    ],
+    "answer": [
+      [
+        "Galle International Stadium",
+        18
+      ]
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "db_id": "tests",
+    "question": "Who was the non-striker when Nasser Hussain was dismissed in his last Test innings?",
+    "query": "SELECT p_ns.player_name FROM Deliveries d JOIN Players p_s ON d.striker_id = p_s.player_id JOIN Players p_ns ON d.non_striker_id = p_ns.player_id JOIN Matches m ON d.match_id = m.match_id WHERE p_s.player_name = 'N Hussain' AND m.start_date = (SELECT MAX(start_date) FROM Matches m2 JOIN PlayerInMatch pim ON m2.match_id = pim.match_id JOIN Players p2 ON pim.player_id = p2.player_id WHERE p2.player_name = 'N Hussain') AND d.wicket_type IS NOT NULL AND d.wicket_type NOT IN ('run out','retired hurt','obstructing the field') AND d.wicket_type NOT IN ('run out','retired hurt','obstructing the field') AND d.wicket_type NOT IN ('run out','retired hurt','obstructing the field') ORDER BY d.delivery_id DESC LIMIT 1",
+    "question_english": "Who was the non-striker when Nasser Hussain was dismissed in his last Test innings?",
+    "question_hindi_1": "नासिर हुसैन की आखिरी टेस्ट पारी में आउट होने पर नॉन-स्ट्राइकर पर कौन था?",
+    "question_punjabi": "ਜਦੋਂ ਨਾਸਿਰ ਹੁਸੈਨ ਨੂੰ ਆਪਣੀ ਆਖਰੀ ਟੈਸਟ ਪਾਰੀ ਵਿੱਚ ਆਊਟ ਕੀਤਾ ਗਿਆ ਤਾਂ ਉਹ ਨਾਨ-ਸਟਰਾਈਕਰ ਕੌਣ ਸੀ?",
+    "question_telugu": "నాసిర్ హుస్సైన్ అతన ఆఖరి టెస్ట్ ఇన్నింగ్స్లో అవుట్ ఆయపోయినప్పుడు నాన్ స్ట్రయికర్ ఎవరు?",
+    "column_names": [
+      "player_name"
+    ],
+    "answer": [
+      [
+        "GP Thorpe"
+      ]
+    ],
+    "difficulty": "Hard"
+  },
+  {
+    "db_id": "tests",
+    "question": "Who was the player of the series in the 2004 India-Pakistan series?",
+    "query": "SELECT p.player_name, COUNT(*) as pom_awards FROM Matches m JOIN Players p ON m.player_of_match_id = p.player_id WHERE m.series_name LIKE '%India%Pakistan%' AND m.season = '2003/04' GROUP BY p.player_id ORDER BY pom_awards DESC LIMIT 1",
+    "question_english": "Who was the player of the series in the 2004 India-Pakistan series?",
+    "question_hindi_1": "2004 भारत-पाकिस्तान सीरीज़ में सीरीज़ का सर्वश्रेष्ठ खिलाड़ी कौन था?",
+    "question_punjabi": "2004 ਦੀ India-Pakistan ਲੜੀ ਵਿੱਚ ਸੀਰੀਜ਼ ਦਾ ਖਿਡਾਰੀ ਕੌਣ ਸੀ?",
+    "question_telugu": "2004లో ఇండియా-పాకిస్థాన్ సీరీస్లో సిరీస్ యొక్క అత్యుత్తమ క్రీడారుడు ఎవరు?",
+    "column_names": [
+      "player_name",
+      "pom_awards"
+    ],
+    "answer": [
+      [
+        "R Dravid",
+        1
+      ]
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "db_id": "tests",
+    "question": "Identify the batsman who scored the most runs in the 2013/14 Ashes.",
+    "query": "SELECT p.player_name, SUM(d.runs_scored) as total_runs FROM Deliveries d JOIN Players p ON d.striker_id = p.player_id JOIN Matches m ON d.match_id = m.match_id WHERE m.series_name LIKE '%Ashes%' AND m.season = '2013/14' GROUP BY p.player_id ORDER BY total_runs DESC LIMIT 1",
+    "question_english": "Identify the batsman who scored the most runs in the 2013/14 Ashes.",
+    "question_hindi_1": "2013/14 ऐशेज़ में सबसे ज़्यादा रन बनाने वाला बल्लेबाज़ कौन था?",
+    "question_punjabi": "2013/14 ਏਸ਼ੇਜ਼ ਵਿੱਚ ਸਭ ਤੋਂ ਵੱਧ ਰਨ ਬਣਾਉਣ ਵਾਲੇ ਬੱਲੇਬਾਜ਼ ਦੀ ਪਛਾਣ ਕਰੋ।",
+    "question_telugu": "2013/14 యాషెస్లో అన్నీటికన్న ఎక్కువ పరుగులు ఎవరు సంపాదించారు?",
+    "column_names": [
+      "player_name",
+      "total_runs"
+    ],
+    "answer": [
+      [
+        "DA Warner",
+        523
+      ]
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "db_id": "tests",
+    "question": "Who was the leading wicket-taker for England in the 2004 series against the West Indies?",
+    "query": "SELECT p.player_name, COUNT(*) as wickets FROM Deliveries d JOIN Players p ON d.bowler_id = p.player_id JOIN Matches m ON d.match_id = m.match_id WHERE d.bowling_team = 'England' AND m.team2 = 'West Indies' AND m.season = '2004' AND d.wicket_type IS NOT NULL AND d.wicket_type NOT IN ('run out','retired hurt','obstructing the field') AND d.wicket_type NOT IN ('run out','retired hurt','obstructing the field') AND d.wicket_type NOT IN ('run out','retired hurt','obstructing the field') AND d.wicket_type NOT IN ('run out','retired hurt','obstructing the field') GROUP BY p.player_id ORDER BY wickets DESC LIMIT 1",
+    "question_english": "Who was the leading wicket-taker for England in the 2004 series against the West Indies?",
+    "question_hindi_1": "2004 वेस्टइंडीज़ के खिलाफ सीरीज़ में इंग्लैंड का सबसे ज़्यादा विकेट लेने वाला गेंदबाज़ कौन था?",
+    "question_punjabi": "ਵੈਸਟਇੰਡੀਜ਼ ਵਿਰੁੱਧ 2004 ਦੀ ਲੜੀ ਵਿੱਚ England ਲਈ ਸਭ ਤੋਂ ਵੱਧ ਵਿਕਟਾਂ ਲੈਣ ਵਾਲਾ ਗੇਂਦਬਾਜ਼ ਕੌਣ ਸੀ?",
+    "question_telugu": "2004లో వెస్ట్ ఇండీస్ కి వ్యతిరేకంగా సేరీస్లో ఇంగ్లండ్ కోసం అన్నిటికన్నా ఎక్కువ వికెట్లు ఎవరు తీసుకున్నారు?",
+    "column_names": [
+      "player_name",
+      "wickets"
+    ],
+    "answer": [
+      [
+        "SJ Harmison",
+        10
+      ]
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "db_id": "tests",
+    "question": "Identify the match where a team won after being bowled out for less than 120 runs in their first innings.",
+    "query": "SELECT DISTINCT m.match_id, m.venue FROM Matches m JOIN Deliveries d ON m.match_id = d.match_id WHERE d.inning = 1 AND m.match_winner = d.batting_team GROUP BY m.match_id, batting_team, d.inning HAVING SUM(d.runs_scored + d.extra_runs) < 120",
+    "question_english": "Identify the match where a team won after being bowled out for less than 120 runs in their first innings.",
+    "question_hindi_1": "2010 के दशक में पहली पारी में 120 से कम रन बनाकर भी जीतने वाले मैचों की पहचान करें।",
+    "question_punjabi": "ਉਸ ਮੈਚ ਦੀ ਪਛਾਣ ਕਰੋ ਜਿੱਥੇ ਇੱਕ ਟੀਮ ਆਪਣੀ ਪਹਿਲੀ ਪਾਰੀ ਵਿੱਚ 120 ਰਨ ਤੋਂ ਘੱਟ ਰਨ 'ਤੇ ਆਊਟ ਹੋਣ ਤੋਂ ਬਾਅਦ ਜਿੱਤੀ ਸੀ।",
+    "question_telugu": "2010లలో మొదటి ఇన్నింగ్స్లో ఒక టీం 120 కన్నా తక్కువ పరుగులు సంపాదించినా సరే ఏ మ్యాచ్లో గెలిచింది?",
+    "column_names": [
+      "match_id",
+      "venue"
+    ],
+    "answer": [
+      [
+        64102,
+        "Wankhede Stadium"
+      ],
+      [
+        531630,
+        "Dubai International Cricket Stadium"
+      ],
+      [
+        995451,
+        "Pallekele International Cricket Stadium"
+      ],
+      [
+        1152839,
+        "Lord's"
+      ]
+    ],
+    "difficulty": "Hard"
+  },
+  {
+    "db_id": "tests",
+    "question": "Which team has the highest percentage of drawn matches at home?",
+    "query": "SELECT team1 as home_team, (CAST(draws AS FLOAT) / total) * 100 as draw_pc FROM (SELECT team1, COUNT(*) as total, SUM(CASE WHEN result_type = 'draw' THEN 1 ELSE 0 END) as draws FROM Matches GROUP BY team1) ORDER BY draw_pc DESC LIMIT 1",
+    "question_english": "Which team has the highest percentage of drawn matches at home?",
+    "question_hindi_1": "घर पर सबसे ज़्यादा ड्रॉ मैच प्रतिशत किस टीम का है?",
+    "question_punjabi": "ਕਿਹੜੀ ਟੀਮ ਦੇ ਘਰ ਵਿੱਚ ਡਰਾਅ ਮੈਚਾਂ ਦੀ ਸਭ ਤੋਂ ਵੱਧ ਪ੍ਰਤੀਸ਼ਤਤਾ ਹੈ?",
+    "question_telugu": "ఇంట్లో అన్నియికన్న ఎక్కువ డ్రా శాతం ఏ టీం దగ్గర ఉన్నది?",
+    "column_names": [
+      "home_team",
+      "draw_pc"
+    ],
+    "answer": [
+      [
+        "Pakistan",
+        29.411764705882355
+      ]
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "db_id": "tests",
+    "question": "Who was the player of the series in the 2004 India-Pakistan series in Pakistan?",
+    "query": "SELECT p.player_name, COUNT(*) as pom_awards FROM Matches m JOIN Players p ON m.player_of_match_id = p.player_id WHERE m.team1 = 'Pakistan' AND m.team2 = 'India' AND m.season = '2003/04' GROUP BY p.player_id ORDER BY pom_awards DESC LIMIT 1",
+    "question_english": "Who was the player of the series in the 2004 India-Pakistan series in Pakistan?",
+    "question_hindi_1": "पाकिस्तान में 2004 भारत-पाकिस्तान सीरीज़ में सीरीज़ का सर्वश्रेष्ठ खिलाड़ी कौन था?",
+    "question_punjabi": "Pakistan ਵਿੱਚ 2004 ਦੀ India-Pakistan ਸੀਰੀਜ਼ ਵਿੱਚ ਪਲੇਅਰ ਆਫ ਦਿ ਸੀਰੀਜ਼ ਕੌਣ ਸੀ?",
+    "question_telugu": "పాకిస్తానలో 2004 ఇండియా పాకిస్థాన్ సేరీస్లో సిరీస్ యొక్క అత్యుత్తమ క్రీడాకారుడు ఎవరు?",
+    "column_names": [
+      "player_name",
+      "pom_awards"
+    ],
+    "answer": [
+      [
+        "R Dravid",
+        1
+      ]
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "db_id": "tests",
+    "question": "Which team has the highest run rate in the first innings of a Test match (min 10 matches)?",
+    "query": "SELECT batting_team, AVG(run_rate) as avg_rr FROM (SELECT match_id, batting_team, (SUM(runs_scored + extra_runs) * 6.0 / COUNT(*)) as run_rate FROM Deliveries WHERE inning = 1 GROUP BY match_id, batting_team) GROUP BY batting_team HAVING COUNT(*) >= 10 ORDER BY avg_rr DESC LIMIT 1",
+    "question_english": "Which team has the highest run rate in the first innings of a Test match (min 10 matches)?",
+    "question_hindi_1": "टेस्ट मैच की पहली पारी में सबसे ज़्यादा रन रेट किस टीम का है (न्यूनतम 10 मैच)?",
+    "question_punjabi": "ਟੈਸਟ ਮੈਚ ਦੀ ਪਹਿਲੀ ਪਾਰੀ (ਘੱਟੋ-ਘੱਟ 10 ਮੈਚ) ਵਿੱਚ ਕਿਹੜੀ ਟੀਮ ਦੀ ਸਭ ਤੋਂ ਵੱਧ ਰਨ ਰੇਟ ਹੈ?",
+    "question_telugu": "టెస్ట్ మ్యాచ్ యొక్క మొదటి ఇన్నింగ్స్లో ఏ టీం దగ్గర అన్నిటికన్నా మంచి రన్ రేట్ ఉన్నది? (కనీసం 10 మ్యాచులు)",
+    "column_names": [
+      "batting_team",
+      "avg_rr"
+    ],
+    "answer": [
+      [
+        "England",
+        3.4410191944708695
+      ]
+    ],
+    "difficulty": "Hard"
+  },
+  {
+    "db_id": "tests",
+    "question": "How many wickets did Shane Warne take at the Sydney Cricket Ground?",
+    "query": "SELECT COUNT(*) FROM Deliveries d JOIN Players p ON d.bowler_id = p.player_id JOIN Matches m ON d.match_id = m.match_id WHERE p.player_name = 'SK Warne' AND m.venue LIKE '%Sydney Cricket Ground%' AND d.wicket_type IS NOT NULL AND d.wicket_type NOT IN ('run out','retired hurt','obstructing the field') AND d.wicket_type NOT IN ('run out','retired hurt','obstructing the field') AND d.wicket_type NOT IN ('run out','retired hurt','obstructing the field') AND d.wicket_type NOT IN ('run out','retired hurt','obstructing the field')",
+    "question_english": "How many wickets did Shane Warne take at the Sydney Cricket Ground?",
+    "question_hindi_1": "सिडनी क्रिकेट ग्राउंड पर शेन वॉर्न ने कितने विकेट लिए?",
+    "question_punjabi": "ਸ਼ੇਨ ਵਾਰਨ ਨੇ ਸਿਡਨੀ ਕ੍ਰਿਕਟ ਗਰਾਊਂਡ 'ਤੇ ਕਿੰਨੀਆਂ ਵਿਕਟਾਂ ਲਈਆਂ?",
+    "question_telugu": "సిడ్ని క్రికెట్ గ్రౌండ్లో షేన్ వార్న్ ఎన్ని వికెట్లు తీసుకున్నాడు?",
+    "column_names": [
+      "COUNT(*)"
+    ],
+    "answer": [
+      [
+        10
+      ]
+    ],
+    "difficulty": "Easy"
+  },
+  {
+    "db_id": "tests",
+    "question": "List the wickets taken by Glenn McGrath where the fielder was Shane Warne in the 2000s.",
+    "query": "SELECT m.start_date, p_out.player_name, d.wicket_type FROM FielderDismissals fd JOIN Deliveries d ON fd.delivery_id = d.delivery_id JOIN Players p_bowler ON d.bowler_id = p_bowler.player_id JOIN Players p_fielder ON fd.fielder_id = p_fielder.player_id JOIN Players p_out ON d.player_out_id = p_out.player_id JOIN Matches m ON d.match_id = m.match_id WHERE p_bowler.player_name = 'GD McGrath' AND p_fielder.player_name = 'SK Warne' AND m.start_date >= '2000-01-01'",
+    "question_english": "List the wickets taken by Glenn McGrath where the fielder was Shane Warne in the 2000s.",
+    "question_hindi_1": "2000 के दशक में ग्लेन मैक्ग्रा के वे विकेट जहाँ फील्डर शेन वॉर्न थे।",
+    "question_punjabi": "Glenn McGrath ਦੁਆਰਾ ਲਈਆਂ ਗਈਆਂ ਵਿਕਟਾਂ ਦੀ ਸੂਚੀ ਬਣਾਓ ਜਿੱਥੇ 2000 ਦੇ ਦਹਾਕੇ ਵਿੱਚ ਫੀਲਡਰ ਸ਼ੇਨ ਵਾਰਨ ਸਨ।",
+    "question_telugu": "2000లలో గ్లెన్ మెక్గ్రా తీసుకున్న వికెట్లలో, ఫీల్డర్ షేన్ వార్న్ ఉన్నవి ఏవి?",
+    "column_names": [
+      "start_date",
+      "player_name",
+      "wicket_type"
+    ],
+    "answer": [
+      [
+        "2004-12-16",
+        "Shoaib Akhtar",
+        "caught"
+      ],
+      [
+        "2004-12-16",
+        "Younis Khan",
+        "caught"
+      ],
+      [
+        "2005-07-21",
+        "AJ Strauss",
+        "caught"
+      ],
+      [
+        "2005-07-21",
+        "SP Jones",
+        "caught"
+      ],
+      [
+        "2005-09-08",
+        "A Flintoff",
+        "caught"
+      ],
+      [
+        "2005-09-08",
+        "IR Bell",
+        "caught"
+      ],
+      [
+        "2006-11-23",
+        "AN Cook",
+        "caught"
+      ]
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "db_id": "tests",
+    "question": "How many matches did India win after 2010?",
+    "query": "SELECT COUNT(*) FROM Matches WHERE match_winner = 'India' AND start_date >= '2010-01-01'",
+    "question_english": "How many matches did India win after 2010?",
+    "question_hindi_1": "2010 के बाद भारत ने कितने मैच जीते?",
+    "question_punjabi": "2010 ਤੋਂ ਬਾਅਦ India ਨੇ ਕਿੰਨੇ ਮੈਚ ਜਿੱਤੇ?",
+    "question_telugu": "2010 తరువాత ఇండియా ఎన్ని మ్యాచులు గెలిచింది?",
+    "column_names": [
+      "COUNT(*)"
+    ],
+    "answer": [
+      [
+        87
+      ]
+    ],
+    "difficulty": "Easy"
+  },
+  {
+    "db_id": "tests",
+    "question": "How many matches ended in a draw after 2015?",
+    "query": "SELECT COUNT(*) FROM Matches WHERE result_type = 'draw' AND start_date >= '2015-01-01'",
+    "question_english": "How many matches ended in a draw after 2015?",
+    "question_hindi_1": "2015 के बाद कितने मैच ड्रॉ पर समाप्त हुए?",
+    "question_punjabi": "2015 ਤੋਂ ਬਾਅਦ ਕਿੰਨੇ ਮੈਚ ਡਰਾਅ ਹੋਏ?",
+    "question_telugu": "2015 తరువాత ఎన్ని మ్యాచులు డ్రా తో ముగిశాయి?",
+    "column_names": [
+      "COUNT(*)"
+    ],
+    "answer": [
+      [
+        66
+      ]
+    ],
+    "difficulty": "Easy"
+  },
+  {
+    "db_id": "tests",
+    "question": "Which team played the most matches after 2015?",
+    "query": "SELECT team_name, COUNT(*) as matches FROM (SELECT team1 as team_name FROM Matches WHERE start_date >= '2015-01-01' UNION ALL SELECT team2 FROM Matches WHERE start_date >= '2015-01-01') GROUP BY team_name ORDER BY matches DESC LIMIT 1",
+    "question_english": "Which team played the most matches after 2015?",
+    "question_hindi_1": "2015 के बाद किस टीम ने सबसे अधिक मैच खेले?",
+    "question_punjabi": "2015 ਤੋਂ ਬਾਅਦ ਕਿਹੜੀ ਟੀਮ ਨੇ ਸਭ ਤੋਂ ਵੱਧ ਮੈਚ ਖੇਡੇ?",
+    "question_telugu": "2015 తరువాత ఏ టీం అన్నిటికన్నా ఎక్కువ మ్యాచులు ఆడింది?",
+    "column_names": [
+      "team_name",
+      "matches"
+    ],
+    "answer": [
+      [
+        "England",
+        152
+      ]
+    ],
+    "difficulty": "Easy"
+  },
+  {
+    "db_id": "tests",
+    "question": "How many matches were played in 2018?",
+    "query": "SELECT COUNT(*) FROM Matches WHERE season LIKE '2018%'",
+    "question_english": "How many matches were played in 2018?",
+    "question_hindi_1": "2018 में कितने मैच खेले गए?",
+    "question_punjabi": "2018 ਵਿੱਚ ਕਿੰਨੇ ਮੈਚ ਖੇਡੇ ਗਏ?",
+    "question_telugu": "2018లో ఎన్ని మ్యాచులు జరిగాయి?",
+    "column_names": [
+      "COUNT(*)"
+    ],
+    "answer": [
+      [
+        47
+      ]
+    ],
+    "difficulty": "Easy"
+  },
+  {
+    "db_id": "tests",
+    "question": "Which team won the most matches in 2019?",
+    "query": "SELECT match_winner, COUNT(*) as wins FROM Matches WHERE season LIKE '2019%' AND match_winner IS NOT NULL GROUP BY match_winner ORDER BY wins DESC LIMIT 1",
+    "question_english": "Which team won the most matches in 2019?",
+    "question_hindi_1": "2019 में किस टीम ने सबसे अधिक मैच जीते?",
+    "question_punjabi": "2019 ਵਿੱਚ ਕਿਹੜੀ ਟੀਮ ਸਭ ਤੋਂ ਵੱਧ ਮੈਚ ਜਿੱਤੀ?",
+    "question_telugu": "2019లో ఏ టీం అన్నిటికన్నా ఎక్కువ మ్యాచులు గెలిచింది?",
+    "column_names": [
+      "match_winner",
+      "wins"
+    ],
+    "answer": [
+      [
+        "India",
+        7
+      ]
+    ],
+    "difficulty": "Easy"
+  },
+  {
+    "db_id": "tests",
+    "question": "Which team has the most wins in 2020?",
+    "query": "SELECT match_winner, COUNT(*) as wins FROM Matches WHERE season LIKE '2020%' AND match_winner IS NOT NULL GROUP BY match_winner ORDER BY wins DESC LIMIT 1",
+    "question_english": "Which team has the most wins in 2020?",
+    "question_hindi_1": "2020 में किस टीम ने सबसे अधिक मैच जीते?",
+    "question_punjabi": "2020 ਵਿੱਚ ਕਿਹੜੀ ਟੀਮ ਸਭ ਤੋਂ ਵੱਧ ਜਿੱਤੀ ਹੈ?",
+    "question_telugu": "2020లో ఏ టీం అన్నిటికన్నా ఎక్కువ మ్యాచులు గెలిచింది?",
+    "column_names": [
+      "match_winner",
+      "wins"
+    ],
+    "answer": [
+      [
+        "England",
+        6
+      ]
+    ],
+    "difficulty": "Easy"
+  },
+  {
+    "db_id": "tests",
+    "question": "Which venue hosted the most matches after 2020?",
+    "query": "SELECT venue, COUNT(*) as matches FROM Matches WHERE start_date >= '2020-01-01' GROUP BY venue ORDER BY matches DESC LIMIT 1",
+    "question_english": "Which venue hosted the most matches after 2020?",
+    "question_hindi_1": "2020 के बाद किस स्थल पर सबसे अधिक मैच खेले गए?",
+    "question_punjabi": "ਕਿਸ ਸਥਾਨ ਨੇ 2020 ਤੋਂ ਬਾਅਦ ਸਭ ਤੋਂ ਵੱਧ ਮੈਚਾਂ ਦੀ ਮੇਜ਼ਬਾਨੀ ਕੀਤੀ?",
+    "question_telugu": "2020 తరువాత ఏ స్థానంలో అన్నిటికన్నా ఎక్కువ మ్యాచులు జరిగాయి?",
+    "column_names": [
+      "venue",
+      "matches"
+    ],
+    "answer": [
+      [
+        "Galle International Stadium",
+        16
+      ]
+    ],
+    "difficulty": "Easy"
+  },
+  {
+    "db_id": "tests",
+    "question": "How many matches did England lose after 2015?",
+    "query": "SELECT COUNT(*) FROM Matches WHERE (team1 = 'England' OR team2 = 'England') AND match_winner IS NOT NULL AND match_winner != 'England' AND start_date >= '2015-01-01'",
+    "question_english": "How many matches did England lose after 2015?",
+    "question_hindi_1": "2015 के बाद इंग्लैंड ने कितने मैच हारे?",
+    "question_punjabi": "2015 ਤੋਂ ਬਾਅਦ England ਨੇ ਕਿੰਨੇ ਮੈਚ ਹਾਰੇ?",
+    "question_telugu": "2015 తరువాత ఇంగ్లండ్ ఎన్ని మ్యాచులు ఓడిపోయింది?",
+    "column_names": [
+      "COUNT(*)"
+    ],
+    "answer": [
+      [
+        63
+      ]
+    ],
+    "difficulty": "Easy"
+  },
+  {
+    "db_id": "tests",
+    "question": "Which team has the most wins in 2021?",
+    "query": "SELECT match_winner, COUNT(*) as wins FROM Matches WHERE season LIKE '2021%' AND match_winner IS NOT NULL GROUP BY match_winner ORDER BY wins DESC LIMIT 1",
+    "question_english": "Which team has the most wins in 2021?",
+    "question_hindi_1": "2021 में किस टीम ने सबसे अधिक मैच जीते?",
+    "question_punjabi": "2021 ਵਿੱਚ ਕਿਹੜੀ ਟੀਮ ਸਭ ਤੋਂ ਵੱਧ ਜਿੱਤੀ ਹੈ?",
+    "question_telugu": "2021లో ఏ టీం అన్నిటికన్నా ఎక్కువ మ్యాచులు గెలిచింది?",
+    "column_names": [
+      "match_winner",
+      "wins"
+    ],
+    "answer": [
+      [
+        "South Africa",
+        7
+      ]
+    ],
+    "difficulty": "Easy"
+  },
+  {
+    "db_id": "tests",
+    "question": "How many matches ended by runs after 2015?",
+    "query": "SELECT COUNT(*) FROM Matches WHERE result_type = 'runs' AND start_date >= '2015-01-01'",
+    "question_english": "How many matches ended by runs after 2015?",
+    "question_hindi_1": "2015 के बाद कितने मैच रन से समाप्त हुए?",
+    "question_punjabi": "2015 ਤੋਂ ਬਾਅਦ ਕਿੰਨੇ ਮੈਚ ਰਨ ਨਾਲ ਖਤਮ ਹੋਏ?",
+    "question_telugu": "2015 తరువాత ఎన్ని మ్యాచులు పరుగులుతో ముగిశాయి?",
+    "column_names": [
+      "COUNT(*)"
+    ],
+    "answer": [
+      [
+        194
+      ]
+    ],
+    "difficulty": "Easy"
+  },
+  {
+    "db_id": "tests",
+    "question": "Which venue hosted the most matches in 2019?",
+    "query": "SELECT venue, COUNT(*) as matches FROM Matches WHERE season LIKE '2019%' GROUP BY venue ORDER BY matches DESC LIMIT 1",
+    "question_english": "Which venue hosted the most matches in 2019?",
+    "question_hindi_1": "2019 में किस स्थल पर सबसे अधिक मैच खेले गए?",
+    "question_punjabi": "2019 ਵਿੱਚ ਕਿਸ ਸਥਾਨ ਨੇ ਸਭ ਤੋਂ ਵੱਧ ਮੈਚਾਂ ਦੀ ਮੇਜ਼ਬਾਨੀ ਕੀਤੀ?",
+    "question_telugu": "2019లో ఏ స్థానంలో అన్నిటికన్నా ఎక్కువ మ్యాచులు జరిగాయి?",
+    "column_names": [
+      "venue",
+      "matches"
+    ],
+    "answer": [
+      [
+        "Rawalpindi Cricket Stadium",
+        2
+      ]
+    ],
+    "difficulty": "Easy"
+  },
+  {
+    "db_id": "tests",
+    "question": "How many matches ended by wickets after 2010?",
+    "query": "SELECT COUNT(*) FROM Matches WHERE result_type = 'wickets' AND start_date >= '2010-01-01'",
+    "question_english": "How many matches ended by wickets after 2010?",
+    "question_hindi_1": "2010 के बाद कितने मैच विकेट से समाप्त हुए?",
+    "question_punjabi": "2010 ਤੋਂ ਬਾਅਦ ਕਿੰਨੇ ਮੈਚ ਵਿਕਟਾਂ ਨਾਲ ਖਤਮ ਹੋਏ?",
+    "question_telugu": "2010 తరువాత ఎన్ని మ్యాచులు విక్కెట్లతో ముగిశాయి?",
+    "column_names": [
+      "COUNT(*)"
+    ],
+    "answer": [
+      [
+        178
+      ]
+    ],
+    "difficulty": "Easy"
+  },
+  {
+    "db_id": "tests",
+    "question": "List up to 10 players with the highest number of fifties after 2015.",
+    "query": "SELECT p.player_name, COUNT(*) as fifties FROM (SELECT d.match_id, d.inning, d.striker_id, SUM(d.runs_scored) as runs FROM Deliveries d JOIN Matches m ON d.match_id = m.match_id WHERE m.start_date >= '2015-01-01' GROUP BY d.match_id, d.inning, d.striker_id HAVING runs BETWEEN 50 AND 99) t JOIN Players p ON t.striker_id = p.player_id GROUP BY p.player_id ORDER BY fifties DESC LIMIT 10",
+    "question_english": "List up to 10 players with the highest number of fifties after 2015.",
+    "question_hindi_1": "2015 के बाद सबसे अधिक अर्धशतक बनाने वाले अधिकतम 10 खिलाड़ियों की सूची बनाएं।",
+    "question_punjabi": "2015 ਤੋਂ ਬਾਅਦ ਸਭ ਤੋਂ ਵੱਧ ਅਰਧ ਸੈਂਕੜੇ ਵਾਲੇ 10 ਖਿਡਾਰੀਆਂ ਦੀ ਸੂਚੀ ਬਣਾਓ।",
+    "question_telugu": "2015 తరువాత అన్నిటికన్నా ఎక్కువ అర్ధశతకాలు సమాడించిన 10 క్రీడాకార్లు ఎవరు?",
+    "column_names": [
+      "player_name",
+      "fifties"
+    ],
+    "answer": [
+      [
+        "JE Root",
+        59
+      ],
+      [
+        "BA Stokes",
+        37
+      ],
+      [
+        "SPD Smith",
+        35
+      ],
+      [
+        "FDM Karunaratne",
+        34
+      ],
+      [
+        "Babar Azam",
+        30
+      ],
+      [
+        "CA Pujara",
+        29
+      ],
+      [
+        "LD Chandimal",
+        29
+      ],
+      [
+        "TWM Latham",
+        28
+      ],
+      [
+        "RA Jadeja",
+        27
+      ],
+      [
+        "T Bavuma",
+        26
+      ]
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "db_id": "tests",
+    "question": "List up to 10 players who have taken the most catches in a single innings.",
+    "query": "SELECT p.player_name, MAX(catches) as max_catches FROM (SELECT d.match_id, d.inning, fd.fielder_id, COUNT(*) as catches FROM FielderDismissals fd JOIN Deliveries d ON fd.delivery_id = d.delivery_id WHERE d.wicket_type = 'caught' GROUP BY d.match_id, d.inning, fd.fielder_id) t JOIN Players p ON t.fielder_id = p.player_id GROUP BY p.player_id ORDER BY max_catches DESC LIMIT 10",
+    "question_english": "List up to 10 players who have taken the most catches in a single innings.",
+    "question_hindi_1": "एक पारी में सबसे अधिक कैच लेने वाले अधिकतम 10 खिलाड़ियों की सूची बनाएं।",
+    "question_punjabi": "ਇੱਕ ਪਾਰੀ ਵਿੱਚ ਸਭ ਤੋਂ ਵੱਧ ਕੈਚ ਲੈਣ ਵਾਲੇ 10 ਖਿਡਾਰੀਆਂ ਦੀ ਸੂਚੀ ਬਣਾਓ।",
+    "question_telugu": "ఒక ఇన్నింగ్స్లో అన్నిటికన్నా ఎక్కువ క్యాచులు తీసుకున్న 10 క్రీడాకార్లు ఎవరు?",
+    "column_names": [
+      "player_name",
+      "max_catches"
+    ],
+    "answer": [
+      [
+        "J Da Silva",
+        7
+      ],
+      [
+        "MV Boucher",
+        6
+      ],
+      [
+        "AB de Villiers",
+        6
+      ],
+      [
+        "CMW Read",
+        6
+      ],
+      [
+        "BJ Haddin",
+        6
+      ],
+      [
+        "AE Jones",
+        6
+      ],
+      [
+        "JM Bairstow",
+        6
+      ],
+      [
+        "BJ Watling",
+        6
+      ],
+      [
+        "RR Pant",
+        6
+      ],
+      [
+        "AT Carey",
+        6
+      ]
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "db_id": "tests",
+    "question": "List up to 10 bowlers who have bowled the most overs after 2015.",
+    "query": "SELECT p.player_name, COUNT(DISTINCT d.match_id || '-' || d.inning || '-' || d.over_number) as overs FROM Deliveries d JOIN Players p ON d.bowler_id = p.player_id JOIN Matches m ON d.match_id = m.match_id WHERE m.start_date >= '2015-01-01' GROUP BY p.player_id ORDER BY overs DESC LIMIT 10",
+    "question_english": "List up to 10 bowlers who have bowled the most overs after 2015.",
+    "question_hindi_1": "2015 के बाद सबसे अधिक ओवर फेंकने वाले अधिकतम 10 गेंदबाज़ों की सूची बनाएं।",
+    "question_punjabi": "2015 ਤੋਂ ਬਾਅਦ ਸਭ ਤੋਂ ਵੱਧ ਓਵਰ ਕਰਨ ਵਾਲੇ 10 ਗੇਂਦਬਾਜ਼ਾਂ ਦੀ ਸੂਚੀ ਬਣਾਓ।",
+    "question_telugu": "2015 తరువాత అన్నిటికన్నా ఎక్కువ ఓవర్లు విసిరిన 10 బౌలర్లు ఎవరు?",
+    "column_names": [
+      "player_name",
+      "overs"
+    ],
+    "answer": [
+      [
+        "NM Lyon",
+        4344
+      ],
+      [
+        "R Ashwin",
+        3385
+      ],
+      [
+        "SCJ Broad",
+        3047
+      ],
+      [
+        "JM Anderson",
+        3000
+      ],
+      [
+        "MA Starc",
+        2883
+      ],
+      [
+        "RA Jadeja",
+        2802
+      ],
+      [
+        "TG Southee",
+        2585
+      ],
+      [
+        "JR Hazlewood",
+        2502
+      ],
+      [
+        "PJ Cummins",
+        2368
+      ],
+      [
+        "Taijul Islam",
+        2261
+      ]
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "db_id": "tests",
+    "question": "List up to 10 players with the highest average runs per innings (min 10 innings).",
+    "query": "SELECT p.player_name, AVG(runs) as avg_runs FROM (SELECT d.match_id, d.inning, d.striker_id, SUM(d.runs_scored) as runs FROM Deliveries d GROUP BY d.match_id, d.inning, d.striker_id) t JOIN Players p ON t.striker_id = p.player_id GROUP BY p.player_id HAVING COUNT(*) >= 10 ORDER BY avg_runs DESC LIMIT 10",
+    "question_english": "List up to 10 players with the highest average runs per innings (min 10 innings).",
+    "question_hindi_1": "कम से कम 10 पारियों में सबसे अधिक औसत रन बनाने वाले अधिकतम 10 खिलाड़ियों की सूची बनाएं।",
+    "question_punjabi": "ਪ੍ਰਤੀ ਪਾਰੀ ਸਭ ਤੋਂ ਵੱਧ ਔਸਤ ਰਨ (ਘੱਟੋ-ਘੱਟ 10 ਪਾਰੀਆਂ) ਵਾਲੇ 10 ਖਿਡਾਰੀਆਂ ਤੱਕ ਦੀ ਸੂਚੀ ਬਣਾਓ।",
+    "question_telugu": "కనీసం 10 ఇన్నింగ్స్లో అన్నిటికన్నా ఎక్కువ ఆవెరేజ్ పరుగులు సంపాదించిన 10 క్రీడాకార్లు ఎవరు?",
+    "column_names": [
+      "player_name",
+      "avg_runs"
+    ],
+    "answer": [
+      [
+        "BC Lara",
+        65.6774193548387
+      ],
+      [
+        "L Vincent",
+        59.0
+      ],
+      [
+        "Shafali Verma",
+        56.7
+      ],
+      [
+        "S Mandhana",
+        56.45454545454545
+      ],
+      [
+        "KC Sangakkara",
+        56.21854304635762
+      ],
+      [
+        "PHKD Mendis",
+        54.833333333333336
+      ],
+      [
+        "HC Brook",
+        53.86440677966102
+      ],
+      [
+        "SR Waugh",
+        53.84615384615385
+      ],
+      [
+        "KS Williamson",
+        49.276041666666664
+      ],
+      [
+        "JH Kallis",
+        49.03973509933775
+      ]
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "db_id": "tests",
+    "question": "List up to 10 bowlers with the best strike rate (balls per wicket) after 2015.",
+    "query": "SELECT p.player_name, (COUNT(*) * 1.0 / SUM(CASE WHEN d.wicket_type IS NOT NULL AND d.wicket_type NOT IN ('run out','retired hurt','obstructing the field') AND d.wicket_type NOT IN ('run out','retired hurt','obstructing the field') AND d.wicket_type NOT IN ('run out','retired hurt','obstructing the field') AND d.wicket_type NOT IN ('run out','retired hurt','obstructing the field') THEN 1 ELSE 0 END)) as strike_rate FROM Deliveries d JOIN Players p ON d.bowler_id = p.player_id JOIN Matches m ON d.match_id = m.match_id WHERE m.start_date >= '2015-01-01' GROUP BY p.player_id HAVING SUM(CASE WHEN d.wicket_type IS NOT NULL AND d.wicket_type NOT IN ('run out','retired hurt','obstructing the field') AND d.wicket_type NOT IN ('run out','retired hurt','obstructing the field') AND d.wicket_type NOT IN ('run out','retired hurt','obstructing the field') AND d.wicket_type NOT IN ('run out','retired hurt','obstructing the field') THEN 1 ELSE 0 END) > 20 ORDER BY strike_rate ASC LIMIT 10",
+    "question_english": "List up to 10 bowlers with the best strike rate (balls per wicket) after 2015.",
+    "question_hindi_1": "2015 के बाद सबसे अच्छा स्ट्राइक रेट (प्रति विकेट गेंद) रखने वाले अधिकतम 10 गेंदबाज़ों की सूची बनाएं।",
+    "question_punjabi": "2015 ਤੋਂ ਬਾਅਦ ਸਭ ਤੋਂ ਵਧੀਆ ਸਟ੍ਰਾਈਕ ਰੇਟ (ਗੇਂਦ ਪ੍ਰਤੀ ਵਿਕਟ) ਵਾਲੇ 10 ਗੇਂਦਬਾਜ਼ਾਂ ਦੀ ਸੂਚੀ ਬਣਾਓ।",
+    "question_telugu": "2015 తరువాత అన్నిటికన్నా మంచి స్ట్రైక్ రేట్ (ప్రతి వికెట్కు బంతులు) ఉన్న 10 బౌలర్లు ఎవరు?",
+    "column_names": [
+      "player_name",
+      "strike_rate"
+    ],
+    "answer": [
+      [
+        "S Joseph",
+        34.76470588235294
+      ],
+      [
+        "MG Neser",
+        35.45454545454545
+      ],
+      [
+        "Kuldeep Yadav",
+        38.10526315789474
+      ],
+      [
+        "M Jansen",
+        38.78651685393258
+      ],
+      [
+        "SM Boland",
+        39.19512195121951
+      ],
+      [
+        "D Olivier",
+        39.20338983050848
+      ],
+      [
+        "AAP Atkinson",
+        39.85507246376812
+      ],
+      [
+        "K Rabada",
+        40.25
+      ],
+      [
+        "JC Tongue",
+        40.44897959183673
+      ],
+      [
+        "W O'Rourke",
+        40.8974358974359
+      ]
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "db_id": "tests",
+    "question": "List up to 10 players with the most runs in winning matches after 2015.",
+    "query": "SELECT p.player_name, SUM(d.runs_scored) as runs FROM Deliveries d JOIN Players p ON d.striker_id = p.player_id JOIN Matches m ON d.match_id = m.match_id WHERE m.start_date >= '2015-01-01' AND d.batting_team = m.match_winner GROUP BY p.player_id ORDER BY runs DESC LIMIT 10",
+    "question_english": "List up to 10 players with the most runs in winning matches after 2015.",
+    "question_hindi_1": "2015 के बाद जीतने वाले मैचों में सबसे अधिक रन बनाने वाले अधिकतम 10 खिलाड़ियों की सूची बनाएं।",
+    "question_punjabi": "2015 ਤੋਂ ਬਾਅਦ ਜਿੱਤੇ ਮੈਚਾਂ ਵਿੱਚ ਸਭ ਤੋਂ ਵੱਧ ਰਨ ਬਣਾਉਣ ਵਾਲੇ 10 ਖਿਡਾਰੀਆਂ ਦੀ ਸੂਚੀ ਬਣਾਓ।",
+    "question_telugu": "2015 తరువాత గెలిచిన మ్యాచులలో అన్నిటికన్నా ఎక్కువ పరుగులు సంపాదించిన 10 క్రీడాకార్లు ఎవరు?",
+    "column_names": [
+      "player_name",
+      "runs"
+    ],
+    "answer": [
+      [
+        "JE Root",
+        6472
+      ],
+      [
+        "SPD Smith",
+        5556
+      ],
+      [
+        "KS Williamson",
+        4120
+      ],
+      [
+        "V Kohli",
+        4113
+      ],
+      [
+        "DA Warner",
+        3599
+      ],
+      [
+        "UT Khawaja",
+        3483
+      ],
+      [
+        "BA Stokes",
+        3442
+      ],
+      [
+        "TM Head",
+        3327
+      ],
+      [
+        "CA Pujara",
+        3185
+      ],
+      [
+        "TWM Latham",
+        3082
+      ]
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "db_id": "tests",
+    "question": "List up to 10 bowlers with the most wickets in winning matches after 2015.",
+    "query": "SELECT p.player_name, COUNT(*) as wickets FROM Deliveries d JOIN Players p ON d.bowler_id = p.player_id JOIN Matches m ON d.match_id = m.match_id WHERE m.start_date >= '2015-01-01' AND d.bowling_team = m.match_winner AND d.wicket_type IS NOT NULL AND d.wicket_type NOT IN ('run out','retired hurt','obstructing the field') AND d.wicket_type NOT IN ('run out','retired hurt','obstructing the field') AND d.wicket_type NOT IN ('run out','retired hurt','obstructing the field') AND d.wicket_type NOT IN ('run out','retired hurt','obstructing the field') GROUP BY p.player_id ORDER BY wickets DESC LIMIT 10",
+    "question_english": "List up to 10 bowlers with the most wickets in winning matches after 2015.",
+    "question_hindi_1": "2015 के बाद जीतने वाले मैचों में सबसे अधिक विकेट लेने वाले अधिकतम 10 गेंदबाज़ों की सूची बनाएं।",
+    "question_punjabi": "2015 ਤੋਂ ਬਾਅਦ ਮੈਚ ਜਿੱਤਣ ਵਿੱਚ ਸਭ ਤੋਂ ਵੱਧ ਵਿਕਟਾਂ ਲੈਣ ਵਾਲੇ 10 ਗੇਂਦਬਾਜ਼ਾਂ ਦੀ ਸੂਚੀ ਬਣਾਓ।",
+    "question_telugu": "2015 తరువాత గెలిచిన మ్యాచులలో అన్నిటికన్నా ఎక్కువ వికెట్లు తీసుకున్న 10 బోలేర్లు ఎవరు?",
+    "column_names": [
+      "player_name",
+      "wickets"
+    ],
+    "answer": [
+      [
+        "R Ashwin",
+        293
+      ],
+      [
+        "NM Lyon",
+        282
+      ],
+      [
+        "MA Starc",
+        260
+      ],
+      [
+        "K Rabada",
+        223
+      ],
+      [
+        "RA Jadeja",
+        196
+      ],
+      [
+        "PJ Cummins",
+        192
+      ],
+      [
+        "SCJ Broad",
+        189
+      ],
+      [
+        "JM Anderson",
+        173
+      ],
+      [
+        "JR Hazlewood",
+        173
+      ],
+      [
+        "TG Southee",
+        157
+      ]
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "db_id": "tests",
+    "question": "List up to 10 players with the most runs in away matches after 2015.",
+    "query": "SELECT p.player_name, SUM(d.runs_scored) as runs FROM Deliveries d JOIN Players p ON d.striker_id = p.player_id JOIN Matches m ON d.match_id = m.match_id WHERE m.start_date >= '2015-01-01' AND d.batting_team != m.team1 GROUP BY p.player_id ORDER BY runs DESC LIMIT 10",
+    "question_english": "List up to 10 players with the most runs in away matches after 2015.",
+    "question_hindi_1": "2015 के बाद बाहर खेले गए मैचों में सबसे अधिक रन बनाने वाले अधिकतम 10 खिलाड़ियों की सूची बनाएं।",
+    "question_punjabi": "2015 ਤੋਂ ਬਾਅਦ ਦੂਰ ਮੈਚਾਂ ਵਿੱਚ ਸਭ ਤੋਂ ਵੱਧ ਰਨ ਬਣਾਉਣ ਵਾਲੇ 10 ਖਿਡਾਰੀਆਂ ਦੀ ਸੂਚੀ ਬਣਾਓ।",
+    "question_telugu": "2015 తరువాత బయిట ఆడిన మ్యాచులలో అన్నిటికన్నా ఎక్కువ పరుగులు సంపాదించిన 10 క్రీడాకార్లు ఎవరు?",
+    "column_names": [
+      "player_name",
+      "runs"
+    ],
+    "answer": [
+      [
+        "JE Root",
+        5544
+      ],
+      [
+        "SPD Smith",
+        4203
+      ],
+      [
+        "BA Stokes",
+        3487
+      ],
+      [
+        "KC Brathwaite",
+        3047
+      ],
+      [
+        "KS Williamson",
+        2840
+      ],
+      [
+        "Azhar Ali",
+        2759
+      ],
+      [
+        "V Kohli",
+        2649
+      ],
+      [
+        "TWM Latham",
+        2589
+      ],
+      [
+        "BKG Mendis",
+        2561
+      ],
+      [
+        "FDM Karunaratne",
+        2532
+      ]
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "db_id": "tests",
+    "question": "List the top 5 players with most runs in Test matches after 2015.",
+    "query": "SELECT p.player_name, SUM(d.runs_scored) as runs FROM Deliveries d JOIN Players p ON d.striker_id = p.player_id JOIN Matches m ON d.match_id = m.match_id WHERE m.start_date >= '2015-01-01' GROUP BY p.player_id ORDER BY runs DESC LIMIT 5",
+    "question_english": "List the top 5 players with most runs in Test matches after 2015.",
+    "question_hindi_1": "2015 के बाद टेस्ट मैचों में सबसे अधिक रन बनाने वाले शीर्ष 5 खिलाड़ियों की सूची बनाएं।",
+    "question_punjabi": "2015 ਤੋਂ ਬਾਅਦ ਟੈਸਟ ਮੈਚਾਂ ਵਿੱਚ ਸਭ ਤੋਂ ਵੱਧ ਰਨ ਬਣਾਉਣ ਵਾਲੇ ਚੋਟੀ ਦੇ 5 ਖਿਡਾਰੀਆਂ ਦੀ ਸੂਚੀ ਬਣਾਓ।",
+    "question_telugu": "2015 తరువాత టెస్ట్ మ్యాచులలో అన్నిటికన్నా ఎక్కువ పరుగులు సంపాదించిన 5 క్రీడాకార్లు ఎవరు?",
+    "column_names": [
+      "player_name",
+      "runs"
+    ],
+    "answer": [
+      [
+        "JE Root",
+        12211
+      ],
+      [
+        "SPD Smith",
+        8647
+      ],
+      [
+        "BA Stokes",
+        6937
+      ],
+      [
+        "V Kohli",
+        6876
+      ],
+      [
+        "KS Williamson",
+        6738
+      ]
+    ],
+    "difficulty": "Easy"
+  },
+  {
+    "db_id": "tests",
+    "question": "List the top 5 wicket takers in Test matches after 2015.",
+    "query": "SELECT p.player_name, COUNT(*) as wickets FROM Deliveries d JOIN Players p ON d.bowler_id = p.player_id JOIN Matches m ON d.match_id = m.match_id WHERE m.start_date >= '2015-01-01' AND d.wicket_type IS NOT NULL AND d.wicket_type NOT IN ('run out','retired hurt','obstructing the field') AND d.wicket_type NOT IN ('run out','retired hurt','obstructing the field') AND d.wicket_type NOT IN ('run out','retired hurt','obstructing the field') AND d.wicket_type NOT IN ('run out','retired hurt','obstructing the field') GROUP BY p.player_id ORDER BY wickets DESC LIMIT 5",
+    "question_english": "List the top 5 wicket takers in Test matches after 2015.",
+    "question_hindi_1": "2015 के बाद टेस्ट मैचों में सबसे अधिक विकेट लेने वाले शीर्ष 5 खिलाड़ियों की सूची बनाएं।",
+    "question_punjabi": "2015 ਤੋਂ ਬਾਅਦ ਟੈਸਟ ਮੈਚਾਂ ਵਿੱਚ ਚੋਟੀ ਦੇ 5 ਵਿਕਟਾਂ ਲੈਣ ਵਾਲੇ ਖਿਡਾਰੀਆਂ ਦੀ ਸੂਚੀ ਬਣਾਓ।",
+    "question_telugu": "2015 తరువాత టెస్ట్ మ్యాచులలో అన్నిటికన్నా ఎక్కువ వికెట్లు తీసుకున్న 5 క్రీడాకార్లు ఎవరు?",
+    "column_names": [
+      "player_name",
+      "wickets"
+    ],
+    "answer": [
+      [
+        "NM Lyon",
+        433
+      ],
+      [
+        "R Ashwin",
+        418
+      ],
+      [
+        "MA Starc",
+        388
+      ],
+      [
+        "SCJ Broad",
+        340
+      ],
+      [
+        "K Rabada",
+        340
+      ]
+    ],
+    "difficulty": "Easy"
+  },
+  {
+    "db_id": "tests",
+    "question": "List the top 5 bowlers with most lbw dismissals after 2015.",
+    "query": "SELECT p.player_name, COUNT(*) as lbws FROM Deliveries d JOIN Players p ON d.bowler_id = p.player_id JOIN Matches m ON d.match_id = m.match_id WHERE d.wicket_type = 'lbw' AND m.start_date >= '2015-01-01' GROUP BY p.player_id ORDER BY lbws DESC LIMIT 5",
+    "question_english": "List the top 5 bowlers with most lbw dismissals after 2015.",
+    "question_hindi_1": "2015 के बाद सबसे अधिक एलबीडब्ल्यू विकेट लेने वाले शीर्ष 5 गेंदबाज़ों की सूची बनाएं।",
+    "question_punjabi": "2015 ਤੋਂ ਬਾਅਦ ਸਭ ਤੋਂ ਵੱਧ ਐਲਬੀਡਬਲਿਊ ਆਊਟ ਕਰਨ ਵਾਲੇ ਚੋਟੀ ਦੇ 5 ਗੇਂਦਬਾਜ਼ਾਂ ਦੀ ਸੂਚੀ ਬਣਾਓ।",
+    "question_telugu": "2015 తరువాత అన్నిటికన్నా ఎక్కువ సార్లు LBW ద్వారా వికెట్లు తీసుకున్న 5 బౌలర్లు ఎవరు?",
+    "column_names": [
+      "player_name",
+      "lbws"
+    ],
+    "answer": [
+      [
+        "R Ashwin",
+        80
+      ],
+      [
+        "NM Lyon",
+        67
+      ],
+      [
+        "SCJ Broad",
+        63
+      ],
+      [
+        "RA Jadeja",
+        61
+      ],
+      [
+        "Taijul Islam",
+        58
+      ]
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "db_id": "tests",
+    "question": "List the top 5 venues with most matches after 2015.",
+    "query": "SELECT venue, COUNT(*) as matches FROM Matches WHERE start_date >= '2015-01-01' GROUP BY venue ORDER BY matches DESC LIMIT 5",
+    "question_english": "List the top 5 venues with most matches after 2015.",
+    "question_hindi_1": "2015 के बाद सबसे अधिक मैचों की मेजबानी करने वाले शीर्ष 5 स्थलों की सूची बनाएं।",
+    "question_punjabi": "2015 ਤੋਂ ਬਾਅਦ ਸਭ ਤੋਂ ਵੱਧ ਮੈਚਾਂ ਵਾਲੇ ਚੋਟੀ ਦੇ 5 ਸਥਾਨਾਂ ਦੀ ਸੂਚੀ ਬਣਾਓ।",
+    "question_telugu": "2015 తరువాత అన్నిటికన్నా ఎక్కువ మ్యాచులు ఏ 5 స్థానాల్లో జరిగాయి?",
+    "column_names": [
+      "venue",
+      "matches"
+    ],
+    "answer": [
+      [
+        "Galle International Stadium",
+        25
+      ],
+      [
+        "Sydney Cricket Ground",
+        12
+      ],
+      [
+        "Shere Bangla National Stadium, Mirpur",
+        12
+      ],
+      [
+        "Melbourne Cricket Ground",
+        12
+      ],
+      [
+        "Adelaide Oval",
+        11
+      ]
+    ],
+    "difficulty": "Easy"
+  },
+  {
+    "db_id": "tests",
+    "question": "List the top 5 players with highest total runs in 2020.",
+    "query": "SELECT p.player_name, SUM(d.runs_scored) as runs FROM Deliveries d JOIN Players p ON d.striker_id = p.player_id JOIN Matches m ON d.match_id = m.match_id WHERE m.season LIKE '2020%' GROUP BY p.player_id ORDER BY runs DESC LIMIT 5",
+    "question_english": "List the top 5 players with highest total runs in 2020.",
+    "question_hindi_1": "2020 में सबसे अधिक कुल रन बनाने वाले शीर्ष 5 खिलाड़ियों की सूची बनाएं।",
+    "question_punjabi": "2020 ਵਿੱਚ ਸਭ ਤੋਂ ਵੱਧ ਕੁੱਲ ਰਨ ਵਾਲੇ ਚੋਟੀ ਦੇ 5 ਖਿਡਾਰੀਆਂ ਦੀ ਸੂਚੀ ਬਣਾਓ।",
+    "question_telugu": "2020లో అన్నిటికన్నా ఎక్కువ మొత్తం పరుగులు సంపాదించిన 5 క్రీడాకార్లు ఎవరు?",
+    "column_names": [
+      "player_name",
+      "runs"
+    ],
+    "answer": [
+      [
+        "JE Root",
+        1018
+      ],
+      [
+        "KS Williamson",
+        639
+      ],
+      [
+        "KC Brathwaite",
+        617
+      ],
+      [
+        "JC Buttler",
+        601
+      ],
+      [
+        "J Blackwood",
+        583
+      ]
+    ],
+    "difficulty": "Easy"
+  },
+  {
+    "db_id": "tests",
+    "question": "List the top 5 players with most runs in 2021.",
+    "query": "SELECT p.player_name, SUM(d.runs_scored) as runs FROM Deliveries d JOIN Players p ON d.striker_id = p.player_id JOIN Matches m ON d.match_id = m.match_id WHERE m.season LIKE '2021%' GROUP BY p.player_id ORDER BY runs DESC LIMIT 5",
+    "question_english": "List the top 5 players with most runs in 2021.",
+    "question_hindi_1": "2021 में सबसे अधिक रन बनाने वाले शीर्ष 5 खिलाड़ियों की सूची बनाएं।",
+    "question_punjabi": "2021 ਵਿੱਚ ਸਭ ਤੋਂ ਵੱਧ ਰਨ ਬਣਾਉਣ ਵਾਲੇ ਚੋਟੀ ਦੇ 5 ਖਿਡਾਰੀਆਂ ਦੀ ਸੂਚੀ ਬਣਾਓ।",
+    "question_telugu": "2021లో అన్నిటికన్నా ఎక్కువ పరుగులు సంపాదించిన 5 క్రీడాకార్లు ఎవరు?",
+    "column_names": [
+      "player_name",
+      "runs"
+    ],
+    "answer": [
+      [
+        "JE Root",
+        1272
+      ],
+      [
+        "FDM Karunaratne",
+        872
+      ],
+      [
+        "DP Conway",
+        767
+      ],
+      [
+        "UT Khawaja",
+        751
+      ],
+      [
+        "Babar Azam",
+        684
+      ]
+    ],
+    "difficulty": "Easy"
+  },
+  {
+    "db_id": "tests",
+    "question": "List the top 5 teams with most matches after 2015.",
+    "query": "SELECT team_name, COUNT(*) as matches FROM (SELECT team1 as team_name FROM Matches WHERE start_date >= '2015-01-01' UNION ALL SELECT team2 FROM Matches WHERE start_date >= '2015-01-01') GROUP BY team_name ORDER BY matches DESC LIMIT 5",
+    "question_english": "List the top 5 teams with most matches after 2015.",
+    "question_hindi_1": "2015 के बाद सबसे अधिक मैच खेलने वाली शीर्ष 5 टीमों की सूची बनाएं।",
+    "question_punjabi": "2015 ਤੋਂ ਬਾਅਦ ਸਭ ਤੋਂ ਵੱਧ ਮੈਚਾਂ ਵਾਲੀਆਂ ਚੋਟੀ ਦੀਆਂ 5 ਟੀਮਾਂ ਦੀ ਸੂਚੀ ਬਣਾਓ।",
+    "question_telugu": "2015 తరువాత అన్నిటికన్నా ఎక్కువ మ్యాచులు ఆడిన 5 టీములు ఏమిటి?",
+    "column_names": [
+      "team_name",
+      "matches"
+    ],
+    "answer": [
+      [
+        "England",
+        152
+      ],
+      [
+        "Australia",
+        119
+      ],
+      [
+        "India",
+        116
+      ],
+      [
+        "South Africa",
+        94
+      ],
+      [
+        "Sri Lanka",
+        92
+      ]
+    ],
+    "difficulty": "Easy"
+  },
+  {
+    "db_id": "tests",
+    "question": "List the top 5 cities with most matches after 2015.",
+    "query": "SELECT city, COUNT(*) as matches FROM Matches WHERE start_date >= '2015-01-01' AND city IS NOT NULL GROUP BY city ORDER BY matches DESC LIMIT 5",
+    "question_english": "List the top 5 cities with most matches after 2015.",
+    "question_hindi_1": "2015 के बाद सबसे अधिक मैचों की मेजबानी करने वाले शीर्ष 5 शहरों की सूची बनाएं।",
+    "question_punjabi": "2015 ਤੋਂ ਬਾਅਦ ਸਭ ਤੋਂ ਵੱਧ ਮੈਚਾਂ ਵਾਲੇ ਚੋਟੀ ਦੇ 5 ਸ਼ਹਿਰਾਂ ਦੀ ਸੂਚੀ ਬਣਾਓ।",
+    "question_telugu": "2015 తరువాత అన్నిటికన్నా ఎక్కువ మ్యాచులు ఏ 5 నగరాల్లో జరిగాయి?",
+    "column_names": [
+      "city",
+      "matches"
+    ],
+    "answer": [
+      [
+        "London",
+        31
+      ],
+      [
+        "Galle",
+        17
+      ],
+      [
+        "Wellington",
+        14
+      ],
+      [
+        "Christchurch",
+        14
+      ],
+      [
+        "Dhaka",
+        13
+      ]
+    ],
+    "difficulty": "Easy"
+  },
+  {
+    "db_id": "tests",
+    "question": "List the top 5 bowlers with most wickets against India after 2015.",
+    "query": "SELECT p.player_name, COUNT(*) as wickets FROM Deliveries d JOIN Players p ON d.bowler_id = p.player_id JOIN Matches m ON d.match_id = m.match_id WHERE m.start_date >= '2015-01-01' AND d.batting_team = 'India' AND d.wicket_type IS NOT NULL AND d.wicket_type NOT IN ('run out','retired hurt','obstructing the field') AND d.wicket_type NOT IN ('run out','retired hurt','obstructing the field') AND d.wicket_type NOT IN ('run out','retired hurt','obstructing the field') AND d.wicket_type NOT IN ('run out','retired hurt','obstructing the field') GROUP BY p.player_id ORDER BY wickets DESC LIMIT 5",
+    "question_english": "List the top 5 bowlers with most wickets against India after 2015.",
+    "question_hindi_1": "2015 के बाद भारत के खिलाफ सबसे अधिक विकेट लेने वाले शीर्ष 5 गेंदबाज़ों की सूची बनाएं।",
+    "question_punjabi": "2015 ਤੋਂ ਬਾਅਦ India ਵਿਰੁੱਧ ਸਭ ਤੋਂ ਵੱਧ ਵਿਕਟਾਂ ਲੈਣ ਵਾਲੇ ਚੋਟੀ ਦੇ 5 ਗੇਂਦਬਾਜ਼ਾਂ ਦੀ ਸੂਚੀ ਬਣਾਓ।",
+    "question_telugu": "2015 తరువాత ఇండియా కి వ్యతిరేకంగా అన్నిటికన్నా ఎక్కువ వికెట్లు ఏ 5 బౌలర్లు తీసుకున్నారు?",
+    "column_names": [
+      "player_name",
+      "wickets"
+    ],
+    "answer": [
+      [
+        "NM Lyon",
+        89
+      ],
+      [
+        "PJ Cummins",
+        76
+      ],
+      [
+        "JM Anderson",
+        67
+      ],
+      [
+        "MA Starc",
+        58
+      ],
+      [
+        "K Rabada",
+        55
+      ]
+    ],
+    "difficulty": "Medium"
+  }
+]
