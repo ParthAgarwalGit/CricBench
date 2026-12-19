@@ -53,5 +53,4 @@ Scores on the stratified subsets are not directly comparable with scores on the 
 datasets; compare models only within the same version.
 
 See the top-level [README](../README.md#json-format) for the record schema. Databases are built from
-[Cricsheet](https://cricsheet.org) via [`scripts/ingest.py`](../scripts/ingest.py)
-using the DDL in [`schemas/`](../schemas).
+[Cricsheet](https://cricsheet.org) using the DDL in [`schemas/`](../schemas).

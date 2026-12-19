@@ -3,24 +3,32 @@ model:
   temperature: 1
 
 paths:
-  cric_db: "./ipl.db"                    
+  # Databases: "hf://..." downloads from the Hugging Face dataset on first use
+  # (pip install huggingface_hub); a local path works too and must exist.
+  cric_db: "hf://navya-1927/cricbench_databases/ipl.db"
   cric_gold: "./queries.json"            
   bird_dev: "./bird/dev.json"      
   bird_databases: "./bird/dev_databases"
   outputs: "./outputs"
   dk_prompt_cric: "../../IPL/dk_prompt_ipl.sql"
 
-  odi_db: "../../wc.db"
+  odi_db: "hf://navya-1927/cricbench_databases/odi.db"
   odi_gold: "../../ODI/odi_queries_combined.json"
   dk_prompt_odi: "../../ODI/dk_prompt_odi.sql"
 
-  t20i_db: "../../t20_I.db"
+  t20i_db: "hf://navya-1927/cricbench_databases/t20_I.db"
   t20i_gold: "../../T20/t20I_dataset_cricbench.json"
   dk_prompt_t20i: "../../T20/dk_prompt_t20i.sql"
 
-  test_db: "../../tests.db"
+  test_db: "hf://navya-1927/cricbench_databases/tests.db"
   test_gold: "../../Test/gold_dataset_test_final_corrected_updated.json"
   dk_prompt_test: "../../Test/dk_prompt_test.sql"
+
+  # Stratified ~50% subsets (run_eval.py --stratified), built by stratify_datasets.py
+  cric_gold_stratified: "../data/stratified_datasets/ipl.json"
+  odi_gold_stratified: "../data/stratified_datasets/odi.json"
+  t20i_gold_stratified: "../data/stratified_datasets/t20i.json"
+  test_gold_stratified: "../data/stratified_datasets/test.json"
 
 bird:
   subset_size: 400        # N=400 per spec

@@ -48,6 +48,21 @@ logging.basicConfig(
     format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
 )
 logger = logging.getLogger(__name__)
+# The clients log "Success on attempt 1" for every call; the per-instance line below
+# replaces it. Their retry warnings and errors still show.
+for _client_logger in ("codex_client", "claude_client", "local_client"):
+    logging.getLogger(_client_logger).setLevel(logging.WARNING)
+
+# Stop the run when the same exception repeats this many times in a row (e.g. a
+# missing database), instead of logging it once per instance.
+MAX_REPEATED_ERRORS = 5
+
+
+def _fmt_duration(seconds: float) -> str:
+    seconds = int(seconds)
+    h, rem = divmod(seconds, 3600)
+    m, s = divmod(rem, 60)
+    return f"{h}h{m:02d}m" if h else f"{m}m{s:02d}s" if m else f"{s}s"
 
 
 def load_config(config_path: str = "config.yaml") -> dict:
@@ -132,10 +147,14 @@ def append_checkpoint(checkpoint_path: str, record: dict) -> None:
 # CricBench-shaped benchmarks: same loader (4-language variants, base_question_id
 # clustering), same instance-key/record shape, just different db/gold/dk-prompt paths.
 CRIC_FORMATS = {
-    "cricbench": {"db_key": "cric_db", "gold_key": "cric_gold", "dk_key": "dk_prompt_cric"},
-    "odi": {"db_key": "odi_db", "gold_key": "odi_gold", "dk_key": "dk_prompt_odi"},
-    "t20i": {"db_key": "t20i_db", "gold_key": "t20i_gold", "dk_key": "dk_prompt_t20i"},
-    "test": {"db_key": "test_db", "gold_key": "test_gold", "dk_key": "dk_prompt_test"},
+    "cricbench": {"db_key": "cric_db", "gold_key": "cric_gold", "dk_key": "dk_prompt_cric",
+                  "stratified_gold_key": "cric_gold_stratified"},
+    "odi": {"db_key": "odi_db", "gold_key": "odi_gold", "dk_key": "dk_prompt_odi",
+            "stratified_gold_key": "odi_gold_stratified"},
+    "t20i": {"db_key": "t20i_db", "gold_key": "t20i_gold", "dk_key": "dk_prompt_t20i",
+             "stratified_gold_key": "t20i_gold_stratified"},
+    "test": {"db_key": "test_db", "gold_key": "test_gold", "dk_key": "dk_prompt_test",
+             "stratified_gold_key": "test_gold_stratified"},
 }
 
 CLIENT_IMPLS = {
@@ -155,6 +174,29 @@ CLIENT_IMPLS = {
         "limit_error": LocalSessionLimitError,
     },
 }
+
+
+HF_PREFIX = "hf://"
+
+
+def resolve_db_path(path: str) -> str:
+    """
+    Return a local path for a database.
+
+    "hf://<owner>/<dataset>/<file>" (e.g. hf://navya-1927/cricbench_databases/ipl.db)
+    is downloaded from that Hugging Face dataset on first use and cached by
+    huggingface_hub. A local path must already exist: sqlite3.connect would
+    otherwise create an empty database and every query would fail.
+    """
+    if path.startswith(HF_PREFIX):
+        from huggingface_hub import hf_hub_download
+
+        owner, dataset, filename = path[len(HF_PREFIX):].split("/", 2)
+        path = hf_hub_download(repo_id=f"{owner}/{dataset}", filename=filename, repo_type="dataset")
+    if not Path(path).is_file():
+        raise FileNotFoundError(f"Database not found: {path}")
+    # forward slashes: db_exec opens "file:<path>?mode=ro" as a SQLite URI
+    return Path(path).as_posix()
 
 
 def get_gold_rows(db_path: str, gold_sql: str) -> Optional[List]:
@@ -181,6 +223,7 @@ def evaluate_benchmark(
     domain_knowledge: bool = False,
     client: str = "claude",
     model_slug: Optional[str] = None,
+    stratified: bool = False,
 ) -> None:
     """
     Evaluate one benchmark (CricBench or BIRD).
@@ -192,7 +235,11 @@ def evaluate_benchmark(
         resume: If True, skip completed items from checkpoint
         limit: If set, stop after processing this many NEW instances this run
             (already-completed instances skipped via --resume don't count toward it)
+        stratified: If True, use the stratified ~50% gold file for this format
+            (config paths.<format>_gold_stratified) and write *_stratified outputs.
     """
+    if stratified and benchmark not in CRIC_FORMATS:
+        raise ValueError("--stratified applies to CricBench formats only (BIRD already uses its N=400 subset)")
     logger.info(f"Starting {benchmark.upper()} evaluation")
     logger.info(f"  dry_run={dry_run}, resume={resume}, client={client}")
 
@@ -215,7 +262,9 @@ def evaluate_benchmark(
     outputs_dir = Path(config["paths"]["outputs"])
     outputs_dir.mkdir(parents=True, exist_ok=True)
 
-    suffix = "_dk" if domain_knowledge else ""
+    # Stratified runs get their own checkpoint/records: base_question_id is the
+    # position in the gold file, so it differs between full and stratified files.
+    suffix = ("_stratified" if stratified else "") + ("_dk" if domain_knowledge else "")
     dk_prompt_path = None
     if domain_knowledge:
         dk_key = CRIC_FORMATS[benchmark]["dk_key"] if benchmark in CRIC_FORMATS else "dk_prompt_bird"
@@ -229,8 +278,13 @@ def evaluate_benchmark(
     if benchmark in CRIC_FORMATS:
         raw_checkpoint = outputs_dir / f"raw/{model_slug}_{benchmark}{suffix}.jsonl"
         records_file = outputs_dir / f"records/{model_slug}_{benchmark}{suffix}.json"
-        db_path = config["paths"][CRIC_FORMATS[benchmark]["db_key"]]
-        gold_path = config["paths"][CRIC_FORMATS[benchmark]["gold_key"]]
+        db_path = resolve_db_path(config["paths"][CRIC_FORMATS[benchmark]["db_key"]])
+        logger.info(f"Database: {db_path}")
+        gold_key = CRIC_FORMATS[benchmark]["stratified_gold_key" if stratified else "gold_key"]
+        gold_path = config["paths"].get(gold_key)
+        if not gold_path:
+            raise ValueError(f"config paths.{gold_key} is not configured")
+        logger.info(f"Gold file: {gold_path}")
 
         # Load instances
         instances = load_cricbench(gold_path, db_path)
@@ -317,6 +371,24 @@ def evaluate_benchmark(
     # Evaluation loop
     errors = 0
     new_processed = 0
+    n_todo = sum(1 for inst in instances if _record_key(inst) not in completed_keys)
+    if limit is not None:
+        n_todo = min(n_todo, limit)
+    logger.info(f"{n_todo} instances to run")
+    run_start = time.monotonic()
+    last_error, repeated_errors, fatal = None, 0, None
+
+    def log_instance(label: str, outcome: str, started: float) -> None:
+        attempted = new_processed + errors
+        elapsed = time.monotonic() - run_start
+        eta = elapsed / attempted * max(n_todo - attempted, 0) if attempted else 0
+        running = ""
+        if records:
+            agg = aggregate_scores(records)
+            running = (f" | EX {agg['ex_accuracy'] * 100:.1f}% DMA {agg['dma_accuracy'] * 100:.1f}%"
+                       f" over {agg['n_total']}")
+        logger.info(f"[{attempted}/{n_todo}] {label:<18} {outcome:<14} "
+                    f"{time.monotonic() - started:5.1f}s{running} | ETA {_fmt_duration(eta)}")
 
     for idx, instance in enumerate(instances):
         if limit is not None and new_processed >= limit:
@@ -334,12 +406,12 @@ def evaluate_benchmark(
             logger.debug(f"Skipping completed: {instance_key}")
             continue
 
-        # Log progress
-        if (idx + 1) % 10 == 0:
-            logger.info(
-                f"Progress: {idx + 1}/{len(instances)} "
-                f"({errors} errors, {len(records)} scored)"
-            )
+        if benchmark in CRIC_FORMATS:
+            label = f"q{instance['base_question_id']} {instance['language']}" + (
+                f" v{instance['variant_num']}" if instance.get("variant_num") else "")
+        else:
+            label = f"bird {instance['question_id']}"
+        started = time.monotonic()
 
         try:
             # Build prompts
@@ -391,10 +463,8 @@ def evaluate_benchmark(
                 # Infrastructure failure (e.g. repeated timeout), NOT a wrong
                 # answer. Do not record it — leaving it un-checkpointed means the
                 # next --resume pass retries it.
-                logger.warning(
-                    f"No response for {instance_key}; will retry on a later resume"
-                )
                 errors += 1
+                log_instance(label, "NO RESPONSE", started)
                 continue
 
             # Extract SQL
@@ -424,17 +494,19 @@ def evaluate_benchmark(
             records.append(record)
             append_checkpoint(str(raw_checkpoint), record)
             new_processed += 1
-
-            if (idx + 1) % 20 == 0:
-                agg = aggregate_scores(records)
-                logger.info(
-                    f"  DMA accuracy so far: {agg['dma_accuracy']:.3f} "
-                    f"({agg['dma_accuracy']*100:.1f}%)"
-                )
+            last_error, repeated_errors = None, 0
+            log_instance(label, f"EX={scores['ex_correct']} DMA={scores['dma_correct']}", started)
 
         except Exception as e:
-            logger.error(f"Exception processing {instance_key}: {e}")
             errors += 1
+            logger.error(f"Exception processing {instance_key}: {e}")
+            repeated_errors = repeated_errors + 1 if str(e) == last_error else 1
+            last_error = str(e)
+            if repeated_errors >= MAX_REPEATED_ERRORS:
+                fatal = (f"Stopping: the same error occurred {repeated_errors} times in a row "
+                         f"({last_error}). Fix it and rerun with --resume.")
+                logger.error(fatal)
+                break
 
     # Aggregate and save records
     logger.info(f"Evaluation complete: {len(records)} scored, {errors} errors")
@@ -445,12 +517,16 @@ def evaluate_benchmark(
     with open(records_file, "w") as f:
         json.dump(records, f, indent=2)
     logger.info(f"Records saved to {records_file}")
+    if fatal:
+        raise RuntimeError(fatal)
 
     # Auto-report only for the schema-only baseline condition. The DK condition
     # writes *_dk records; those are compared against the baseline separately
     # (compare_dk.py) rather than regenerating the baseline BIRD-vs-CricBench report.
+    # Stratified runs are skipped too: the report compares against full-set BIRD/CricBench records.
     if (
         not domain_knowledge
+        and not stratified
         and benchmark == "cricbench"
         and client == "claude"
         and model_slug == config["model"]["slug"]
@@ -513,6 +589,13 @@ def main():
         default=None,
         help="Model slug to send to the client (defaults by client)",
     )
+    parser.add_argument(
+        "--stratified",
+        action="store_true",
+        help="Run on the stratified ~50%% subset (config paths.<format>_gold_stratified, "
+             "built by stratify_datasets.py) instead of the full gold file. Writes to "
+             "separate *_stratified checkpoint/records files.",
+    )
 
     args = parser.parse_args()
 
@@ -527,6 +610,7 @@ def main():
             domain_knowledge=args.dk,
             client=args.client,
             model_slug=args.model_slug,
+            stratified=args.stratified,
         )
         logger.info("Evaluation succeeded")
         sys.exit(0)

@@ -10,13 +10,13 @@ logger = logging.getLogger(__name__)
 
 
 class SessionLimitError(Exception):
-    
+    pass
 
 class _AuthError(Exception):
-    
+    pass
 
 class _RetryableError(Exception):
-
+    pass
 
 def get_openai_auth_env():
     return os.environ.copy()

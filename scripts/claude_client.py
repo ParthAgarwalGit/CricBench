@@ -16,6 +16,7 @@ logger = logging.getLogger(__name__)
 
 
 class SessionLimitError(Exception):
+    pass
 
 def get_claude_auth_env():
     return os.environ.copy()

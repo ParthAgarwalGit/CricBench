@@ -15,10 +15,10 @@ logger = logging.getLogger(__name__)
 
 
 class SessionLimitError(Exception):
-
+    pass
 
 class _RetryableError(Exception):
-
+    pass
 
 def _base_url() -> str:
     return os.environ.get("LOCAL_MODEL_BASE_URL", "http://localhost:11434/v1").rstrip("/")
