@@ -2898,6 +2898,26 @@
       "('GH Lewis', 1341)"
     ],
     "difficulty": "Medium"
+  }, 
+  {
+    "db_id": "t20i.db",
+    "context_url": "https://www.cricbuzz.com/live-cricket-scores/139426/ind-vs-zim-48th-match-super-8-group-1-x1-v-x2-icc-mens-t20-world-cup-2026",
+    "question": "How has Sikandar Raza performed against India in T20Is?",
+    "query": "WITH innings_scores AS ( SELECT d.match_id, d.inning, d.striker_id, SUM(d.runs_scored) AS runs, COUNT(CASE WHEN d.wides = 0 THEN 1 END) AS balls, SUM(CASE WHEN d.player_out_id = d.striker_id THEN 1 ELSE 0 END) AS dismissed FROM Deliveries d GROUP BY d.match_id, d.inning, d.striker_id ) SELECT p.player_name, COUNT(DISTINCT s.match_id) AS matches, ROUND(SUM(s.runs) * 1.0 / NULLIF(SUM(s.dismissed), 0), 2) AS average, MAX(s.runs) AS high_score FROM innings_scores s JOIN Players p ON s.striker_id = p.player_id JOIN Matches m ON s.match_id = m.match_id WHERE p.player_name = 'Sikandar Raza' AND (m.team1 = 'India' OR m.team2 = 'India') GROUP BY s.striker_id, p.player_name;",
+    "question_english": "How has Sikandar Raza performed against India in T20Is?",
+    "question_hindi": "T20Is में Sikandar Raza ने India के खिलाफ कैसा प्रदर्शन किया है?",
+    "question_punjabi": "T20Is ਵਿੱਚ Sikandar Raza ਨੇ India ਦੇ ਖਿਲਾਫ਼ ਕਿਵੇਂ ਪ੍ਰਦਰਸ਼ਨ ਕੀਤਾ ਹੈ?",
+    "question_telugu": "T20Is లో Sikandar Raza India పై ఎలా రాణించారు?",
+    "column_names": [
+      "player_name",
+      "matches",
+      "average",
+      "high_score"
+    ],
+    "answer": [
+      "('Sikandar Raza', 11, 19.4, 46)"
+    ],
+    "difficulty": "Medium"
   },
   {
     "db_id": "t20i.db",
@@ -3321,28 +3341,6 @@
       "('England', 11, 1, 'Australia', 'England', '2010')"
     ],
     "difficulty": "Hard"
-  },
-  {
-    "db_id": "t20i.db",
-    "context_url": "https://www.cricbuzz.com/live-cricket-scores/139478/ind-vs-eng-2nd-semi-final-icc-mens-t20-world-cup-2026",
-    "question": "How has Sikandar Raza performed against Ravi Bishnoi in season 2026?",
-    "query": "SELECT p_bat.player_name AS batter, p_bowl.player_name AS bowler, COUNT(DISTINCT d.match_id) AS innings, SUM(d.runs_scored) AS runs, COUNT(CASE WHEN d.wides=0 THEN 1 END) AS balls, COUNT(CASE WHEN d.player_out_id=d.striker_id AND d.wicket_type NOT IN ('run out','retired hurt','retired out') THEN 1 END) AS dismissals, ROUND(SUM(d.runs_scored) * 1.0 / NULLIF(COUNT(CASE WHEN d.player_out_id=d.striker_id AND d.wicket_type NOT IN ('run out','retired hurt','retired out') THEN 1 END),0),2) AS average, ROUND(SUM(d.runs_scored)*100.0 / NULLIF(COUNT(CASE WHEN d.wides=0 THEN 1 END),0),2) AS strike_rate FROM Deliveries d JOIN Players p_bat ON d.striker_id = p_bat.player_id JOIN Players p_bowl ON d.bowler_id = p_bowl.player_id JOIN Matches m ON d.match_id = m.match_id WHERE p_bat.player_name = 'Sikandar Raza' AND p_bowl.player_name = 'Ravi Bishnoi' AND m.match_date >= '2026-01-01' AND m.match_date < '2027-01-01' GROUP BY p_bat.player_name, p_bowl.player_name;",
-    "question_english": "How has Sikandar Raza performed against Ravi Bishnoi in season 2026?",
-    "question_hindi": "सीज़न 2026 में Sikandar Raza ने Ravi Bishnoi के खिलाफ कैसा प्रदर्शन किया है?",
-    "question_punjabi": "ਸੀਜ਼ਨ 2026 ਵਿੱਚ Sikandar Raza ਨੇ Ravi Bishnoi ਦੇ ਖਿਲਾਫ਼ ਕਿਵੇਂ ਪ੍ਰਦਰਸ਼ਨ ਕੀਤਾ ਹੈ?",
-    "question_telugu": "సీజన్ 2026 లో Sikandar Raza Ravi Bishnoi పై ఎలా రాణించారు?",
-    "column_names": [
-      "batter",
-      "bowler",
-      "innings",
-      "runs",
-      "balls",
-      "dismissals",
-      "average",
-      "strike_rate"
-    ],
-    "answer": [],
-    "difficulty": "Medium"
   },
   {
     "db_id": "t20i.db",
