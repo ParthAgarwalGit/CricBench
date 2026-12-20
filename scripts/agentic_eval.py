@@ -26,6 +26,7 @@ from pathlib import Path
 
 import pandas as pd
 from sqlalchemy import event
+import text2sql.tools as t2s_tools
 from text2sql import TextSQL
 
 from bootstrap_ci import bootstrap_metric, load_results
@@ -58,6 +59,9 @@ def main():
                     help="override the run_eval records file (JSON array or JSONL checkpoint)")
     ap.add_argument("--agentic-schema", action="store_true",
                     help="also give the agent the live schema DDL up front")
+    ap.add_argument("--max-rows-shown", type=int, default=100,
+                    help="rows of each execute_sql result the agent sees (scoring always uses all rows); "
+                         "0 = no cap")
     ap.add_argument("--out", help="output folder (default outputs/agentic/<model>_<format>[_stratified])")
     ap.add_argument("--fresh", action="store_true", help="discard earlier agentic results in --out")
     args = ap.parse_args()
@@ -123,6 +127,22 @@ def main():
 
     completions.create = _create_with_settings
 
+    # The framework returns every row of a tool query to the model (its prompt only asks for
+    # LIMIT "when possible"), so one SELECT * on Deliveries could exceed the context window.
+    # Show the first --max-rows-shown rows and the total; count capped results per question.
+    _format_results = t2s_tools._format_results
+    capped_results = []
+
+    def _format_capped(rows):
+        if not args.max_rows_shown or len(rows) <= args.max_rows_shown:
+            return _format_results(rows)
+        capped_results.append(len(rows))
+        shown = _format_results(rows[:args.max_rows_shown]).rsplit("\n", 1)[0]
+        return f"{shown}\n({len(rows)} rows; only the first {args.max_rows_shown} are shown)"
+
+    t2s_tools._format_results = _format_capped
+    logger.info(f"agent sees at most {args.max_rows_shown or 'all'} rows per query result")
+
     @event.listens_for(engine.db.engine, "before_cursor_execute")
     def _deadline(conn, *_):  # same limit as db_exec; the agent sees "SQL Error: interrupted"
         end = time.monotonic() + sql_timeout
@@ -160,6 +180,7 @@ def main():
             # TextSQL.ask() split into its three steps so the messages can be counted;
             # the tracer does not store the number of model calls.
             cut_calls.clear()
+            capped_results.clear()
             gen.tracer.start_query(user_prompt)
             msgs = gen.agent.invoke({"messages": [{"role": "user", "content": user_prompt}]})["messages"]
             gen._parse_result(user_prompt, msgs)
@@ -180,12 +201,13 @@ def main():
         sql = clean_sql(raw)
         # an empty string "executes" in SQLite and returns [], so treat no SQL as a failure
         pred_rows = execute_sql(inst["db_path"], sql, timeout_sec=sql_timeout) if sql else None
-        rec.update(raw_response=raw[:500], extracted_sql=sql[:500],
+        rec.update(raw_response=raw, extracted_sql=sql,
                    **score_instance(pred_rows, gold_cache[bid]), timestamp=time.time(),
                    input_tokens=tr.input_tokens, output_tokens=tr.output_tokens,
                    llm_calls=sum(m.type == "ai" for m in msgs), retries=tr.sql_errors,
                    tool_calls=tr.total_tool_calls, schema_queries=tr.schema_queries,
                    hit_iteration_cap=capped, truncated=bool(cut_calls), truncated_calls=len(cut_calls),
+                   capped_tool_results=len(capped_results),
                    latency_s=round(time.monotonic() - started, 2))
         with open(results_path, "a", encoding="utf-8") as f:
             f.write(json.dumps(rec, ensure_ascii=False) + "\n")
@@ -193,6 +215,7 @@ def main():
         log_instance(n, label, f"EX={rec['ex_correct']} DMA={rec['dma_correct']}", started,
                      f"calls={rec['llm_calls']} tools={rec['tool_calls']} retries={rec['retries']}"
                      + (f" CUT{len(cut_calls)}" if cut_calls else "")
+                     + (f" ROWS{len(capped_results)}" if capped_results else "")
                      + (" CAP" if capped else ""))
 
     # ---------------- comparison ----------------
@@ -205,10 +228,11 @@ def main():
     na = load(args.non_agentic_results, "non_agentic")
     # one model call per question, no tools, no retries; tokens and truncation only if the
     # records have them (run_eval records them for --client codex)
-    na = na.assign(llm_calls=1, retries=0, tool_calls=0, schema_queries=0, hit_iteration_cap=False)
+    na = na.assign(llm_calls=1, retries=0, tool_calls=0, schema_queries=0, hit_iteration_cap=False,
+                   capped_tool_results=0)
     # records from older runs lack these fields: shown as n/a
     for d in (na, ag):
-        for c in ("input_tokens", "output_tokens", "latency_s", "truncated"):
+        for c in ("input_tokens", "output_tokens", "latency_s", "truncated", "capped_tool_results"):
             if c not in d:
                 d[c] = float("nan")
     expected = {(i["base_question_id"], i["language"], i.get("variant_num") or 0) for i in instances}
@@ -245,6 +269,7 @@ def main():
                 "avg LLM calls": num(g["llm_calls"], 2), "avg retries": num(g["retries"], 2),
                 "avg tool calls": num(g["tool_calls"], 2), "avg schema queries": num(g["schema_queries"], 2),
                 "cap hits": int(g["hit_iteration_cap"].sum()),
+                "rows capped": "n/a" if g["capped_tool_results"].isna().all() else int(g["capped_tool_results"].fillna(0).sum()),
                 "cut off": "n/a" if g["truncated"].isna().all() else int(g["truncated"].fillna(False).astype(bool).sum()),
                 "avg latency s": num(g["latency_s"], 1),
             })
@@ -260,7 +285,7 @@ def main():
         f"{'all base questions' if args.limit == 0 else f'base questions 0–{args.limit - 1}'})",
         f"Non-agentic: `{args.non_agentic_results}` (run_eval.py). Instance-weighted; 95% CIs by cluster "
         f"bootstrap over base questions ({boot['n_resamples']} resamples, seed {boot['seed']}). "
-        f"Agent given schema up front: {args.agentic_schema}.",
+        f"Agent given schema up front: {args.agentic_schema}; rows shown per tool result: {args.max_rows_shown or 'all'}.",
         table.to_markdown(index=False),
         "## Agentic − non-agentic (paired by instance, cluster bootstrap)",
         gaps.to_markdown(index=False),

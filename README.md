@@ -9,7 +9,7 @@ CricBench is the first Text-to-SQL benchmark designed specifically for **cricket
 models on specialized cricket data across four formats and four languages, under two prompting conditions: strict **schema-only** prompting (only the database
 schema, no formulas or few-shot examples) and **schema+domain-knowledge (DK)** prompting (the same schema plus a compact block of cricket-specific facts).
 
-- **630** expert-authored base questions → **2,642** evaluation instances
+- **628** expert-authored base questions → **2,634** evaluation instances
 - **4 formats:** Test, ODI, T20I (international) and IPL (franchise)
 - **4 languages:** English, and code-mixed **Hindi, Punjabi, Telugu** in their
   native Devanagari, Gurmukhi, and Telugu scripts
@@ -28,12 +28,12 @@ CricBench/
 ├── data/                        # Gold datasets (NL questions + gold SQL), one file per format
 │   ├── full_datasets/
 │   │   ├── test.json            #  169 base questions
-│   │   ├── odi.json             #  100 base questions
+│   │   ├── odi.json             #  98 base questions
 │   │   ├── t20i.json            #  161 base questions
 │   │   └── ipl.json             #  200 base questions (+ extra code-mixed HI/TE variants)
 │   └── stratified_datasets/     #  ~50% subsets of the full datasets, used to evaluate frontier models
 │       ├── test.json            #  85 base questions
-│       ├── odi.json             #  50 base questions
+│       ├── odi.json             #  48 base questions
 │       ├── t20i.json            #  81 base questions
 │       ├── ipl.json             #  100 base questions (+ extra code-mixed HI/TE variants)
 │       └── manifest_stratified_seed42.json  # maps each question to its position in full_datasets/
@@ -74,13 +74,13 @@ CricBench/
 | Format | Base Q | Instances | Stratified base Q | Stratified instances |
 |:------:|:------:|:---------:|:-----------------:|:--------------------:|
 | Test   | 169    | 676       | 85                | 340                  |
-| ODI    | 100    | 400       | 50                | 200                  |
+| ODI    | 98     | 392       | 48                | 192                  |
 | T20I   | 161    | 644       | 81                | 324                  |
 | IPL    | 200    | 922       | 100               | 467                  |
-| **Total** | **630** | **2,642** | **316**       | **1,331**            |
+| **Total** | **628** | **2,634** | **314**       | **1,323**            |
 
-Accounting: 630 base × 4 languages = 2,520 variants, **+122** additional IPL
-code-mixed Hindi/Telugu variants = 2,642.
+Accounting: 628 base × 4 languages = 2,512 variants, **+122** additional IPL
+code-mixed Hindi/Telugu variants = 2,634.
 
 The stratified subsets are drawn per format, stratified on the gold queries' SQL
 feature categories (paper Table 2), with seed 42; see [`data/README.md`](data/README.md).

@@ -48,9 +48,18 @@
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118928/rcb-vs-pbks-final-indian-premier-league-2025",
     "question": "List all batsmen with at least 1000 runs against any team in ipl.",
-    "query": "SELECT\n  \"striker\",\n  CASE\n    WHEN \"bowling_team\" = 'Deccan Chargers'\n    OR \"bowling_team\" = 'Sunrisers Hyderabad' THEN 'Hyderabad'\n    WHEN \"bowling_team\" = 'Delhi Daredevils'\n    OR \"bowling_team\" = 'Delhi Capitals' THEN 'Delhi'\n    WHEN \"bowling_team\" = 'Kings XI Punjab'\n    OR \"bowling_team\" = 'Punjab Kings' THEN 'Punjab'\n    WHEN \"bowling_team\" = 'Pune Warriors'\n    OR \"bowling_team\" = 'Rising Pune Supergiant'\n    OR \"bowling_team\" = 'Rising Pune Supergiants' THEN 'Pune'\n    ELSE \"bowling_team\"\n  END AS Opponent,\n  SUM(\"runs_scored\") AS TotalRuns\nFROM \"Deliveries\"\nGROUP BY\n  \"striker\",\n  Opponent\nHAVING\n  SUM(\"runs_scored\") >= 1000\nORDER BY\n  TotalRuns DESC;",
+    "query": "SELECT p.player_name, CASE WHEN d.bowling_team IN ('Deccan Chargers','Sunrisers Hyderabad') THEN 'Hyderabad' WHEN d.bowling_team IN ('Delhi Daredevils','Delhi Capitals') THEN 'Delhi' WHEN d.bowling_team IN ('Kings XI Punjab','Punjab Kings') THEN 'Punjab' WHEN d.bowling_team IN ('Pune Warriors','Rising Pune Supergiant','Rising Pune Supergiants') THEN 'Pune' WHEN d.bowling_team IN ('Royal Challengers Bangalore','Royal Challengers Bengaluru') THEN 'Royal Challengers Bengaluru' ELSE d.bowling_team END AS Opponent, SUM(d.runs_scored) AS TotalRuns FROM Deliveries d JOIN Players p ON d.striker_id = p.player_id GROUP BY d.striker_id, Opponent HAVING SUM(d.runs_scored) >= 1000 ORDER BY TotalRuns DESC;",
     "answer": [
-      "[('V Kohli', 'Punjab', 1159), ('V Kohli', 'Chennai Super Kings', 1146), ('DA Warner', 'Punjab', 1134), ('V Kohli', 'Delhi', 1130), ('V Kohli', 'Hyderabad', 1116), ('DA Warner', 'Kolkata Knight Riders', 1093), ('RG Sharma', 'Kolkata Knight Riders', 1083), ('RG Sharma', 'Delhi', 1057), ('S Dhawan', 'Chennai Super Kings', 1057), ('V Kohli', 'Kolkata Knight Riders', 1021)]"
+      "('V Kohli', 'Punjab', 1159)",
+      "('V Kohli', 'Chennai Super Kings', 1146)",
+      "('DA Warner', 'Punjab', 1134)",
+      "('V Kohli', 'Delhi', 1130)",
+      "('V Kohli', 'Hyderabad', 1116)",
+      "('DA Warner', 'Kolkata Knight Riders', 1093)",
+      "('RG Sharma', 'Kolkata Knight Riders', 1083)",
+      "('S Dhawan', 'Chennai Super Kings', 1057)",
+      "('RG Sharma', 'Delhi', 1057)",
+      "('V Kohli', 'Kolkata Knight Riders', 1021)"
     ],
     "question_english": "List all batsmen with at least 1000 runs against any team in ipl.",
     "question_hindi_1": "उन सभी बल्लेबाज़ों की सूची बनाएं जिन्होंने IPL में किसी एक टीम के खिलाफ़ 1000 या उससे ज़्यादा रन बनाए हैं।",
@@ -72,7 +81,11 @@
     "question": "how many players have taken 20+ wickets for all punjab franchises in an ipl edition, list them with number of wickets taken by them",
     "query": "SELECT T3.player_name, T2.season, COUNT(T1.delivery_id) AS wickets_taken FROM Deliveries AS T1 INNER JOIN Matches AS T2 ON T1.match_id = T2.match_id INNER JOIN Players AS T3 ON T1.bowler_id = T3.player_id WHERE (CASE WHEN T1.bowling_team IN ('Kings XI Punjab','Punjab Kings') THEN 'Punjab Kings' ELSE T1.bowling_team END)='Punjab Kings' AND T1.wicket_type IS NOT NULL AND T1.wicket_type NOT IN ('run out','retired hurt','obstructing the field','retired out') GROUP BY T2.season, T3.player_name HAVING wickets_taken>=20 ORDER BY wickets_taken DESC;",
     "answer": [
-      "[('AJ Tye', '2018', 24), ('HV Patel', '2024', 24), ('K Rabada', '2022', 23), ('Arshdeep Singh', '2025', 21), ('Mohammed Shami', '2020/21', 20)]"
+      "('AJ Tye', '2018', 24)",
+      "('HV Patel', '2024', 24)",
+      "('K Rabada', '2022', 23)",
+      "('Arshdeep Singh', '2025', 21)",
+      "('Mohammed Shami', '2020/21', 20)"
     ],
     "question_english": "how many players have taken 20+ wickets for all punjab franchises in an ipl edition, list them with number of wickets taken by them",
     "question_hindi_1": "अब तक कितने खिलाड़ियों ने पंजाब की फ्रेंचाइजी के लिए किसी एक IPL सीज़न में 20+ विकेट लिए हैं? उनके नाम और विकेटों की संख्या बताएं।",
@@ -92,7 +105,11 @@
     "question": "which player(s) have been the part playing eleven of most ipl finals wins?(list the top 5 of ranked)",
     "query": "WITH PlayerFinalWins AS (SELECT T3.\"player_name\", COUNT(T1.\"match_id\") AS wins FROM \"Matches\" AS T1 JOIN \"PlayerInMatch\" AS T2 ON T1.\"match_id\" = T2.\"match_id\" JOIN \"Players\" AS T3 ON T2.\"player_id\" = T3.\"player_id\" WHERE T1.\"stage\" = 'Final' AND T1.\"match_winner\" = T2.\"team_name\" GROUP BY T3.\"player_name\"), RankedPlayerWins AS (SELECT \"player_name\", wins, RANK() OVER (ORDER BY wins DESC) AS rnk FROM PlayerFinalWins) SELECT \"player_name\", wins FROM RankedPlayerWins WHERE rnk <= 5 ORDER BY wins DESC",
     "answer": [
-      "[('RG Sharma', 6), ('AT Rayudu', 6), ('MS Dhoni', 5), ('KA Pollard', 5), ('HH Pandya', 5)]"
+      "('AT Rayudu', 6)",
+      "('RG Sharma', 6)",
+      "('HH Pandya', 5)",
+      "('KA Pollard', 5)",
+      "('MS Dhoni', 5)"
     ],
     "question_english": "which player(s) have been the part playing eleven of most ipl finals wins?(list the top 5 of ranked)",
     "question_hindi_1": "कौन से खिलाड़ी सबसे ज़्यादा बार IPL फाइनल जीतने वाली टीम की प्लेइंग इलेवन का हिस्सा रहे हैं? (शीर्ष 5 खिलाड़ियों की सूची दें)",
@@ -110,7 +127,7 @@
     "question": "Which ipl season had the highest runs scored per over and how much was it?",
     "query": "SELECT T2.season, CAST(SUM(T1.runs_scored + T1.extra_runs) AS REAL) * 6 / COUNT(T1.delivery_id) AS runs_per_over FROM Deliveries AS T1 INNER JOIN Matches AS T2 ON T1.match_id = T2.match_id GROUP BY T2.season ORDER BY runs_per_over DESC LIMIT 1",
     "answer": [
-      "[('2025', 9.208099508244143)]"
+      "('2025', 9.199279990709558)"
     ],
     "question_english": "Which ipl season had the highest runs scored per over and how much was it?",
     "question_hindi_1": "किस IPL सीज़न में प्रति ओवर सबसे ज़्यादा रन बने थे और वह कितना था?",
@@ -128,7 +145,7 @@
     "question": "which ipl saw the most sixes and fours being hit and how many were there individually?",
     "query": "SELECT T1.season, SUM(CASE WHEN T2.runs_scored = 4 THEN 1 ELSE 0 END), SUM(CASE WHEN T2.runs_scored = 6 THEN 1 ELSE 0 END) FROM Matches AS T1 INNER JOIN Deliveries AS T2 ON T1.match_id = T2.match_id GROUP BY T1.season ORDER BY SUM(CASE WHEN T2.runs_scored = 4 THEN 1 ELSE 0 END) + SUM(CASE WHEN T2.runs_scored = 6 THEN 1 ELSE 0 END) DESC LIMIT 1",
     "answer": [
-      "[('2025', 2263, 1302)]"
+      "('2025', 2251, 1296)"
     ],
     "question_english": "which ipl saw the most sixes and fours being hit and how many were there individually?",
     "question_hindi_1": "किस IPL में सबसे ज़्यादा छक्के और चौके लगे और उनकी अलग-अलग संख्या कितनी थी?",
@@ -147,7 +164,11 @@
     "question": "list the count of 200+ totals in every ipl season",
     "query": "SELECT T2.season, count(T1.match_id) FROM (SELECT match_id, inning FROM Deliveries GROUP BY match_id, inning HAVING sum(runs_scored + extra_runs) >= 200) AS T1 INNER JOIN Matches AS T2 ON T1.match_id = T2.match_id GROUP BY T2.season ORDER BY count(T1.match_id) DESC LIMIT 5",
     "answer": [
-      "[('2025', 52), ('2024', 41), ('2023', 37), ('2022', 18), ('2018', 15)]"
+      "('2025', 52)",
+      "('2024', 41)",
+      "('2023', 37)",
+      "('2022', 18)",
+      "('2018', 15)"
     ],
     "question_english": "list the count of 200+ totals in every ipl season",
     "question_hindi_1": "हर IPL सीज़न में 200+ स्कोर की संख्या बताएं।",
@@ -167,7 +188,7 @@
     "question": "which team has lost the most ipl finals",
     "query": "SELECT CASE WHEN \"team1\" = \"match_winner\" THEN \"team2\" ELSE \"team1\" END, COUNT(*) FROM \"Matches\" WHERE \"stage\" = 'Final' GROUP BY 1 ORDER BY COUNT(*) DESC LIMIT 1",
     "answer": [
-      "[('Chennai Super Kings', 5)]"
+      "('Chennai Super Kings', 5)"
     ],
     "question_english": "which team has lost the most ipl finals",
     "question_hindi_1": "IPL फाइनल में सबसे ज़्यादा बार कौन सी टीम हारी है?",
@@ -185,7 +206,7 @@
     "question": "which team has played the most ipl finals and how many has it played?",
     "query": "SELECT T1.team, COUNT(*) FROM (SELECT \"team1\" AS team FROM \"Matches\" WHERE \"stage\" = 'Final' UNION ALL SELECT \"team2\" AS team FROM \"Matches\" WHERE \"stage\" = 'Final') AS T1 GROUP BY T1.team ORDER BY COUNT(*) DESC LIMIT 1",
     "answer": [
-      "[('Chennai Super Kings', 10)]"
+      "('Chennai Super Kings', 10)"
     ],
     "question_english": "which team has played the most ipl finals and how many has it played?",
     "question_hindi_1": "किस टीम ने सबसे ज़्यादा IPL फाइनल खेले हैं और कितनी बार?",
@@ -201,9 +222,10 @@
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118928/rcb-vs-pbks-final-indian-premier-league-2025",
     "question": "Which player has won the most player of the match awards in ipl finals, list the match in which they them?",
-    "query": "SELECT \"player_of_match\", \"season\", \"venue\" FROM \"Matches\" WHERE \"stage\" = 'Final' AND \"player_of_match\" = (SELECT \"player_of_match\" FROM \"Matches\" WHERE \"stage\" = 'Final' GROUP BY \"player_of_match\" ORDER BY count(*) DESC LIMIT 1)",
+    "query": "SELECT p.player_name, m.season, m.venue FROM Matches m JOIN Players p ON m.player_of_match_id = p.player_id WHERE m.stage = 'Final' AND m.player_of_match_id IN (SELECT player_of_match_id FROM Matches WHERE stage = 'Final' AND player_of_match_id IS NOT NULL GROUP BY player_of_match_id HAVING COUNT(*) = (SELECT MAX(c) FROM (SELECT COUNT(*) AS c FROM Matches WHERE stage = 'Final' AND player_of_match_id IS NOT NULL GROUP BY player_of_match_id))) ORDER BY m.season;",
     "answer": [
-      "[('KH Pandya', '2017', 'Rajiv Gandhi International Stadium, Uppal'), ('KH Pandya', '2025', 'Narendra Modi Stadium, Ahmedabad')]"
+      "('KH Pandya', '2017', 'Rajiv Gandhi International Stadium, Uppal')",
+      "('KH Pandya', '2025', 'Narendra Modi Stadium, Ahmedabad')"
     ],
     "question_english": "Which player has won the most player of the match awards in ipl finals, list the match in which they them?",
     "question_hindi_1": "IPL के फाइनलों में सबसे ज़्यादा 'मैन ऑफ द मैच' अवॉर्ड किस खिलाड़ी ने जीते हैं, और उन्होंने यह अवॉर्ड किन-किन मैचों में जीता है?",
@@ -222,7 +244,11 @@
     "question": "List the narrowest wins by runs in ipl playoffs?",
     "query": "SELECT \"team1\", \"team2\", \"match_winner\", \"result_margin\" FROM \"Matches\" WHERE \"stage\" != 'Group' AND \"result_type\" = 'runs' ORDER BY \"result_margin\" ASC LIMIT 5",
     "answer": [
-      "[('Mumbai Indians', 'Rising Pune Supergiant', 'Mumbai Indians', 1), ('Mumbai Indians', 'Chennai Super Kings', 'Mumbai Indians', 1), ('Royal Challengers Bangalore', 'Deccan Chargers', 'Deccan Chargers', 6), ('Royal Challengers Bengaluru', 'Punjab Kings', 'Royal Challengers Bengaluru', 6), ('Royal Challengers Bangalore', 'Sunrisers Hyderabad', 'Sunrisers Hyderabad', 8)]"
+      "('Mumbai Indians', 'Rising Pune Supergiant', 'Mumbai Indians', 1)",
+      "('Mumbai Indians', 'Chennai Super Kings', 'Mumbai Indians', 1)",
+      "('Royal Challengers Bangalore', 'Deccan Chargers', 'Deccan Chargers', 6)",
+      "('Royal Challengers Bengaluru', 'Punjab Kings', 'Royal Challengers Bengaluru', 6)",
+      "('Royal Challengers Bangalore', 'Sunrisers Hyderabad', 'Sunrisers Hyderabad', 8)"
     ],
     "question_english": "List the narrowest wins by runs in ipl playoffs?",
     "question_hindi_1": "*आईपीएल प्लेऑफ़्स में रनों से सबसे करीबी जीत कौन-कौन सी हैं?**",
@@ -525,7 +551,7 @@
     "query": "SELECT\n  CASE\n    WHEN T1.\"batting_team\" = 'Gujarat Titans'\n    THEN 'Gujarat Titans'\n    ELSE 'Other Teams'\n  END AS \"team_category\",\n  CAST(SUM(T1.\"runs_scored\") AS REAL) / NULLIF(COUNT(CASE WHEN T1.\"player_out_id\" IS NOT NULL THEN 1 END), 0) AS \"batting_average\",\n  CAST(SUM(T1.\"runs_scored\") AS REAL) * 6 / COUNT(T1.\"delivery_id\") AS \"run_rate\"\nFROM \"Deliveries\" AS T1\nINNER JOIN \"Matches\" AS T2\n  ON T1.\"match_id\" = T2.\"match_id\"\nWHERE\n  T2.\"season\" = '2025' AND T1.\"over_number\" BETWEEN 6 AND 14\nGROUP BY\n  \"team_category\";",
     "answer": [
       "('Gujarat Titans', 54.125, 9.201889020070839)",
-      "('Other Teams', 30.391975308641975, 8.264372639530004)"
+      "('Other Teams', 30.325077399380806, 8.250737048996209)"
     ],
     "question_english": "Compare GT’s batting average and run rate in overs 7–15 with all other teams in IPL 2025.",
     "question_hindi_1": "IPL 2025 में, 7 से 15 ओवरों के बीच GT के बल्लेबाज़ी औसत और रन रेट की तुलना बाकी सभी टीमों से करें।",

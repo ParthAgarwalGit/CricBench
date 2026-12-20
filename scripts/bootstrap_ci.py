@@ -6,7 +6,7 @@ def load_results(path):
     Load scored records from a file. Accepts either a JSON array of
     objects or newline-delimited JSON (JSONL). Returns a list of dicts.
     """
-    with open(path) as f:
+    with open(path, encoding="utf-8") as f:
         content = f.read().strip()
     if not content:
         return []

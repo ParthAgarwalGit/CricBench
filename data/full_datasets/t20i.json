@@ -557,7 +557,7 @@
       "AVG(balls_bowled)"
     ],
     "answer": [
-      "('15.8')"
+      "(15.8,)"
     ],
     "difficulty": "Medium"
   },
@@ -2061,7 +2061,7 @@
     "question_english": "In T20Is, how many times has a team scored 220+ when the opposition used only five bowlers and still lost the match? Return the teams, scores, and oppositions.",
     "question_hindi": "टी20I में, कितनी बार किसी टीम ने 220 या उससे अधिक रन बनाए जब विपक्ष ने केवल पांच गेंदबाज़ों का उपयोग किया और फिर भी मैच हार गया? टीमों, स्कोर और विपक्षी टीमों को बताइए।",
     "question_punjabi": "T20I ਵਿੱਚ, ਕਿੰਨੀ ਵਾਰ ਕਿਸੇ ਟੀਮ ਨੇ 220 ਜਾਂ ਵੱਧ ਰਨ ਬਣਾਏ ਜਦੋਂ ਵਿਰੋਧੀ ਟੀਮ ਨੇ ਸਿਰਫ਼ ਪੰਜ ਗੇਂਦਬਾਜ਼ਾਂ ਦੀ ਵਰਤੋਂ ਕੀਤੀ ਅਤੇ ਫਿਰ ਵੀ ਮੈਚ ਹਾਰ ਗਈ? ਟੀਮਾਂ, ਸਕੋਰ ਅਤੇ ਵਿਰੋਧੀ ਟੀਮਾਂ ਦੱਸੋ?",
-    "question_telugu": "T20I లలో, ప్రత్యర్థి జట్టు కేవలం ఐదుగురు బౌలర్లను మాత్రమే ఉపయోగించినప్పటికీ, ఒక జట్టు 220 లేదా అంతకంటే ఎక్కువ పరుగులు చేసి కూడా మ్యాచ్ ఓడిపోయిన సందర్భాలు ఎన్ని? ఆ జట్లు, వాటి స్కోర్లు మరియు ప్రత్యర్థి జట్లను తెలియజేయండి.",
+    "question_telugu": "T20I ఇతిహాసలో వ్యతిరేక జట్టు కేవలం 5 బౌలర్లు వాడినప్పుడు ఎన్ని సార్లు ఒక టీం 220 లేదా దానికన్నా ఎక్కువ పరుగులు సంపాదించినా మ్యాచ్ ఓడిపోయింది? టీములు, స్కోర్లు మరియు వ్యతిరేక టీములు రాయండి.",
     "column_names": [
       "grand_total_instances",
       "team",
@@ -2278,7 +2278,7 @@
     "db_id": "t20i.db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/139450/zim-vs-rsa-51st-match-super-8-group-1-x2-v-x4-icc-mens-t20-world-cup-2026",
     "question": "When and where did Zimbabwe record their only win against Sri Lanka in season 2026?",
-    "query": "SELECT m.match_date, m.venue, m.city, m.season FROM Matches m WHERE m.match_winner = 'Zimbabwe' AND m.season = '2026' AND ((m.team1='Zimbabwe' AND m.team2='Sri Lanka') OR (m.team1='Sri Lanka' AND m.team2='Zimbabwe'));",
+    "query": "SELECT m.match_date, m.venue, m.city, SUBSTR(m.match_date,1,4) AS season FROM Matches m WHERE m.match_winner = 'Zimbabwe' AND m.match_date >= '2026-01-01' AND m.match_date < '2027-01-01' AND ((m.team1='Zimbabwe' AND m.team2='Sri Lanka') OR (m.team1='Sri Lanka' AND m.team2='Zimbabwe'));",
     "question_english": "When and where did Zimbabwe record their only win against Sri Lanka in season 2026?",
     "question_hindi": "Zimbabwe ने Sri Lanka के खिलाफ सीज़न 2026 में अपनी एकमात्र जीत कब और कहाँ दर्ज की?",
     "question_punjabi": "Zimbabwe ਨੇ Sri Lanka ਦੇ ਖਿਲਾਫ਼ ਸੀਜ਼ਨ 2026 ਵਿੱਚ ਆਪਣੀ ਇਕਲੌਤੀ ਜਿੱਤ ਕਦੋਂ ਅਤੇ ਕਿੱ���ੇ ਦਰਜ ਕੀਤੀ?",
@@ -2290,12 +2290,7 @@
       "season"
     ],
     "answer": [
-      [
-        "1999-05-29",
-        "County Ground",
-        "Chelmsford",
-        "1999"
-      ]
+      "('2026-02-19', 'R Premadasa Stadium, Colombo', 'Colombo', '2026')"
     ],
     "difficulty": "Easy"
   },
@@ -2334,7 +2329,7 @@
     "db_id": "t20i.db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/139448/pak-vs-sl-50th-match-super-8-group-2-y3-v-y4-icc-mens-t20-world-cup-2026",
     "question": "Which players have scored the most 50-plus scores in season 2026?",
-    "query": "WITH innings_scores AS ( SELECT d.striker_id, d.match_id, d.inning, m.season, SUM(d.runs_scored) AS runs FROM Deliveries d JOIN Matches m ON d.match_id = m.match_id WHERE m.season = '2026' GROUP BY d.striker_id, d.match_id, d.inning, m.season ) SELECT p.player_name, s.season, COUNT(CASE WHEN s.runs >= 50 THEN 1 END) AS fifty_plus FROM innings_scores s JOIN Players p ON s.striker_id = p.player_id GROUP BY s.striker_id, p.player_name, s.season HAVING COUNT(CASE WHEN s.runs >= 50 THEN 1 END) > 0 ORDER BY fifty_plus DESC LIMIT 10;",
+    "query": "WITH innings_scores AS (SELECT d.striker_id, d.match_id, d.inning, SUM(d.runs_scored) AS runs FROM Deliveries d JOIN Matches m ON d.match_id = m.match_id WHERE m.match_date >= '2026-01-01' AND m.match_date < '2027-01-01' GROUP BY d.striker_id, d.match_id, d.inning), counts AS (SELECT striker_id, COUNT(*) AS fifty_plus FROM innings_scores WHERE runs >= 50 GROUP BY striker_id), ranked AS (SELECT striker_id, fifty_plus, RANK() OVER (ORDER BY fifty_plus DESC) AS rk FROM counts) SELECT p.player_name, '2026' AS season, r.fifty_plus FROM ranked r JOIN Players p ON r.striker_id = p.player_id WHERE r.rk = 1 ORDER BY r.fifty_plus DESC, p.player_name;",
     "question_english": "Which players have scored the most 50-plus scores in season 2026?",
     "question_hindi": "सीज़न 2026 में सबसे अधिक 50-प्लस स्कोर किस खिलाड़ी ने बनाए हैं?",
     "question_punjabi": "ਸੀਜ਼ਨ 2026 ਵਿੱਚ ਸਭ ਤੋਂ ਵੱਧ 50-ਪਲੱਸ ਸਕੋਰ ਕਿਹੜੇ ਖਿਡਾਰੀ ਨੇ ਬਣਾਏ ਹਨ?",
@@ -2345,31 +2340,8 @@
       "fifty_plus"
     ],
     "answer": [
-      [
-        "M Hayden",
-        "2007",
-        4
-      ],
-      [
-        "Virat Kohli",
-        "2014",
-        4
-      ],
-      [
-        "Babar Azam",
-        "2021",
-        4
-      ],
-      [
-        "Virat Kohli",
-        "2022",
-        4
-      ],
-      [
-        "Sahibzada Farhan",
-        "2026",
-        4
-      ]
+      "('Ishan Kishan', '2026', 5)",
+      "('Sahibzada Farhan', '2026', 5)"
     ],
     "difficulty": "Medium"
   },
@@ -2377,7 +2349,7 @@
     "db_id": "t20i.db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/139448/pak-vs-sl-50th-match-super-8-group-2-y3-v-y4-icc-mens-t20-world-cup-2026",
     "question": "What are the highest partnerships in season 2026 for any wicket?",
-    "query": "WITH wicket_groups AS ( SELECT d.match_id, d.inning, d.delivery_id, d.striker_id, d.non_striker_id, d.runs_scored, d.byes, d.legbyes, d.wides, SUM(CASE WHEN d.player_out_id IS NOT NULL THEN 1 ELSE 0 END) OVER (PARTITION BY d.match_id, d.inning ORDER BY d.delivery_id ROWS BETWEEN UNBOUNDED PRECEDING AND 1 PRECEDING) AS wicket_num FROM Deliveries d JOIN Matches m ON d.match_id = m.match_id WHERE m.season = '2026' ), partnerships AS ( SELECT match_id, inning, COALESCE(wicket_num, 0) AS wicket_num, SUM(runs_scored + byes + legbyes) AS runs FROM wicket_groups GROUP BY match_id, inning, COALESCE(wicket_num, 0) ) SELECT p.runs, p.wicket_num + 1 AS wicket, m.team1, m.team2, m.venue, m.season FROM partnerships p JOIN Matches m ON p.match_id = m.match_id ORDER BY p.runs DESC LIMIT 10;",
+    "query": "WITH wicket_groups AS (SELECT d.match_id, d.inning, d.runs_scored, d.extra_runs, COALESCE(SUM(CASE WHEN d.player_out_id IS NOT NULL AND COALESCE(d.wicket_type,'') NOT IN ('retired hurt','retired not out') THEN 1 ELSE 0 END) OVER (PARTITION BY d.match_id, d.inning ORDER BY d.delivery_id ROWS BETWEEN UNBOUNDED PRECEDING AND 1 PRECEDING), 0) AS wicket_num FROM Deliveries d JOIN Matches m ON d.match_id = m.match_id WHERE m.match_date >= '2026-01-01' AND m.match_date < '2027-01-01'), partnerships AS (SELECT match_id, inning, wicket_num, SUM(runs_scored + extra_runs) AS runs FROM wicket_groups GROUP BY match_id, inning, wicket_num), ranked AS (SELECT *, RANK() OVER (ORDER BY runs DESC) AS rk FROM partnerships) SELECT p.runs, p.wicket_num + 1 AS wicket, m.team1, m.team2, m.venue, SUBSTR(m.match_date,1,4) AS season FROM ranked p JOIN Matches m ON p.match_id = m.match_id WHERE p.rk <= 10 ORDER BY p.runs DESC;",
     "question_english": "What are the highest partnerships in season 2026 for any wicket?",
     "question_hindi": "सीज़न 2026 में किसी भी विकेट के लिए सबसे बड़ी साझेदारियाँ कौन सी हैं?",
     "question_punjabi": "ਸੀਜ਼ਨ 2026 ਿੱਚ ਕਿਸੇ ਵੀ ਵਿਕਟ ਲਈ ਸਭ ਤੋਂ ਵੱਧ ਸਾਂਝੇਦਾਰੀਆਂ ਕਿਹੜੀਆਂ ਹਨ?",
@@ -2391,54 +2363,16 @@
       "season"
     ],
     "answer": [
-      [
-        176,
-        1,
-        "Pakistan",
-        "Sri Lanka",
-        "Pallekele",
-        "2026"
-      ],
-      [
-        175,
-        1,
-        "New Zealand",
-        "UAE",
-        "Chennai",
-        "2026"
-      ],
-      [
-        170,
-        1,
-        "England",
-        "India",
-        "Adelaide",
-        "2022"
-      ],
-      [
-        168,
-        2,
-        "South Africa",
-        "Bangladesh",
-        "Sydney",
-        "2022"
-      ],
-      [
-        166,
-        2,
-        "Sri Lanka",
-        "West Indies",
-        "Barbados",
-        "2010"
-      ],
-      [
-        154,
-        1,
-        "Afghanistan",
-        "Uganda",
-        "Providence",
-        "2024"
-      ]
+      "(176, 1, 'Pakistan', 'Sri Lanka', 'Pallekele International Cricket Stadium', '2026')",
+      "(175, 1, 'United Arab Emirates', 'New Zealand', 'MA Chidambaram Stadium, Chepauk, Chennai', '2026')",
+      "(163, 1, 'New Zealand', 'Zimbabwe', 'Seddon Park, Hamilton', '2026')",
+      "(162, 2, 'West Indies', 'South Africa', 'SuperSport Park, Centurion', '2026')",
+      "(159, 2, 'New Zealand', 'Zimbabwe', 'Seddon Park, Hamilton', '2026')",
+      "(146, 2, 'New Zealand', 'South Africa', 'Bay Oval, Mount Maunganui', '2026')",
+      "(146, 3, 'Canada', 'New Zealand', 'MA Chidambaram Stadium, Chepauk, Chennai', '2026')",
+      "(137, 3, 'India', 'New Zealand', 'Greenfield International Stadium, Thiruvananthapuram', '2026')",
+      "(128, 1, 'Australia', 'India', 'Manuka Oval, Canberra', '2026')",
+      "(127, 1, 'Hong Kong', 'Bhutan', 'Gelephu International Cricket Ground', '2026')"
     ],
     "difficulty": "Medium"
   },
@@ -2446,7 +2380,7 @@
     "db_id": "t20i.db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/139448/pak-vs-sl-50th-match-super-8-group-2-y3-v-y4-icc-mens-t20-world-cup-2026",
     "question": "Which players have scored the most individual hundreds in T20 season 2026?",
-    "query": "WITH innings_scores AS ( SELECT d.striker_id, d.match_id, d.inning, SUM(d.runs_scored) AS runs FROM Deliveries d JOIN Matches m ON d.match_id = m.match_id WHERE m.season = '2026' GROUP BY d.striker_id, d.match_id, d.inning HAVING SUM(d.runs_scored) >= 100 ) SELECT p.player_name, COUNT(*) AS hundreds FROM innings_scores s JOIN Players p ON s.striker_id = p.player_id GROUP BY s.striker_id, p.player_name ORDER BY hundreds DESC LIMIT 10;",
+    "query": "WITH innings_scores AS (SELECT d.striker_id, d.match_id, d.inning, SUM(d.runs_scored) AS runs FROM Deliveries d JOIN Matches m ON d.match_id = m.match_id WHERE m.match_date >= '2026-01-01' AND m.match_date < '2027-01-01' GROUP BY d.striker_id, d.match_id, d.inning HAVING SUM(d.runs_scored) >= 100) SELECT p.player_name, COUNT(*) AS hundreds FROM innings_scores s JOIN Players p ON s.striker_id = p.player_id GROUP BY s.striker_id, p.player_name HAVING COUNT(*) = (SELECT MAX(c) FROM (SELECT COUNT(*) AS c FROM innings_scores GROUP BY striker_id)) ORDER BY p.player_name;",
     "question_english": "Which players have scored the most individual hundreds in T20 season 2026?",
     "question_hindi": "सीज़न 2026 में सबसे अधिक व्यक्तिगत शतक किस खिलाड़ी ने बनाए हैं?",
     "question_punjabi": "ਸੀਜ਼ਨ 2026 ਵਿੱਚ ਸਭ ਤੋਂ ਵੱਧ ਵਿਅਕਤੀਗਤ ਸੈਂਕੜੇ ਕਿਹੜੇ ਖਿਡਾਰੀ ਨੇ ਬਣਾਏ ਹਨ?",
@@ -2456,14 +2390,8 @@
       "hundreds"
     ],
     "answer": [
-      [
-        "Chris Gayle",
-        2
-      ],
-      [
-        "Sahibzada Farhan",
-        2
-      ]
+      "('AC Kerr', 2)",
+      "('Sahibzada Farhan', 2)"
     ],
     "difficulty": "Medium"
   },
@@ -2646,7 +2574,7 @@
       "times_both_openers_survived_pp"
     ],
     "answer": [
-      "('12')"
+      "(12,)"
     ],
     "difficulty": "Hard"
   },
@@ -2697,7 +2625,7 @@
     "db_id": "t20i.db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/139426/ind-vs-zim-48th-match-super-8-group-1-x1-v-x2-icc-mens-t20-world-cup-2026",
     "question": "Which T20 match has seen the most sixes in season 2026, and what are the top three instances?",
-    "query": "SELECT m.team1, m.team2, m.venue, m.season, COUNT(CASE WHEN d.runs_scored = 6 AND d.wides = 0 THEN 1 END) AS sixes FROM Deliveries d JOIN Matches m ON d.match_id = m.match_id WHERE m.season = '2026' GROUP BY m.match_id, m.team1, m.team2, m.venue, m.season ORDER BY sixes DESC LIMIT 3;",
+    "query": "WITH ms AS (SELECT m.match_id, m.team1, m.team2, m.venue, SUBSTR(m.match_date,1,4) AS season, COUNT(CASE WHEN d.runs_scored = 6 THEN 1 END) AS sixes FROM Deliveries d JOIN Matches m ON d.match_id = m.match_id WHERE m.match_date >= '2026-01-01' AND m.match_date < '2027-01-01' GROUP BY m.match_id), ranked AS (SELECT *, RANK() OVER (ORDER BY sixes DESC) AS rk FROM ms) SELECT team1, team2, venue, season, sixes FROM ranked WHERE rk <= 3 ORDER BY sixes DESC;",
     "question_english": "Which T20 match has seen the most sixes in season 2026, and what are the top three instances?",
     "question_hindi": "सीज़न 2026 में सबसे अधिक छक्के किस मैच में पड़े हैं, और शीर्ष तीन उदाहरण कौन से हैं?",
     "question_punjabi": "ਸੀਜ਼ਨ 2026 ਵਿੱਚ ਸਭ ਤੋਂ ਵੱਧ ਛੱਕੇ ਕਿਹੜੇ ਮੈਚ ਵਿੱਚ ਪਏ ਹਨ, ਅਤੇ ਸਿਖਰਲੇ ਤਿੰਨ ਮਾਮਲੇ ਕਿਹੜੇ ਹਨ?",
@@ -2710,27 +2638,9 @@
       "sixes"
     ],
     "answer": [
-      [
-        "West Indies",
-        "India",
-        "Wankhede",
-        "2025/26",
-        30
-      ],
-      [
-        "Pakistan",
-        "Afghanistan",
-        "Providence",
-        "2024",
-        29
-      ],
-      [
-        "India",
-        "Zimbabwe",
-        "Chennai",
-        "2025/26",
-        28
-      ]
+      "('India', 'New Zealand', 'Greenfield International Stadium, Thiruvananthapuram', '2026', 36)",
+      "('India', 'England', 'Wankhede Stadium, Mumbai', '2026', 34)",
+      "('West Indies', 'Zimbabwe', 'Wankhede Stadium, Mumbai', '2026', 31)"
     ],
     "difficulty": "Medium"
   },
@@ -2855,7 +2765,7 @@
     "db_id": "t20i.db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/139426/ind-vs-zim-48th-match-super-8-group-1-x1-v-x2-icc-mens-t20-world-cup-2026",
     "question": "Which Indian batting feat marked the first time three or more batters scored 20+ runs at a 150+ strike rate in a T20 innings in season 2026?",
-    "query": "WITH batter_innings AS ( SELECT d.match_id, d.inning, d.batting_team, d.striker_id, SUM(d.runs_scored) AS runs, COUNT(CASE WHEN d.wides = 0 THEN 1 END) AS balls, ROUND(SUM(d.runs_scored) * 100.0 / NULLIF(COUNT(CASE WHEN d.wides = 0 THEN 1 END), 0), 2) AS sr FROM Deliveries d JOIN Matches m ON d.match_id = m.match_id WHERE m.season = '2026' GROUP BY d.match_id, d.inning, d.batting_team, d.striker_id ), qualifying AS ( SELECT match_id, inning, batting_team, COUNT(*) AS qualifiers FROM batter_innings WHERE runs >= 20 AND sr >= 150 GROUP BY match_id, inning, batting_team HAVING COUNT(*) >= 3 ) SELECT q.batting_team, q.qualifiers, m.venue, m.match_date, m.season, CASE WHEN m.team1 = q.batting_team THEN m.team2 ELSE m.team1 END AS opponent FROM qualifying q JOIN Matches m ON q.match_id = m.match_id WHERE q.batting_team = 'India' ORDER BY m.match_date LIMIT 5;",
+    "query": "WITH batter_innings AS (SELECT d.match_id, d.inning, d.batting_team, d.striker_id, SUM(d.runs_scored) AS runs, COUNT(CASE WHEN d.wides = 0 THEN 1 END) AS balls FROM Deliveries d JOIN Matches m ON d.match_id = m.match_id WHERE m.match_date >= '2026-01-01' AND m.match_date < '2027-01-01' AND d.batting_team = 'India' GROUP BY d.match_id, d.inning, d.batting_team, d.striker_id), qualifying AS (SELECT match_id, inning, batting_team, COUNT(*) AS qualifiers FROM batter_innings WHERE runs >= 20 AND runs * 100.0 / balls >= 150 GROUP BY match_id, inning, batting_team HAVING COUNT(*) >= 3) SELECT q.batting_team, q.qualifiers, m.venue, m.match_date, SUBSTR(m.match_date,1,4) AS season, CASE WHEN m.team1 = q.batting_team THEN m.team2 ELSE m.team1 END AS opponent FROM qualifying q JOIN Matches m ON q.match_id = m.match_id ORDER BY m.match_date LIMIT 1;",
     "question_english": "Which Indian batting feat marked the first time three or more batters scored 20+ runs at a 150+ strike rate in a T20 innings in season 2026?",
     "question_hindi": "T20 पारी सीज़न 2026 में 150+ स्ट्राइक रेट पर 20 से अधिक रन बनाने वाले 3 या उससे अधिक बल्लेबाजों का यह भारतीय बल्लेबाजी कारनामा पहली बार कब हुआ?",
     "question_punjabi": "T20 ਪਾਰੀ ਸੀਜ਼ਨ 2026 ਵਿੱਚ 150+ ਸਟ੍ਰਾਈਕ ਰੇਟ 'ਤੇ 20 ਤੋਂ ਵੱਧ ਰਨ ਬਣਾਉਣ ਵਾਲੇ 3 ਜਾਂ ਵੱਧ ਬੱਲੇਬਾਜ਼ਾਂ ਦਾ ਇਹ ਭਾਰਤੀ ਕਾਰਨਾਮਾ ਪਹਿਲੀ ਵਾਰ ਕਦੋਂ ਹੋਇਆ?",
@@ -2869,14 +2779,7 @@
       "opponent"
     ],
     "answer": [
-      [
-        "India",
-        6,
-        "Chennai",
-        "2026-02-26",
-        "2026",
-        "Zimbabwe"
-      ]
+      "('India', 3, 'Vidarbha Cricket Association Stadium, Jamtha, Nagpur', '2026-01-21', '2026', 'New Zealand')"
     ],
     "difficulty": "Hard"
   },
@@ -2915,7 +2818,7 @@
     "db_id": "t20i.db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/139426/ind-vs-zim-48th-match-super-8-group-1-x1-v-x2-icc-mens-t20-world-cup-2026",
     "question": "Which bowlers have conceded the most runs in their first-ever over in T20 season 2026?",
-    "query": "WITH bowler_first_wc_match AS ( SELECT d.bowler_id, MIN(d.match_id) AS first_match_id FROM Deliveries d JOIN Matches m ON d.match_id = m.match_id WHERE m.season = '2026' GROUP BY d.bowler_id ), first_over AS ( SELECT bfwm.bowler_id, d.match_id, d.inning, MIN(d.over_number) AS first_over_num FROM bowler_first_wc_match bfwm JOIN Deliveries d ON d.bowler_id = bfwm.bowler_id AND d.match_id = bfwm.first_match_id GROUP BY bfwm.bowler_id, d.match_id, d.inning ), first_over_runs AS ( SELECT fo.bowler_id, SUM(d.runs_scored + d.wides + d.noballs) AS runs_conceded FROM first_over fo JOIN Deliveries d ON d.bowler_id = fo.bowler_id AND d.match_id = fo.match_id AND d.inning = fo.inning AND d.over_number = fo.first_over_num GROUP BY fo.bowler_id, fo.match_id ) SELECT p.player_name, fr.runs_conceded FROM first_over_runs fr JOIN Players p ON fr.bowler_id = p.player_id ORDER BY fr.runs_conceded DESC LIMIT 5;",
+    "query": "WITH bm AS (SELECT d.bowler_id, d.match_id, m.match_date FROM Deliveries d JOIN Matches m ON d.match_id = m.match_id WHERE m.match_date >= '2026-01-01' AND m.match_date < '2027-01-01' GROUP BY d.bowler_id, d.match_id), first_match AS (SELECT bowler_id, match_id FROM (SELECT bowler_id, match_id, ROW_NUMBER() OVER (PARTITION BY bowler_id ORDER BY match_date, match_id) AS rn FROM bm) WHERE rn = 1), fo AS (SELECT bowler_id, match_id, inning, over_number FROM (SELECT d.bowler_id, d.match_id, d.inning, d.over_number, ROW_NUMBER() OVER (PARTITION BY d.bowler_id ORDER BY d.delivery_id) AS rn FROM first_match f JOIN Deliveries d ON d.bowler_id = f.bowler_id AND d.match_id = f.match_id) WHERE rn = 1), runs AS (SELECT fo.bowler_id, SUM(d.runs_scored + d.wides + d.noballs) AS runs_conceded FROM fo JOIN Deliveries d ON d.bowler_id = fo.bowler_id AND d.match_id = fo.match_id AND d.inning = fo.inning AND d.over_number = fo.over_number GROUP BY fo.bowler_id), ranked AS (SELECT *, RANK() OVER (ORDER BY runs_conceded DESC) AS rk FROM runs) SELECT p.player_name, r.runs_conceded FROM ranked r JOIN Players p ON r.bowler_id = p.player_id WHERE r.rk = 1 ORDER BY p.player_name;",
     "question_english": "Which bowlers have conceded the most runs in their first-ever over in T20 season 2026?",
     "question_hindi": "सीज़न 2026 में अपने पहले ओवर में सबसे अधिक रन देने वाले गेंदबाज कौन हैं?",
     "question_punjabi": "ਸੀਜ਼ਨ 2026 ਵਿੱਚ ਆਪਣੇ ਪਹਿਲੇ ਓਵਰ ਵਿੱਚ ਸਭ ਤੋਂ ਵੱਧ ਰਨ ਦੇਣ ਵਾਲੇ ਗੇਂਦਬਾਜ਼ ਕਿਹੜੇ ਹਨ?",
@@ -2925,14 +2828,8 @@
       "runs_conceded"
     ],
     "answer": [
-      [
-        "Steve Tikolo",
-        25
-      ],
-      [
-        "Tinotenda Maposa",
-        23
-      ]
+      "('A Nortje', 24)",
+      "('ZGF Foulkes', 24)"
     ],
     "difficulty": "Hard"
   },
@@ -2971,7 +2868,7 @@
       "avg_first_wicket_partnership"
     ],
     "answer": [
-      "('29.81')"
+      "(29.81,)"
     ],
     "difficulty": "Hard"
   },
@@ -3069,7 +2966,7 @@
     "db_id": "t20i.db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/139472/rsa-vs-nz-1st-semi-final-icc-mens-t20-world-cup-2026",
     "question": "What are the highest 50-plus partnerships for the 6th wicket or lower in season 2026?",
-    "query": "WITH wicket_groups AS ( SELECT d.match_id, d.inning, d.runs_scored, d.byes, d.legbyes, d.wides, COALESCE(SUM(CASE WHEN d.player_out_id IS NOT NULL THEN 1 ELSE 0 END) OVER (PARTITION BY d.match_id, d.inning ORDER BY d.delivery_id ROWS BETWEEN UNBOUNDED PRECEDING AND 1 PRECEDING), 0) AS wicket_num FROM Deliveries d JOIN Matches m ON d.match_id = m.match_id WHERE m.season = '2026' ), partnerships AS ( SELECT match_id, inning, wicket_num, SUM(runs_scored + byes + legbyes) AS runs FROM wicket_groups GROUP BY match_id, inning, wicket_num HAVING wicket_num >= 5 AND SUM(runs_scored + byes + legbyes) >= 50 ) SELECT p.runs, p.wicket_num + 1 AS wicket, m.team1, m.team2, m.season FROM partnerships p JOIN Matches m ON p.match_id = m.match_id ORDER BY p.runs DESC LIMIT 10;",
+    "query": "WITH wicket_groups AS (SELECT d.match_id, d.inning, d.runs_scored, d.extra_runs, COALESCE(SUM(CASE WHEN d.player_out_id IS NOT NULL AND COALESCE(d.wicket_type,'') NOT IN ('retired hurt','retired not out') THEN 1 ELSE 0 END) OVER (PARTITION BY d.match_id, d.inning ORDER BY d.delivery_id ROWS BETWEEN UNBOUNDED PRECEDING AND 1 PRECEDING), 0) AS wicket_num FROM Deliveries d JOIN Matches m ON d.match_id = m.match_id WHERE m.match_date >= '2026-01-01' AND m.match_date < '2027-01-01'), partnerships AS (SELECT match_id, inning, wicket_num, SUM(runs_scored + extra_runs) AS runs FROM wicket_groups GROUP BY match_id, inning, wicket_num HAVING wicket_num >= 5 AND SUM(runs_scored + extra_runs) >= 50) SELECT p.runs, p.wicket_num + 1 AS wicket, m.team1, m.team2, SUBSTR(m.match_date,1,4) AS season FROM partnerships p JOIN Matches m ON p.match_id = m.match_id ORDER BY p.runs DESC;",
     "question_english": "What are the highest 50-plus partnerships for the 6th wicket or lower in season 2026?",
     "question_hindi": "सीज़न 2026 में 6ठी या उससे नीचे विकेट के लिए 50 से अधिक की सबसे बड़ी साझेदारियाँ कौन सी हैं?",
     "question_punjabi": "ਸੀਜ਼ਨ 2026 ਵਿੱਚ 6ਵੀਂ ਜਾਂ ਇਸ ਤੋਂ ਹੇਠਾਂ ਵਿਕਟ ਲਈ 50 ਤ���ਂ ਵੱਧ ਦੀਆਂ ਸਭ ਤੋਂ ਵੱਧ ਸਾਂਝੇਦਾਰੀਆਂ ਕਿਹੜੀਆਂ ਹਨ?",
@@ -3082,48 +2979,27 @@
       "season"
     ],
     "answer": [
-      [
-        81,
-        6,
-        "Australia",
-        "Pakistan",
-        "2021"
-      ],
-      [
-        73,
-        6,
-        "South Africa",
-        "New Zealand",
-        "2026"
-      ],
-      [
-        68,
-        6,
-        "Sri Lanka",
-        "Pakistan",
-        "2009"
-      ],
-      [
-        68,
-        6,
-        "Australia",
-        "West Indies",
-        "2012"
-      ],
-      [
-        54,
-        6,
-        "West Indies",
-        "England",
-        "2016"
-      ],
-      [
-        53,
-        6,
-        "Australia",
-        "Pakistan",
-        "2010"
-      ]
+      "(89, 8, 'West Indies', 'South Africa', '2026')",
+      "(84, 7, 'New Zealand', 'Sri Lanka', '2026')",
+      "(78, 6, 'Netherlands', 'Bangladesh', '2026')",
+      "(74, 7, 'Pakistan', 'South Africa', '2026')",
+      "(74, 6, 'West Indies', 'South Africa', '2026')",
+      "(73, 6, 'South Africa', 'New Zealand', '2026')",
+      "(70, 6, 'Pakistan', 'South Africa', '2026')",
+      "(70, 6, 'Ireland', 'Oman', '2026')",
+      "(69, 8, 'Ireland', 'United Arab Emirates', '2026')",
+      "(68, 8, 'Hong Kong', 'Kuwait', '2026')",
+      "(63, 6, 'New Zealand', 'India', '2026')",
+      "(62, 6, 'Qatar', 'Bahrain', '2026')",
+      "(61, 6, 'West Indies', 'England', '2026')",
+      "(61, 6, 'Pakistan', 'Sri Lanka', '2026')",
+      "(54, 7, 'Nepal', 'West Indies', '2026')",
+      "(54, 6, 'England', 'Italy', '2026')",
+      "(53, 6, 'Zimbabwe', 'South Africa', '2026')",
+      "(52, 6, 'Pakistan', 'England', '2026')",
+      "(52, 6, 'India', 'New Zealand', '2026')",
+      "(52, 6, 'Sri Lanka', 'Pakistan', '2026')",
+      "(50, 6, 'India', 'England', '2026')"
     ],
     "difficulty": "Hard"
   },
@@ -3131,7 +3007,7 @@
     "db_id": "t20i.db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/139472/rsa-vs-nz-1st-semi-final-icc-mens-t20-world-cup-2026",
     "question": "Which pairs have recorded multiple 50-plus stands in a season 2026?",
-    "query": "WITH wicket_groups AS ( SELECT d.match_id, d.inning, MIN(CASE WHEN d.striker_id < d.non_striker_id THEN d.striker_id ELSE d.non_striker_id END) AS p1, MAX(CASE WHEN d.striker_id > d.non_striker_id THEN d.striker_id ELSE d.non_striker_id END) AS p2, d.runs_scored, d.byes, d.legbyes, d.wides, COALESCE(SUM(CASE WHEN d.player_out_id IS NOT NULL THEN 1 ELSE 0 END) OVER (PARTITION BY d.match_id, d.inning ORDER BY d.delivery_id ROWS BETWEEN UNBOUNDED PRECEDING AND 1 PRECEDING), 0) AS wicket_num FROM Deliveries d JOIN Matches m ON d.match_id = m.match_id WHERE m.season = '2026' GROUP BY d.match_id, d.inning, d.delivery_id, d.striker_id, d.non_striker_id, d.runs_scored, d.byes, d.legbyes, d.wides ), partnerships AS ( SELECT match_id, inning, p1, p2, wicket_num, SUM(runs_scored + byes + legbyes) AS runs FROM wicket_groups GROUP BY match_id, inning, p1, p2, wicket_num HAVING SUM(runs_scored + byes + legbyes) >= 50 ), pair_edition AS ( SELECT p.p1, p.p2, m.season, COUNT(*) AS century_stands FROM partnerships p JOIN Matches m ON p.match_id = m.match_id GROUP BY p.p1, p.p2, m.season HAVING COUNT(*) >= 2 ) SELECT p1_pl.player_name AS player1, p2_pl.player_name AS player2, pe.season, pe.century_stands FROM pair_edition pe JOIN Players p1_pl ON pe.p1 = p1_pl.player_id JOIN Players p2_pl ON pe.p2 = p2_pl.player_id ORDER BY pe.century_stands DESC;",
+    "query": "WITH wicket_groups AS (SELECT d.match_id, d.inning, d.delivery_id, d.striker_id, d.non_striker_id, d.runs_scored, d.extra_runs, COALESCE(SUM(CASE WHEN d.player_out_id IS NOT NULL AND COALESCE(d.wicket_type,'') NOT IN ('retired hurt','retired not out') THEN 1 ELSE 0 END) OVER (PARTITION BY d.match_id, d.inning ORDER BY d.delivery_id ROWS BETWEEN UNBOUNDED PRECEDING AND 1 PRECEDING), 0) AS wicket_num FROM Deliveries d JOIN Matches m ON d.match_id = m.match_id WHERE m.match_date >= '2026-01-01' AND m.match_date < '2027-01-01'), pairs AS (SELECT match_id, inning, wicket_num, MIN(MIN(striker_id, non_striker_id)) AS p1, MAX(MAX(striker_id, non_striker_id)) AS p2, SUM(runs_scored + extra_runs) AS runs, COUNT(DISTINCT striker_id) + 0 AS n FROM wicket_groups GROUP BY match_id, inning, wicket_num HAVING SUM(runs_scored + extra_runs) >= 50), pair_counts AS (SELECT p1, p2, COUNT(*) AS century_stands FROM pairs GROUP BY p1, p2 HAVING COUNT(*) >= 2) SELECT a.player_name AS player1, b.player_name AS player2, '2026' AS season, pc.century_stands FROM pair_counts pc JOIN Players a ON pc.p1 = a.player_id JOIN Players b ON pc.p2 = b.player_id ORDER BY pc.century_stands DESC, a.player_name;",
     "question_english": "Which pairs have recorded multiple 50-plus stands in a season 2026?",
     "question_hindi": "सीज़न 2026 में एक से अधिक 50-प्लस साझेदारी करने वाली जोड़ियाँ कौन सी हैं?",
     "question_punjabi": "ਕਿਸੇ ਇੱਕ ਸੀਜ਼ਨ 2026 ਵਿੱਚ ਇੱਕ ਤੋਂ ਵੱਧ 50-ਪਲੱਸ ਸਾਂਝੇਦਾਰੀਆਂ ਕਰਨ ਵਾਲੀਆਂ ਜੋੜੀਆਂ ਕਿਹੜੀਆਂ ਹਨ?",
@@ -3143,36 +3019,43 @@
       "century_stands"
     ],
     "answer": [
-      [
-        "Ibrahim Zadran",
-        "Rahmanullah Gurbaz",
-        "2024",
-        3
-      ],
-      [
-        "Adam Gilchrist",
-        "Matthew Hayden",
-        "2007",
-        2
-      ],
-      [
-        "Virat Kohli",
-        "Rohit Sharma",
-        "2014",
-        2
-      ],
-      [
-        "Babar Azam",
-        "Mohammad Rizwan",
-        "2021",
-        2
-      ],
-      [
-        "Finn Allen",
-        "Tim Seifert",
-        "2026",
-        2
-      ]
+      "('YSD Seneveratne', 'J Baker', '2026', 5)",
+      "('N Joshi', 'J Gunasekar', '2026', 4)",
+      "('AK Markram', 'RD Rickelton', '2026', 3)",
+      "('I Liyanage', 'Zubair Ali', '2026', 3)",
+      "('Q de Kock', 'AK Markram', '2026', 3)",
+      "('SO Hetmyer', 'R Powell', '2026', 3)",
+      "('Saim Ayub', 'Agha Salman', '2026', 3)",
+      "('Sikandar Raza', 'BJ Bennett', '2026', 3)",
+      "('TL Seifert', 'FH Allen', '2026', 3)",
+      "('BKG Mendis', 'P Nissanka', '2026', 2)",
+      "('BL Mooney', 'G Voll', '2026', 2)",
+      "('D Brevis', 'DA Miller', '2026', 2)",
+      "('GD Phillips', 'R Ravindra', '2026', 2)",
+      "('H Thaker', 'NS Dhaliwal', '2026', 2)",
+      "('IC Gaze', 'AC Kerr', '2026', 2)",
+      "('Ishan Kishan', 'SV Samson', '2026', 2)",
+      "('Ishan Kishan', 'Tilak Varma', '2026', 2)",
+      "('Ishan Kishan', 'Abhishek Sharma', '2026', 2)",
+      "('L Tucker', 'HT Tector', '2026', 2)",
+      "('M Hill', 'NT Miles', '2026', 2)",
+      "('MA Jones', 'HG Munsey', '2026', 2)",
+      "('MS Chapman', 'GD Phillips', '2026', 2)",
+      "('N Choden', 'T Zangmo', '2026', 2)",
+      "('Nigar Sultana', 'S Mostary', '2026', 2)",
+      "('P Baron', 'A Kirschbaum', '2026', 2)",
+      "('R Ravindra', 'FH Allen', '2026', 2)",
+      "('RD Berrington', 'TC Bruce', '2026', 2)",
+      "('S Dube', 'HH Pandya', '2026', 2)",
+      "('SA Yadav', 'Ishan Kishan', '2026', 2)",
+      "('SA Yadav', 'Abhishek Sharma', '2026', 2)",
+      "('SD Hope', 'RL Chase', '2026', 2)",
+      "('SD Hope', 'SO Hetmyer', '2026', 2)",
+      "('SP Krishnamurthi', 'Milind Kumar', '2026', 2)",
+      "('Sahibzada Farhan', 'Saim Ayub', '2026', 2)",
+      "('T Marumani', 'BJ Bennett', '2026', 2)",
+      "('TM Head', 'MR Marsh', '2026', 2)",
+      "('Y Daswani', 'NT Miles', '2026', 2)"
     ],
     "difficulty": "Hard"
   },
@@ -3207,7 +3090,7 @@
     "db_id": "t20i.db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/139472/rsa-vs-nz-1st-semi-final-icc-mens-t20-world-cup-2026",
     "question": "What is the record for most sixes in a single innings by a player in season 2026?",
-    "query": "WITH player_innings_sixes AS ( SELECT d.match_id, d.inning, d.striker_id, COUNT(CASE WHEN d.runs_scored = 6 AND d.wides = 0 THEN 1 END) AS sixes FROM Deliveries d JOIN Matches m ON d.match_id = m.match_id WHERE m.season = '2026' GROUP BY d.match_id, d.inning, d.striker_id ) SELECT p.player_name, pis.sixes, m.season FROM player_innings_sixes pis JOIN Players p ON pis.striker_id = p.player_id JOIN Matches m ON pis.match_id = m.match_id JOIN (SELECT DISTINCT match_id, inning, batting_team FROM Deliveries) d_team ON pis.match_id = d_team.match_id AND pis.inning = d_team.inning ORDER BY pis.sixes DESC LIMIT 10;",
+    "query": "WITH s AS (SELECT d.match_id, d.inning, d.striker_id, COUNT(CASE WHEN d.runs_scored = 6 THEN 1 END) AS sixes FROM Deliveries d JOIN Matches m ON d.match_id = m.match_id WHERE m.match_date >= '2026-01-01' AND m.match_date < '2027-01-01' GROUP BY d.match_id, d.inning, d.striker_id) SELECT p.player_name, s.sixes, '2026' AS season FROM s JOIN Players p ON s.striker_id = p.player_id WHERE s.sixes = (SELECT MAX(sixes) FROM s);",
     "question_english": "What is the record for most sixes in a single innings by a player in season 2026?",
     "question_hindi": "सीज़न 2026 में एक पारी में सबसे अधिक छक्कों का रिकॉर्ड क्या है?",
     "question_punjabi": "ਸੀਜ਼ਨ 2026 ਦੀ ਇੱਕ ਪਾਰੀ ਵਿੱਚ ਸਭ ਤੋਂ ਵੱਧ ਛੱਕਿਆਂ ਦਾ ਰਿਕਾਰਡ ਕੀ ਹੈ?",
@@ -3218,11 +3101,8 @@
       "season"
     ],
     "answer": [
-      [
-        "Finn Allen",
-        8,
-        "2026"
-      ]
+      "('Q de Kock', 10, '2026')",
+      "('Ishan Kishan', 10, '2026')"
     ],
     "difficulty": "Medium"
   },
@@ -3230,7 +3110,7 @@
     "db_id": "t20i.db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/139472/rsa-vs-nz-1st-semi-final-icc-mens-t20-world-cup-2026",
     "question": "What is the highest boundary count in a team innings in season 2026?",
-    "query": "SELECT d.batting_team, COUNT(CASE WHEN d.runs_scored = 4 AND d.wides = 0 THEN 1 END) AS fours, COUNT(CASE WHEN d.runs_scored = 6 AND d.wides = 0 THEN 1 END) AS sixes, COUNT(CASE WHEN d.runs_scored IN (4,6) AND d.wides = 0 THEN 1 END) AS total_boundaries, m.season, CASE WHEN m.team1 = d.batting_team THEN m.team2 ELSE m.team1 END AS opponent FROM Deliveries d JOIN Matches m ON d.match_id = m.match_id WHERE m.season = '2026' GROUP BY d.match_id, d.inning, d.batting_team, m.season, opponent ORDER BY total_boundaries DESC LIMIT 10;",
+    "query": "WITH b AS (SELECT d.match_id, d.inning, d.batting_team, COUNT(CASE WHEN d.runs_scored = 4 THEN 1 END) AS fours, COUNT(CASE WHEN d.runs_scored = 6 THEN 1 END) AS sixes FROM Deliveries d JOIN Matches m ON d.match_id = m.match_id WHERE m.match_date >= '2026-01-01' AND m.match_date < '2027-01-01' GROUP BY d.match_id, d.inning, d.batting_team) SELECT b.batting_team, b.fours, b.sixes, b.fours + b.sixes AS total_boundaries, '2026' AS season, CASE WHEN m.team1 = b.batting_team THEN m.team2 ELSE m.team1 END AS opponent FROM b JOIN Matches m ON b.match_id = m.match_id WHERE b.fours + b.sixes = (SELECT MAX(fours + sixes) FROM b);",
     "question_english": "What is the highest boundary count in a team innings in season 2026?",
     "question_hindi": "सीज़न 2026 की एक पारी में सबसे अधिक बाउंड्री कितनी पड़ी हैं?",
     "question_punjabi": "ਸੀਜ਼ਨ 2026 ਦੀ ਇੱਕ ਪਾਰੀ ਵਿੱਚ ਸਭ ਤੋਂ ਵੱਧ ਬਾਊਂਡਰੀਆਂ ਕਿੰਨੀਆਂ ਪਈਆਂ ਹਨ?",
@@ -3244,22 +3124,7 @@
       "opponent"
     ],
     "answer": [
-      [
-        "New Zealand",
-        10,
-        8,
-        18,
-        "2026",
-        "South Africa"
-      ],
-      [
-        "New Zealand",
-        11,
-        7,
-        18,
-        "2012",
-        "Bangladesh"
-      ]
+      "('India', 17, 23, 40, '2026', 'New Zealand')"
     ],
     "difficulty": "Medium"
   },
@@ -3369,7 +3234,7 @@
     "db_id": "t20i.db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/139478/ind-vs-eng-2nd-semi-final-icc-mens-t20-world-cup-2026",
     "question": "What are the matches with the most sixes in season 2026?",
-    "query": "SELECT m.team1, m.team2, m.season, COUNT(CASE WHEN d.runs_scored = 6 AND d.wides = 0 THEN 1 END) AS sixes FROM Deliveries d JOIN Matches m ON d.match_id = m.match_id WHERE m.season = '2026' GROUP BY m.match_id, m.team1, m.team2, m.season ORDER BY sixes DESC LIMIT 10;",
+    "query": "WITH ms AS (SELECT m.match_id, m.team1, m.team2, COUNT(CASE WHEN d.runs_scored = 6 THEN 1 END) AS sixes FROM Deliveries d JOIN Matches m ON d.match_id = m.match_id WHERE m.match_date >= '2026-01-01' AND m.match_date < '2027-01-01' GROUP BY m.match_id), ranked AS (SELECT *, RANK() OVER (ORDER BY sixes DESC) AS rk FROM ms) SELECT team1, team2, '2026' AS season, sixes FROM ranked WHERE rk <= 5 ORDER BY sixes DESC;",
     "question_english": "What are the matches with the most sixes in season 2026?",
     "question_hindi": "सीज़न 2026 में सबसे अधिक छक्के पड़ने वाले मैच कौन से हैं?",
     "question_punjabi": "ਸੀਜ਼ਨ 2026 ਵਿੱਚ ਸਭ ਤੋਂ ਵੱਧ ਛੱਕੇ ਪੈਣ ਵਾਲੇ ਮੈਚ ਕਿਹੜੇ ਹਨ?",
@@ -3381,36 +3246,11 @@
       "sixes"
     ],
     "answer": [
-      [
-        "India",
-        "England",
-        "2026",
-        34
-      ],
-      [
-        "West Indies",
-        "Zimbabwe",
-        "2026",
-        31
-      ],
-      [
-        "Netherlands",
-        "Ireland",
-        "2014",
-        30
-      ],
-      [
-        "India",
-        "Zimbabwe",
-        "2026",
-        28
-      ],
-      [
-        "England",
-        "Italy",
-        "2026",
-        25
-      ]
+      "('India', 'New Zealand', '2026', 36)",
+      "('India', 'England', '2026', 34)",
+      "('West Indies', 'Zimbabwe', '2026', 31)",
+      "('India', 'Zimbabwe', '2026', 28)",
+      "('India', 'New Zealand', '2026', 27)"
     ],
     "difficulty": "Medium"
   },
@@ -3447,7 +3287,7 @@
     "db_id": "t20i.db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/139478/ind-vs-eng-2nd-semi-final-icc-mens-t20-world-cup-2026",
     "question": "What are the most expensive bowling figures in season 2026?",
-    "query": "WITH bowling_innings AS ( SELECT d.match_id, d.inning, d.bowler_id, SUM(d.runs_scored + d.wides + d.noballs) AS runs_conceded, COUNT(CASE WHEN d.wides = 0 AND d.noballs = 0 THEN 1 END) AS legal_balls, COUNT(CASE WHEN d.player_out_id IS NOT NULL AND d.wicket_type NOT IN ('run out','retired hurt','retired out', 'obstructing the field') THEN 1 END) AS wickets FROM Deliveries d JOIN Matches m ON d.match_id = m.match_id WHERE m.season = '2026' GROUP BY d.match_id, d.inning, d.bowler_id ) SELECT p.player_name, bi.wickets, bi.runs_conceded, bi.wickets || '/' || bi.runs_conceded AS figures, m.team1, m.team2, m.season FROM bowling_innings bi JOIN Players p ON bi.bowler_id = p.player_id JOIN Matches m ON bi.match_id = m.match_id ORDER BY bi.runs_conceded DESC LIMIT 10;",
+    "query": "WITH bi AS (SELECT d.match_id, d.inning, d.bowler_id, SUM(d.runs_scored + d.wides + d.noballs) AS runs_conceded, COUNT(CASE WHEN d.player_out_id IS NOT NULL AND d.wicket_type NOT IN ('run out','retired hurt','retired out','retired not out','obstructing the field') THEN 1 END) AS wickets FROM Deliveries d JOIN Matches m ON d.match_id = m.match_id WHERE m.match_date >= '2026-01-01' AND m.match_date < '2027-01-01' GROUP BY d.match_id, d.inning, d.bowler_id), ranked AS (SELECT *, RANK() OVER (ORDER BY runs_conceded DESC) AS rk FROM bi) SELECT p.player_name, r.wickets, r.runs_conceded, r.wickets || '/' || r.runs_conceded AS figures, m.team1, m.team2, '2026' AS season FROM ranked r JOIN Players p ON r.bowler_id = p.player_id JOIN Matches m ON r.match_id = m.match_id WHERE r.rk <= 5 ORDER BY r.runs_conceded DESC;",
     "question_english": "What are the most expensive bowling figures in season 2026?",
     "question_hindi": "सीज़न 2026 में सबसे महंगे गेंदबाजी आंकड़े कौन से हैं?",
     "question_punjabi": "ਸੀਜ਼ਨ 2026 ਵਿੱਚ ਸਭ ਤੋਂ ਮਹਿੰਗੇ ਗੇਂਦਬਾਜ਼ੀ ਅੰਕੜੇ ਕਿਹੜੇ ਹਨ?",
@@ -3462,51 +3302,12 @@
       "season"
     ],
     "answer": [
-      [
-        "Saurabh Netravalkar",
-        0,
-        65,
-        "0/65",
-        "USA",
-        "India",
-        "2026"
-      ],
-      [
-        "Sanath Jayasuriya",
-        0,
-        64,
-        "0/64",
-        "Sri Lanka",
-        "Pakistan",
-        "2007"
-      ],
-      [
-        "Varun Chakravarthy",
-        1,
-        64,
-        "1/64",
-        "India",
-        "England",
-        "2026"
-      ],
-      [
-        "Mashrafe Mortaza",
-        0,
-        63,
-        "0/63",
-        "Bangladesh",
-        "Pakistan",
-        "2014"
-      ],
-      [
-        "Richard Ngarava",
-        1,
-        62,
-        "1/62",
-        "Zimbabwe",
-        "India",
-        "2026"
-      ]
+      "('ZGF Foulkes', 0, 67, '0/67', 'New Zealand', 'India', '2026')",
+      "('SN Netravalkar', 0, 65, '0/65', 'India', 'United States of America', '2026')",
+      "('CV Varun', 1, 64, '1/64', 'India', 'England', '2026')",
+      "('R Ngarava', 1, 62, '1/62', 'India', 'Zimbabwe', '2026')",
+      "('JC Archer', 1, 61, '1/61', 'India', 'England', '2026')",
+      "('Aqif Farooq', 1, 61, '1/61', 'Hong Kong', 'Kuwait', '2026')"
     ],
     "difficulty": "Medium"
   },
@@ -3545,7 +3346,7 @@
     "db_id": "t20i.db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/139478/ind-vs-eng-2nd-semi-final-icc-mens-t20-world-cup-2026",
     "question": "How has Sikandar Raza performed against Ravi Bishnoi in season 2026?",
-    "query": "SELECT p_bat.player_name AS batter, p_bowl.player_name AS bowler, COUNT(DISTINCT d.match_id) AS innings, SUM(d.runs_scored) AS runs, COUNT(CASE WHEN d.wides=0 THEN 1 END) AS balls, COUNT(CASE WHEN d.player_out_id=d.striker_id AND d.wicket_type NOT IN ('run out','retired hurt','retired out') THEN 1 END) AS dismissals, ROUND(SUM(d.runs_scored) * 1.0 / NULLIF(COUNT(CASE WHEN d.player_out_id=d.striker_id AND d.wicket_type NOT IN ('run out','retired hurt','retired out') THEN 1 END),0),2) AS average, ROUND(SUM(d.runs_scored)*100.0 / NULLIF(COUNT(CASE WHEN d.wides=0 THEN 1 END),0),2) AS strike_rate FROM Deliveries d JOIN Players p_bat ON d.striker_id = p_bat.player_id JOIN Players p_bowl ON d.bowler_id = p_bowl.player_id JOIN Matches m ON d.match_id = m.match_id WHERE p_bat.player_name LIKE '%Raza%' AND p_bowl.player_name LIKE '%Bishnoi%' AND m.season = '2026' GROUP BY p_bat.player_name, p_bowl.player_name;",
+    "query": "SELECT p_bat.player_name AS batter, p_bowl.player_name AS bowler, COUNT(DISTINCT d.match_id) AS innings, SUM(d.runs_scored) AS runs, COUNT(CASE WHEN d.wides=0 THEN 1 END) AS balls, COUNT(CASE WHEN d.player_out_id=d.striker_id AND d.wicket_type NOT IN ('run out','retired hurt','retired out') THEN 1 END) AS dismissals, ROUND(SUM(d.runs_scored) * 1.0 / NULLIF(COUNT(CASE WHEN d.player_out_id=d.striker_id AND d.wicket_type NOT IN ('run out','retired hurt','retired out') THEN 1 END),0),2) AS average, ROUND(SUM(d.runs_scored)*100.0 / NULLIF(COUNT(CASE WHEN d.wides=0 THEN 1 END),0),2) AS strike_rate FROM Deliveries d JOIN Players p_bat ON d.striker_id = p_bat.player_id JOIN Players p_bowl ON d.bowler_id = p_bowl.player_id JOIN Matches m ON d.match_id = m.match_id WHERE p_bat.player_name = 'Sikandar Raza' AND p_bowl.player_name = 'Ravi Bishnoi' AND m.match_date >= '2026-01-01' AND m.match_date < '2027-01-01' GROUP BY p_bat.player_name, p_bowl.player_name;",
     "question_english": "How has Sikandar Raza performed against Ravi Bishnoi in season 2026?",
     "question_hindi": "सीज़न 2026 में Sikandar Raza ने Ravi Bishnoi के खिलाफ कैसा प्रदर्शन किया है?",
     "question_punjabi": "ਸੀਜ਼ਨ 2026 ਵਿੱਚ Sikandar Raza ਨੇ Ravi Bishnoi ਦੇ ਖਿਲਾਫ਼ ਕਿਵੇਂ ਪ੍ਰਦਰਸ਼ਨ ਕੀਤਾ ਹੈ?",
@@ -3560,18 +3361,7 @@
       "average",
       "strike_rate"
     ],
-    "answer": [
-      [
-        "Jos Buttler",
-        "Varun Chakravarthy",
-        10,
-        80,
-        56,
-        6,
-        13.33,
-        142.85
-      ]
-    ],
+    "answer": [],
     "difficulty": "Medium"
   },
   {
@@ -3890,7 +3680,7 @@
     "db_id": "t20i.db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/139478/ind-vs-eng-2nd-semi-final-icc-mens-t20-world-cup-2026",
     "question": "What are the highest boundary counts in a team innings in season 2026?",
-    "query": "SELECT d.batting_team, COUNT(CASE WHEN d.runs_scored IN (4,6) AND d.wides = 0 THEN 1 END) AS total_boundaries, m.season, CASE WHEN m.team1 = d.batting_team THEN m.team2 ELSE m.team1 END AS opponent FROM Deliveries d JOIN Matches m ON d.match_id = m.match_id WHERE m.season = '2026' GROUP BY d.match_id, d.batting_team, m.season, opponent ORDER BY total_boundaries DESC LIMIT 10;",
+    "query": "WITH b AS (SELECT d.match_id, d.inning, d.batting_team, COUNT(CASE WHEN d.runs_scored IN (4,6) THEN 1 END) AS total_boundaries FROM Deliveries d JOIN Matches m ON d.match_id = m.match_id WHERE m.match_date >= '2026-01-01' AND m.match_date < '2027-01-01' GROUP BY d.match_id, d.inning, d.batting_team), ranked AS (SELECT *, RANK() OVER (ORDER BY total_boundaries DESC) AS rk FROM b) SELECT r.batting_team, r.total_boundaries, '2026' AS season, CASE WHEN m.team1 = r.batting_team THEN m.team2 ELSE m.team1 END AS opponent FROM ranked r JOIN Matches m ON r.match_id = m.match_id WHERE r.rk <= 5 ORDER BY r.total_boundaries DESC;",
     "question_english": "What are the highest boundary counts in a team innings in season 2026?",
     "question_hindi": "सीज़न 2026 में किसी टीम की एक पारी में सबसे अधिक बाउंड्री की संख्या कितनी है?",
     "question_punjabi": "ਸੀਜ਼ਨ 2026 ਵਿੱਚ ਕਿਸੇ ਟੀਮ ਦੀ ਇੱਕ ਪਾਰੀ ਵਿੱਚ ਸਭ ਤੋਂ ਵੱਧ ਬਾਊਂਡਰੀਆਂ ਦੀ ਗਿਣਤੀ ਕਿੰਨੀ ਹੈ?",
@@ -3902,30 +3692,12 @@
       "opponent"
     ],
     "answer": [
-      [
-        "Sri Lanka",
-        41,
-        "2007",
-        "Kenya"
-      ],
-      [
-        "India",
-        37,
-        "2026",
-        "England"
-      ],
-      [
-        "India",
-        37,
-        "2026",
-        "New Zealand"
-      ],
-      [
-        "England",
-        36,
-        "2026",
-        "India"
-      ]
+      "('India', 40, '2026', 'New Zealand')",
+      "('India', 37, '2026', 'England')",
+      "('India', 37, '2026', 'New Zealand')",
+      "('England', 36, '2026', 'India')",
+      "('India', 35, '2026', 'New Zealand')",
+      "('West Indies', 35, '2026', 'Zimbabwe')"
     ],
     "difficulty": "Medium"
   },
@@ -3962,7 +3734,7 @@
     "db_id": "t20i.db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/139478/ind-vs-eng-2nd-semi-final-icc-mens-t20-world-cup-2026",
     "question": "What are the most sixes in a innings in season 2026?",
-    "query": "SELECT d.batting_team, COUNT(CASE WHEN d.runs_scored = 6 AND d.wides = 0 THEN 1 END) AS sixes, m.team1, m.team2, m.season FROM Deliveries d JOIN Matches m ON d.match_id = m.match_id WHERE m.season = '2026' GROUP BY d.match_id, d.batting_team, m.team1, m.team2, m.season ORDER BY sixes DESC LIMIT 10;",
+    "query": "WITH b AS (SELECT d.match_id, d.inning, d.batting_team, COUNT(CASE WHEN d.runs_scored = 6 THEN 1 END) AS sixes FROM Deliveries d JOIN Matches m ON d.match_id = m.match_id WHERE m.match_date >= '2026-01-01' AND m.match_date < '2027-01-01' GROUP BY d.match_id, d.inning, d.batting_team), ranked AS (SELECT *, RANK() OVER (ORDER BY sixes DESC) AS rk FROM b) SELECT r.batting_team, r.sixes, m.team1, m.team2, '2026' AS season FROM ranked r JOIN Matches m ON r.match_id = m.match_id WHERE r.rk <= 5 ORDER BY r.sixes DESC;",
     "question_english": "What are the most sixes in a innings in season 2026?",
     "question_hindi": "सीज़न 2026 की एक पारी में सबसे अधिक छक्के कितने पड़े हैं?",
     "question_punjabi": "ਸੀਜ਼ਨ 2026 ਦੀ ਇੱਕ ਪਾਰੀ ਵਿੱਚ ਸਭ ਤੋਂ ਵੱਧ ਛੱਕੇ ਕਿੰਨੇ ਪਏ ਹਨ?",
@@ -3975,48 +3747,11 @@
       "season"
     ],
     "answer": [
-      [
-        "Netherlands",
-        19,
-        "Netherlands",
-        "Ireland",
-        "2014"
-      ],
-      [
-        "West Indies",
-        19,
-        "West Indies",
-        "Zimbabwe",
-        "2026"
-      ],
-      [
-        "India",
-        19,
-        "India",
-        "England",
-        "2026"
-      ],
-      [
-        "India",
-        18,
-        "India",
-        "New Zealand",
-        "2026"
-      ],
-      [
-        "India",
-        17,
-        "India",
-        "Zimbabwe",
-        "2026"
-      ],
-      [
-        "Australia",
-        16,
-        "Australia",
-        "India",
-        "2010"
-      ]
+      "('India', 23, 'India', 'New Zealand', '2026')",
+      "('West Indies', 19, 'West Indies', 'Zimbabwe', '2026')",
+      "('India', 19, 'India', 'England', '2026')",
+      "('India', 18, 'India', 'New Zealand', '2026')",
+      "('India', 17, 'India', 'Zimbabwe', '2026')"
     ],
     "difficulty": "Medium"
   },
@@ -4024,7 +3759,7 @@
     "db_id": "t20i.db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/139478/ind-vs-eng-2nd-semi-final-icc-mens-t20-world-cup-2026",
     "question": "What are the highest team totals in season 2026?",
-    "query": "SELECT d.batting_team, SUM(d.runs_scored + d.extra_runs) AS total_runs, COUNT(CASE WHEN d.player_out_id IS NOT NULL THEN 1 END) AS wickets_lost, m.season, CASE WHEN m.team1 = d.batting_team THEN m.team2 ELSE m.team1 END AS opponent FROM Deliveries d JOIN Matches m ON d.match_id = m.match_id WHERE m.season = '2026' GROUP BY d.match_id, d.inning, d.batting_team, m.season, opponent ORDER BY total_runs DESC LIMIT 10;",
+    "query": "WITH t AS (SELECT d.match_id, d.inning, d.batting_team, SUM(d.runs_scored + d.extra_runs) AS total_runs, COUNT(CASE WHEN d.player_out_id IS NOT NULL AND COALESCE(d.wicket_type,'') NOT IN ('retired hurt','retired not out') THEN 1 END) AS wickets_lost FROM Deliveries d JOIN Matches m ON d.match_id = m.match_id WHERE m.match_date >= '2026-01-01' AND m.match_date < '2027-01-01' GROUP BY d.match_id, d.inning, d.batting_team), ranked AS (SELECT *, RANK() OVER (ORDER BY total_runs DESC) AS rk FROM t) SELECT r.batting_team, r.total_runs, r.wickets_lost, '2026' AS season, CASE WHEN m.team1 = r.batting_team THEN m.team2 ELSE m.team1 END AS opponent FROM ranked r JOIN Matches m ON r.match_id = m.match_id WHERE r.rk <= 5 ORDER BY r.total_runs DESC;",
     "question_english": "What are the highest team totals in season 2026?",
     "question_hindi": "सीज़न 2026 में सबसे बड़े टीम टोटल कौन से हैं?",
     "question_punjabi": "ਸੀਜ਼ਨ 2026 ਵਿੱਚ ਸਭ ਤੋਂ ਵੱਧ ਟੀਮ ਟੋਟਲ ਕਿਹੜੇ ਹਨ?",
@@ -4037,48 +3772,11 @@
       "opponent"
     ],
     "answer": [
-      [
-        "Sri Lanka",
-        260,
-        6,
-        "2007",
-        "Kenya"
-      ],
-      [
-        "India",
-        256,
-        4,
-        "2026",
-        "Zimbabwe"
-      ],
-      [
-        "India",
-        255,
-        5,
-        "2026",
-        "New Zealand"
-      ],
-      [
-        "West Indies",
-        254,
-        6,
-        "2026",
-        "Zimbabwe"
-      ],
-      [
-        "India",
-        253,
-        7,
-        "2026",
-        "England"
-      ],
-      [
-        "England",
-        246,
-        7,
-        "2026",
-        "India"
-      ]
+      "('India', 271, 5, '2026', 'New Zealand')",
+      "('India', 256, 4, '2026', 'Zimbabwe')",
+      "('India', 255, 5, '2026', 'New Zealand')",
+      "('West Indies', 254, 6, '2026', 'Zimbabwe')",
+      "('India', 253, 7, '2026', 'England')"
     ],
     "difficulty": "Easy"
   },
@@ -4222,7 +3920,7 @@
       "finals_reached"
     ],
     "answer": [
-      "('5')"
+      "(5,)"
     ],
     "difficulty": "Easy"
   },

@@ -13,10 +13,10 @@ The data comes in two versions, each with one file per format:
 | File | Format | Base questions (full) | Base questions (stratified) | Instances (full) | Instances (stratified) | `db_id` |
 |------|--------|:---------------------:|:---------------------------:|:----------------:|:----------------------:|---------|
 | `test.json` | Test cricket | 169 | 85 | 676 | 340 | `tests` |
-| `odi.json`  | ODI          | 100 | 50 | 400 | 200 | `wc_db` |
+| `odi.json`  | ODI          | 98 | 48 | 392 | 192 | `wc_db` |
 | `t20i.json` | T20 International | 161 | 81 | 644 | 324 | `t20i.db` |
 | `ipl.json`  | Indian Premier League | 200 | 100 | 922 | 467 | `ipl_db` |
-| **Total**   | | **630** | **316** | **2,642** | **1,331** | |
+| **Total**   | | **628** | **314** | **2,634** | **1,323** | |
 
 An instance is one question in one language; IPL has extra code-mixed Hindi and
 Telugu variants, so it has more than four instances per base question.
@@ -34,10 +34,15 @@ categories computed by
 paper). Each stratum is one combination of these features, and questions are drawn
 from it in proportion to its size, using the same sampler as the BIRD subset
 (`bird_loader.stratified_sample_bird`, seed 42). Every feature's share in a subset is
-within 1.5 percentage points of its share in the full format, except Subquery / CTE
-in ODI (44% vs 40%, i.e. two questions out of 50).
+within 3.5 percentage points of its share in the full format (the manifest lists each).
 
-To regenerate the subsets, run from the repo root:
+The subsets were drawn from an earlier version of `full_datasets/`. When questions
+there were later corrected or removed, the subsets were updated in place: a corrected
+question was replaced by its new version and a removed one was dropped (two in ODI),
+with the rest left unchanged. So rerunning the script below on the current full files
+draws a different sample; the committed subsets and the manifest are the reference.
+
+To draw fresh subsets from the current full files, run from the repo root:
 
 ```
 python scripts/stratify_datasets.py
