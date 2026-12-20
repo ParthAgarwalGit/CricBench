@@ -2901,26 +2901,6 @@
   },
   {
     "db_id": "t20i.db",
-    "context_url": "https://www.cricbuzz.com/live-cricket-scores/139426/ind-vs-zim-48th-match-super-8-group-1-x1-v-x2-icc-mens-t20-world-cup-2026",
-    "question": "How has Sikandar Raza performed against India in T20Is?",
-    "query": "WITH innings_scores AS ( SELECT d.match_id, d.inning, d.striker_id, SUM(d.runs_scored) AS runs, COUNT(CASE WHEN d.wides = 0 THEN 1 END) AS balls, SUM(CASE WHEN d.player_out_id = d.striker_id THEN 1 ELSE 0 END) AS dismissed FROM Deliveries d GROUP BY d.match_id, d.inning, d.striker_id ) SELECT p.player_name, COUNT(DISTINCT s.match_id) AS matches, ROUND(SUM(s.runs) * 1.0 / NULLIF(SUM(s.dismissed), 0), 2) AS average, MAX(s.runs) AS high_score FROM innings_scores s JOIN Players p ON s.striker_id = p.player_id JOIN Matches m ON s.match_id = m.match_id WHERE p.player_name = 'Sikandar Raza' AND (m.team1 = 'India' OR m.team2 = 'India') GROUP BY s.striker_id, p.player_name;",
-    "question_english": "How has Sikandar Raza performed against India in T20Is?",
-    "question_hindi": "T20Is में Sikandar Raza ने India के खिलाफ कैसा प्रदर्शन किया है?",
-    "question_punjabi": "T20Is ਵਿੱਚ Sikandar Raza ਨੇ India ਦੇ ਖਿਲਾਫ਼ ਕਿਵੇਂ ਪ੍ਰਦਰਸ਼ਨ ਕੀਤਾ ਹੈ?",
-    "question_telugu": "T20Is లో Sikandar Raza India పై ఎలా రాణించారు?",
-    "column_names": [
-      "player_name",
-      "matches",
-      "average",
-      "high_score"
-    ],
-    "answer": [
-      "('Sikandar Raza', 11, 19.4, 46)"
-    ],
-    "difficulty": "Medium"
-  },
-  {
-    "db_id": "t20i.db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/139472/rsa-vs-nz-1st-semi-final-icc-mens-t20-world-cup-2026",
     "question": "What is David Miller’s T20 record at Eden Gardens?",
     "query": "WITH innings_scores AS ( SELECT d.match_id, d.inning, d.striker_id, SUM(d.runs_scored) AS runs, COUNT(CASE WHEN d.wides=0 THEN 1 END) AS balls, SUM(CASE WHEN d.player_out_id=d.striker_id THEN 1 ELSE 0 END) AS dismissed FROM Deliveries d GROUP BY d.match_id, d.inning, d.striker_id ) SELECT p.player_name, COUNT(DISTINCT s.match_id) AS matches, SUM(s.runs) AS total_runs, ROUND(SUM(s.runs) * 1.0 / NULLIF(SUM(s.dismissed),0),2) AS average, ROUND(SUM(s.runs)*100.0 / NULLIF(SUM(s.balls),0),2) AS strike_rate FROM innings_scores s JOIN Players p ON s.striker_id = p.player_id JOIN Matches m ON s.match_id = m.match_id WHERE p.player_name LIKE '%Miller%' AND (m.venue LIKE '%Eden Gardens%' OR m.city = 'Kolkata') GROUP BY p.player_name;",
