@@ -172,13 +172,16 @@ def _extract_response_text(response: dict) -> str:
     if isinstance(direct, str) and direct.strip():
         return direct.strip()
 
+    # Only the answer: "message" items' text parts. Reasoning items also carry readable
+    # text (OpenRouter returns Claude's summarized thinking this way); joining them in
+    # put the reasoning, and any draft SQL in it, in front of the answer.
     chunks = []
     for item in response.get("output", []) or []:
-        if not isinstance(item, dict):
+        if not isinstance(item, dict) or item.get("type", "message") != "message":
             continue
         content = item.get("content", []) or []
         for part in content:
-            if not isinstance(part, dict):
+            if not isinstance(part, dict) or part.get("type", "output_text") not in ("output_text", "text"):
                 continue
             text = part.get("text")
             if isinstance(text, str) and text:
