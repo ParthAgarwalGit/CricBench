@@ -1,0 +1,2065 @@
+[
+  {
+    "db_id": "t20i.db",
+    "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
+    "question": "Which Batsmen has the highest batting average against Australia in T20 history? (Min. 50 runs scored)",
+    "query": "SELECT p.player_name, SUM(d.runs_scored) AS total_runs, SUM(CASE WHEN d.player_out_id = d.striker_id THEN 1 ELSE 0 END) AS times_dismissed, ROUND(CAST(SUM(d.runs_scored) AS FLOAT) / CASE WHEN SUM(CASE WHEN d.player_out_id = d.striker_id THEN 1 ELSE 0 END) = 0 THEN 1 ELSE SUM(CASE WHEN d.player_out_id = d.striker_id THEN 1 ELSE 0 END) END, 2) AS batting_average FROM Deliveries d JOIN Players p ON d.striker_id = p.player_id WHERE d.bowling_team = 'Australia' GROUP BY d.striker_id, p.player_name HAVING SUM(d.runs_scored) > 50 ORDER BY batting_average DESC LIMIT 1;",
+    "question_english": "Which Batsmen has the highest batting average against Australia in T20 history?",
+    "question_hindi": "टी20 इतिहास में ऑस्ट्रेलिया के खिलाफ सबसे अधिक बल्लेबाजी औसत किस बल्लेबाज़ का है?",
+    "question_punjabi": "T20 ਇਤਿਹਾਸ ਵਿੱਚ Australia ਦੇ ਖਿਲਾਫ਼ ਕਿਸ ਬੱਲੇਬਾਜ਼ ਦੀ ਬੱਲੇਬਾਜ਼ੀ ਔਸਤ ਸਭ ਤੋਂ ਵੱਧ ਹੈ?",
+    "question_telugu": "T20 ఇతిహాసలో Australia కి వ్యతిరేకంగా ఏ బ్యాట్స్మ్యాన్ దగ్గర అన్నిటికన్నా పెద్ద బ్యాటింగ్ ఆవెరేజ్ ఉన్నది?",
+    "column_names": [
+      "player_name",
+      "total_runs",
+      "times_dismissed",
+      "batting_average"
+    ],
+    "answer": [
+      "('TB Robinson', 119, 1, 119.0)"
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "db_id": "t20i.db",
+    "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
+    "question": "In T20 history list the top two teams in terms of percentage of matches won ,also give the percentages.",
+    "query": "WITH TeamMatches AS (SELECT team1 AS team, match_id, match_winner FROM Matches UNION ALL SELECT team2 AS team, match_id, match_winner FROM Matches) SELECT team, (SUM(CASE WHEN match_winner = team THEN 1 ELSE 0 END) * 100.0 / COUNT(match_id)) AS win_percentage FROM TeamMatches GROUP BY team ORDER BY win_percentage DESC LIMIT 2;",
+    "question_english": "In T20 history list the top two teams in terms of percentage of matches won ,also give the percentages .",
+    "question_hindi": "टी20 इतिहास में जीते गए मैचों के प्रतिशत के आधार पर शीर्ष दो टीमों की सूची दीजिए, साथ ही उनके प्रतिशत भी बताइए।",
+    "question_punjabi": "T20 ਇਤਿਹਾਸ ਵਿੱਚ ਮੈਚ ਜਿੱਤਣ ਦੀ ਪ੍ਰਤੀਸ਼ਤ ਦੇ ਹਿਸਾਬ ਨਾਲ ਚੋਟੀ ਦੀਆਂ ਦੋ ਟੀਮਾਂ ਕਿਹੜੀਆਂ ਹਨ, ਅਤੇ ਉਨ੍ਹਾਂ ਦੀਆਂ ਪ੍ਰਤੀਸ਼ਤਾ ਵੀ ਦੱਸੋ?",
+    "question_telugu": "T20 ఇతిహాసలో గెలిచిన మ్యాచుల శాతం ఆధారంగా టాప్ 2 టీములు ఏమిటి? వాళ్ళ శాతాలు కూడా రాయండి.",
+    "column_names": [
+      "team",
+      "win_percentage"
+    ],
+    "answer": [
+      "('Spain', 77.35849056603773)",
+      "('Switzerland', 70.0)"
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "db_id": "t20i.db",
+    "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
+    "question": "Which player has the highest strike rate (SR) among all those with exactly 3 ducks, and what is that SR?",
+    "query": "WITH PlayerInnings AS (SELECT match_id, striker_id, SUM(runs_scored) AS runs, MAX(CASE WHEN player_out_id = striker_id THEN 1 ELSE 0 END) AS is_out, SUM(runs_scored) AS total_runs, SUM(CASE WHEN wides = 0 THEN 1 ELSE 0 END) AS balls_faced FROM Deliveries GROUP BY match_id, striker_id), PlayerStats AS (SELECT striker_id, SUM(CASE WHEN runs = 0 AND is_out = 1 THEN 1 ELSE 0 END) AS duck_count, SUM(total_runs) AS career_runs, SUM(balls_faced) AS career_balls FROM PlayerInnings GROUP BY striker_id) SELECT p.player_name, (ps.career_runs * 100.0 / ps.career_balls) AS strike_rate FROM PlayerStats ps JOIN Players p ON ps.striker_id = p.player_id WHERE ps.duck_count = 3 AND ps.career_balls > 0 ORDER BY strike_rate DESC LIMIT 1;",
+    "question_english": "Which player has the highest strike rate (SR) among all those with exactly 3 ducks, and what is that SR?",
+    "question_hindi": "ठीक 3 डक वाले सभी खिलाड़ियों में सबसे अधिक स्ट्राइक रेट (SR) किस खिलाड़ी का है, और वह SR क्या है?",
+    "question_punjabi": "ਠੀਕ 3 ਡੱਕ ਵਾਲੇ ਸਾਰੇ ਖਿਡਾਰੀਆਂ ਵਿੱਚੋਂ ਕਿਸਦੀ ਸਭ ਤੋਂ ਵੱਧ ਸਟ੍ਰਾਈਕ ਰੇਟ (SR) ਹੈ, ਅਤੇ ਉਹ SR ਕੀ ਹੈ?",
+    "question_telugu": "సరిగ్గా 3 డక్కులు ఉన్ను క్రీడాకార్లలో అన్నిటికన్నా మంచి స్ట్రైక్ రేట్ ఎవరిది? ఆ స్ట్రైక్ రేట్ ఏమిటి?",
+    "column_names": [
+      "player_name",
+      "strike_rate"
+    ],
+    "answer": [
+      "('Sayed Monib', 182.01438848920864)"
+    ],
+    "difficulty": "Hard"
+  },
+  {
+    "db_id": "t20i.db",
+    "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
+    "question": "Name the team that conceded the most extras, state the ground, opposition, and how many were wides.",
+    "query": "SELECT d.bowling_team, m.venue, d.batting_team AS opposition, SUM(d.wides) AS total_wides FROM Deliveries d JOIN Matches m ON d.match_id = m.match_id GROUP BY d.match_id, d.bowling_team, m.venue, d.batting_team ORDER BY SUM(d.extra_runs) DESC LIMIT 1;",
+    "question_english": "Name the team that conceded the most extras, state the ground, opposition, and how many were wides.",
+    "question_hindi": "उस टीम का नाम बताइए जिसने सबसे ज़्यादा एक्स्ट्रा दिए, मैदान, विपक्षी टीम, और कितने वाइड्स थे यह भी बताइए।",
+    "question_punjabi": "ਕਿਸ ਟੀਮ ਨੇ ਸਭ ਤੋਂ ਵੱਧ Extra ਰਨ ਦਿੱਤੇ, ਮੈਦਾਨ, ਵਿਰੋਧੀ ਟੀਮ ਅਤੇ ਕਿੰਨੇ ਵਾਈਡ ਸਨ ਉਹ ਵੀ ਦੱਸੋ?",
+    "question_telugu": "ఏ టీం అన్నిటికన్నా ఎక్కువ ఎక్సట్రాలు ఇచ్చింది? గ్రౌండ్, వ్యతిరేకమైన టీం మరియు వైడ్ల సంఖ్య రాయండి.",
+    "column_names": [
+      "bowling_team",
+      "venue",
+      "opposition",
+      "total_wides"
+    ],
+    "answer": [
+      "('Czech Republic', 'Estonian National Cricket and Rugby Field', 'Estonia', 49)"
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "db_id": "t20i.db",
+    "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
+    "question": "In T20 history, excluding the teams with No Results (NR), which team has the worst win-loss record in a single series, and what is their exact record?",
+    "query": "WITH TeamSeasonStats AS (SELECT m.season, t.team_name, SUM(CASE WHEN m.match_winner = t.team_name THEN 1 ELSE 0 END) AS wins, SUM(CASE WHEN m.match_winner != t.team_name AND m.match_winner IS NOT NULL AND m.result_type != 'no result' THEN 1 ELSE 0 END) AS losses, SUM(CASE WHEN m.match_winner IS NULL OR m.result_type = 'no result' THEN 1 ELSE 0 END) AS nr_count FROM Matches m JOIN (SELECT match_id, team1 AS team_name FROM Matches UNION ALL SELECT match_id, team2 AS team_name FROM Matches) t ON m.match_id = t.match_id GROUP BY m.season, t.team_name) SELECT team_name, season, wins, losses FROM TeamSeasonStats WHERE nr_count = 0 ORDER BY (wins * 1.0 / (wins + losses)) ASC, losses DESC LIMIT 1;",
+    "question_english": "In T20 history, excluding the teams with No Results (NR), which team has the worst win-loss record in a single series, and what is their exact record?",
+    "question_hindi": "टी20 इतिहास में, नो रिज़ल्ट (NR) वाली टीमों को छोड़कर, किसी एक सीरीज़ में सबसे खराब जीत-हार रिकॉर्ड किस टीम का है, और उसका सटीक रिकॉर्ड क्या है?",
+    "question_punjabi": "T20 ਇਤਿਹਾਸ ਵਿੱਚ, ਕੋਈ ਨਤੀਜਾ ਨਾ (NR) ਵਾਲੀਆਂ ਟੀਮਾਂ ਨੂੰ ਛੱਡ ਕੇ, ਕਿਸ ਟੀਮ ਦਾ ਇੱਕੋ ਲੜੀ ਵਿੱਚ ਸਭ ਤੋਂ ਖਰਾਬ ਜਿੱਤ-ਹਾਰ ਰਿਕਾਰਡ ਹੈ, ਅਤੇ ਉਨ੍ਹਾਂ ਦਾ ਸਹੀ ਰਿਕਾਰਡ ਕੀ ਹੈ?",
+    "question_telugu": "T20 ఇతిహాసలో రిసల్ట్ లేని (NR) టిములు మినహాయించి ఒక సిరీస్లో ఏ టీం దగ్గర అన్నిటికన్నా తక్కువ గెలుపు ఓటమి రికార్డు ఉన్నది? ఆ రికార్డు ఏమిటి?",
+    "column_names": [
+      "team_name",
+      "season",
+      "wins",
+      "losses"
+    ],
+    "answer": [
+      "('Botswana', '2019', 0, 12)"
+    ],
+    "difficulty": "Hard"
+  },
+  {
+    "db_id": "t20i.db",
+    "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
+    "question": "Name the players who have scored multiple fastest hundreds in T20 World Cups and also tell the number of hundreds?",
+    "query": "WITH CenturyInnings AS (SELECT match_id, striker_id, SUM(CASE WHEN wides = 0 AND noballs = 0 THEN 1 ELSE 0 END) AS balls FROM Deliveries GROUP BY match_id, striker_id HAVING SUM(runs_scored) >= 100) SELECT p.player_name, COUNT(c.match_id) AS number_of_hundreds FROM CenturyInnings c JOIN Players p ON c.striker_id = p.player_id GROUP BY c.striker_id, p.player_name HAVING COUNT(c.match_id) > 1;",
+    "question_english": "Name the players who have scored multiple fastest hundreds in T20 World Cups and also tell the number of hundreds?",
+    "question_hindi": "उन खिलाड़ियों के नाम बताइए जिन्होंने टी20 विश्व कपों में एक से अधिक सबसे तेज़ शतक बनाए हैं, और शतकों की संख्या भी बताइए।",
+    "question_punjabi": "ਉਨ੍ਹਾਂ ਖਿਡਾਰੀਆਂ ਦੇ ਨਾਮ ਦੱਸੋ ਜਿਨ੍ਹਾਂ ਨੇ T20 ਵਿਸ਼ਵ ਕੱਪਾਂ ਵਿੱਚ ਕਈ ਵਾਰ ਸਭ ਤੋਂ ਤੇਜ਼ ਸੈਂਕੜੇ ਲਗਾਏ ਅਤੇ ਸੈਂਕੜਿਆਂ ਦੀ ਗਿਣਤੀ ਵੀ ਦੱਸੋ?",
+    "question_telugu": "ఏ క్రీడాకార్లు T20 వరల్డ్ కుప్పుల్లో అనేక వేగవంతమైన శతకాలు కొట్టారు? వాళ్ళు ఎన్ని శతకాలు కొట్టారు?",
+    "column_names": [
+      "player_name",
+      "number_of_hundreds"
+    ],
+    "answer": [
+      "('E Lewis', 2)",
+      "('Sahibzada Farhan', 2)",
+      "('GH Lewis', 2)",
+      "('FO Kibasu', 2)",
+      "('SA Yadav', 4)",
+      "('MJ Guptill', 2)",
+      "('G Mckeon', 2)",
+      "('K Kadowaki-Fleming', 2)",
+      "('Q de Kock', 2)",
+      "('PD Salt', 4)",
+      "('KD Kesuma', 3)",
+      "('Mohammad Ihsan', 2)",
+      "('BL Mooney', 2)",
+      "('S Davizi', 2)",
+      "('Karanbir Singh', 2)",
+      "('Waseem Muhammad', 3)",
+      "('RG Sharma', 4)",
+      "('AC Kerr', 2)",
+      "('Faheem Nazir', 2)",
+      "('Muneeba Ali', 2)",
+      "('Babar Azam', 3)",
+      "('P Nissanka', 2)",
+      "('JP Inglis', 2)",
+      "('GD Phillips', 2)",
+      "('DN Wyatt', 2)",
+      "('A Johnson', 2)",
+      "('SV Samson', 3)",
+      "('AC Jayangani', 3)",
+      "('C Munro', 3)",
+      "('Tilak Varma', 2)",
+      "('KL Rahul', 2)",
+      "('GJ Maxwell', 5)",
+      "('BB McCullum', 2)",
+      "('AJ Finch', 2)",
+      "('M Castineiras', 2)",
+      "('D Visser', 3)",
+      "('M Hill', 2)",
+      "('FH Allen', 3)",
+      "('RR Rossouw', 2)",
+      "('HK Matthews', 3)",
+      "('DA Miller', 2)",
+      "('HMD Rasangika', 2)",
+      "('CH Gayle', 2)",
+      "('RL Blake', 2)",
+      "('L Wolvaardt', 2)",
+      "('A Hunter', 2)",
+      "('Abhishek Sharma', 2)",
+      "('Babar Hayat', 2)",
+      "('ER Oza', 5)",
+      "('HG Munsey', 2)"
+    ],
+    "difficulty": "Hard"
+  },
+  {
+    "db_id": "t20i.db",
+    "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
+    "question": "Name the batsmen who scored fastest hundreds against Bangladesh and also report the balls faced by them",
+    "query": "WITH CenturyInnings AS (SELECT match_id, striker_id, SUM(CASE WHEN wides = 0 THEN 1 ELSE 0 END) AS balls_faced FROM Deliveries WHERE bowling_team = 'Bangladesh' GROUP BY match_id, striker_id HAVING SUM(runs_scored) >= 100) SELECT p.player_name, c.balls_faced FROM CenturyInnings c JOIN Players p ON c.striker_id = p.player_id ORDER BY c.balls_faced ASC;",
+    "question_english": "Name the batsmen who scored fastest hundreds against Bangladesh and also report the balls faced by them",
+    "question_hindi": "उन बल्लेबाज़ों के नाम बताइए जिन्होंने बांग्लादेश के खिलाफ सबसे तेज़ शतक बनाए और उनके द्वारा खेली गई गेंदें भी बताइए।",
+    "question_punjabi": "Bangladesh ਦੇ ਖਿਲਾਫ਼ ਸਭ ਤੋਂ ਤੇਜ਼ ਸੈਂਕੜਾ ਲਗਾਉਣ ਵਾਲੇ ਬੱਲੇਬਾਜ਼ਾਂ ਦੇ ਨਾਮ ਦੱਸੋ ਅਤੇ ਉਨ੍ਹਾਂ ਦੁਆਰਾ ਖੇਡੀਆਂ ਗਈਆਂ ਗੇਂਦਾਂ ਦੀ ਗਿਣਤੀ ਵੀ ਦੱਸੋ?",
+    "question_telugu": "ఏ క్రీడాకార్లు బంగ్లాదేశ్ కి వ్యతిరేకంగా వేగవంతమైన శతకాలు కొట్టారు? వాళ్ళు ఎన్ని బంతులు ఎదుర్కున్నారు?",
+    "column_names": [
+      "player_name",
+      "balls_faced"
+    ],
+    "answer": [
+      "('DA Miller', 36)",
+      "('Mohammad Haris', 46)",
+      "('SV Samson', 47)",
+      "('C Munro', 54)",
+      "('RR Rossouw', 56)",
+      "('BB McCullum', 58)",
+      "('Ahmed Shehzad', 62)"
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "db_id": "t20i.db",
+    "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
+    "question": "Which match holds the record for the highest run rate, and what is that run rate?",
+    "query": "SELECT m.team1, m.team2, (SUM(d.runs_scored + d.extra_runs) * 6.0 / SUM(CASE WHEN d.wides = 0 AND d.noballs = 0 THEN 1 ELSE 0 END)) AS run_rate FROM Matches m JOIN Deliveries d ON m.match_id = d.match_id GROUP BY m.match_id, m.team1, m.team2 ORDER BY run_rate DESC LIMIT 1;",
+    "question_english": "Which match holds the record for the highest run rate, and what is that run rate?",
+    "question_hindi": "सबसे ऊंचे रन रेट का रिकॉर्ड किस मैच के नाम है, और वह रन रेट क्या है?",
+    "question_punjabi": "ਕਿਹੜਾ ਮੈਚ ਸਭ ਤੋਂ ਵੱਧ ਰਨ ਰੇਟ ਦਾ ਰਿਕਾਰਡ ਰੱਖਦਾ ਹੈ, ਅਤੇ ਉਹ ਰਨ ਰੇਟ ਕੀ ਹੈ?",
+    "question_telugu": "ఏ మ్యాచ్లో అన్నిటికన్నా ఎక్కువ రన్ రేట్ ఉన్నది? ఆ రన్ రేట్ ఏమిటి?",
+    "column_names": [
+      "team1",
+      "team2",
+      "run_rate"
+    ],
+    "answer": [
+      "('Hong Kong', 'Malaysia', 14.590909090909092)"
+    ],
+    "difficulty": "Easy"
+  },
+  {
+    "db_id": "t20i.db",
+    "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
+    "question": "What is the average number of balls bowled across the 15 shortest matches (by the balls bowled) ?",
+    "query": "SELECT AVG(balls_bowled) FROM (SELECT match_id, SUM(CASE WHEN wides = 0 AND noballs = 0 THEN 1 ELSE 0 END) AS balls_bowled FROM Deliveries GROUP BY match_id ORDER BY balls_bowled ASC LIMIT 15);",
+    "question_english": "What is the average number of balls bowled across the 15 shortest matches (by the balls bowled) ?",
+    "question_hindi": "सबसे छोटे 15 मैचों (फेंकी गई गेंदों के आधार पर) में औसतन कितनी गेंदें फेंकी गईं?",
+    "question_punjabi": "15 ਸਭ ਤੋਂ ਛੋਟੇ ਮੈਚਾਂ (ਸੁੱਟੀਆਂ ਗੇਂਦਾਂ ਅਨੁਸਾਰ) ਵਿੱਚ ਔਸਤਨ ਕਿੰਨੀਆਂ ਗੇਂਦਾਂ ਸੁੱਟੀਆਂ ਗਈਆਂ?",
+    "question_telugu": "15 అన్నిటికన్నా చిన్న మ్యాచులలో (విసిరిన బంతుల ద్వారా) విసిరిన బంతుల సంఖ్య యొక్క ఆవెరేజ్ ఏమిటి?",
+    "column_names": [
+      "AVG(balls_bowled)"
+    ],
+    "answer": [
+      "(15.8,)"
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "db_id": "t20i.db",
+    "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
+    "question": "Which team has the highest aggregate losses in the shortest matches (by the balls bowled) without ever winning?",
+    "query": "WITH ShortestMatches AS (SELECT match_id FROM Deliveries GROUP BY match_id ORDER BY SUM(CASE WHEN wides = 0 AND noballs = 0 THEN 1 ELSE 0 END) ASC LIMIT 15), MatchTeams AS (SELECT m.match_id, m.team1 AS team, m.match_winner FROM Matches m JOIN ShortestMatches sm ON m.match_id = sm.match_id UNION ALL SELECT m.match_id, m.team2 AS team, m.match_winner FROM Matches m JOIN ShortestMatches sm ON m.match_id = sm.match_id) SELECT team, SUM(CASE WHEN match_winner != team AND match_winner IS NOT NULL THEN 1 ELSE 0 END) AS aggregate_losses FROM MatchTeams GROUP BY team HAVING SUM(CASE WHEN match_winner = team THEN 1 ELSE 0 END) = 0 ORDER BY aggregate_losses DESC LIMIT 1;",
+    "question_english": "Which team has the highest aggregate losses in the shortest matches (by the balls bowled) without ever winning?",
+    "question_hindi": "सबसे छोटे मैचों (फेंकी गई गेंदों के आधार पर) में बिना एक भी मैच जीते, कुल हार सबसे अधिक किस टीम की है?",
+    "question_punjabi": "ਸਭ ਤੋਂ ਛੋਟੇ ਮੈਚਾਂ (ਸੁੱਟੀਆਂ ਗੇਂਦਾਂ ਅਨੁਸਾਰ) ਵਿੱਚ ਕਦੇ ਵੀ ਜਿੱਤੇ ਬਿਨਾਂ ਸਭ ਤੋਂ ਵੱਧ ਕੁੱਲ ਹਾਰਾਂ ਕਿਸ ਟੀਮ ਦੀਆਂ ਹਨ?",
+    "question_telugu": "అన్నిటికన్నా చిన్న మ్యాచులలో (విసిరిన బంతుల ద్వారా) ఏ టీం దగ్గర అన్నిటికన్నా ఎక్కువ మొత్తం నష్టాలు ఉన్నాయి? (ఒక గెలుపు కూడా లేకనడ)",
+    "column_names": [
+      "team",
+      "aggregate_losses"
+    ],
+    "answer": [
+      "('West Indies', 0)"
+    ],
+    "difficulty": "Hard"
+  },
+  {
+    "db_id": "t20i.db",
+    "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
+    "question": "Which team had the most no balls while conceding the fewest wides? Also report the opposing team and the No balls to wides ratio",
+    "query": "SELECT bowling_team, batting_team AS opposing_team, (SUM(noballs) * 1.0 / NULLIF(SUM(wides), 0)) AS nb_to_wide_ratio FROM Deliveries GROUP BY match_id, bowling_team, batting_team ORDER BY SUM(noballs) DESC, SUM(wides) ASC LIMIT 1;",
+    "question_english": "Which team had the most no balls while conceding the fewest wides? Also report the opposing team and the No balls to wides ratio",
+    "question_hindi": "सबसे कम वाइड्स देते हुए सबसे अधिक नो-बॉल किस टीम ने फेंकी? विपक्षी टीम और नो-बॉल से वाइड्स का अनुपात भी बताइए।",
+    "question_punjabi": "ਕਿਸ ਟੀਮ ਦੇ ਸਭ ਤੋਂ ਵੱਧ ਨੋ ਬਾਲ ਸਨ ਜਦੋਂ ਕਿ ਸਭ ਤੋਂ ਘੱਟ ਵਾਈਡਾਂ ਦਿੱਤੀਆਂ? ਵਿਰੋਧੀ ਟੀਮ ਅਤੇ ਨੋ ਬਾਲ ਤੋਂ ਵਾਈਡ ਅਨੁਪਾਤ ਵੀ ਦੱਸੋ?",
+    "question_telugu": "ఏ టీం అన్నిటికన్నా తక్కువ వైడ్లు ఇస్తూ అన్నిటికన్నా ఎక్కువ నో బాల్స సంపాదించింది? వ్యతిరేకమైన టీం మరియు నో బాల్స/వైడ్ల రేషియో రాయండి.",
+    "column_names": [
+      "bowling_team",
+      "opposing_team",
+      "nb_to_wide_ratio"
+    ],
+    "answer": [
+      "('Chile', 'Argentina', 1.6842105263157894)"
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "db_id": "t20i.db",
+    "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
+    "question": "Which team recorded 10 leg byes while scoring just 92 runs in 20 overs against Oman — name the team, venue, and their run rate?",
+    "query": "SELECT d.batting_team, m.venue, (SUM(d.runs_scored + d.extra_runs) * 6.0 / SUM(CASE WHEN d.wides = 0 AND d.noballs = 0 THEN 1 ELSE 0 END)) AS run_rate FROM Deliveries d JOIN Matches m ON d.match_id = m.match_id WHERE d.bowling_team = 'Oman' GROUP BY d.match_id, d.batting_team, m.venue HAVING SUM(d.legbyes) = 10 AND SUM(d.runs_scored + d.extra_runs) = 92;",
+    "question_english": "Which team recorded 10 leg byes while scoring just 92 runs in 20 overs against Oman — name the team, venue, and their run rate?",
+    "question_hindi": "ओमान के खिलाफ 20 ओवर में सिर्फ 92 रन बनाते हुए 10 लेग बाय दर्ज करने वाली टीम कौन थी — टीम, मैदान और उनका रन रेट बताइए।",
+    "question_punjabi": "ਕਿਹੜੀ ਟੀਮ ਨੇ Oman ਦੇ ਖਿਲਾਫ਼ 20 ਓਵਰਾਂ ਵਿੱਚ ਸਿਰਫ਼ 92 ਰਨ ਬਣਾਉਂਦੇ ਹੋਏ 10 ਲੈੱਗ ਬਾਈ ਦਰਜ ਕੀਤੇ — ਉਸ ਟੀਮ ਦਾ ਨਾਮ, ਮੈਦਾਨ ਅਤੇ ਰਨ ਰੇਟ ਦੱਸੋ?",
+    "question_telugu": "ఏ టీం 10 లెగ్ బైలు సంపాదిస్తూ 20 ఓవర్లలో ఒమాన్ కి వ్యతిరేకంగా కేవలం 92 పరుగులు సంపాదించింది? టీం, స్థానం మరియు రన్ రేట్ రాయండి.",
+    "column_names": [
+      "batting_team",
+      "venue",
+      "run_rate"
+    ],
+    "answer": [
+      "('Samoa', 'Al Amerat Cricket Ground Oman Cricket (Ministry Turf 2)', 4.6)"
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "db_id": "t20i.db",
+    "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
+    "question": "In T20I career batting history, which Indian batter has the highest strike rate among all Indian players with 3000+ runs. Report the Strike rate, average, and total sixes?",
+    "query": "SELECT p.player_name, (SUM(d.runs_scored) * 100.0 / SUM(CASE WHEN d.wides = 0 THEN 1 ELSE 0 END)) AS strike_rate, (SUM(d.runs_scored) * 1.0 / NULLIF(SUM(CASE WHEN d.player_out_id = d.striker_id THEN 1 ELSE 0 END), 0)) AS average, SUM(CASE WHEN d.runs_scored = 6 THEN 1 ELSE 0 END) AS total_sixes FROM Deliveries d JOIN Players p ON d.striker_id = p.player_id WHERE d.batting_team = 'India' GROUP BY d.striker_id, p.player_name HAVING SUM(d.runs_scored) >= 3000 ORDER BY strike_rate DESC LIMIT 1;",
+    "question_english": "In T20I career batting history, which Indian batter has the highest strike rate among all Indian players with 3000+ runs. Report the Strike rate, average, and total sixes?",
+    "question_hindi": "टी20I करियर बल्लेबाज़ी इतिहास में, 3000 से अधिक रन वाले सभी भारतीय खिलाड़ियों में सबसे अधिक स्ट्राइक रेट किस भारतीय बल्लेबाज़ का है? उसका स्ट्राइक रेट, औसत और कुल छक्के बताइए।",
+    "question_punjabi": "T20I ਕਰੀਅਰ ਬੱਲੇਬਾਜ਼ੀ ਇਤਿਹਾਸ ਵਿੱਚ, 3000 ਜਾਂ ਵੱਧ ਰਨਾਂ ਵਾਲੇ ਸਾਰੇ Indian ਖਿਡਾਰੀਆਂ ਵਿੱਚੋਂ ਕਿਸ Indian ਬੱਲੇਬਾਜ਼ ਦੀ ਸਭ ਤੋਂ ਵੱਧ ਸਟ੍ਰਾਈਕ ਰੇਟ ਹੈ? ਸਟ੍ਰਾਈਕ ਰੇਟ, ਔਸਤ ਅਤੇ ਕੁੱਲ ਛੱਕੇ ਵੀ ਦੱਸੋ?",
+    "question_telugu": "T20I బ్యాటింగ్ ఇతిహాసలో 3000+ పరుగులు సంపాదించిన భారతీయ క్రీడాకార్లలో ఎవరి దగ్గర అన్నిటికన్నా ఎక్కువ స్ట్రైక్ రేట్ ఉన్నది? స్ట్రైక్ రేట్, ఒక మ్యాచ్లో ఆవెరేజ్ పరుగులు మరియు సిక్సుల సంఖ్య రాయండి.",
+    "column_names": [
+      "player_name",
+      "strike_rate",
+      "average",
+      "total_sixes"
+    ],
+    "answer": [
+      "('SA Yadav', 162.62626262626262, 37.44186046511628, 175)"
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "db_id": "t20i.db",
+    "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
+    "question": "Among all players with 29 (50+ scores), which has the highest SR, name all four players, their countries, and also give their SR",
+    "query": "WITH BattingStats AS (SELECT striker_id, SUM(runs_scored) AS total_runs, COUNT(delivery_id) - SUM(CASE WHEN wides > 0 THEN 1 ELSE 0 END) AS balls_faced FROM Deliveries GROUP BY striker_id), InningsScores AS (SELECT striker_id, match_id, inning, SUM(runs_scored) AS innings_runs FROM Deliveries GROUP BY striker_id, match_id, inning), FiftyPlusCounts AS (SELECT striker_id, COUNT(*) AS fifty_plus_scores FROM InningsScores WHERE innings_runs >= 50 GROUP BY striker_id HAVING COUNT(*) >= 29) SELECT p.player_name AS Player, (SELECT team_name FROM PlayerInMatch WHERE player_id = p.player_id LIMIT 1) AS Country, fpc.fifty_plus_scores, ROUND(CAST(bs.total_runs AS FLOAT) / bs.balls_faced * 100, 2) AS SR FROM FiftyPlusCounts fpc JOIN Players p ON fpc.striker_id = p.player_id JOIN BattingStats bs ON fpc.striker_id = bs.striker_id ORDER BY SR DESC;",
+    "question_english": "Among all players with 29 (50+ scores), which has the highest SR, name all four players, their countries, and also give their SR",
+    "question_hindi": "29 (50+ स्कोर) वाले सभी खिलाड़ियों में सबसे अधिक SR किसका है, सभी चार खिलाड़ियों के नाम, उनके देश, और उनका SR भी बताइए।",
+    "question_punjabi": "29 (50+ ਸਕੋਰ) ਵਾਲੇ ਸਾਰੇ ਖਿਡਾਰੀਆਂ ਵਿੱਚੋਂ ਕਿਸਦੀ ਸਭ ਤੋਂ ਵੱਧ SR ਹੈ, ਸਾਰੇ ਚਾਰ ਖਿਡਾਰੀਆਂ ਦੇ ਨਾਮ, ਉਨ੍ਹਾਂ ਦੇ ਦੇਸ਼, ਅਤੇ ਉਨ੍ਹਾਂ ਦੀ SR ਵੀ ਦੱਸੋ?",
+    "question_telugu": "కనీసం 29 ఇన్నింగ్స్లో 50 లేదా దానికన్నా ఎక్కువ పరుగులు సంపాదించిన క్రీడాకార్లలో ఎవరికి అన్నిటికన్నా ఎక్కువ స్ట్రైక్ రేట్ ఉన్నది? అన్నిటికన్నా మంచి క్రీడాకార్లు వాళ్ళ దేశం మరియు స్ట్రైక్ రేట్ తో సహ రాయండి.",
+    "column_names": [
+      "Player",
+      "Country",
+      "fifty_plus_scores",
+      "SR"
+    ],
+    "answer": [
+      "('JC Buttler', 'England', 29, 148.17)",
+      "('DA Warner', 'Australia', 29, 142.78)",
+      "('RG Sharma', 'India', 35, 140.64)",
+      "('V Kohli', 'India', 37, 136.06)",
+      "('Babar Azam', 'Pakistan', 41, 128.32)",
+      "('S Mandhana', 'India', 33, 126.71)",
+      "('BL Mooney', 'Australia', 30, 126.25)",
+      "('Mohammad Rizwan', 'Pakistan', 31, 126.01)"
+    ],
+    "difficulty": "Hard"
+  },
+  {
+    "db_id": "t20i.db",
+    "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
+    "question": "Which bowler took consecutive four wicket hauls where both spells came in the first innings against the same opposition on consecutive days .Report his country, ratio of wickets to runs conceded, and opponents?",
+    "query": "WITH BowlerStats AS (SELECT d.match_id, m.match_date, d.bowler_id, d.bowling_team, d.batting_team, SUM(CASE WHEN d.wicket_type NOT IN ('run out', 'retired hurt', 'obstructing the field', 'retired out') AND d.wicket_type IS NOT NULL THEN 1 ELSE 0 END) AS wickets, SUM(d.runs_scored + d.wides + d.noballs) AS runs_conceded FROM Deliveries d JOIN Matches m ON d.match_id = m.match_id WHERE d.inning = 1 GROUP BY d.match_id, m.match_date, d.bowler_id, d.bowling_team, d.batting_team HAVING SUM(CASE WHEN d.wicket_type NOT IN ('run out', 'retired hurt', 'obstructing the field', 'retired out') AND d.wicket_type IS NOT NULL THEN 1 ELSE 0 END) >= 4) SELECT p.player_name, b1.bowling_team AS country, ((b1.wickets + b2.wickets) * 1.0 / NULLIF((b1.runs_conceded + b2.runs_conceded), 0)) AS wicket_to_runs_ratio, b1.batting_team AS opponents FROM BowlerStats b1 JOIN BowlerStats b2 ON b1.bowler_id = b2.bowler_id AND b1.batting_team = b2.batting_team AND date(b2.match_date) = date(b1.match_date, '+1 day') JOIN Players p ON b1.bowler_id = p.player_id;",
+    "question_english": "Which bowler took consecutive four wicket hauls where both spells came in the first innings against the same opposition on consecutive days .Report his country, ratio of wickets to runs conceded, and opponents?",
+    "question_hindi": "किस गेंदबाज़ ने लगातार चार-चार विकेट वाले स्पेल लिए, जहाँ दोनों स्पेल पहली पारी में, उसी विपक्ष के खिलाफ, लगातार दिनों में आए? उसका देश, लिए गए विकेट और दिए गए रन का अनुपात, तथा विपक्षी टीम बताइए।",
+    "question_punjabi": "ਕਿਸ ਗੇਂਦਬਾਜ਼ ਨੇ ਲਗਾਤਾਰ ਦੋ ਦਿਨਾਂ 'ਤੇ ਇੱਕੋ ਵਿਰੋਧੀ ਟੀਮ ਦੇ ਖਿਲਾਫ਼ ਪਹਿਲੀ ਪਾਰੀ ਵਿੱਚ ਲਗਾਤਾਰ ਚਾਰ ਵਿਕਟ ਹਾਲ ਲਏ? ਉਸਦਾ ਦੇਸ਼, ਵਿਕਟਾਂ ਤੋਂ ਦਿੱਤੇ ਰਨਾਂ ਦੀ ਅਨੁਪਾਤ, ਅਤੇ ਵਿਰੋਧੀ ਟੀਮਾਂ ਦੱਸੋ?",
+    "question_telugu": "ఏ బౌలర్ వరుసగా 4 వికెట్లు తీసుకున్నాడు? రెండు స్పెల్స్ ఒకే టీం కి వ్యతిరేకంగా వరుస రోజుల్లో మొదటి ఇన్నింగ్స్లో వచ్చాయి. అతన దేశం, వికెట్లు/ఇచ్చిన పరుగుల రేషియో మరియు వ్యతిరేకమైన టీం రాయండి.",
+    "column_names": [
+      "player_name",
+      "country",
+      "wicket_to_runs_ratio",
+      "opponents"
+    ],
+    "answer": [
+      "('Mohammad Kamran', 'Spain', 0.6923076923076923, 'Isle of Man')",
+      "('Waqar Ali', 'Cyprus', 0.22857142857142856, 'Bulgaria')"
+    ],
+    "difficulty": "Hard"
+  },
+  {
+    "db_id": "t20i.db",
+    "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
+    "question": "New Zealand and India tied in T20Is on consecutive days. Give the dates and venues of the matches.",
+    "query": "WITH NZ_IND_Ties AS (SELECT match_date, venue FROM Matches WHERE ((team1 = 'New Zealand' AND team2 = 'India') OR (team1 = 'India' AND team2 = 'New Zealand')) AND result_type = 'tie') SELECT t1.match_date AS date1, t1.venue AS venue1, t2.match_date AS date2, t2.venue AS venue2 FROM NZ_IND_Ties t1 JOIN NZ_IND_Ties t2 ON date(t2.match_date) = date(t1.match_date, '+2 day');",
+    "question_english": "New Zealand and India tied in T20Is on consecutive days. Give the dates and venues of the matches.",
+    "question_hindi": "न्यूज़ीलैंड और भारत लगातार दिनों में टी20I में टाई हुए। उन मैचों की तारीखें और स्थल बताइए।",
+    "question_punjabi": "New Zealand ਅਤੇ India T20I ਵਿੱਚ ਲਗਾਤਾਰ ਦੋ ਦਿਨਾਂ 'ਤੇ ਟਾਈ ਹੋਏ। ਉਨ੍ਹਾਂ ਮੈਚਾਂ ਦੀਆਂ ਤਾਰੀਖਾਂ ਅਤੇ ਮੈਦਾਨ ਦੱਸੋ?",
+    "question_telugu": "T20Iలలో వరుస రోజుల్లో న్యూ జిలెండ్ మరియు ఇండియా మ్యాచులలో టై ఎప్పుడు జరిగినది? మ్యాచుల తేదీలు మరియు స్థానాలు రాయండి.",
+    "column_names": [
+      "date1",
+      "venue1",
+      "date2",
+      "venue2"
+    ],
+    "answer": [
+      "('2020-01-29', 'Seddon Park', '2020-01-31', 'Westpac Stadium')"
+    ],
+    "difficulty": "Hard"
+  },
+  {
+    "db_id": "t20i.db",
+    "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
+    "question": "Name the only last-ball T20I win completed in just 5 overs. State the winner, opposition, target and margin?",
+    "query": "WITH MatchLengths AS (SELECT match_id, SUM(CASE WHEN wides = 0 AND noballs = 0 THEN 1 ELSE 0 END) AS legal_balls_inn2 FROM Deliveries WHERE inning = 2 GROUP BY match_id), FirstInningScore AS (SELECT match_id, SUM(runs_scored + extra_runs) AS inn1_runs FROM Deliveries WHERE inning = 1 GROUP BY match_id) SELECT m.match_winner AS winner, CASE WHEN m.team1 = m.match_winner THEN m.team2 ELSE m.team1 END AS opposition, f.inn1_runs + 1 AS target, m.result_margin || ' ' || m.result_type AS margin, m.match_date FROM Matches m JOIN MatchLengths ml ON m.match_id = ml.match_id JOIN FirstInningScore f ON m.match_id = f.match_id WHERE ml.legal_balls_inn2 = 30 AND m.match_winner IS NOT NULL AND m.result_type = 'wickets' ORDER BY m.match_date DESC LIMIT 1;",
+    "question_english": "Name the only last-ball T20I win completed in just 5 overs. State the winner, opposition, target and margin?",
+    "question_hindi": "सिर्फ 5 ओवर में पूरा हुआ आखिरी गेंद वाला एकमात्र टी20I जीत कौन-सी थी? विजेता, विपक्षी टीम, लक्ष्य और जीत का अंतर बताइए।",
+    "question_punjabi": "ਉਸ ਇੱਕਮਾਤਰ T20I ਜਿੱਤ ਦਾ ਨਾਮ ਦੱਸੋ ਜੋ ਆਖਰੀ ਗੇਂਦ 'ਤੇ ਸਿਰਫ਼ 5 ਓਵਰਾਂ ਵਿੱਚ ਪੂਰੀ ਹੋਈ। ਜੇਤੂ ਟੀਮ, ਵਿਰੋਧੀ ਟੀਮ, ਟੀਚਾ ਅਤੇ ਜਿੱਤ ਦਾ ਫ਼ਰਕ ਦੱਸੋ?",
+    "question_telugu": "ఏ T20I ఆఖరి బంతి గెలుపు కేవలం 5 ఓవర్లలో పూర్తి అయ్యింది? విజయవంతమైన టీం, వ్యతిరేకమైన టీం, లక్ష్యం మరియు విజయ తేడా రాయండి.",
+    "column_names": [
+      "winner",
+      "opposition",
+      "target",
+      "margin",
+      "match_date"
+    ],
+    "answer": [
+      "('Zimbabwe', 'Mozambique', 57, '9 wickets', '2024-10-20')"
+    ],
+    "difficulty": "Hard"
+  },
+  {
+    "db_id": "t20i.db",
+    "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
+    "question": "Which team holds the highest ever batting average per wicket in T20I history, name their score, opposition, date and batting average?",
+    "query": "WITH InningsStats AS (SELECT match_id, inning, batting_team, bowling_team, SUM(runs_scored + extra_runs) AS total_runs, SUM(CASE WHEN player_out_id IS NOT NULL AND wicket_type NOT IN ('retired hurt', 'retired not out') THEN 1 ELSE 0 END) AS wickets_lost FROM Deliveries GROUP BY match_id, inning, batting_team, bowling_team) SELECT i.batting_team AS team, i.total_runs || '/' || i.wickets_lost AS score, i.bowling_team AS opposition, m.match_date AS date, ROUND(CAST(i.total_runs AS FLOAT) / CASE WHEN i.wickets_lost = 0 THEN 1 ELSE i.wickets_lost END, 2) AS batting_average FROM InningsStats i JOIN Matches m ON i.match_id = m.match_id ORDER BY batting_average DESC LIMIT 1;",
+    "question_english": "Which team holds the highest ever batting average per wicket in T20I history, name their score, opposition, date and batting average?",
+    "question_hindi": "टी20I इतिहास में प्रति विकेट सबसे अधिक बल्लेबाजी औसत किस टीम का है, उनका स्कोर, विपक्षी टीम, तारीख और बल्लेबाजी औसत बताइए।",
+    "question_punjabi": "T20I ਇਤਿਹਾਸ ਵਿੱਚ ਕਿਸ ਟੀਮ ਦੀ ਪ੍ਰਤੀ ਵਿਕਟ ਸਭ ਤੋਂ ਵੱਧ ਬੱਲੇਬਾਜ਼ੀ ਔਸਤ ਹੈ, ਉਨ੍ਹਾਂ ਦਾ ਸਕੋਰ, ਵਿਰੋਧੀ ਟੀਮ, ਤਾਰੀਖ ਅਤੇ ਬੱਲੇਬਾਜ਼ੀ ਔਸਤ ਦੱਸੋ?",
+    "question_telugu": "T20I ఇతిహాసలో ఏ టీం దగ్గర అన్నిటికన్నా పెద్ద వికెట్కు బ్యాటింగ్ ఆవెరేజ్ ఉన్నది? ఆ టీం యొక్క స్కోర్, వ్యతిరేకమైన టీం, తేదీ మరియు బ్యాటింగ్ ఆవెరేజ్ రాయండి.",
+    "column_names": [
+      "team",
+      "score",
+      "opposition",
+      "date",
+      "batting_average"
+    ],
+    "answer": [
+      "('Argentina', '333/1', 'Chile', '2023-10-15', 333.0)"
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "db_id": "t20i.db",
+    "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
+    "question": "Canada appears twice in highest batting average records. Name both opponents, averages and scores?",
+    "query": "SELECT d.bowling_team AS opponent, (SUM(d.runs_scored + d.extra_runs) * 1.0 / NULLIF(SUM(CASE WHEN d.wicket_type IS NOT NULL THEN 1 ELSE 0 END), 0)) AS average, SUM(d.runs_scored + d.extra_runs) AS score FROM Deliveries d WHERE d.batting_team = 'Canada' GROUP BY d.match_id, d.bowling_team ORDER BY average DESC LIMIT 2;",
+    "question_english": "Canada appears twice in highest batting average records. Name both opponents, averages and scores?",
+    "question_hindi": "उच्चतम बल्लेबाजी औसत के रिकॉर्ड में कनाडा दो बार आता है। दोनों विपक्षी टीमों, औसत और स्कोर बताइए।",
+    "question_punjabi": "Canada ਸਭ ਤੋਂ ਵੱਧ ਬੱਲੇਬਾਜ਼ੀ ਔਸਤ ਰਿਕਾਰਡਾਂ ਵਿੱਚ ਦੋ ਵਾਰ ਆਉਂਦਾ ਹੈ। ਦੋਵੇਂ ਵਿਰੋਧੀ ਟੀਮਾਂ, ਔਸਤਾਂ ਅਤੇ ਸਕੋਰ ਦੱਸੋ?",
+    "question_telugu": "అన్నిటికన్నా పెద్ద బ్యాటింగ్ ఆవెరేజ్ రికార్డులో కెనడా రెండు సార్లు వస్తుంది. వ్యతిరేకమైన టీముల పేరులు, ఆవేరాజులు మరియు స్కోర్లు రాయండి.",
+    "column_names": [
+      "opponent",
+      "average",
+      "score"
+    ],
+    "answer": [
+      "('Panama', 245.0, 245)",
+      "('Philippines', 216.0, 216)"
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "db_id": "t20i.db",
+    "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
+    "question": "Which Associate nation achieved an average of 224 — the third highest in T20I history — name the team, opposition, score, and date?",
+    "query": "SELECT d.batting_team, d.bowling_team AS opposition, SUM(d.runs_scored + d.extra_runs) AS score, m.match_date FROM Deliveries d JOIN Matches m ON d.match_id = m.match_id GROUP BY d.match_id, d.batting_team, d.bowling_team, m.match_date HAVING (SUM(d.runs_scored + d.extra_runs) * 1.0 / NULLIF(SUM(CASE WHEN d.wicket_type IS NOT NULL THEN 1 ELSE 0 END), 0)) = 224;",
+    "question_english": "Which Associate nation achieved an average of 224 — the third highest in T20I history — name the team, opposition, score, and date?",
+    "question_hindi": "224 का औसत हासिल करने वाली, जो टी20I इतिहास में तीसरा सबसे ऊंचा है, वह कौन-सी एसोसिएट राष्ट्र टीम थी — टीम, विपक्षी टीम, स्कोर और तारीख बताइए।",
+    "question_punjabi": "ਕਿਸ ਐਸੋਸੀਏਟ ਦੇਸ਼ ਨੇ 224 ਦੀ ਔਸਤ ਹਾਸਲ ਕੀਤੀ — T20I ਇਤਿਹਾਸ ਵਿੱਚ ਤੀਜੀ ਸਭ ਤੋਂ ਵੱਧ — ਟੀਮ ਦਾ ਨਾਮ, ਵਿਰੋਧੀ ਟੀਮ, ਸਕੋਰ ਅਤੇ ਤਾਰੀਖ ਦੱਸੋ?",
+    "question_telugu": "ఏ అసోసియేట్ దేశం 224 యొక్క ఆవెరేజ్ సంపాదించింది? (T20I ఇతిహాసలో లో 3వ అత్యాధికా) టీం, వ్యతిరేకమైన టీం, స్కోర్ మరియు తేదీ రాయండి.",
+    "column_names": [
+      "batting_team",
+      "opposition",
+      "score",
+      "match_date"
+    ],
+    "answer": [
+      "('Cayman Islands', 'Brazil', 224, '2024-12-14')",
+      "('Papua New Guinea', 'Philippines', 224, '2025-09-10')"
+    ],
+    "difficulty": "Hard"
+  },
+  {
+    "db_id": "t20i.db",
+    "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
+    "question": "Three teams scored 258 runs in 20 overs with identical run rates of 12.90 — name both teams, their wickets lost, opponents",
+    "query": "SELECT d.batting_team, SUM(CASE WHEN d.wicket_type IS NOT NULL AND d.wicket_type NOT IN ('retired hurt', 'retired out') THEN 1 ELSE 0 END) AS wickets_lost, d.bowling_team AS opponents FROM Deliveries d GROUP BY d.match_id, d.inning, d.batting_team, d.bowling_team HAVING SUM(d.runs_scored + d.extra_runs) = 258 AND SUM(CASE WHEN d.wides = 0 AND d.noballs = 0 THEN 1 ELSE 0 END) = 120;",
+    "question_english": "Three teams scored 258 runs in 20 overs with identical run rates of 12.90 — name the teams, their wickets lost, opponents?",
+    "question_hindi": "तीन टीमों ने 20 ओवर में 258 रन बनाए और उनका रन रेट समान 12.90 था — उन टीमों के नाम, खोए गए विकेट और विपक्षी टीम बताइए।",
+    "question_punjabi": "ਤਿੰਨ ਟੀਮਾਂ ਨੇ 20 ਓਵਰਾਂ ਵਿੱਚ 12.90 ਦੀ ਇੱਕੋ ਰਨ ਰੇਟ ਨਾਲ 258 ਰਨ ਬਣਾਏ — ਦੋਵੇਂ ਟੀਮਾਂ ਦੇ ਨਾਮ, ਉਨ੍ਹਾਂ ਦੀਆਂ ਗੁਆਈਆਂ ਵਿਕਟਾਂ ਅਤੇ ਵਿਰੋਧੀ ਟੀਮਾਂ ਦੱਸੋ?",
+    "question_telugu": "3 టీములు 20 ఓవర్లలో రన్ రేటులు 12.9 తో 258 పరుగులు సంపాదించారు. టీముల పేరులు, కోల్పోయిన వికెట్ల సంఖ్య మరియు వ్యతిరేకమైన టీం పేరు రాయండి.",
+    "column_names": [
+      "batting_team",
+      "wickets_lost",
+      "opponents"
+    ],
+    "answer": [
+      "('Czech Republic', 2, 'Bulgaria')",
+      "('West Indies', 5, 'South Africa')",
+      "('Japan', 0, 'China')"
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "db_id": "t20i.db",
+    "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
+    "question": "In T20I history, which team scored just 12 runs , the third lowest total ever ,name their opposition, overs faced?",
+    "query": "SELECT d.batting_team, d.bowling_team AS opposition, (SUM(CASE WHEN d.wides = 0 AND d.noballs = 0 THEN 1 ELSE 0 END) / 6.0) AS overs_faced FROM Deliveries d GROUP BY d.match_id, d.inning, d.batting_team, d.bowling_team HAVING SUM(d.runs_scored + d.extra_runs) = 12;",
+    "question_english": "In T20I history, which team scored just 12 runs , the third lowest total ever ,name their opposition, overs faced?",
+    "question_hindi": "टी20I इतिहास में सिर्फ 12 रन बनाने वाली, जो अब तक का तीसरा सबसे कम कुल स्कोर है, वह कौन-सी टीम थी — उसकी विपक्षी टीम और खेले गए ओवर बताइए।",
+    "question_punjabi": "T20I ਇਤਿਹਾਸ ਵਿੱਚ ਕਿਸ ਟੀਮ ਨੇ ਸਿਰਫ਼ 12 ਰਨ ਬਣਾਏ, ਜੋ ਹੁਣ ਤੱਕ ਦਾ ਤੀਜਾ ਸਭ ਤੋਂ ਘੱਟ ਕੁੱਲ ਸਕੋਰ ਹੈ, ਉਨ੍ਹਾਂ ਦੀ ਵਿਰੋਧੀ ਟੀਮ ਅਤੇ ਖੇਡੇ ਓਵਰ ਦੱਸੋ?",
+    "question_telugu": "T20I ఇతిహాసలో ఏ టీం కేవలం 12 పరుగులు సంపాదించింది? (అన్నిటికన్నా 3 వ తక్కువ తోటల్) వ్యతిరేకమైన టీం మరియు ఓవర్ల సంఖ్య రాయండి.",
+    "column_names": [
+      "batting_team",
+      "opposition",
+      "overs_faced"
+    ],
+    "answer": [
+      "('Pakistan', 'Australia', 1.0)",
+      "('Argentina', 'Brazil', 11.333333333333334)",
+      "('Sri Lanka', 'New Zealand', 0.3333333333333333)",
+      "('Mongolia', 'Japan', 8.333333333333334)",
+      "('France', 'Belgium', 1.0)",
+      "('Bahrain', 'Singapore', 4.0)",
+      "('Samoa', 'Vanuatu', 1.5)"
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "db_id": "t20i.db",
+    "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
+    "question": "In T20I lbw records, which match had 5 lbw dismissals but only 12 total wickets — name both teams, winner, and date",
+    "query": "SELECT m.team1, m.team2, m.match_winner, m.match_date FROM Matches m JOIN Deliveries d ON m.match_id = d.match_id GROUP BY m.match_id, m.team1, m.team2, m.match_winner, m.match_date HAVING SUM(CASE WHEN d.wicket_type = 'lbw' THEN 1 ELSE 0 END) = 5 AND SUM(CASE WHEN d.player_out_id IS NOT NULL THEN 1 ELSE 0 END) = 12;",
+    "question_english": "In T20I lbw records, which match had 5 lbw dismissals but only 12 total wickets — name both teams, winner, and date",
+    "question_hindi": "टी20I के lbw रिकॉर्ड में, किस मैच में 5 lbw आउट हुए लेकिन कुल विकेट केवल 12 थे — दोनों टीमों के नाम, विजेता और तारीख बताइए।",
+    "question_punjabi": "T20I LBW ਰਿਕਾਰਡਾਂ ਵਿੱਚ, ਕਿਹੜੇ ਮੈਚ ਵਿੱਚ 5 LBW ਆਊਟ ਹੋਏ ਪਰ ਕੁੱਲ ਸਿਰਫ਼ 12 ਵਿਕਟਾਂ ਡਿੱਗੀਆਂ — ਦੋਵੇਂ ਟੀਮਾਂ, ਜੇਤੂ ਟੀਮ ਅਤੇ ਤਾਰੀਖ ਦੱਸੋ?",
+    "question_telugu": "T20I ఇతిహాసలో ఏ మ్యాచ్లో 5 LBW అయ్యిన సరే మొత్తం కేవలం 12 వికెట్లు పడిపోవయాయి? టీముల పేరులు, విజేత మరియు తేదీ రాయండి.",
+    "column_names": [
+      "team1",
+      "team2",
+      "match_winner",
+      "match_date"
+    ],
+    "answer": [
+      "('Netherlands', 'Sri Lanka', 'Sri Lanka', '2021-10-22')",
+      "('Botswana', 'Rwanda', 'Rwanda', '2024-04-23')"
+    ],
+    "difficulty": "Hard"
+  },
+  {
+    "db_id": "t20i.db",
+    "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
+    "question": "Which bowler reached 50 T20I wickets in the fewest matches . Report the name of his country, number of matches that took him to achieve it, the date he achieved it, and calculate exactly how many days it took him?",
+    "query": "WITH BowlerMatchStats AS (SELECT pim.player_id, pim.team_name AS country, m.match_id, m.match_date, SUM(CASE WHEN d.player_out_id IS NOT NULL AND d.wicket_type NOT IN ('run out', 'retired hurt', 'retired out', 'obstructing the field') THEN 1 ELSE 0 END) AS wickets FROM PlayerInMatch pim JOIN Matches m ON pim.match_id = m.match_id LEFT JOIN Deliveries d ON m.match_id = d.match_id AND pim.player_id = d.bowler_id GROUP BY pim.player_id, pim.team_name, m.match_id, m.match_date), RunningStats AS (SELECT player_id, country, match_date, ROW_NUMBER() OVER(PARTITION BY player_id ORDER BY match_date, match_id) AS match_number, SUM(wickets) OVER(PARTITION BY player_id ORDER BY match_date, match_id) AS cumulative_wickets, MIN(match_date) OVER(PARTITION BY player_id) AS debut_date FROM BowlerMatchStats), Milestone AS (SELECT player_id, country, match_number, match_date, debut_date, ROW_NUMBER() OVER(PARTITION BY player_id ORDER BY match_number ASC) as rn FROM RunningStats WHERE cumulative_wickets >= 50) SELECT p.player_name, m.country, m.match_number, m.match_date, CAST(julianday(m.match_date) - julianday(m.debut_date) AS INTEGER) AS days_taken FROM Milestone m JOIN Players p ON m.player_id = p.player_id WHERE m.rn = 1 ORDER BY m.match_number ASC LIMIT 1;",
+    "question_english": "Which bowler reached 50 T20I wickets in the fewest matches. Report the name of his country, number of matches that took him to achieve it, the date he achieved it, and calculate exactly how many days it took him?",
+    "question_hindi": "सबसे कम मैचों में 50 टी20I विकेट किस गेंदबाज़ ने पूरे किए? उसका देश, यह उपलब्धि हासिल करने में लगे मैच, उपलब्धि की तारीख, और ठीक-ठीक कितने दिन लगे, बताइए।",
+    "question_punjabi": "ਕਿਸ ਗੇਂਦਬਾਜ਼ ਨੇ ਸਭ ਤੋਂ ਘੱਟ ਮੈਚਾਂ ਵਿੱਚ T20I ਵਿੱਚ 50 ਵਿਕਟਾਂ ਪੂਰੀਆਂ ਕੀਤੀਆਂ? ਉਸਦੇ ਦੇਸ਼ ਦਾ ਨਾਮ, ਇਹ ਹਾਸਲ ਕਰਨ ਲਈ ਲੱਗੇ ਮੈਚਾਂ ਦੀ ਗਿਣਤੀ, ਉਹ ਤਾਰੀਖ ਜਦੋਂ ਇਹ ਹਾਸਲ ਕੀਤਾ, ਅਤੇ ਠੀਕ ਕਿੰਨੇ ਦਿਨ ਲੱਗੇ ਇਹ ਗਣਨਾ ਕਰੋ?",
+    "question_telugu": "ఏ బౌలర్ అన్నిటికన్నా తక్కువ మ్యాచులలో 50 T20I వికెట్లు సంపాదించాడు? అతన దేశం, ఆడిన మ్యాచుల సంఖ్య, సంపాదించిన తేదీ మరియు సంపాదించడానికి రోజుల సంఖ్య రాయండి.",
+    "column_names": [
+      "player_name",
+      "country",
+      "match_number",
+      "match_date",
+      "days_taken"
+    ],
+    "answer": [
+      "('D Maisuria', 'Botswana', 22, '2023-06-15', 1486)"
+    ],
+    "difficulty": "Hard"
+  },
+  {
+    "db_id": "t20i.db",
+    "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
+    "question": "Among all players with 5 T20I career hundreds, compare GJ Maxwell and RG Sharma across innings played, average, SR, sixes, and ducks",
+    "query": "WITH BatterMatch AS (SELECT d.striker_id AS player_id, d.match_id, SUM(d.runs_scored) AS runs_scored, SUM(CASE WHEN d.wides = 0 THEN 1 ELSE 0 END) AS balls_faced, SUM(CASE WHEN d.runs_scored = 6 THEN 1 ELSE 0 END) AS sixes FROM Deliveries d GROUP BY d.striker_id, d.match_id), Dismissals AS (SELECT player_out_id AS player_id, match_id, 1 AS is_out FROM Deliveries WHERE player_out_id IS NOT NULL) SELECT p.player_name, COUNT(bm.match_id) AS innings_played, (SUM(bm.runs_scored) * 1.0 / NULLIF(COUNT(dm.is_out), 0)) AS average, (SUM(bm.runs_scored) * 100.0 / NULLIF(SUM(bm.balls_faced), 0)) AS sr, SUM(bm.sixes) AS sixes, SUM(CASE WHEN bm.runs_scored = 0 AND dm.is_out = 1 THEN 1 ELSE 0 END) AS ducks FROM BatterMatch bm JOIN Players p ON bm.player_id = p.player_id LEFT JOIN Dismissals dm ON bm.player_id = dm.player_id AND bm.match_id = dm.match_id WHERE p.player_name IN ('GJ Maxwell', 'RG Sharma') GROUP BY bm.player_id, p.player_name;",
+    "question_english": "Among all players with 5 T20I career hundreds, compare GJ Maxwell and RG Sharma across innings played, average, SR, sixes, and ducks",
+    "question_hindi": "टी20I करियर में 5 शतक वाले सभी खिलाड़ियों में जीजे मैक्सवेल और आरजी शर्मा की तुलना कीजिए: खेली गई पारियां, औसत, SR, छक्के और डक बताइए।",
+    "question_punjabi": "5 T20I ਕਰੀਅਰ ਸੈਂਕੜਿਆਂ ਵਾਲੇ ਸਾਰੇ ਖਿਡਾਰੀਆਂ ਵਿੱਚੋਂ, GJ Maxwell ਅਤੇ RG Sharma ਦੀ ਖੇਡੀਆਂ ਪਾਰੀਆਂ, ਔਸਤ, SR, ਛੱਕੇ ਅਤੇ ਡੱਕਾਂ ਦੇ ਆਧਾਰ 'ਤੇ ਤੁਲਨਾ ਕਰੋ?",
+    "question_telugu": "5 T20I శతకాలు ఉన్న క్రీడాకారలో GJ Maxwell మరియు RG Sharma ని పోల్చండీ. ఆడిన ఇన్నింగ్ల సంఖ్య, ఆవెరేజ, స్ట్రైక్ రేట్, సిక్సుల సంఖ్య మరియు డక్కుల సంఖ్య రాయండి.",
+    "column_names": [
+      "player_name",
+      "innings_played",
+      "average",
+      "sr",
+      "sixes",
+      "ducks"
+    ],
+    "answer": [
+      "('RG Sharma', 144, 30.85496183206107, 140.6402226861517, 196, 10)",
+      "('GJ Maxwell', 114, 28.13131313131313, 154.3791574279379, 145, 5)"
+    ],
+    "difficulty": "Hard"
+  },
+  {
+    "db_id": "t20i.db",
+    "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
+    "question": "Two teams suffered 4 stumpings in a single innings in T20I history — name both teams, their scores and opposition",
+    "query": "SELECT d.batting_team, SUM(d.runs_scored + d.extra_runs) AS score, d.bowling_team AS opposition FROM Deliveries d GROUP BY d.match_id, d.inning, d.batting_team, d.bowling_team HAVING SUM(CASE WHEN d.wicket_type = 'stumped' THEN 1 ELSE 0 END) = 4;",
+    "question_english": "Two teams suffered 4 stumpings in a single innings in T20I history — name both teams, their scores and opposition",
+    "question_hindi": "टी20I इतिहास में दो टीमों ने एक पारी में 4 स्टंपिंग झेलीं — दोनों टीमों के नाम, उनके स्कोर और विपक्षी टीम बताइए।",
+    "question_punjabi": "T20I ਇਤਿਹਾਸ ਵਿੱਚ ਦੋ ਟੀਮਾਂ ਨੇ ਇੱਕੋ ਪਾਰੀ ਵਿੱਚ 4 ਸਟੰਪਿੰਗ ਝੱਲੀਆਂ — ਦੋਵੇਂ ਟੀਮਾਂ, ਉਨ੍ਹਾਂ ਦੇ ਸਕੋਰ ਅਤੇ ਵਿਰੋਧੀ ਟੀਮਾਂ ਦੱਸੋ?",
+    "question_telugu": "టీ20 అంతర్జాతీయ చరిత్రలో ఒకే ఇన్నింగ్స్‌లో 4 స్టంపింగ్‌లకు గురైన రెండు జట్లు — ఆ రెండు జట్ల పేర్లు, వాటి స్కోర్లు మరియు ప్రత్యర్థులు ఏవో పేర్కొనండి",
+    "column_names": [
+      "batting_team",
+      "score",
+      "opposition"
+    ],
+    "answer": [
+      "('Netherlands', 93, 'Pakistan')",
+      "('Sri Lanka', 115, 'West Indies')",
+      "('Ireland', 65, 'Pakistan')",
+      "('Ireland', 110, 'Pakistan')",
+      "('Pakistan', 82, 'West Indies')",
+      "('Netherlands', 97, 'Scotland')",
+      "('Ireland', 76, 'Scotland')",
+      "('Malaysia', 30, 'United Arab Emirates')"
+    ],
+    "difficulty": "Hard"
+  },
+  {
+    "db_id": "t20i.db",
+    "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
+    "question": "Australia scored 197/7 with 3 stumpings and still won . Name the opposition, venue, date, and calculate what percentage of their wickets were stumpings?",
+    "query": "SELECT d.bowling_team AS opposition, m.venue, m.match_date, d.inning AS innings_number, (SUM(CASE WHEN d.wicket_type = 'stumped' THEN 1 ELSE 0 END) * 100.0 / NULLIF(SUM(CASE WHEN d.player_out_id IS NOT NULL THEN 1 ELSE 0 END), 0)) AS stumping_percentage FROM Deliveries d JOIN Matches m ON d.match_id = m.match_id WHERE d.batting_team = 'Australia' AND m.match_winner = 'Australia' GROUP BY d.match_id, d.inning, d.bowling_team, m.venue, m.match_date HAVING SUM(d.runs_scored + d.extra_runs) = 197 AND SUM(CASE WHEN d.player_out_id IS NOT NULL THEN 1 ELSE 0 END) = 7 AND SUM(CASE WHEN d.wicket_type = 'stumped' THEN 1 ELSE 0 END) = 3;",
+    "question_english": "Australia scored 197/7 with 3 stumpings and still won . Name the opposition, venue, date, and calculate what percentage of their wickets were stumpings?",
+    "question_hindi": "ऑस्ट्रेलिया ने 197/7 बनाकर 3 स्टंपिंग झेलीं और फिर भी जीत गया। विपक्षी टीम, स्थल, तारीख, और उनके कितने प्रतिशत विकेट स्टंपिंग थे, बताइए।",
+    "question_punjabi": "Australia ਨੇ 3 ਸਟੰਪਿੰਗ ਦੇ ਬਾਵਜੂਦ 197/7 ਬਣਾਏ ਅਤੇ ਫਿਰ ਵੀ ਜਿੱਤਿਆ। ਵਿਰੋਧੀ ਟੀਮ, ਮੈਦਾਨ, ਤਾਰੀਖ ਦੱਸੋ ਅਤੇ ਗਣਨਾ ਕਰੋ ਕਿ ਉਨ੍ਹਾਂ ਦੀਆਂ ਕਿੰਨੀ ਪ੍ਰਤੀਸ਼ਤ ਵਿਕਟਾਂ ਸਟੰਪਿੰਗ ਸਨ?",
+    "question_telugu": "ఆస్ట్రేలియా 3 స్టంపింగ్‌లతో 197/7 స్కోరు చేసి గెలిచింది. ప్రత్యర్థి జట్టు, వేదిక, తేదీని పేర్కొని, వారి వికెట్లలో స్టంపింగ్‌ల శాతం ఎంత అని లెక్కించండి.",
+    "column_names": [
+      "opposition",
+      "venue",
+      "match_date",
+      "innings_number",
+      "stumping_percentage"
+    ],
+    "answer": [
+      "('Pakistan', 'Beausejour Stadium, Gros Islet', '2010-05-14', 2, 42.857142857142854)"
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "db_id": "t20i.db",
+    "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
+    "question": "New Zealand vs West Indies at Auckland ended in 31.2 overs with 359 combined team runs . Calculate the runs scored from non-extras and also calculate extras as a percentage of total team runs",
+    "query": "SELECT SUM(runs_scored) AS non_extras, (SUM(extra_runs) * 100.0 / SUM(runs_scored + extra_runs)) AS extras_percentage FROM Deliveries WHERE match_id = 1108;",
+    "question_english": "New Zealand vs West Indies at Auckland (T20I #1108) ended in 31.2 overs with 359 combined team runs . Calculate the runs scored from non-extras and extras as a percentage of total team runs",
+    "question_hindi": "ऑकलैंड में न्यूज़ीलैंड बनाम वेस्ट इंडीज (टी20I #1108) 31.2 ओवर में समाप्त हुआ और दोनों टीमों ने मिलाकर 359 रन बनाए। नॉन-एक्स्ट्रा और एक्स्ट्रा से बने रनों को कुल टीम रनों के प्रतिशत के रूप में गणना कीजिए।",
+    "question_punjabi": "Auckland ਵਿੱਚ New Zealand ਬਨਾਮ West Indies ਮੈਚ 31.2 ਓਵਰਾਂ ਵਿੱਚ 359 ਕੁੱਲ ਟੀਮ ਰਨਾਂ ਨਾਲ ਸਮਾਪਤ ਹੋਇਆ। ਗੈਰ-ਵਾਧੂ ਰਨਾਂ ਦੀ ਗਣਨਾ ਕਰੋ ਅਤੇ ਕੁੱਲ ਟੀਮ ਰਨਾਂ ਦੇ ਪ੍ਰਤੀਸ਼ਤ ਵਜੋਂ ਵਾਧੂ ਰਨਾਂ ਦੀ ਵੀ ਗਣਨਾ ਕਰੋ?",
+    "question_telugu": "ఆక్లాండ్‌లో జరిగిన న్యూజిలాండ్ vs వెస్ట్ ఇండీస్ (T20I #1108) మ్యాచ్ 31.2 ఓవర్లలో ముగిసింది, ఇందులో ఇరు జట్లు కలిసి 359 పరుగులు చేశాయి. మొత్తం జట్టు పరుగులలో నాన్-ఎక్స్‌ట్రాలు మరియు ఎక్స్‌ట్రాల ద్వారా వచ్చిన పరుగుల శాతాన్ని లెక్కించండి",
+    "column_names": [
+      "non_extras",
+      "extras_percentage"
+    ],
+    "answer": [
+      "(None, None)"
+    ],
+    "difficulty": "Hard"
+  },
+  {
+    "db_id": "t20i.db",
+    "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
+    "question": "List the top 3 T20I matches with the highest no-balls per over ratio. Name both the teams and give the corresponding ratio as well. ",
+    "query": "SELECT m.team1, m.team2, (SUM(d.noballs) * 1.0 / (COUNT(DISTINCT d.match_id || d.inning || d.over_number))) AS nb_per_over_ratio FROM Matches m JOIN Deliveries d ON m.match_id = d.match_id GROUP BY m.match_id, m.team1, m.team2 ORDER BY nb_per_over_ratio DESC LIMIT 3;",
+    "question_english": "List the top 3 matches with the highest no-balls per over ratio. Name both the teams and give the corresponding ratio as well.",
+    "question_hindi": "प्रति ओवर सबसे अधिक नो-बॉल अनुपात वाले शीर्ष 3 मैचों की सूची दीजिए। दोनों टीमों के नाम और संबंधित अनुपात भी बताइए।",
+    "question_punjabi": "ਪ੍ਰਤੀ ਓਵਰ ਸਭ ਤੋਂ ਵੱਧ No Ball ਅਨੁਪਾਤ ਵਾਲੇ ਚੋਟੀ ਦੇ 3 T20I ਮੈਚਾਂ ਦੀ ਸੂਚੀ ਬਣਾਓ। ਦੋਵੇਂ ਟੀਮਾਂ ਦੇ ਨਾਮ ਅਤੇ ਸੰਬੰਧਿਤ ਅਨੁਪਾਤ ਵੀ ਦੱਸੋ?",
+    "question_telugu": "ఒక ఓవర్‌కు అత్యధిక నో-బాల్‌ల నిష్పత్తి కలిగిన టాప్ 3 మ్యాచ్‌లను పేర్కొనండి. ఆ రెండు జట్ల పేర్లను మరియు వాటికి సంబంధించిన నిష్పత్తులను కూడా తెలపండి",
+    "column_names": [
+      "team1",
+      "team2",
+      "nb_per_over_ratio"
+    ],
+    "answer": [
+      "('Argentina', 'Chile', 1.1290322580645162)",
+      "('Costa Rica', 'Mexico', 0.926829268292683)",
+      "('Argentina', 'Chile', 0.8666666666666667)"
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "db_id": "t20i.db",
+    "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
+    "question": "Among the top 5 run-scorers in T20I history, give the strike rate , the average runs per innings for each, and rank them by batting average.",
+    "query": "WITH BatterStats AS (SELECT d.striker_id, p.player_name, SUM(d.runs_scored) AS total_runs, SUM(CASE WHEN d.wides = 0 THEN 1 ELSE 0 END) AS balls_faced, COUNT(DISTINCT d.match_id) AS innings_played FROM Deliveries d JOIN Players p ON d.striker_id = p.player_id GROUP BY d.striker_id, p.player_name), Top5Batters AS (SELECT * FROM BatterStats ORDER BY total_runs DESC LIMIT 5), Dismissals AS (SELECT player_out_id AS player_id, COUNT(*) AS times_out FROM Deliveries WHERE player_out_id IS NOT NULL GROUP BY player_out_id) SELECT t.player_name, (t.total_runs * 100.0 / NULLIF(t.balls_faced, 0)) AS strike_rate, (t.total_runs * 1.0 / NULLIF(t.innings_played, 0)) AS avg_runs_per_innings, (t.total_runs * 1.0 / NULLIF(d.times_out, 0)) AS batting_average FROM Top5Batters t LEFT JOIN Dismissals d ON t.striker_id = d.player_id ORDER BY batting_average DESC;",
+    "question_english": "Among the top 5 run-scorers in T20I history, give the strike rate , the average runs per innings for each, and rank them by batting average.",
+    "question_hindi": "टी20I इतिहास के शीर्ष 5 रन-स्कोररों के लिए स्ट्राइक रेट, प्रति पारी औसत रन बताइए, और उन्हें बल्लेबाजी औसत के आधार पर रैंक कीजिए।",
+    "question_punjabi": "T20I ਇਤਿਹਾਸ ਵਿੱਚ ਚੋਟੀ ਦੇ 5 ਰਨ ਬਣਾਉਣ ਵਾਲਿਆਂ ਲਈ, ਹਰੇਕ ਦੀ ਸਟ੍ਰਾਈਕ ਰੇਟ ਅਤੇ ਔਸਤ ਰਨ ਪ੍ਰਤੀ ਪਾਰੀ ਦੱਸੋ, ਅਤੇ ਉਨ੍ਹਾਂ ਨੂੰ ਬੱਲੇਬਾਜ਼ੀ ਔਸਤ ਅਨੁਸਾਰ ਦਰਜਾਬੰਦੀ ਕਰੋ?",
+    "question_telugu": "T20I చరిత్రలో అత్యధిక పరుగులు చేసిన మొదటి 5 మంది ఆటగాళ్లలో, ప్రతి ఒక్కరి స్ట్రైక్ రేట్, ప్రతి ఇన్నింగ్స్‌కు సగటు పరుగులు తెలిపి, బ్యాటింగ్ సగటు ఆధారంగా వారికి ర్యాంకులు ఇవ్వండి.",
+    "column_names": [
+      "player_name",
+      "strike_rate",
+      "avg_runs_per_innings",
+      "batting_average"
+    ],
+    "answer": [
+      "('V Kohli', 136.06444977716833, 35.4375, 48.40243902439025)",
+      "('Babar Azam', 128.31733483907396, 33.917910447761194, 39.18103448275862)",
+      "('JC Buttler', 148.16598740274176, 28.769784172661872, 34.17948717948718)",
+      "('S Mandhana', 126.70747422680412, 28.708029197080293, 31.975609756097562)",
+      "('RG Sharma', 140.6402226861517, 28.069444444444443, 30.85496183206107)"
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "db_id": "t20i.db",
+    "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
+    "question": "Which instances in the most runs off one over records in T20Is involved a wicket being taken in the same over? List the player, runs, bowler, match, venue, and date.",
+    "query": "SELECT p.player_name AS player, SUM(d.runs_scored + d.extra_runs) AS runs, p2.player_name AS bowler, m.team1 || ' vs ' || m.team2 AS match, m.venue, m.match_date FROM Deliveries d JOIN Matches m ON d.match_id = m.match_id JOIN Players p ON d.striker_id = p.player_id JOIN Players p2 ON d.bowler_id = p2.player_id GROUP BY d.match_id, d.inning, d.over_number, d.striker_id, d.bowler_id, p.player_name, p2.player_name, m.team1, m.team2, m.venue, m.match_date HAVING SUM(CASE WHEN d.player_out_id IS NOT NULL THEN 1 ELSE 0 END) > 0 ORDER BY runs DESC LIMIT 5;",
+    "question_english": "Which instances in the most runs off one over records in T20Is involved a wicket being taken in the same over? List the player, runs, bowler, match, venue, and date.",
+    "question_hindi": "टी20I में एक ओवर में सबसे ज़्यादा रन के रिकॉर्ड वाले किन उदाहरणों में उसी ओवर में विकेट भी गिरा? खिलाड़ी, रन, गेंदबाज़, मैच, स्थल और तारीख बताइए।",
+    "question_punjabi": "T20I ਵਿੱਚ ਇੱਕੋ ਓਵਰ ਵਿੱਚ ਸਭ ਤੋਂ ਵੱਧ ਰਨਾਂ ਦੇ ਰਿਕਾਰਡਾਂ ਵਿੱਚੋਂ ਕਿਹੜੇ ਮੌਕਿਆਂ ਵਿੱਚ ਉਸੇ ਓਵਰ ਵਿੱਚ ਵਿਕਟ ਵੀ ਲਈ ਗਈ? ਖਿਡਾਰੀ, ਰਨ, ਗੇਂਦਬਾਜ਼, ਮੈਚ, ਮੈਦਾਨ ਅਤੇ ਤਾਰੀਖ ਦੱਸੋ?",
+    "question_telugu": "T20Iలలో ఒకే ఓవర్‌లో అత్యధిక పరుగులు చేసిన రికార్డులలో, అదే ఓవర్‌లో వికెట్ కూడా పడిన సందర్భాలు ఏవి? ఆటగాడు, పరుగులు, బౌలర్, మ్యాచ్, వేదిక మరియు తేదీని తెలపండి.",
+    "column_names": [
+      "player",
+      "runs",
+      "bowler",
+      "match",
+      "venue",
+      "match_date"
+    ],
+    "answer": [
+      "('R Powell', 30, 'SM Curran', 'West Indies vs England', \"National Cricket Stadium, St George's, Grenada\", '2023-12-14')",
+      "('AR Ramjani', 28, 'T Tshose', 'Uganda vs Botswana', 'Gahanga International Cricket Stadium, Rwanda', '2024-12-04')",
+      "('Aamer Jamal', 26, 'A Shukla', 'Pakistan vs Hong Kong', 'Zhejiang University of Technology Cricket Field', '2023-10-03')",
+      "('CH Gayle', 25, 'DL Vettori', 'New Zealand vs West Indies', 'Eden Park, Auckland', '2008-12-26')",
+      "('NM Odhiambo', 25, 'Waseem Yaqoob', 'Kenya vs Lesotho', 'Integrated Polytechnic Regional Centre', '2022-11-21')"
+    ],
+    "difficulty": "Hard"
+  },
+  {
+    "db_id": "t20i.db",
+    "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
+    "question": "What is the shortest completed innings in T20I history by balls? Give the team, score, balls, run rate, opposition.",
+    "query": "SELECT d.batting_team AS team, SUM(d.runs_scored + d.extra_runs) AS score, SUM(CASE WHEN d.wides = 0 AND d.noballs = 0 THEN 1 ELSE 0 END) AS balls, (SUM(d.runs_scored + d.extra_runs) * 6.0 / NULLIF(SUM(CASE WHEN d.wides = 0 AND d.noballs = 0 THEN 1 ELSE 0 END), 0)) AS run_rate, d.bowling_team AS opposition FROM Deliveries d JOIN Matches m ON d.match_id = m.match_id WHERE m.result_type NOT IN ('no result', 'abandoned') GROUP BY d.match_id, d.inning, d.batting_team, d.bowling_team ORDER BY balls ASC LIMIT 1;",
+    "question_english": "What is the shortest completed innings in T20I history by balls? Give the team, score, balls, run rate, opposition.",
+    "question_hindi": "गेंदों के आधार पर टी20I इतिहास की सबसे छोटी पूर्ण पारी कौन-सी है? टीम, स्कोर, गेंदें, रन रेट और विपक्षी टीम बताइए।",
+    "question_punjabi": "ਗੇਂਦਾਂ ਦੇ ਹਿਸਾਬ ਨਾਲ T20I ਇਤਿਹਾਸ ਵਿੱਚ ਸਭ ਤੋਂ ਛੋਟੀ ਪੂਰੀ ਹੋਈ ਪਾਰੀ ਕਿਹੜੀ ਹੈ? ਟੀਮ, ਸਕੋਰ, ਗੇਂਦਾਂ, ਰਨ ਰੇਟ ਅਤੇ ਵਿਰੋਧੀ ਟੀਮ ਦੱਸੋ?",
+    "question_telugu": "టీ20 అంతర్జాతీయ చరిత్రలో బంతుల పరంగా అత్యంత తక్కువ సమయంలో పూర్తయిన ఇన్నింగ్స్ ఏది? ఆ జట్టు, స్కోరు, బంతులు, రన్ రేట్, ప్రత్యర్థిని తెలపండి",
+    "column_names": [
+      "team",
+      "score",
+      "balls",
+      "run_rate",
+      "opposition"
+    ],
+    "answer": [
+      "('India', 4, 1, 24.0, 'Sri Lanka')"
+    ],
+    "difficulty": "Easy"
+  },
+  {
+    "db_id": "t20i.db",
+    "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
+    "question": "List all T20I matches in the most wides records where wides exceeded 40 in a single match.",
+    "query": "SELECT m.team1, m.team2, m.match_date, m.venue, SUM(d.wides) AS total_wides FROM Matches m JOIN Deliveries d ON m.match_id = d.match_id GROUP BY m.match_id, m.team1, m.team2, m.match_date, m.venue HAVING SUM(d.wides) > 40 ORDER BY total_wides DESC;",
+    "question_english": "List all T20I matches in the most wides records where wides exceeded 40 in a single match.",
+    "question_hindi": "उन सभी टी20I मैचों की सूची दीजिए जहाँ सबसे अधिक वाइड्स के रिकॉर्ड में एक मैच में वाइड्स 40 से अधिक थे।",
+    "question_punjabi": "ਸਭ ਤੋਂ ਵੱਧ ਵਾਈਡਾਂ ਦੇ ਰਿਕਾਰਡਾਂ ਵਿੱਚ ਉਹ ਸਾਰੇ T20I ਮੈਚਾਂ ਦੀ ਸੂਚੀ ਬਣਾਓ ਜਿੱਥੇ ਇੱਕੋ ਮੈਚ ਵਿੱਚ ਵਾਈਡਾਂ 40 ਤੋਂ ਵੱਧ ਸਨ?",
+    "question_telugu": "ఒకే మ్యాచ్‌లో 40కి మించి వైడ్‌లు నమోదైన అన్ని T20I మ్యాచ్‌లను అత్యధిక వైడ్‌ల రికార్డులలో జాబితా చేయండి.",
+    "column_names": [
+      "team1",
+      "team2",
+      "match_date",
+      "venue",
+      "total_wides"
+    ],
+    "answer": [
+      "('Norway', 'Bulgaria', '2025-10-12', 'Moara Vlasiei Cricket Ground, Ilfov County', 83)",
+      "('Romania', 'Malta', '2023-08-05', 'Moara Vlasiei Cricket Ground, Ilfov County', 81)",
+      "('Cyprus', 'Czech Republic', '2025-05-02', 'Scott Page Field, Vinor', 80)",
+      "('Switzerland', 'Belgium', '2025-05-29', 'Stars Arena Hofstade, Zemst', 74)",
+      "('Norway', 'Estonia', '2024-08-10', 'Ekeberg Cricket Ground 1, Oslo', 71)",
+      "('Mozambique', 'Lesotho', '2024-04-23', 'Botswana Cricket Association Oval 2, Gaborone', 70)",
+      "('Cyprus', 'Estonia', '2024-06-18', 'Happy Valley Ground', 67)",
+      "('Gibraltar', 'Czech Republic', '2025-06-13', 'Scott Page Field, Vinor', 67)",
+      "('Estonia', 'Czech Republic', '2025-09-06', 'Estonian National Cricket and Rugby Field', 67)",
+      "('Costa Rica', 'Mexico', '2024-11-16', 'Reforma Athletic Club, Naucalpan', 65)",
+      "('Mozambique', 'Lesotho', '2024-04-26', 'Botswana Cricket Association Oval 1, Gaborone', 64)",
+      "('Serbia', 'Bulgaria', '2024-10-12', 'Lisicji Jarak Cricket Ground', 62)",
+      "('Estonia', 'Finland', '2025-07-19', 'Kerava National Cricket Ground', 62)",
+      "('Croatia', 'Czech Republic', '2024-06-14', 'Scott Page Field, Vinor', 61)",
+      "('Sweden', 'Norway', '2025-08-29', 'Albertslund Cricket Club', 61)",
+      "('Czech Republic', 'Estonia', '2025-09-06', 'Estonian National Cricket and Rugby Field', 61)",
+      "('Oman', 'Saudi Arabia', '2022-03-21', 'Al Amerat Cricket Ground Oman Cricket (Ministry Turf 2)', 60)",
+      "('Romania', 'Bulgaria', '2025-10-10', 'Moara Vlasiei Cricket Ground, Ilfov County', 60)",
+      "('Botswana', 'Lesotho', '2018-08-20', 'Botswana Cricket Association Oval 1', 59)",
+      "('Estonia', 'Cyprus', '2024-06-17', 'Happy Valley Ground', 59)",
+      "('Denmark', 'Norway', '2024-08-11', 'Ekeberg Cricket Ground 1, Oslo', 59)",
+      "('Costa Rica', 'Mexico', '2024-11-16', 'Reforma Athletic Club, Naucalpan', 58)",
+      "('Costa Rica', 'Mexico', '2024-11-17', 'Las Caballerizas', 57)",
+      "('Serbia', 'Cyprus', '2024-09-14', 'Lisicji Jarak Cricket Ground', 55)",
+      "('Bulgaria', 'Estonia', '2025-05-15', 'Estonian National Cricket and Rugby Field', 55)",
+      "('Mongolia', 'Philippines', '2025-06-08', 'Sano International Cricket Ground 2', 55)",
+      "('Austria', 'Switzerland', '2025-09-13', 'Pierre Werner Cricket Ground', 55)",
+      "('Mozambique', 'Lesotho', '2018-08-21', 'Botswana Cricket Association Oval 2', 54)",
+      "('Norway', 'Guernsey', '2024-08-11', 'Ekeberg Cricket Ground 1, Oslo', 54)",
+      "('Bulgaria', 'Estonia', '2025-05-15', 'Estonian National Cricket and Rugby Field', 54)",
+      "('Turkey', 'Greece', '2025-07-09', 'Vassil Levski National Sports Academy, Sofia', 54)",
+      "('Sierra Leone', 'Lesotho', '2018-08-24', 'Botswana Cricket Association Oval 1', 53)",
+      "('Bahrain', 'Qatar', '2024-12-07', 'West End Park International Cricket Stadium, Doha', 53)",
+      "('Austria', 'Norway', '2025-10-12', 'Moara Vlasiei Cricket Ground, Ilfov County', 52)",
+      "('Gibraltar', 'Estonia', '2024-04-21', 'Europa Sports Complex', 51)",
+      "('Croatia', 'Gibraltar', '2024-06-15', 'Scott Page Field, Vinor', 51)",
+      "('Belgium', 'Switzerland', '2025-05-28', 'Stars Arena Hofstade, Zemst', 51)",
+      "('Belgium', 'Switzerland', '2025-05-28', 'Stars Arena Hofstade, Zemst', 51)",
+      "('Sweden', 'Finland', '2025-08-31', 'Albertslund Cricket Club', 51)",
+      "('Austria', 'Turkey', '2025-10-10', 'Moara Vlasiei Cricket Ground, Ilfov County', 51)",
+      "('Cyprus', 'Estonia', '2024-06-19', 'Happy Valley Ground', 50)",
+      "('Mozambique', 'Eswatini', '2025-04-29', 'Botswana Cricket Association Oval 2, Gaborone', 50)",
+      "('Portugal', 'Norway', '2025-04-07', 'Santarem Cricket Ground', 50)",
+      "('Croatia', 'Malta', '2025-05-05', 'Marsa Sports Club', 50)",
+      "('Turkey', 'Bulgaria', '2025-10-09', 'Moara Vlasiei Cricket Ground, Ilfov County', 50)",
+      "('Namibia', 'Botswana', '2019-04-02', 'United Cricket Club Ground', 49)",
+      "('Singapore', 'Cambodia', '2023-02-09', 'Morodok Techo National Stadium', 49)",
+      "('Greece', 'Serbia', '2024-08-25', 'Marsa Sports Club', 49)",
+      "('Bulgaria', 'Serbia', '2025-07-07', 'Vassil Levski National Sports Academy, Sofia', 49)",
+      "('Norway', 'Turkey', '2025-10-11', 'Moara Vlasiei Cricket Ground, Ilfov County', 49)",
+      "('Brazil', 'Germany', '2022-06-11', 'Gahanga International Cricket Stadium. Rwanda', 48)",
+      "('Mozambique', 'Eswatini', '2023-09-02', 'Botswana Cricket Association Oval 1, Gaborone', 48)",
+      "('Gibraltar', 'Estonia', '2024-04-20', 'Europa Sports Complex', 48)",
+      "('Germany', 'Greece', '2025-05-11', 'Marina Ground, Corfu', 48)",
+      "('Botswana', 'Eswatini', '2021-09-09', 'Botswana Cricket Association Oval 1, Gaborone', 47)",
+      "('Botswana', 'Sierra Leone', '2023-09-06', 'Botswana Cricket Association Oval 1, Gaborone', 47)",
+      "('Mozambique', 'Eswatini', '2025-04-30', 'Botswana Cricket Association Oval 1, Gaborone', 47)",
+      "('Turkey', 'Serbia', '2025-07-07', 'Vassil Levski National Sports Academy, Sofia', 47)",
+      "('Estonia', 'Finland', '2025-07-20', 'Kerava National Cricket Ground', 46)",
+      "('Norway', 'Romania', '2025-10-11', 'Moara Vlasiei Cricket Ground, Ilfov County', 46)",
+      "('Namibia', 'Lesotho', '2018-08-23', 'Botswana Cricket Association Oval 1, Gaborone', 45)",
+      "('Bahrain', 'Saudi Arabia', '2022-03-22', 'Al Amerat Cricket Ground Oman Cricket (Ministry Turf 2)', 45)",
+      "('Fiji', 'Samoa', '2023-09-01', 'Vanuatu Cricket Ground (Oval 2)', 45)",
+      "('Mozambique', 'Botswana', '2024-04-22', 'Botswana Cricket Association Oval 2, Gaborone', 45)",
+      "('Denmark', 'Luxembourg', '2024-09-15', 'Koge Cricket Club', 45)",
+      "('Bulgaria', 'Serbia', '2024-10-13', 'Lisicji Jarak Cricket Ground', 45)",
+      "('Switzerland', 'Luxembourg', '2025-09-12', 'Pierre Werner Cricket Ground', 45)",
+      "('Luxembourg', 'Switzerland', '2025-09-14', 'Pierre Werner Cricket Ground', 45)",
+      "('Czech Republic', 'Croatia', '2024-06-15', 'Scott Page Field, Vinor', 44)",
+      "('Norway', 'Luxembourg', '2024-09-15', 'Koge Cricket Club 2', 44)",
+      "('Cyprus', 'Czech Republic', '2025-05-02', 'Scott Page Field, Vinor', 44)",
+      "('Zimbabwe', 'Mozambique', '2019-05-05', 'Old Hararians', 43)",
+      "('Malawi', 'Lesotho', '2023-09-02', 'Botswana Cricket Association Oval 2, Gaborone', 43)",
+      "('Austria', 'Denmark', '2024-09-14', 'Koge Cricket Club', 43)",
+      "('Serbia', 'Greece', '2025-07-08', 'Vassil Levski National Sports Academy, Sofia', 43)",
+      "('Bulgaria', 'Serbia', '2025-07-09', 'Vassil Levski National Sports Academy, Sofia', 43)",
+      "('Mozambique', 'Eswatini', '2025-07-23', 'Botswana Cricket Association Oval 2, Gaborone', 43)",
+      "('Romania', 'Czech Republic', '2021-09-03', 'Moara Vlasiei Cricket Ground, Ilfov County', 42)",
+      "('Qatar', 'Saudi Arabia', '2022-03-25', 'Al Amerat Cricket Ground Oman Cricket (Ministry Turf 1)', 42)",
+      "('Cameroon', 'Eswatini', '2023-09-03', 'Botswana Cricket Association Oval 2, Gaborone', 42)",
+      "('Cameroon', 'Mozambique', '2023-09-05', 'Botswana Cricket Association Oval 1, Gaborone', 42)",
+      "('Singapore', 'Myanmar', '2024-02-11', 'YSD-UKM Cricket Oval, Bangi', 42)",
+      "('Gibraltar', 'Czech Republic', '2024-06-16', 'Scott Page Field, Vinor', 42)",
+      "('Portugal', 'Norway', '2025-04-08', 'Santarem Cricket Ground', 42)",
+      "('Greece', 'Bulgaria', '2025-07-08', 'Vassil Levski National Sports Academy, Sofia', 42)",
+      "('Bahrain', 'Saudi Arabia', '2025-12-12', 'Al Amerat Cricket Ground Oman Cricket (Ministry Turf 1)', 42)",
+      "('Spain', 'Sweden', '2022-11-14', 'Desert Springs Cricket Ground, Almeria', 41)",
+      "('Fiji', 'France', '2025-03-13', \"N'Du Stadium, Noumea, New Caledonia\", 41)",
+      "('Botswana', 'Mozambique', '2025-04-27', 'Botswana Cricket Association Oval 1, Gaborone', 41)",
+      "('Czech Republic', 'Cyprus', '2025-05-04', 'Scott Page Field, Vinor', 41)",
+      "('Lesotho', 'Mozambique', '2025-07-24', 'Botswana Cricket Association Oval 2, Gaborone', 41)",
+      "('Switzerland', 'Estonia', '2025-07-19', 'Kerava National Cricket Ground', 41)",
+      "('Bulgaria', 'Austria', '2025-10-11', 'Moara Vlasiei Cricket Ground, Ilfov County', 41)"
+    ],
+    "difficulty": "Easy"
+  },
+  {
+    "db_id": "t20i.db",
+    "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
+    "question": "For each player who carried the bat through a completed T20I innings, calculate their runs as a percentage of the team total.",
+    "query": "WITH InningsTotals AS (SELECT match_id, inning, batting_team, SUM(runs_scored + extra_runs) AS team_total, COUNT(wicket_type) AS wickets_fallen FROM Deliveries GROUP BY match_id, inning), Openers AS (SELECT match_id, inning, striker_id AS player_id FROM Deliveries WHERE over_number IN (0, 1) AND ball_number = 1 UNION SELECT match_id, inning, non_striker_id AS player_id FROM Deliveries WHERE over_number IN (0, 1) AND ball_number = 1), PlayerScores AS (SELECT match_id, inning, striker_id, SUM(runs_scored) AS player_runs FROM Deliveries GROUP BY match_id, inning, striker_id), DismissedPlayers AS (SELECT match_id, inning, player_out_id FROM Deliveries WHERE player_out_id IS NOT NULL) SELECT p.player_name, ps.player_runs, it.team_total, ROUND((ps.player_runs * 100.0 / it.team_total), 2) AS percentage_of_team_total FROM PlayerScores ps JOIN InningsTotals it ON ps.match_id = it.match_id AND ps.inning = it.inning JOIN Players p ON ps.striker_id = p.player_id JOIN Openers o ON ps.match_id = o.match_id AND ps.inning = o.inning AND ps.striker_id = o.player_id LEFT JOIN DismissedPlayers dp ON ps.match_id = dp.match_id AND ps.inning = dp.inning AND ps.striker_id = dp.player_out_id WHERE dp.player_out_id IS NULL AND it.wickets_fallen = 10 ORDER BY percentage_of_team_total DESC LIMIT 5;",
+    "question_english": "For each player who carried the bat through a completed T20I innings, calculate their runs as a percentage of the team total.",
+    "question_hindi": "जिन खिलाड़ियों ने पूर्ण टी20I पारी में कैरी द बैट किया, उनमें प्रत्येक खिलाड़ी के रन टीम के कुल स्कोर का कितने प्रतिशत थे, इसकी गणना कीजिए।",
+    "question_punjabi": "ਹਰੇਕ ਖਿਡਾਰੀ ਜਿਸਨੇ ਪੂਰੀ T20I ਪਾਰੀ ਵਿੱਚ ਨਾਟ ਆਊਟ ਰਿਹਾ, ਉਨ੍ਹਾਂ ਦੇ ਰਨਾਂ ਦੀ ਕੁੱਲ ਟੀਮ ਸਕੋਰ ਦੇ ਪ੍ਰਤੀਸ਼ਤ ਵਜੋਂ ਗਣਨਾ ਕਰੋ?",
+    "question_telugu": "పూర్తయిన ఒక T20I ఇన్నింగ్స్‌లో చివరి వరకు బ్యాటింగ్ చేసిన ప్రతి ఆటగాడి పరుగులను, జట్టు మొత్తం పరుగులలో శాతంగా లెక్కించండి",
+    "column_names": [
+      "player_name",
+      "player_runs",
+      "team_total",
+      "percentage_of_team_total"
+    ],
+    "answer": [
+      "('SL Kalis', 51, 75, 68.0)",
+      "('Festus Benn', 32, 51, 62.75)",
+      "('CH Gayle', 63, 101, 62.38)",
+      "('E Kamara', 40, 68, 58.82)",
+      "('KJ Garth', 38, 65, 58.46)"
+    ],
+    "difficulty": "Hard"
+  },
+  {
+    "db_id": "t20i.db",
+    "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
+    "question": "Who has played the most T20I matches in career history? Give their number of matches, runs, wickets, and span.",
+    "query": "WITH MatchStats AS (SELECT pim.player_id, COUNT(DISTINCT pim.match_id) AS matches, MIN(m.match_date) || ' to ' || MAX(m.match_date) AS span FROM PlayerInMatch pim JOIN Matches m ON pim.match_id = m.match_id GROUP BY pim.player_id), RunStats AS (SELECT striker_id AS player_id, SUM(runs_scored) AS runs FROM Deliveries GROUP BY striker_id), WicketStats AS (SELECT bowler_id AS player_id, COUNT(player_out_id) AS wickets FROM Deliveries WHERE player_out_id IS NOT NULL AND wicket_type NOT IN ('run out', 'retired hurt', 'retired not out', 'obstructing the field') GROUP BY bowler_id) SELECT p.player_name, ms.matches, COALESCE(rs.runs, 0) AS runs, COALESCE(ws.wickets, 0) AS wickets, ms.span FROM MatchStats ms JOIN Players p ON ms.player_id = p.player_id LEFT JOIN RunStats rs ON ms.player_id = rs.player_id LEFT JOIN WicketStats ws ON ms.player_id = ws.player_id ORDER BY ms.matches DESC LIMIT 1;",
+    "question_english": "Who has played the most T20I matches in career history? Give their number of matches, runs, wickets, and span.",
+    "question_hindi": "करियर इतिहास में सबसे अधिक टी20I मैच किसने खेले हैं? उनके मैचों की संख्या, रन, विकेट और करियर स्पैन बताइए।",
+    "question_punjabi": "ਕਰੀਅਰ ਇਤਿਹਾਸ ਵਿੱਚ ਸਭ ਤੋਂ ਵੱਧ T20I ਮੈਚ ਕਿਸਨੇ ਖੇਡੇ ਹਨ? ਉਨ੍ਹਾਂ ਦੇ ਮੈਚਾਂ ਦੀ ਗਿਣਤੀ, ਰਨ, ਵਿਕਟਾਂ ਅਤੇ ਸਮਾਂ-ਕਾਲ ਦੱਸੋ?",
+    "question_telugu": "కెరీర్ చరిత్రలో అత్యధిక T20I మ్యాచ్‌లు ఎవరు ఆడారు? వారి మ్యాచ్‌ల సంఖ్య, పరుగులు, వికెట్లు మరియు కాలపరిమితిని తెలపండి.",
+    "column_names": [
+      "player_name",
+      "matches",
+      "runs",
+      "wickets",
+      "span"
+    ],
+    "answer": [
+      "('RG Sharma', 153, 4042, 1, '2007-09-19 to 2024-06-29')"
+    ],
+    "difficulty": "Easy"
+  },
+  {
+    "db_id": "t20i.db",
+    "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
+    "question": "Which player holds the highest batting average in T20I career among players who have played 100 or more T20I matches? Give number of matches, runs, average, and span.",
+    "query": "WITH MatchStats AS (SELECT pim.player_id, COUNT(DISTINCT pim.match_id) AS matches_played, MIN(m.match_date) || ' to ' || MAX(m.match_date) AS span FROM PlayerInMatch pim JOIN Matches m ON pim.match_id = m.match_id GROUP BY pim.player_id HAVING COUNT(DISTINCT pim.match_id) >= 100), BattingStats AS (SELECT striker_id AS player_id, SUM(runs_scored) AS total_runs FROM Deliveries GROUP BY striker_id), DismissalStats AS (SELECT player_out_id AS player_id, COUNT(delivery_id) AS dismissals FROM Deliveries WHERE player_out_id IS NOT NULL AND wicket_type NOT IN ('retired hurt', 'retired not out') GROUP BY player_out_id) SELECT p.player_name, ms.matches_played AS matches, COALESCE(bs.total_runs, 0) AS runs, ROUND(CAST(COALESCE(bs.total_runs, 0) AS FLOAT) / NULLIF(COALESCE(ds.dismissals, 0), 0), 2) AS average, ms.span FROM MatchStats ms JOIN Players p ON ms.player_id = p.player_id LEFT JOIN BattingStats bs ON ms.player_id = bs.player_id LEFT JOIN DismissalStats ds ON ms.player_id = ds.player_id ORDER BY average DESC LIMIT 1;",
+    "question_english": "Which player holds the highest batting average in T20I career among players who have played 100 or more T20I matches? Give number of matches, runs, average, and span.",
+    "question_hindi": "100 या अधिक टी20I मैच खेलने वाले खिलाड़ियों में टी20I करियर का सबसे ऊंचा बल्लेबाजी औसत किस खिलाड़ी का है? मैचों की संख्या, रन, औसत और करियर स्पैन बताइए।",
+    "question_punjabi": "100 ਜਾਂ ਵੱਧ T20I ਮੈਚ ਖੇਡਣ ਵਾਲੇ ਖਿਡਾਰੀਆਂ ਵਿੱਚੋਂ T20I ਕਰੀਅਰ ਵਿੱਚ ਸਭ ਤੋਂ ਵੱਧ ਬੱਲੇਬਾਜ਼ੀ ਔਸਤ ਕਿਸਦੀ ਹੈ? ਮੈਚਾਂ ਦੀ ਗਿਣਤੀ, ਰਨ, ਔਸਤ ਅਤੇ ਸਮਾਂ-ਕਾਲ ਦੱਸੋ?",
+    "question_telugu": "100 లేదా అంతకంటే ఎక్కువ T20I మ్యాచ్‌లు ఆడిన ఆటగాళ్లలో, తన T20I కెరీర్‌లో అత్యధిక బ్యాటింగ్ సగటును కలిగి ఉన్న ఆటగాడు ఎవరు? ఆడిన మ్యాచ్‌ల సంఖ్య, పరుగులు, సగటు మరియు కాలవ్యవధిని తెలపండి",
+    "column_names": [
+      "player_name",
+      "matches",
+      "runs",
+      "average",
+      "span"
+    ],
+    "answer": [
+      "('V Kohli', 118, 3969, 48.4, '2010-06-12 to 2024-06-29')"
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "db_id": "t20i.db",
+    "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
+    "question": "Which player has carried the bat through a completed T20I innings with the highest individual score? Give runs, team total, opposition, and date.",
+    "query": "WITH InningsTotals AS (SELECT match_id, inning, batting_team, bowling_team, SUM(runs_scored + extra_runs) AS team_total, COUNT(wicket_type) AS wickets_fallen FROM Deliveries GROUP BY match_id, inning), Openers AS (SELECT match_id, inning, striker_id AS player_id FROM Deliveries WHERE over_number IN (0, 1) AND ball_number = 1 UNION SELECT match_id, inning, non_striker_id AS player_id FROM Deliveries WHERE over_number IN (0, 1) AND ball_number = 1), PlayerScores AS (SELECT match_id, inning, striker_id, SUM(runs_scored) AS player_runs FROM Deliveries GROUP BY match_id, inning, striker_id), DismissedPlayers AS (SELECT match_id, inning, player_out_id FROM Deliveries WHERE player_out_id IS NOT NULL) SELECT p.player_name, ps.player_runs AS runs, it.team_total, it.bowling_team AS opposition, m.match_date FROM PlayerScores ps JOIN InningsTotals it ON ps.match_id = it.match_id AND ps.inning = it.inning JOIN Matches m ON ps.match_id = m.match_id JOIN Players p ON ps.striker_id = p.player_id JOIN Openers o ON ps.match_id = o.match_id AND ps.inning = o.inning AND ps.striker_id = o.player_id LEFT JOIN DismissedPlayers dp ON ps.match_id = dp.match_id AND ps.inning = dp.inning AND ps.striker_id = dp.player_out_id WHERE dp.player_out_id IS NULL AND it.wickets_fallen = 10 ORDER BY ps.player_runs DESC LIMIT 1;",
+    "question_english": "Which player has carried the bat through a completed T20I innings with the highest individual score? Give runs, team total, opposition, and date.",
+    "question_hindi": "पूर्ण टी20I पारी में कैरी द बैट करते हुए सबसे बड़ा व्यक्तिगत स्कोर किस खिलाड़ी का है? रन, टीम का कुल स्कोर, विपक्षी टीम और तारीख बताइए।",
+    "question_punjabi": "ਕਿਸ ਖਿਡਾਰੀ ਨੇ ਪੂਰੀ T20I ਪਾਰੀ ਵਿੱਚ ਨਾਟ ਆਊਟ ਰਹਿੰਦੇ ਹੋਏ ਸਭ ਤੋਂ ਵੱਧ ਵਿਅਕਤੀਗਤ ਸਕੋਰ ਬਣਾਇਆ? ਰਨ, ਟੀਮ ਕੁੱਲ ਸਕੋਰ, ਵਿਰੋਧੀ ਟੀਮ ਅਤੇ ਤਾਰੀਖ ਦੱਸੋ?",
+    "question_telugu": "పూర్తయిన T20I ఇన్నింగ్స్‌లో అత్యధిక వ్యక్తిగత స్కోరుతో చివరి వరకు బ్యాటింగ్ చేసిన ఆటగాడు ఎవరు? పరుగులు, జట్టు మొత్తం స్కోరు, ప్రత్యర్థి జట్టు మరియు తేదీని తెలపండి.",
+    "column_names": [
+      "player_name",
+      "runs",
+      "team_total",
+      "opposition",
+      "match_date"
+    ],
+    "answer": [
+      "('CH Gayle', 63, 101, 'Sri Lanka', '2009-06-19')"
+    ],
+    "difficulty": "Hard"
+  },
+  {
+    "db_id": "t20i.db",
+    "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
+    "question": "Which player scored the highest runs on the losing side while batting in 2 innings, and what was the difference between their score and the highest single-innings losing score in the entire table?",
+    "query": "WITH LosingSideInnings AS (SELECT d.striker_id AS player_id, d.match_id, d.inning, SUM(d.runs_scored) AS innings_runs FROM Deliveries d JOIN Matches m ON d.match_id = m.match_id WHERE m.match_winner IS NOT NULL AND d.batting_team != m.match_winner GROUP BY d.striker_id, d.match_id, d.inning), PlayersWith2Innings AS (SELECT player_id, SUM(innings_runs) AS total_runs, COUNT(*) AS innings_count FROM LosingSideInnings GROUP BY player_id HAVING COUNT(*) = 2), TopPlayer AS (SELECT p.player_name, pw.total_runs FROM PlayersWith2Innings pw JOIN Players p ON pw.player_id = p.player_id ORDER BY pw.total_runs DESC LIMIT 1), HighestSingleLossingInnings AS (SELECT MAX(innings_runs) AS max_single_innings FROM LosingSideInnings) SELECT tp.player_name, tp.total_runs AS two_innings_losing_total, hs.max_single_innings AS highest_single_innings_losing, (tp.total_runs - hs.max_single_innings) AS difference FROM TopPlayer tp CROSS JOIN HighestSingleLossingInnings hs;",
+    "question_english": "Which player scored the highest runs on the losing side while batting in 2 innings, and what was the difference between their score and the highest single-innings losing score in the entire table?",
+    "question_hindi": "हारने वाली टीम की दूसरी पारी में बल्लेबाज़ी करते हुए सबसे अधिक रन किस खिलाड़ी ने बनाए, और उसका स्कोर पूरे तालिका में हारने वाली टीम के सर्वाधिक व्यक्तिगत स्कोर से कितना कम या ज़्यादा था?",
+    "question_punjabi": "ਕਿਸ ਖਿਡਾਰੀ ਨੇ 2 ਪਾਰੀਆਂ ਵਿੱਚ ਬੱਲੇਬਾਜ਼ੀ ਕਰਦੇ ਹੋਏ ਹਾਰਨ ਵਾਲੀ ਟੀਮ ਵੱਲੋਂ ਸਭ ਤੋਂ ਵੱਧ ਰਨ ਬਣਾਏ, ਅਤੇ ਉਨ੍ਹਾਂ ਦੇ ਸਕੋਰ ਅਤੇ ਪੂਰੀ ਟੇਬਲ ਵਿੱਚ ਹਾਰਨ ਵਾਲੀ ਟੀਮ ਦੇ ਸਭ ਤੋਂ ਵੱਧ ਸਿੰਗਲ ਪਾਰੀ ਸਕੋਰ ਵਿੱਚ ਕੀ ਫ਼ਰਕ ਸੀ?",
+    "question_telugu": "ఓడిపోయిన జట్టు తరఫున 2 ఇన్నింగ్స్‌లలో బ్యాటింగ్ చేసి అత్యధిక పరుగులు చేసిన ఆటగాడు ఎవరు, మరియు వారి స్కోరుకు, మొత్తం పట్టికలో ఒకే ఇన్నింగ్స్‌లో ఓడిపోయిన జట్టు చేసిన అత్యధిక స్కోరుకు మధ్య ఉన్న తేడా ఎంత?",
+    "column_names": [
+      "player_name",
+      "two_innings_losing_total",
+      "highest_single_innings_losing",
+      "difference"
+    ],
+    "answer": [
+      "('ME Trescothick', 125, 124, 1)"
+    ],
+    "difficulty": "Hard"
+  },
+  {
+    "db_id": "t20i.db",
+    "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
+    "question": "How many players scored exactly 110 runs on the losing side, and how many of them batted in 2 innings?",
+    "query": "WITH LosingSideInnings AS (SELECT d.striker_id AS player_id, d.match_id, d.inning, SUM(d.runs_scored) AS innings_runs FROM Deliveries d JOIN Matches m ON d.match_id = m.match_id WHERE m.match_winner IS NOT NULL AND d.batting_team != m.match_winner GROUP BY d.striker_id, d.match_id, d.inning), PlayerTotals AS (SELECT player_id, SUM(innings_runs) AS total_runs, COUNT(*) AS innings_count FROM LosingSideInnings GROUP BY player_id) SELECT COUNT(*) AS players_with_110_runs, SUM(CASE WHEN innings_count = 2 THEN 1 ELSE 0 END) AS players_with_110_in_2_innings FROM PlayerTotals WHERE total_runs = 110;",
+    "question_english": "How many players scored exactly 110 runs on the losing side, and how many of them batted in 2 innings?",
+    "question_hindi": "हारने वाली टीम की ओर से ठीक 110 रन कितने खिलाड़ियों ने बनाए, और उनमें से कितनों ने दूसरी पारी में बल्लेबाज़ी की?",
+    "question_punjabi": "ਕਿੰਨੇ ਖਿਡਾਰੀਆਂ ਨੇ ਹਾਰਨ ਵਾਲੀ ਟੀਮ ਵੱਲੋਂ ਠੀਕ 110 ਰਨ ਬਣਾਏ, ਅਤੇ ਉਨ੍ਹਾਂ ਵਿੱਚੋਂ ਕਿੰਨਿਆਂ ਨੇ 2 ਪਾਰੀਆਂ ਵਿੱਚ ਬੱਲੇਬਾਜ਼ੀ ਕੀਤੀ?",
+    "question_telugu": "ఓడిపోయిన జట్టులో సరిగ్గా 110 పరుగులు చేసిన ఆటగాళ్ల సంఖ్య ఎంత, మరియు వారిలో 2 ఇన్నింగ్స్‌లలో బ్యాటింగ్ చేసిన వారు ఎంతమంది ?",
+    "column_names": [
+      "players_with_110_runs",
+      "players_with_110_in_2_innings"
+    ],
+    "answer": [
+      "(11, 0)"
+    ],
+    "difficulty": "Hard"
+  },
+  {
+    "db_id": "t20i.db",
+    "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
+    "question": "In T20Is, which match holds the record for the highest match aggregate, and what was the run rate of that match?",
+    "query": "WITH MatchAggregates AS (SELECT match_id, SUM(runs_scored + extra_runs) AS total_runs, SUM(CASE WHEN wides = 0 AND noballs = 0 THEN 1 ELSE 0 END) AS legal_balls FROM Deliveries GROUP BY match_id) SELECT m.team1, m.team2, m.match_date, ma.total_runs AS match_aggregate, ROUND(ma.total_runs * 6.0 / ma.legal_balls, 2) AS run_rate FROM MatchAggregates ma JOIN Matches m ON ma.match_id = m.match_id ORDER BY ma.total_runs DESC LIMIT 1;",
+    "question_english": "In T20Is, which match holds the record for the highest match aggregate, and what was the run rate of that match?",
+    "question_hindi": "टी20I में, सबसे अधिक मैच एग्रीगेट का रिकॉर्ड किस मैच के नाम है, और उस मैच का रन रेट क्या था?",
+    "question_punjabi": "T20I ਵਿੱਚ, ਕਿਹੜੇ ਮੈਚ ਵਿੱਚ ਸਭ ਤੋਂ ਵੱਧ ਮੈਚ ਕੁੱਲ ਸਕੋਰ ਦਾ ਰਿਕਾਰਡ ਹੈ, ਅਤੇ ਉਸ ਮੈਚ ਦੀ ਰਨ ਰੇਟ ਕੀ ਸੀ?",
+    "question_telugu": "T20Iలలో, అత్యధిక మ్యాచ్ అగ్రిగేట్ రికార్డును ఏ మ్యాచ్ కలిగి ఉంది మరియు ఆ మ్యాచ్ యొక్క రన్ రేట్ ఎంత?",
+    "column_names": [
+      "team1",
+      "team2",
+      "match_date",
+      "match_aggregate",
+      "run_rate"
+    ],
+    "answer": [
+      "('West Indies', 'South Africa', '2023-03-26', 517, 13.31)"
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "db_id": "t20i.db",
+    "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
+    "question": " In T20Is, which bowler-batter combination has the most dismissals, and what is the batter's average against that bowler?",
+    "query": "WITH BowlerBatterStats AS (SELECT d.bowler_id, d.striker_id AS batter_id, SUM(d.runs_scored) AS runs, SUM(CASE WHEN d.player_out_id = d.striker_id AND d.wicket_type NOT IN ('run out', 'retired hurt', 'retired out', 'obstructing the field') THEN 1 ELSE 0 END) AS dismissals FROM Deliveries d GROUP BY d.bowler_id, d.striker_id) SELECT pb.player_name AS bowler, pb2.player_name AS batter, bbs.dismissals, ROUND(CAST(bbs.runs AS FLOAT) / bbs.dismissals, 2) AS batting_average FROM BowlerBatterStats bbs JOIN Players pb ON bbs.bowler_id = pb.player_id JOIN Players pb2 ON bbs.batter_id = pb2.player_id WHERE bbs.dismissals > 0 ORDER BY bbs.dismissals DESC LIMIT 1;",
+    "question_english": "In T20Is, which bowler-batter combination has the most dismissals, and what is the batter's average against that bowler?",
+    "question_hindi": "टी20I में, किस गेंदबाज़-बल्लेबाज़ संयोजन में सबसे अधिक बार आउट होने की घटना हुई है, और उस गेंदबाज़ के खिलाफ बल्लेबाज़ का औसत क्या है?",
+    "question_punjabi": "T20I ਵਿੱਚ, ਕਿਹੜੇ ਗੇਂਦਬਾਜ਼-ਬੱਲੇਬਾਜ਼ ਜੋੜੀ ਦੀਆਂ ਸਭ ਤੋਂ ਵੱਧ ਆਊਟ ਹਨ, ਅਤੇ ਉਸ ਗੇਂਦਬਾਜ਼ ਦੇ ਖਿਲਾਫ਼ ਬੱਲੇਬਾਜ਼ ਦੀ ਔਸਤ ਕੀ ਹੈ?",
+    "question_telugu": "T20Iలలో, ఏ బౌలర్-బ్యాటర్ జోడికి  అత్యధిక డిస్మిసల్స్ ఉన్నాయి  మరియు ఆ బౌలర్‌పై బ్యాటర్ సగటు ఎంత?",
+    "column_names": [
+      "bowler",
+      "batter",
+      "dismissals",
+      "batting_average"
+    ],
+    "answer": [
+      "('KH Brunt', 'AJ Healy', 8, 8.5)"
+    ],
+    "difficulty": "Hard"
+  },
+  {
+    "db_id": "t20i.db",
+    "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
+    "question": "In T20Is, how many times has a team scored 220+ when the opposition used only five bowlers and still lost the match? Return the teams, scores, and oppositions.",
+    "query": "WITH InningStats AS (SELECT match_id, inning, batting_team, bowling_team, SUM(runs_scored + extra_runs) AS total_score, COUNT(DISTINCT bowler_id) AS bowlers_used FROM Deliveries GROUP BY match_id, inning, batting_team, bowling_team) SELECT COUNT(*) OVER() AS grand_total_instances, i.batting_team AS team, i.total_score AS score, i.bowling_team AS opposition, m.match_date FROM InningStats i JOIN Matches m ON i.match_id = m.match_id WHERE i.total_score >= 220 AND i.bowlers_used = 5 AND m.match_winner IS NOT NULL AND i.batting_team != m.match_winner ORDER BY i.total_score DESC;",
+    "question_english": "In T20Is, how many times has a team scored 220+ when the opposition used only five bowlers and still lost the match? Return the teams, scores, and oppositions.",
+    "question_hindi": "टी20I में, कितनी बार किसी टीम ने 220 या उससे अधिक रन बनाए जब विपक्ष ने केवल पांच गेंदबाज़ों का उपयोग किया और फिर भी मैच हार गया? टीमों, स्कोर और विपक्षी टीमों को बताइए।",
+    "question_punjabi": "T20I ਵਿੱਚ, ਕਿੰਨੀ ਵਾਰ ਕਿਸੇ ਟੀਮ ਨੇ 220 ਜਾਂ ਵੱਧ ਰਨ ਬਣਾਏ ਜਦੋਂ ਵਿਰੋਧੀ ਟੀਮ ਨੇ ਸਿਰਫ਼ ਪੰਜ ਗੇਂਦਬਾਜ਼ਾਂ ਦੀ ਵਰਤੋਂ ਕੀਤੀ ਅਤੇ ਫਿਰ ਵੀ ਮੈਚ ਹਾਰ ਗਈ? ਟੀਮਾਂ, ਸਕੋਰ ਅਤੇ ਵਿਰੋਧੀ ਟੀਮਾਂ ਦੱਸੋ?",
+    "question_telugu": "T20I ఇతిహాసలో వ్యతిరేక జట్టు కేవలం 5 బౌలర్లు వాడినప్పుడు ఎన్ని సార్లు ఒక టీం 220 లేదా దానికన్నా ఎక్కువ పరుగులు సంపాదించినా మ్యాచ్ ఓడిపోయింది? టీములు, స్కోర్లు మరియు వ్యతిరేక టీములు రాయండి.",
+    "column_names": [
+      "grand_total_instances",
+      "team",
+      "score",
+      "opposition",
+      "match_date"
+    ],
+    "answer": [
+      "(1, 'South Africa', 221, 'India', '2022-10-02')"
+    ],
+    "difficulty": "Hard"
+  },
+  {
+    "db_id": "t20i.db",
+    "context_url": "https://www.cricbuzz.com/live-cricket-scores/139461/wi-vs-ind-52nd-match-super-8-group-1-x1-v-x3-icc-mens-t20-world-cup-2026",
+    "question": "What are the most T20I wins by a team against an opposition at a single venue without suffering a defeat?",
+    "query": "WITH all_matches AS ( SELECT match_id, venue, team1 AS team, team2 AS opponent, match_winner FROM Matches WHERE team1 IN ('Afghanistan','Australia','Bangladesh','England','India','Ireland','New Zealand','Pakistan','South Africa','Sri Lanka','West Indies','Zimbabwe') AND team2 IN ('Afghanistan','Australia','Bangladesh','England','India','Ireland','New Zealand','Pakistan','South Africa','Sri Lanka','West Indies','Zimbabwe') UNION ALL SELECT match_id, venue, team2, team1, match_winner FROM Matches WHERE team1 IN ('Afghanistan','Australia','Bangladesh','England','India','Ireland','New Zealand','Pakistan','South Africa','Sri Lanka','West Indies','Zimbabwe') AND team2 IN ('Afghanistan','Australia','Bangladesh','England','India','Ireland','New Zealand','Pakistan','South Africa','Sri Lanka','West Indies','Zimbabwe') ), venue_records AS ( SELECT team, opponent, venue, COUNT(CASE WHEN match_winner = team THEN 1 END) AS wins, COUNT(CASE WHEN match_winner = opponent THEN 1 END) AS losses FROM all_matches GROUP BY team, opponent, venue ) SELECT team, opponent, venue, wins FROM venue_records WHERE losses = 0 AND wins >= 5 ORDER BY wins DESC;",
+    "question_english": "What are the most T20I wins by a team against an opposition at a single venue without suffering a defeat?",
+    "question_hindi": "किसी एक मैदान पर बिना हार के किसी प्रतिद्वंद्वी के खिलाफ किसी टीम की सबसे अधिक T20I जीत कितनी है?",
+    "question_punjabi": "ਕਿਸੇ ਇੱਕ ਮੈਦਾਨ 'ਤੇ ਬਿਨਾਂ ਹਾਰ ਦੇ ਕਿਸੇ ਵਿਰੋਧੀ ਦੇ ਖਿਲਾਫ਼ ਕਿਸੇ ਟੀਮ ਦੀਆਂ ਸਭ ਤੋਂ ਵੱਧ T20I ਜਿੱਤਾਂ ਕਿੰਨੀਆਂ ਹਨ?",
+    "question_telugu": "ఒక్క వేదికపై ఓటమి లేకుండా ప్రత్యర్థిపై అత్యధిక T20I విజయాలు సాధించిన జట్టు ఏది?",
+    "column_names": [
+      "team",
+      "opponent",
+      "venue",
+      "wins"
+    ],
+    "answer": [
+      "('England', 'West Indies', 'County Ground', 8)",
+      "('India', 'Bangladesh', 'Sylhet International Cricket Stadium', 6)",
+      "('New Zealand', 'Zimbabwe', 'Harare Sports Club', 5)",
+      "('Pakistan', 'Zimbabwe', 'Rawalpindi Cricket Stadium', 5)"
+    ],
+    "difficulty": "Hard"
+  },
+  {
+    "db_id": "t20i.db",
+    "context_url": "https://www.cricbuzz.com/live-cricket-scores/139461/wi-vs-ind-52nd-match-super-8-group-1-x1-v-x3-icc-mens-t20-world-cup-2026",
+    "question": "What are the highest successful run chases in T20 World Cups?",
+    "query": "WITH innings_totals AS ( SELECT d.match_id, d.inning, d.batting_team, SUM(d.runs_scored + d.extra_runs) AS total_runs FROM Deliveries d GROUP BY d.match_id, d.inning, d.batting_team ) SELECT it.batting_team AS chasing_team, it.total_runs AS runs_chased, m.venue, m.season FROM innings_totals it JOIN Matches m ON it.match_id = m.match_id WHERE it.inning = 2 AND m.match_winner = it.batting_team ORDER BY it.total_runs DESC LIMIT 10;",
+    "question_english": "What are the highest successful run chases in T20 World Cups?",
+    "question_hindi": "T20 World Cups में सबसे बड़े सफल रन चेज़ कौन से हैं?",
+    "question_punjabi": "T20 World Cups ਵਿੱਚ ਸਭ ਤੋਂ ਵੱਧ ਸਫਲ ਰਨ ਚੇਜ਼ ਕਿਹੜੇ ਹਨ?",
+    "question_telugu": "T20 World Cups లో అత్యధిక విజయవంతమైన రన్ చేజ్‌లు ఏవి?",
+    "column_names": [
+      "chasing_team",
+      "runs_chased",
+      "venue",
+      "season"
+    ],
+    "answer": [
+      "('South Africa', 259, 'SuperSport Park, Centurion', '2022/23')",
+      "('Bulgaria', 246, 'National Sports Academy, Sofia', '2022')",
+      "('Australia', 245, 'Eden Park', '2017/18')",
+      "('Bulgaria', 244, 'Vassil Levski National Sports Academy, Sofia', '2025')",
+      "('West Indies', 236, 'New Wanderers Stadium', '2014/15')",
+      "('England', 230, 'Wankhede Stadium', '2015/16')",
+      "('Bulgaria', 229, 'National Sports Academy, Sofia', '2022')",
+      "('England', 226, 'SuperSport Park', '2019/20')",
+      "('England', 226, \"National Cricket Stadium, St George's, Grenada\", '2023/24')",
+      "('Australia', 225, 'Barsapara Cricket Stadium, Guwahati', '2023/24')"
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "db_id": "t20i.db",
+    "context_url": "https://www.cricbuzz.com/live-cricket-scores/139461/wi-vs-ind-52nd-match-super-8-group-1-x1-v-x3-icc-mens-t20-world-cup-2026",
+    "question": "Which teams have made the most semifinal appearances in T20 World Cups?",
+    "query": "SELECT team, COUNT(match_id) AS semi_final_appearances FROM (SELECT match_id, team1 AS team FROM Matches WHERE stage LIKE '%Semi%' UNION ALL SELECT match_id, team2 AS team FROM Matches WHERE stage LIKE '%Semi%') GROUP BY team ORDER BY semi_final_appearances DESC LIMIT 5;",
+    "question_english": "Which teams have made the most semifinal appearances in T20 World Cups?",
+    "question_hindi": "T20 World Cups में सबसे अधिक सेमीफाइनल में कौन सी टीमें पहुंची हैं?",
+    "question_punjabi": "T20 World Cups ਵਿੱਚ ਸਭ ਤੋਂ ਵੱਧ ਸੈਮੀਫਾਈਨਲ ਵਿੱਚ ਕਿਹੜੀਆਂ ਟੀਮਾਂ ਪਹੁੰਚੀਆਂ ਹਨ?",
+    "question_telugu": "T20 World Cups లో అత్యధికసార్లు సెమీఫైనల్‌లో ఆడిన జట్లు ఏవి?",
+    "column_names": [
+      "team",
+      "semi_final_appearances"
+    ],
+    "answer": [
+      "('India', 15)",
+      "('Australia', 14)",
+      "('England', 13)",
+      "('Pakistan', 11)",
+      "('New Zealand', 11)"
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "db_id": "t20i.db",
+    "context_url": "https://www.cricbuzz.com/live-cricket-scores/139461/wi-vs-ind-52nd-match-super-8-group-1-x1-v-x3-icc-mens-t20-world-cup-2026",
+    "question": "What is the T20 head-to-head record of Sanju Samson against Jason Holder?",
+    "query": "SELECT p_bat.player_name AS batter, p_bowl.player_name AS bowler, COUNT(CASE WHEN d.wides = 0 THEN 1 END) AS balls, SUM(d.runs_scored) AS runs, COUNT(CASE WHEN d.player_out_id = d.striker_id AND d.wicket_type NOT IN ('run out','retired hurt','retired out') THEN 1 END) AS dismissals, ROUND(SUM(d.runs_scored) * 1.0 / NULLIF(COUNT(CASE WHEN d.player_out_id = d.striker_id AND d.wicket_type NOT IN ('run out','retired hurt','retired out') THEN 1 END),0),2) AS average, ROUND(SUM(d.runs_scored)*100.0 / NULLIF(COUNT(CASE WHEN d.wides=0 THEN 1 END),0),2) AS strike_rate FROM Deliveries d JOIN Players p_bat ON d.striker_id = p_bat.player_id JOIN Players p_bowl ON d.bowler_id = p_bowl.player_id WHERE p_bat.player_name LIKE '%Samson%' AND p_bowl.player_name LIKE '%Holder%' GROUP BY p_bat.player_name, p_bowl.player_name;",
+    "question_english": "What is the T20 head-to-head record of Sanju Samson against Jason Holder?",
+    "question_hindi": "T20 में Sanju Samson और Jason Holder के बीच आमना-सामना का रिकॉर्ड क्या है?",
+    "question_punjabi": "T20 ਵਿੱਚ Sanju Samson ਅਤੇ Jason Holder ਵਿਚਕਾਰ ਆਹਮਣੇ-ਸਾਹਮਣੇ ਦਾ ਰਿਕਾਰਡ ਕੀ ਹੈ?",
+    "question_telugu": "T20 లో Sanju Samson vs Jason Holder మధ్య హెడ్-టు-హెడ్ రికార్డు ఏమిటి?",
+    "column_names": [
+      "batter",
+      "bowler",
+      "balls",
+      "runs",
+      "dismissals",
+      "average",
+      "strike_rate"
+    ],
+    "answer": [
+      "('SV Samson', 'JO Holder', 20, 31, 0, None, 155.0)"
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "db_id": "t20i.db",
+    "context_url": "https://www.cricbuzz.com/live-cricket-scores/139461/wi-vs-ind-52nd-match-super-8-group-1-x1-v-x3-icc-mens-t20-world-cup-2026",
+    "question": "What is the T20 head-to-head record of Shimron Hetmyer against Jasprit Bumrah?",
+    "query": "SELECT p_bat.player_name AS batter, p_bowl.player_name AS bowler, COUNT(CASE WHEN d.wides=0 THEN 1 END) AS balls, SUM(d.runs_scored) AS runs, COUNT(CASE WHEN d.player_out_id = d.striker_id AND d.wicket_type NOT IN ('run out','retired hurt','retired out') THEN 1 END) AS dismissals, ROUND(SUM(d.runs_scored) * 1.0 / NULLIF(COUNT(CASE WHEN d.player_out_id=d.striker_id AND d.wicket_type NOT IN ('run out','retired hurt','retired out') THEN 1 END),0),2) AS average, ROUND(SUM(d.runs_scored)*100.0 / NULLIF(COUNT(CASE WHEN d.wides=0 THEN 1 END),0),2) AS strike_rate FROM Deliveries d JOIN Players p_bat ON d.striker_id = p_bat.player_id JOIN Players p_bowl ON d.bowler_id = p_bowl.player_id WHERE p_bat.player_name LIKE '%Hetmyer%' AND p_bowl.player_name LIKE '%Bumrah%' GROUP BY p_bat.player_name, p_bowl.player_name;",
+    "question_english": "What is the T20 head-to-head record of Shimron Hetmyer against Jasprit Bumrah?",
+    "question_hindi": "T20 में Shimron Hetmyer और Jasprit Bumrah के बीच आमना-सामना का रिकॉर्ड क्या है?",
+    "question_punjabi": "T20 ਵਿੱਚ Shimron Hetmyer ਅਤੇ Jasprit Bumrah ਵਿਚਕਾਰ ਆਹਮਣੇ-ਸਾਹਮਣੇ ਦਾ ਰਿਕਾਰਡ ਕੀ ਹੈ?",
+    "question_telugu": "T20 లో Shimron Hetmyer vs Jasprit Bumrah మధ్య హెడ్-టు-హెడ్ రికార్డు ఏమిటి?",
+    "column_names": [
+      "batter",
+      "bowler",
+      "balls",
+      "runs",
+      "dismissals",
+      "average",
+      "strike_rate"
+    ],
+    "answer": [
+      "('SO Hetmyer', 'JJ Bumrah', 8, 8, 2, 4.0, 100.0)"
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "db_id": "t20i.db",
+    "context_url": "https://www.cricbuzz.com/live-cricket-scores/139461/wi-vs-ind-52nd-match-super-8-group-1-x1-v-x3-icc-mens-t20-world-cup-2026",
+    "question": "Which teams have hit the most sixes in a T20I series?",
+    "query": "SELECT m.season, d.batting_team, COUNT(CASE WHEN d.runs_scored = 6 AND d.wides = 0 THEN 1 END) AS sixes FROM Deliveries d JOIN Matches m ON d.match_id = m.match_id GROUP BY m.season, d.batting_team ORDER BY sixes DESC LIMIT 10;",
+    "question_english": "Which teams have hit the most sixes in a T20I series?",
+    "question_hindi": "T20I सीरीज में सबसे अधिक छक्के किस टीम ने लगाए हैं?",
+    "question_punjabi": "T20I ਸੀਰੀਜ਼ ਵਿੱਚ ਸਭ ਤੋਂ ਵੱਧ ਛੱਕੇ ਕਿਹੜੀ ਟੀਮ ਨੇ ਲਗਾਏ ਹਨ?",
+    "question_telugu": "T20I సిరీస్‌లో అత్యధిక సిక్సర్లు కొట్టిన జట్లు ఏవి?",
+    "column_names": [
+      "season",
+      "batting_team",
+      "sixes"
+    ],
+    "answer": [
+      "('2025/26', 'India', 255)",
+      "('2025', 'Austria', 231)",
+      "('2025/26', 'South Africa', 202)",
+      "('2025/26', 'New Zealand', 194)",
+      "('2022/23', 'India', 191)",
+      "('2025/26', 'West Indies', 190)",
+      "('2022', 'India', 184)",
+      "('2023/24', 'Australia', 181)",
+      "('2024/25', 'India', 159)",
+      "('2025', 'West Indies', 157)"
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "db_id": "t20i.db",
+    "context_url": "https://www.cricbuzz.com/live-cricket-scores/139448/pak-vs-sl-50th-match-super-8-group-2-y3-v-y4-icc-mens-t20-world-cup-2026",
+    "question": "Which players have scored the most 50-plus scores in season 2026?",
+    "query": "WITH innings_scores AS (SELECT d.striker_id, d.match_id, d.inning, SUM(d.runs_scored) AS runs FROM Deliveries d JOIN Matches m ON d.match_id = m.match_id WHERE m.match_date >= '2026-01-01' AND m.match_date < '2027-01-01' GROUP BY d.striker_id, d.match_id, d.inning), counts AS (SELECT striker_id, COUNT(*) AS fifty_plus FROM innings_scores WHERE runs >= 50 GROUP BY striker_id), ranked AS (SELECT striker_id, fifty_plus, RANK() OVER (ORDER BY fifty_plus DESC) AS rk FROM counts) SELECT p.player_name, '2026' AS season, r.fifty_plus FROM ranked r JOIN Players p ON r.striker_id = p.player_id WHERE r.rk = 1 ORDER BY r.fifty_plus DESC, p.player_name;",
+    "question_english": "Which players have scored the most 50-plus scores in season 2026?",
+    "question_hindi": "सीज़न 2026 में सबसे अधिक 50-प्लस स्कोर किस खिलाड़ी ने बनाए हैं?",
+    "question_punjabi": "ਸੀਜ਼ਨ 2026 ਵਿੱਚ ਸਭ ਤੋਂ ਵੱਧ 50-ਪਲੱਸ ਸਕੋਰ ਕਿਹੜੇ ਖਿਡਾਰੀ ਨੇ ਬਣਾਏ ਹਨ?",
+    "question_telugu": "సీజన్ 2026 లో అత్యధిక 50-పైగా స్కోర్లు చేసిన ఆటగాళ్ళు ఎవరు?",
+    "column_names": [
+      "player_name",
+      "season",
+      "fifty_plus"
+    ],
+    "answer": [
+      "('Ishan Kishan', '2026', 5)",
+      "('Sahibzada Farhan', '2026', 5)"
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "db_id": "t20i.db",
+    "context_url": "https://www.cricbuzz.com/live-cricket-scores/139448/pak-vs-sl-50th-match-super-8-group-2-y3-v-y4-icc-mens-t20-world-cup-2026",
+    "question": "What are the highest partnerships in season 2026 for any wicket?",
+    "query": "WITH wicket_groups AS (SELECT d.match_id, d.inning, d.runs_scored, d.extra_runs, COALESCE(SUM(CASE WHEN d.player_out_id IS NOT NULL AND COALESCE(d.wicket_type,'') NOT IN ('retired hurt','retired not out') THEN 1 ELSE 0 END) OVER (PARTITION BY d.match_id, d.inning ORDER BY d.delivery_id ROWS BETWEEN UNBOUNDED PRECEDING AND 1 PRECEDING), 0) AS wicket_num FROM Deliveries d JOIN Matches m ON d.match_id = m.match_id WHERE m.match_date >= '2026-01-01' AND m.match_date < '2027-01-01'), partnerships AS (SELECT match_id, inning, wicket_num, SUM(runs_scored + extra_runs) AS runs FROM wicket_groups GROUP BY match_id, inning, wicket_num), ranked AS (SELECT *, RANK() OVER (ORDER BY runs DESC) AS rk FROM partnerships) SELECT p.runs, p.wicket_num + 1 AS wicket, m.team1, m.team2, m.venue, SUBSTR(m.match_date,1,4) AS season FROM ranked p JOIN Matches m ON p.match_id = m.match_id WHERE p.rk <= 10 ORDER BY p.runs DESC;",
+    "question_english": "What are the highest partnerships in season 2026 for any wicket?",
+    "question_hindi": "सीज़न 2026 में किसी भी विकेट के लिए सबसे बड़ी साझेदारियाँ कौन सी हैं?",
+    "question_punjabi": "ਸੀਜ਼ਨ 2026 ਿੱਚ ਕਿਸੇ ਵੀ ਵਿਕਟ ਲਈ ਸਭ ਤੋਂ ਵੱਧ ਸਾਂਝੇਦਾਰੀਆਂ ਕਿਹੜੀਆਂ ਹਨ?",
+    "question_telugu": "సీజన్ 2026 లో ఏ వికెట్‌కైనా అత్యధిక భాగస్వామ్యాలు ఏవి?",
+    "column_names": [
+      "runs",
+      "wicket",
+      "team1",
+      "team2",
+      "venue",
+      "season"
+    ],
+    "answer": [
+      "(176, 1, 'Pakistan', 'Sri Lanka', 'Pallekele International Cricket Stadium', '2026')",
+      "(175, 1, 'United Arab Emirates', 'New Zealand', 'MA Chidambaram Stadium, Chepauk, Chennai', '2026')",
+      "(163, 1, 'New Zealand', 'Zimbabwe', 'Seddon Park, Hamilton', '2026')",
+      "(162, 2, 'West Indies', 'South Africa', 'SuperSport Park, Centurion', '2026')",
+      "(159, 2, 'New Zealand', 'Zimbabwe', 'Seddon Park, Hamilton', '2026')",
+      "(146, 2, 'New Zealand', 'South Africa', 'Bay Oval, Mount Maunganui', '2026')",
+      "(146, 3, 'Canada', 'New Zealand', 'MA Chidambaram Stadium, Chepauk, Chennai', '2026')",
+      "(137, 3, 'India', 'New Zealand', 'Greenfield International Stadium, Thiruvananthapuram', '2026')",
+      "(128, 1, 'Australia', 'India', 'Manuka Oval, Canberra', '2026')",
+      "(127, 1, 'Hong Kong', 'Bhutan', 'Gelephu International Cricket Ground', '2026')"
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "db_id": "t20i.db",
+    "context_url": "https://www.cricbuzz.com/live-cricket-scores/139448/pak-vs-sl-50th-match-super-8-group-2-y3-v-y4-icc-mens-t20-world-cup-2026",
+    "question": "Which players have scored the most individual hundreds in T20 season 2026?",
+    "query": "WITH innings_scores AS (SELECT d.striker_id, d.match_id, d.inning, SUM(d.runs_scored) AS runs FROM Deliveries d JOIN Matches m ON d.match_id = m.match_id WHERE m.match_date >= '2026-01-01' AND m.match_date < '2027-01-01' GROUP BY d.striker_id, d.match_id, d.inning HAVING SUM(d.runs_scored) >= 100) SELECT p.player_name, COUNT(*) AS hundreds FROM innings_scores s JOIN Players p ON s.striker_id = p.player_id GROUP BY s.striker_id, p.player_name HAVING COUNT(*) = (SELECT MAX(c) FROM (SELECT COUNT(*) AS c FROM innings_scores GROUP BY striker_id)) ORDER BY p.player_name;",
+    "question_english": "Which players have scored the most individual hundreds in T20 season 2026?",
+    "question_hindi": "सीज़न 2026 में सबसे अधिक व्यक्तिगत शतक किस खिलाड़ी ने बनाए हैं?",
+    "question_punjabi": "ਸੀਜ਼ਨ 2026 ਵਿੱਚ ਸਭ ਤੋਂ ਵੱਧ ਵਿਅਕਤੀਗਤ ਸੈਂਕੜੇ ਕਿਹੜੇ ਖਿਡਾਰੀ ਨੇ ਬਣਾਏ ਹਨ?",
+    "question_telugu": "సీజన్ 2026 లో అత్యధిక వ్యక్తిగత శతకాలు చేసిన ఆటగాళ్ళు ఎవరు?",
+    "column_names": [
+      "player_name",
+      "hundreds"
+    ],
+    "answer": [
+      "('AC Kerr', 2)",
+      "('Sahibzada Farhan', 2)"
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "db_id": "t20i.db",
+    "context_url": "https://www.cricbuzz.com/live-cricket-scores/139448/pak-vs-sl-50th-match-super-8-group-2-y3-v-y4-icc-mens-t20-world-cup-2026",
+    "question": "What are the highest team totals for Pakistan in T20Is?",
+    "query": "SELECT d.batting_team, CASE WHEN m.team1 = 'Pakistan' THEN m.team2 ELSE m.team1 END AS opponent, SUM(d.runs_scored + d.extra_runs) AS total_runs, COUNT(CASE WHEN d.player_out_id IS NOT NULL THEN 1 END) AS wickets_lost, m.venue, m.season FROM Deliveries d JOIN Matches m ON d.match_id = m.match_id WHERE d.batting_team = 'Pakistan' GROUP BY d.match_id, d.inning, d.batting_team, opponent, m.venue, m.season ORDER BY total_runs DESC LIMIT 10;",
+    "question_english": "What are the highest team totals for Pakistan in T20Is?",
+    "question_hindi": "T20Is में Pakistan के सबसे बड़े टीम टोटल कौन से हैं?",
+    "question_punjabi": "T20Is ਵਿੱਚ Pakistan ਦੇ ਸਭ ਤੋਂ ਵੱਧ ਟੀਮ ਟੋਟਲ ਕਿਹੜੇ ਹਨ?",
+    "question_telugu": "T20Is లో Pakistan అత్యధిక జట్టు స్కోర్లు ఏవి?",
+    "column_names": [
+      "batting_team",
+      "opponent",
+      "total_runs",
+      "wickets_lost",
+      "venue",
+      "season"
+    ],
+    "answer": [
+      "('Pakistan', 'England', 232, 6, 'Trent Bridge, Nottingham', '2021')",
+      "('Pakistan', 'Sri Lanka', 212, 8, 'Pallekele International Cricket Stadium', '2025/26')",
+      "('Pakistan', 'West Indies', 208, 3, 'National Stadium, Karachi', '2021/22')",
+      "('Pakistan', 'New Zealand', 207, 1, 'Eden Park, Auckland', '2024/25')",
+      "('Pakistan', 'United Arab Emirates', 207, 10, 'Sharjah Cricket Stadium', '2025')",
+      "('Pakistan', 'Australia', 207, 6, 'Gaddafi Stadium, Lahore', '2025/26')",
+      "('Pakistan', 'South Africa', 206, 5, 'SuperSport Park, Centurion', '2024/25')",
+      "('Pakistan', 'West Indies', 205, 3, 'National Stadium', '2018')",
+      "('Pakistan', 'South Africa', 205, 1, 'SuperSport Park, Centurion', '2021')",
+      "('Pakistan', 'Scotland', 204, 4, 'Grange Cricket Club, Raeburn Place', '2018')"
+    ],
+    "difficulty": "Easy"
+  },
+  {
+    "db_id": "t20i.db",
+    "context_url": "https://www.cricbuzz.com/live-cricket-scores/139448/pak-vs-sl-50th-match-super-8-group-2-y3-v-y4-icc-mens-t20-world-cup-2026",
+    "question": "What are the highest individual scores for Pakistan in T20 World Cups?",
+    "query": "SELECT p.player_name, SUM(d.runs_scored) AS runs, CASE WHEN SUM(CASE WHEN d.player_out_id = d.striker_id THEN 1 ELSE 0 END) = 0 THEN '*' ELSE '' END AS not_out, m.venue, m.season, CASE WHEN m.team1 = 'Pakistan' THEN m.team2 ELSE m.team1 END AS opponent FROM Deliveries d JOIN Players p ON d.striker_id = p.player_id JOIN Matches m ON d.match_id = m.match_id WHERE d.batting_team = 'Pakistan' GROUP BY d.match_id, d.inning, d.striker_id, p.player_name, m.venue, m.season, opponent ORDER BY runs DESC LIMIT 10;",
+    "question_english": "What are the highest individual scores for Pakistan in T20 World Cups?",
+    "question_hindi": "T20 World Cups में Pakistan के लिए सबसे बड़े व्यक्तिगत स्कोर कौन से हैं?",
+    "question_punjabi": "T20 World Cups ਵਿੱਚ Pakistan ਲਈ ਸਭ ਤੋਂ ਵੱਧ ਵਿਅਕਤੀਗਤ ਸਕੋਰ ਕਿਹੜੇ ਹਨ?",
+    "question_telugu": "T20 World Cups లో Pakistan తరఫున అత్యధిక వ్యక్తిగత స్కోర్లు ఏవి?",
+    "column_names": [
+      "player_name",
+      "runs",
+      "not_out",
+      "venue",
+      "season",
+      "opponent"
+    ],
+    "answer": [
+      "('Babar Azam', 122, '', 'SuperSport Park, Centurion', '2021', 'South Africa')",
+      "('Ahmed Shehzad', 111, '*', 'Shere Bangla National Stadium', '2013/14', 'Bangladesh')",
+      "('Babar Azam', 110, '*', 'National Stadium, Karachi', '2022', 'England')",
+      "('Mohammad Haris', 107, '*', 'Gaddafi Stadium, Lahore', '2025', 'Bangladesh')",
+      "('Hassan Nawaz', 105, '*', 'Eden Park, Auckland', '2024/25', 'New Zealand')",
+      "('Mohammad Rizwan', 104, '*', 'Gaddafi Stadium', '2020/21', 'South Africa')",
+      "('Muneeba Ali', 102, '', 'Newlands, Cape Town', '2022/23', 'Ireland')",
+      "('Babar Azam', 101, '*', 'Gaddafi Stadium, Lahore', '2023', 'New Zealand')",
+      "('Muneeba Ali', 100, '*', 'Clontarf Cricket Club Ground, Dublin', '2025', 'Ireland')",
+      "('Sahibzada Farhan', 100, '*', 'Sinhalese Sports Club Ground, Colombo', '2025/26', 'Namibia')"
+    ],
+    "difficulty": "Easy"
+  },
+  {
+    "db_id": "t20i.db",
+    "context_url": "https://www.cricbuzz.com/live-cricket-scores/139448/pak-vs-sl-50th-match-super-8-group-2-y3-v-y4-icc-mens-t20-world-cup-2026",
+    "question": "Which Pakistan bowlers took the fewest matches to reach 50 T20I wickets?",
+    "query": "WITH bowler_match_wickets AS ( SELECT d.bowler_id, d.match_id, SUM(CASE WHEN d.player_out_id IS NOT NULL AND d.wicket_type NOT IN ('run out','retired hurt','retired out','obstructing the field') THEN 1 ELSE 0 END) AS wickets_in_match FROM Deliveries d JOIN PlayerInMatch pim ON d.bowler_id = pim.player_id AND d.match_id = pim.match_id WHERE pim.team_name = 'Pakistan' GROUP BY d.bowler_id, d.match_id ), ranked AS ( SELECT bowler_id, match_id, wickets_in_match, ROW_NUMBER() OVER (PARTITION BY bowler_id ORDER BY match_id) AS match_seq, SUM(wickets_in_match) OVER (PARTITION BY bowler_id ORDER BY match_id ROWS UNBOUNDED PRECEDING) AS cum_wickets FROM bowler_match_wickets ), milestone AS ( SELECT bowler_id, MIN(match_seq) AS matches_to_50 FROM ranked WHERE cum_wickets >= 50 GROUP BY bowler_id ) SELECT p.player_name, m.matches_to_50 FROM milestone m JOIN Players p ON m.bowler_id = p.player_id ORDER BY m.matches_to_50 LIMIT 10;",
+    "question_english": "Which Pakistan bowlers took the fewest matches to reach 50 T20I wickets?",
+    "question_hindi": "T20I में 50 विकेट तक पहुंचने के लिए सबसे कम मैच किस Pakistan गेंदबाज ने खेले?",
+    "question_punjabi": "T20I ਵਿੱਚ 50 ਵਿਕਟਾਂ ਤੱਕ ਪਹੁੰਚਣ ਲਈ ਸਭ ਤੋਂ ਘੱਟ ਮੈਚ ਕਿਹੜੇ Pakistan ਗੇਂਦਬਾਜ਼ ਨੇ ਖੇਡੇ?",
+    "question_telugu": "T20I లో 50 వికెట్లు పూర్తి చేయడానికి అత్యల్ప మ్యాచ్‌లు ఆడిన Pakistan బౌలర్లు ఎవరు?",
+    "column_names": [
+      "player_name",
+      "matches_to_50"
+    ],
+    "answer": [
+      "('Umar Gul', 34)",
+      "('Saeed Ajmal', 35)",
+      "('Abrar Ahmed', 36)",
+      "('Shadab Khan', 37)",
+      "('Shahid Afridi', 38)",
+      "('Hasan Ali', 38)",
+      "('Haris Rauf', 40)",
+      "('Mohammad Amir', 41)",
+      "('Sadia Iqbal', 42)",
+      "('Shaheen Shah Afridi', 43)"
+    ],
+    "difficulty": "Hard"
+  },
+  {
+    "db_id": "t20i.db",
+    "context_url": "https://www.cricbuzz.com/live-cricket-scores/139437/nz-vs-eng-49th-match-super-8-group-2-y1-v-y2-icc-mens-t20-world-cup-2026",
+    "question": "What is the T20I head-to-head record of Tim Seifert against Adil Rashid?",
+    "query": "SELECT p_bat.player_name AS batter, p_bowl.player_name AS bowler, COUNT(DISTINCT d.match_id) AS innings, SUM(d.runs_scored) AS runs, COUNT(CASE WHEN d.wides=0 THEN 1 END) AS balls, COUNT(CASE WHEN d.player_out_id=d.striker_id AND d.wicket_type NOT IN ('run out','retired hurt','retired out') THEN 1 END) AS dismissals, ROUND(SUM(d.runs_scored)*100.0 / NULLIF(COUNT(CASE WHEN d.wides=0 THEN 1 END),0),1) AS strike_rate, COUNT(CASE WHEN d.runs_scored=4 AND d.wides=0 THEN 1 END) AS fours, COUNT(CASE WHEN d.runs_scored=6 AND d.wides=0 THEN 1 END) AS sixes FROM Deliveries d JOIN Players p_bat ON d.striker_id = p_bat.player_id JOIN Players p_bowl ON d.bowler_id = p_bowl.player_id WHERE p_bat.player_name LIKE '%Seifert%' AND p_bowl.player_name LIKE '%Rashid%' GROUP BY p_bat.player_name, p_bowl.player_name;",
+    "question_english": "What is the T20I head-to-head record of Tim Seifert against Adil Rashid?",
+    "question_hindi": "T20I में Tim Seifert और Adil Rashid के बीच आमना-सामना का रिकॉर्ड क्या है?",
+    "question_punjabi": "T20I ਵਿੱਚ Tim Seifert ਅਤੇ Adil Rashid ਵਿਚਕਾਰ ਆਹਮਣੇ-ਸਾਹਮਣੇ ਦਾ ਰਿਕਾਰਡ ਕੀ ਹੈ?",
+    "question_telugu": "T20I లో Tim Seifert vs Adil Rashid మధ్య హెడ్-టు-హెడ్ రికార్డు ఏమిటి?",
+    "column_names": [
+      "batter",
+      "bowler",
+      "innings",
+      "runs",
+      "balls",
+      "dismissals",
+      "strike_rate",
+      "fours",
+      "sixes"
+    ],
+    "answer": [
+      "('TL Seifert', 'AU Rashid', 7, 75, 49, 2, 153.1, 3, 5)"
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "db_id": "t20i.db",
+    "context_url": "https://www.cricbuzz.com/live-cricket-scores/139437/nz-vs-eng-49th-match-super-8-group-2-y1-v-y2-icc-mens-t20-world-cup-2026",
+    "question": "How many times have both New Zealand openers survived the Powerplay in this T20 World Cup?",
+    "query": "WITH nz_batting_order AS ( SELECT d.match_id, d.striker_id, MIN(d.delivery_id) AS first_ball FROM Deliveries d JOIN Matches m ON d.match_id = m.match_id WHERE d.batting_team = 'New Zealand' AND d.inning = 1 AND m.season = '2025/26' GROUP BY d.match_id, d.striker_id ), openers AS ( SELECT match_id, striker_id FROM ( SELECT match_id, striker_id, ROW_NUMBER() OVER (PARTITION BY match_id ORDER BY first_ball) AS rn FROM nz_batting_order ) sub WHERE rn <= 2 ), pp_dismissals AS ( SELECT d.match_id, d.player_out_id FROM Deliveries d WHERE d.over_number <= 5 AND d.player_out_id IS NOT NULL ) SELECT COUNT(DISTINCT o.match_id) AS times_both_openers_survived_pp FROM openers o WHERE NOT EXISTS ( SELECT 1 FROM pp_dismissals pd WHERE pd.match_id = o.match_id AND pd.player_out_id = o.striker_id );",
+    "question_english": "How many times have both New Zealand openers survived the Powerplay in this T20 World Cup?",
+    "question_hindi": "इस T20 World Cup में New Zealand के दोनों सलामी बल्लेबाज कितनी बार Powerplay से जीवित निकले?",
+    "question_punjabi": "ਇਸ T20 World Cup ਵਿੱਚ New Zealand ਦੇ ਦੋਵੇਂ ਸ਼ੁਰੂਆਤੀ ਬੱਲੇਬਾਜ਼ ਕਿੰਨੀ ਵਾਰ Powerplay ਤੋਂ ਬਚ ਕੇ ਨਿਕਲੇ?",
+    "question_telugu": "ఈ T20 World Cup లో New Zealand ఓపెనర్లు ఇద్దరూ పవర్‌ప్లే వరకు ఎన్నిసార్లు బ్యాటింగ్ చేశారు?",
+    "column_names": [
+      "times_both_openers_survived_pp"
+    ],
+    "answer": [
+      "(12,)"
+    ],
+    "difficulty": "Hard"
+  },
+  {
+    "db_id": "t20i.db",
+    "context_url": "https://www.cricbuzz.com/live-cricket-scores/139437/nz-vs-eng-49th-match-super-8-group-2-y1-v-y2-icc-mens-t20-world-cup-2026",
+    "question": "Which bowlers have bowled a maiden first over in the 2026 T20 World Cup?",
+    "query": "WITH bowler_first_over AS ( SELECT d.match_id, d.inning, d.bowler_id, MIN(d.over_number) AS first_over_bowled FROM Deliveries d JOIN Matches m ON d.match_id = m.match_id WHERE m.season = '2025/26' GROUP BY d.match_id, d.inning, d.bowler_id ), maiden_check AS ( SELECT f.match_id, f.inning, f.bowler_id, SUM(d.runs_scored + d.wides + d.noballs + d.byes + d.legbyes) AS runs_in_over, COUNT(CASE WHEN d.wides > 0 OR d.noballs > 0 THEN 1 END) AS illegal_balls FROM bowler_first_over f JOIN Deliveries d ON d.match_id = f.match_id AND d.inning = f.inning AND d.bowler_id = f.bowler_id AND d.over_number = f.first_over_bowled WHERE f.first_over_bowled = 0 GROUP BY f.match_id, f.inning, f.bowler_id ) SELECT p.player_name, m.team1, m.team2, m.season FROM maiden_check mc JOIN Players p ON mc.bowler_id = p.player_id JOIN Matches m ON mc.match_id = m.match_id WHERE mc.runs_in_over = 0 AND mc.illegal_balls = 0;",
+    "question_english": "Which bowlers have bowled a maiden first over in the 2026 T20 World Cup?",
+    "question_hindi": "2026 T20 World Cup में पहले ओवर में मेडन डालने वाले गेंदबाज कौन हैं?",
+    "question_punjabi": "2026 T20 World Cup ਵਿੱਚ ਪਹਿਲੇ ਓਵਰ ਵਿੱਚ ਮੇਡਨ ਸੁੱਟਣ ਵਾਲੇ ਗੇਂਦਬਾਜ਼ ਕਿਹੜੇ ਹਨ?",
+    "question_telugu": "2026 T20 World Cup లో మొదటి ఓవర్‌లో మెయిడన్ వేసిన బౌలర్లు ఎవరు?",
+    "column_names": [
+      "player_name",
+      "team1",
+      "team2",
+      "season"
+    ],
+    "answer": [
+      "('JM Kerr', 'Zimbabwe', 'New Zealand', '2025/26')",
+      "('JA Duffy', 'New Zealand', 'West Indies', '2025/26')",
+      "('KA Jamieson', 'South Africa', 'New Zealand', '2025/26')",
+      "('LN Rajbanshi', 'Nepal', 'United Arab Emirates', '2025/26')",
+      "('K Amuge', 'Uganda', 'Canada', '2025/26')",
+      "('HJ Thomas', 'Namibia', 'Papua New Guinea', '2025/26')",
+      "('N Benjamin', 'Thailand', 'Namibia', '2025/26')",
+      "('O Bell', 'Scotland', 'Thailand', '2025/26')",
+      "('HH Pandya', 'India', 'Pakistan', '2025/26')",
+      "('MJ Henry', 'New Zealand', 'Sri Lanka', '2025/26')",
+      "('JC Archer', 'New Zealand', 'England', '2025/26')",
+      "('Z Bimenyimana', 'Zambia', 'Rwanda', '2025/26')",
+      "('C Bah', 'Zambia', 'Sierra Leone', '2025/26')",
+      "('P Maya', 'Myanmar', 'Thailand', '2025/26')",
+      "('Rhys Burinaga', 'Malaysia', 'Philippines', '2025/26')",
+      "('Laiba Nasrullah', 'Saudi Arabia', 'Qatar', '2025/26')",
+      "('Maryam Omar', 'Saudi Arabia', 'Kuwait', '2025/26')",
+      "('O Prendergast', 'Ireland', 'Papua New Guinea', '2025/26')",
+      "('TG Norris', 'Papua New Guinea', 'United States of America', '2025/26')",
+      "('A Dalzell', 'Namibia', 'Ireland', '2025/26')",
+      "('IJR Zwilling', 'Netherlands', 'Thailand', '2025/26')",
+      "('A Kirschbaum', 'Suriname', 'Argentina', '2025/26')",
+      "('ML Schutt', 'Australia', 'West Indies', '2025/26')",
+      "('K Piet', 'Botswana', 'Lesotho', '2025/26')"
+    ],
+    "difficulty": "Hard"
+  },
+  {
+    "db_id": "t20i.db",
+    "context_url": "https://www.cricbuzz.com/live-cricket-scores/139426/ind-vs-zim-48th-match-super-8-group-1-x1-v-x2-icc-mens-t20-world-cup-2026",
+    "question": "Which T20 match has seen the most sixes in season 2026, and what are the top three instances?",
+    "query": "WITH ms AS (SELECT m.match_id, m.team1, m.team2, m.venue, SUBSTR(m.match_date,1,4) AS season, COUNT(CASE WHEN d.runs_scored = 6 THEN 1 END) AS sixes FROM Deliveries d JOIN Matches m ON d.match_id = m.match_id WHERE m.match_date >= '2026-01-01' AND m.match_date < '2027-01-01' GROUP BY m.match_id), ranked AS (SELECT *, RANK() OVER (ORDER BY sixes DESC) AS rk FROM ms) SELECT team1, team2, venue, season, sixes FROM ranked WHERE rk <= 3 ORDER BY sixes DESC;",
+    "question_english": "Which T20 match has seen the most sixes in season 2026, and what are the top three instances?",
+    "question_hindi": "सीज़न 2026 में सबसे अधिक छक्के किस मैच में पड़े हैं, और शीर्ष तीन उदाहरण कौन से हैं?",
+    "question_punjabi": "ਸੀਜ਼ਨ 2026 ਵਿੱਚ ਸਭ ਤੋਂ ਵੱਧ ਛੱਕੇ ਕਿਹੜੇ ਮੈਚ ਵਿੱਚ ਪਏ ਹਨ, ਅਤੇ ਸਿਖਰਲੇ ਤਿੰਨ ਮਾਮਲੇ ਕਿਹੜੇ ਹਨ?",
+    "question_telugu": "సీజన్ 2026 లో అత్యధిక సిక్సర్లు నమోదైన మ్యాచ్ ఏది, మరియు టాప్ 3 ఉదాహరణలు ఏవి?",
+    "column_names": [
+      "team1",
+      "team2",
+      "venue",
+      "season",
+      "sixes"
+    ],
+    "answer": [
+      "('India', 'New Zealand', 'Greenfield International Stadium, Thiruvananthapuram', '2026', 36)",
+      "('India', 'England', 'Wankhede Stadium, Mumbai', '2026', 34)",
+      "('West Indies', 'Zimbabwe', 'Wankhede Stadium, Mumbai', '2026', 31)"
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "db_id": "t20i.db",
+    "context_url": "https://www.cricbuzz.com/live-cricket-scores/139426/ind-vs-zim-48th-match-super-8-group-1-x1-v-x2-icc-mens-t20-world-cup-2026",
+    "question": "What is the most expensive over bowled by an Indian in T20 World Cups?",
+    "query": "SELECT p.player_name, SUM(d.runs_scored + d.wides + d.noballs) AS runs_in_over FROM Deliveries d JOIN Players p ON d.bowler_id = p.player_id JOIN Matches m ON d.match_id = m.match_id WHERE d.bowling_team = 'India' GROUP BY d.match_id, d.inning, d.over_number, d.bowler_id, p.player_name ORDER BY runs_in_over DESC LIMIT 5;",
+    "question_english": "What is the most expensive over bowled by an Indian in T20 World Cups?",
+    "question_hindi": "T20 World Cups में किसी भारतीय द्वारा डाला गया सबसे महंगा ओवर कौन सा है?",
+    "question_punjabi": "T20 World Cups ਵਿੱਚ ਕਿਸੇ ਭਾਰਤੀ ਦੁਆਰਾ ਸੁੱਟਿਆ ਗਿਆ ਸਭ ਤੋਂ ਮਹਿੰਗਾ ਓਵਰ ਕਿਹੜਾ ਹੈ?",
+    "question_telugu": "T20 World Cups లో ఒక భారతీయ బౌలర్ వేసిన అత్యంత ఖరీదైన ఓవర్ ఏది?",
+    "column_names": [
+      "player_name",
+      "runs_in_over"
+    ],
+    "answer": [
+      "('S Dube', 34)",
+      "('STR Binny', 32)",
+      "('SN Thakur', 27)",
+      "('Arshdeep Singh', 27)",
+      "('SK Raina', 26)"
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "db_id": "t20i.db",
+    "context_url": "https://www.cricbuzz.com/live-cricket-scores/139426/ind-vs-zim-48th-match-super-8-group-1-x1-v-x2-icc-mens-t20-world-cup-2026",
+    "question": "What is the highest partnership for Zimbabwe in T20 World Cups for any wicket?",
+    "query": "WITH wicket_groups AS ( SELECT d.match_id, d.inning, d.runs_scored, d.byes, d.legbyes, d.wides, d.delivery_id, SUM(CASE WHEN d.player_out_id IS NOT NULL THEN 1 ELSE 0 END) OVER (PARTITION BY d.match_id, d.inning ORDER BY d.delivery_id ROWS BETWEEN UNBOUNDED PRECEDING AND 1 PRECEDING) AS wicket_num FROM Deliveries d JOIN Matches m ON d.match_id = m.match_id WHERE d.batting_team = 'Zimbabwe' ), partnerships AS ( SELECT match_id, inning, COALESCE(wicket_num, 0) AS wicket_num, SUM(runs_scored + byes + legbyes) AS runs FROM wicket_groups GROUP BY match_id, inning, COALESCE(wicket_num, 0) ) SELECT p.runs, m.team1, m.team2, m.venue, m.season FROM partnerships p JOIN Matches m ON p.match_id = m.match_id ORDER BY p.runs DESC LIMIT 5;",
+    "question_english": "What is the highest partnership for Zimbabwe in T20 World Cups for any wicket?",
+    "question_hindi": "T20 World Cups में Zimbabwe की किसी भी विकेट के लिए सबसे बड़ी साझेदारी कौन सी है?",
+    "question_punjabi": "T20 World Cups ਵਿੱਚ Zimbabwe ਦੀ ਕਿਸੇ ਵੀ ਵਿਕਟ ਲਈ ਸਭ ਤੋਂ ਵੱਧ ਸਾਂਝੇਦਾਰੀ ਕਿਹੜੀ ਹੈ?",
+    "question_telugu": "T20 World Cups లో Zimbabwe ఏ వికెట్‌కైనా అత్యధిక భాగస్వామ్యం ఏది?",
+    "column_names": [
+      "runs",
+      "team1",
+      "team2",
+      "venue",
+      "season"
+    ],
+    "answer": [
+      "(144, 'Zimbabwe', 'Seychelles', 'Gymkhana Club Ground, Nairobi', '2024/25')",
+      "(138, 'Zimbabwe', 'Gambia', 'Ruaraka Sports Club Ground, Nairobi', '2024/25')",
+      "(134, 'Zimbabwe', 'Namibia', 'Centre for Cricket Development Ground, Windhoek', '2022')",
+      "(134, 'Zimbabwe', 'Tanzania', 'Harare Sports Club', '2025/26')",
+      "(125, 'Zimbabwe', 'Rwanda', 'Ruaraka Sports Club Ground, Nairobi', '2024/25')"
+    ],
+    "difficulty": "Easy"
+  },
+  {
+    "db_id": "t20i.db",
+    "context_url": "https://www.cricbuzz.com/live-cricket-scores/139426/ind-vs-zim-48th-match-super-8-group-1-x1-v-x2-icc-mens-t20-world-cup-2026",
+    "question": "Which players have scored 1000+ runs and taken 50+ wickets in T20Is?",
+    "query": "WITH career_batting AS ( SELECT striker_id, SUM(runs_scored) AS career_runs FROM Deliveries GROUP BY striker_id ), career_bowling AS ( SELECT bowler_id, COUNT(CASE WHEN player_out_id IS NOT NULL AND wicket_type NOT IN ('run out','retired hurt','retired out','obstructing the field') THEN 1 END) AS career_wickets FROM Deliveries GROUP BY bowler_id ) SELECT p.player_name, cb.career_runs, cw.career_wickets FROM career_batting cb JOIN career_bowling cw ON cb.striker_id = cw.bowler_id JOIN Players p ON cb.striker_id = p.player_id WHERE cb.career_runs >= 1000 AND cw.career_wickets >= 50 ORDER BY cb.career_runs DESC LIMIT 10;",
+    "question_english": "Which players have scored 1000+ runs and taken 50+ wickets in T20Is?",
+    "question_hindi": "T20Is में 1000 से अधिक रन बनाने और 50 से अधिक विकेट लेने वाले खिलाड़ी कौन हैं?",
+    "question_punjabi": "T20Is ਵਿੱਚ 1000 ਤੋਂ ਵੱਧ ਰਨ ਬਣਾਉਣ ਅਤੇ 50 ਤੋਂ ਵੱਧ ਵਿਕਟਾਂ ਲੈਣ ਵਾਲੇ ਖਿਡਾਰੀ ਕਿਹੜੇ ਹਨ?",
+    "question_telugu": "T20Is లో 1000+ రన్లు చేసి 50+ వికెట్లు తీసిన ఆటగాళ్ళు ఎవరు?",
+    "column_names": [
+      "player_name",
+      "career_runs",
+      "career_wickets"
+    ],
+    "answer": [
+      "('AC Jayangani', 3163, 55)",
+      "('HK Matthews', 2923, 107)",
+      "('Virandeep Singh', 2891, 98)",
+      "('NR Sciver', 2834, 80)",
+      "('ER Oza', 2806, 82)",
+      "('SFM Devine', 2793, 88)",
+      "('GJ Maxwell', 2785, 51)",
+      "('Sikandar Raza', 2630, 98)",
+      "('Mohammad Hafeez', 2437, 61)",
+      "('Syed Aziz', 2432, 61)"
+    ],
+    "difficulty": "Hard"
+  },
+  {
+    "db_id": "t20i.db",
+    "context_url": "https://www.cricbuzz.com/live-cricket-scores/139426/ind-vs-zim-48th-match-super-8-group-1-x1-v-x2-icc-mens-t20-world-cup-2026",
+    "question": "What is Sanju Samson’s T20 batting record at Chepauk?",
+    "query": "WITH innings_scores AS ( SELECT d.match_id, d.inning, d.striker_id, SUM(d.runs_scored) AS runs, COUNT(CASE WHEN d.wides=0 THEN 1 END) AS balls, SUM(CASE WHEN d.player_out_id=d.striker_id THEN 1 ELSE 0 END) AS dismissed FROM Deliveries d GROUP BY d.match_id, d.inning, d.striker_id ) SELECT p.player_name, COUNT(*) AS innings, SUM(s.runs) AS total_runs, ROUND(SUM(s.runs) * 1.0 / NULLIF(SUM(s.dismissed),0),2) AS average, ROUND(SUM(s.runs)*100.0 / NULLIF(SUM(s.balls),0),2) AS strike_rate, MAX(s.runs) AS high_score FROM innings_scores s JOIN Players p ON s.striker_id = p.player_id JOIN Matches m ON s.match_id = m.match_id WHERE p.player_name LIKE '%Samson%' AND (m.venue LIKE '%Chepauk%' OR m.city LIKE '%Chennai%') GROUP BY p.player_name;",
+    "question_english": "What is Sanju Samson’s T20 batting record at Chepauk?",
+    "question_hindi": "Chepauk में Sanju Samson का T20 बल्लेबाजी रिकॉर्ड क्या है?",
+    "question_punjabi": "Chepauk ਵਿੱਚ Sanju Samson ਦਾ T20 ਬੱਲੇਬਾਜ਼ੀ ਰਿਕਾਰਡ ਕੀ ਹੈ?",
+    "question_telugu": "Chepauk లో Sanju Samson T20 బ్యాటింగ్ రికార్డు ఏమిటి?",
+    "column_names": [
+      "player_name",
+      "innings",
+      "total_runs",
+      "average",
+      "strike_rate",
+      "high_score"
+    ],
+    "answer": [
+      "('SV Samson', 2, 29, 14.5, 131.82, 24)"
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "db_id": "t20i.db",
+    "context_url": "https://www.cricbuzz.com/live-cricket-scores/139426/ind-vs-zim-48th-match-super-8-group-1-x1-v-x2-icc-mens-t20-world-cup-2026",
+    "question": "Who is the leading run-scorer in T20Is since the start of 2024?",
+    "query": "SELECT p.player_name, SUM(d.runs_scored) AS total_runs FROM Deliveries d JOIN Players p ON d.striker_id = p.player_id JOIN Matches m ON d.match_id = m.match_id WHERE m.match_date >= '2024-01-01' GROUP BY d.striker_id, p.player_name ORDER BY total_runs DESC LIMIT 10;",
+    "question_english": "Who is the leading run-scorer in T20Is since the start of 2024?",
+    "question_hindi": "2024 की शुरुआत से T20Is में सबसे अधिक रन बनाने वाले खिलाड़ी कौन हैं?",
+    "question_punjabi": "2024 ਦੀ ਸ਼ੁਰੂਆਤ ਤੋਂ T20Is ਵਿੱਚ ਸਭ ਤੋਂ ਵੱਧ ਰਨ ਬਣਾਉਣ ਵਾਲੇ ਖਿਡਾਰੀ ਕਿਹੜੇ ਹਨ?",
+    "question_telugu": "2024 ప్రారంభం నుండి T20Is లో అత్యధిక రన్లు చేసిన ఆటగాడు ఎవరు?",
+    "column_names": [
+      "player_name",
+      "total_runs"
+    ],
+    "answer": [
+      "('BJ Bennett', 1758)",
+      "('Karanbir Singh', 1744)",
+      "('Waseem Muhammad', 1541)",
+      "('ER Oza', 1490)",
+      "('Fiaz Ahmed', 1456)",
+      "('P Nissanka', 1453)",
+      "('A Sharafu', 1440)",
+      "('Abhishek Sharma', 1438)",
+      "('Anshuman Rath', 1359)",
+      "('GH Lewis', 1341)"
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "db_id": "t20i.db",
+    "context_url": "https://www.cricbuzz.com/live-cricket-scores/139472/rsa-vs-nz-1st-semi-final-icc-mens-t20-world-cup-2026",
+    "question": "What are the highest 50-plus partnerships for the 6th wicket or lower in season 2026?",
+    "query": "WITH wicket_groups AS (SELECT d.match_id, d.inning, d.runs_scored, d.extra_runs, COALESCE(SUM(CASE WHEN d.player_out_id IS NOT NULL AND COALESCE(d.wicket_type,'') NOT IN ('retired hurt','retired not out') THEN 1 ELSE 0 END) OVER (PARTITION BY d.match_id, d.inning ORDER BY d.delivery_id ROWS BETWEEN UNBOUNDED PRECEDING AND 1 PRECEDING), 0) AS wicket_num FROM Deliveries d JOIN Matches m ON d.match_id = m.match_id WHERE m.match_date >= '2026-01-01' AND m.match_date < '2027-01-01'), partnerships AS (SELECT match_id, inning, wicket_num, SUM(runs_scored + extra_runs) AS runs FROM wicket_groups GROUP BY match_id, inning, wicket_num HAVING wicket_num >= 5 AND SUM(runs_scored + extra_runs) >= 50) SELECT p.runs, p.wicket_num + 1 AS wicket, m.team1, m.team2, SUBSTR(m.match_date,1,4) AS season FROM partnerships p JOIN Matches m ON p.match_id = m.match_id ORDER BY p.runs DESC;",
+    "question_english": "What are the highest 50-plus partnerships for the 6th wicket or lower in season 2026?",
+    "question_hindi": "सीज़न 2026 में 6ठी या उससे नीचे विकेट के लिए 50 से अधिक की सबसे बड़ी साझेदारियाँ कौन सी हैं?",
+    "question_punjabi": "ਸੀਜ਼ਨ 2026 ਵਿੱਚ 6ਵੀਂ ਜਾਂ ਇਸ ਤੋਂ ਹੇਠਾਂ ਵਿਕਟ ਲਈ 50 ਤ���ਂ ਵੱਧ ਦੀਆਂ ਸਭ ਤੋਂ ਵੱਧ ਸਾਂਝੇਦਾਰੀਆਂ ਕਿਹੜੀਆਂ ਹਨ?",
+    "question_telugu": "సీజన్ 2026 లో 6వ వికెట్ లేదా తక్కువ వికెట్‌కు 50+ రన్ భాగస్వామ్యాలు ఏవి?",
+    "column_names": [
+      "runs",
+      "wicket",
+      "team1",
+      "team2",
+      "season"
+    ],
+    "answer": [
+      "(89, 8, 'West Indies', 'South Africa', '2026')",
+      "(84, 7, 'New Zealand', 'Sri Lanka', '2026')",
+      "(78, 6, 'Netherlands', 'Bangladesh', '2026')",
+      "(74, 7, 'Pakistan', 'South Africa', '2026')",
+      "(74, 6, 'West Indies', 'South Africa', '2026')",
+      "(73, 6, 'South Africa', 'New Zealand', '2026')",
+      "(70, 6, 'Pakistan', 'South Africa', '2026')",
+      "(70, 6, 'Ireland', 'Oman', '2026')",
+      "(69, 8, 'Ireland', 'United Arab Emirates', '2026')",
+      "(68, 8, 'Hong Kong', 'Kuwait', '2026')",
+      "(63, 6, 'New Zealand', 'India', '2026')",
+      "(62, 6, 'Qatar', 'Bahrain', '2026')",
+      "(61, 6, 'West Indies', 'England', '2026')",
+      "(61, 6, 'Pakistan', 'Sri Lanka', '2026')",
+      "(54, 7, 'Nepal', 'West Indies', '2026')",
+      "(54, 6, 'England', 'Italy', '2026')",
+      "(53, 6, 'Zimbabwe', 'South Africa', '2026')",
+      "(52, 6, 'Pakistan', 'England', '2026')",
+      "(52, 6, 'India', 'New Zealand', '2026')",
+      "(52, 6, 'Sri Lanka', 'Pakistan', '2026')",
+      "(50, 6, 'India', 'England', '2026')"
+    ],
+    "difficulty": "Hard"
+  },
+  {
+    "db_id": "t20i.db",
+    "context_url": "https://www.cricbuzz.com/live-cricket-scores/139472/rsa-vs-nz-1st-semi-final-icc-mens-t20-world-cup-2026",
+    "question": "Which pairs have recorded multiple 50-plus stands in a season 2026?",
+    "query": "WITH wicket_groups AS (SELECT d.match_id, d.inning, d.delivery_id, d.striker_id, d.non_striker_id, d.runs_scored, d.extra_runs, COALESCE(SUM(CASE WHEN d.player_out_id IS NOT NULL AND COALESCE(d.wicket_type,'') NOT IN ('retired hurt','retired not out') THEN 1 ELSE 0 END) OVER (PARTITION BY d.match_id, d.inning ORDER BY d.delivery_id ROWS BETWEEN UNBOUNDED PRECEDING AND 1 PRECEDING), 0) AS wicket_num FROM Deliveries d JOIN Matches m ON d.match_id = m.match_id WHERE m.match_date >= '2026-01-01' AND m.match_date < '2027-01-01'), pairs AS (SELECT match_id, inning, wicket_num, MIN(MIN(striker_id, non_striker_id)) AS p1, MAX(MAX(striker_id, non_striker_id)) AS p2, SUM(runs_scored + extra_runs) AS runs, COUNT(DISTINCT striker_id) + 0 AS n FROM wicket_groups GROUP BY match_id, inning, wicket_num HAVING SUM(runs_scored + extra_runs) >= 50), pair_counts AS (SELECT p1, p2, COUNT(*) AS century_stands FROM pairs GROUP BY p1, p2 HAVING COUNT(*) >= 2) SELECT a.player_name AS player1, b.player_name AS player2, '2026' AS season, pc.century_stands FROM pair_counts pc JOIN Players a ON pc.p1 = a.player_id JOIN Players b ON pc.p2 = b.player_id ORDER BY pc.century_stands DESC, a.player_name;",
+    "question_english": "Which pairs have recorded multiple 50-plus stands in a season 2026?",
+    "question_hindi": "सीज़न 2026 में एक से अधिक 50-प्लस साझेदारी करने वाली जोड़ियाँ कौन सी हैं?",
+    "question_punjabi": "ਕਿਸੇ ਇੱਕ ਸੀਜ਼ਨ 2026 ਵਿੱਚ ਇੱਕ ਤੋਂ ਵੱਧ 50-ਪਲੱਸ ਸਾਂਝੇਦਾਰੀਆਂ ਕਰਨ ਵਾਲੀਆਂ ਜੋੜੀਆਂ ਕਿਹੜੀਆਂ ਹਨ?",
+    "question_telugu": "ఒక సీజన్ 2026 లో బహుళ 50-ప్లస్ భాగస్వామ్యాలు నమోదు చేసిన జంటలు ఏవి?",
+    "column_names": [
+      "player1",
+      "player2",
+      "season",
+      "century_stands"
+    ],
+    "answer": [
+      "('YSD Seneveratne', 'J Baker', '2026', 5)",
+      "('N Joshi', 'J Gunasekar', '2026', 4)",
+      "('AK Markram', 'RD Rickelton', '2026', 3)",
+      "('I Liyanage', 'Zubair Ali', '2026', 3)",
+      "('Q de Kock', 'AK Markram', '2026', 3)",
+      "('SO Hetmyer', 'R Powell', '2026', 3)",
+      "('Saim Ayub', 'Agha Salman', '2026', 3)",
+      "('Sikandar Raza', 'BJ Bennett', '2026', 3)",
+      "('TL Seifert', 'FH Allen', '2026', 3)",
+      "('BKG Mendis', 'P Nissanka', '2026', 2)",
+      "('BL Mooney', 'G Voll', '2026', 2)",
+      "('D Brevis', 'DA Miller', '2026', 2)",
+      "('GD Phillips', 'R Ravindra', '2026', 2)",
+      "('H Thaker', 'NS Dhaliwal', '2026', 2)",
+      "('IC Gaze', 'AC Kerr', '2026', 2)",
+      "('Ishan Kishan', 'SV Samson', '2026', 2)",
+      "('Ishan Kishan', 'Tilak Varma', '2026', 2)",
+      "('Ishan Kishan', 'Abhishek Sharma', '2026', 2)",
+      "('L Tucker', 'HT Tector', '2026', 2)",
+      "('M Hill', 'NT Miles', '2026', 2)",
+      "('MA Jones', 'HG Munsey', '2026', 2)",
+      "('MS Chapman', 'GD Phillips', '2026', 2)",
+      "('N Choden', 'T Zangmo', '2026', 2)",
+      "('Nigar Sultana', 'S Mostary', '2026', 2)",
+      "('P Baron', 'A Kirschbaum', '2026', 2)",
+      "('R Ravindra', 'FH Allen', '2026', 2)",
+      "('RD Berrington', 'TC Bruce', '2026', 2)",
+      "('S Dube', 'HH Pandya', '2026', 2)",
+      "('SA Yadav', 'Ishan Kishan', '2026', 2)",
+      "('SA Yadav', 'Abhishek Sharma', '2026', 2)",
+      "('SD Hope', 'RL Chase', '2026', 2)",
+      "('SD Hope', 'SO Hetmyer', '2026', 2)",
+      "('SP Krishnamurthi', 'Milind Kumar', '2026', 2)",
+      "('Sahibzada Farhan', 'Saim Ayub', '2026', 2)",
+      "('T Marumani', 'BJ Bennett', '2026', 2)",
+      "('TM Head', 'MR Marsh', '2026', 2)",
+      "('Y Daswani', 'NT Miles', '2026', 2)"
+    ],
+    "difficulty": "Hard"
+  },
+  {
+    "db_id": "t20i.db",
+    "context_url": "https://www.cricbuzz.com/live-cricket-scores/139472/rsa-vs-nz-1st-semi-final-icc-mens-t20-world-cup-2026",
+    "question": "What is the highest boundary count in a team innings in season 2026?",
+    "query": "WITH b AS (SELECT d.match_id, d.inning, d.batting_team, COUNT(CASE WHEN d.runs_scored = 4 THEN 1 END) AS fours, COUNT(CASE WHEN d.runs_scored = 6 THEN 1 END) AS sixes FROM Deliveries d JOIN Matches m ON d.match_id = m.match_id WHERE m.match_date >= '2026-01-01' AND m.match_date < '2027-01-01' GROUP BY d.match_id, d.inning, d.batting_team) SELECT b.batting_team, b.fours, b.sixes, b.fours + b.sixes AS total_boundaries, '2026' AS season, CASE WHEN m.team1 = b.batting_team THEN m.team2 ELSE m.team1 END AS opponent FROM b JOIN Matches m ON b.match_id = m.match_id WHERE b.fours + b.sixes = (SELECT MAX(fours + sixes) FROM b);",
+    "question_english": "What is the highest boundary count in a team innings in season 2026?",
+    "question_hindi": "सीज़न 2026 की एक पारी में सबसे अधिक बाउंड्री कितनी पड़ी हैं?",
+    "question_punjabi": "ਸੀਜ਼ਨ 2026 ਦੀ ਇੱਕ ਪਾਰੀ ਵਿੱਚ ਸਭ ਤੋਂ ਵੱਧ ਬਾਊਂਡਰੀਆਂ ਕਿੰਨੀਆਂ ਪਈਆਂ ਹਨ?",
+    "question_telugu": "సీజన్ 2026 ఒక ఇన్నింగ్స్‌లో అత్యధిక బౌండరీల సంఖ్య ఎంత?",
+    "column_names": [
+      "batting_team",
+      "fours",
+      "sixes",
+      "total_boundaries",
+      "season",
+      "opponent"
+    ],
+    "answer": [
+      "('India', 17, 23, 40, '2026', 'New Zealand')"
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "db_id": "t20i.db",
+    "context_url": "https://www.cricbuzz.com/live-cricket-scores/139478/ind-vs-eng-2nd-semi-final-icc-mens-t20-world-cup-2026",
+    "question": "Which teams have played consecutive T20 World Cup finals?",
+    "query": "WITH finals_cte AS ( SELECT m.match_id, m.season FROM Matches m WHERE m.season IN ('2007','2009','2010','2012','2014','2016','2021/22','2022/23','2024','2025/26') AND m.team1 IN ('Afghanistan','Australia','Bangladesh','England','India','Ireland','New Zealand','Pakistan','South Africa','Sri Lanka','West Indies','Zimbabwe') AND m.team2 IN ('Afghanistan','Australia','Bangladesh','England','India','Ireland','New Zealand','Pakistan','South Africa','Sri Lanka','West Indies','Zimbabwe') AND m.stage = 'Final' ), teams_in_finals AS ( SELECT f.season, m.team1 AS team FROM finals_cte f JOIN Matches m ON f.match_id = m.match_id UNION ALL SELECT f.season, m.team2 FROM finals_cte f JOIN Matches m ON f.match_id = m.match_id ), ranked AS ( SELECT team, season, LAG(season) OVER (PARTITION BY team ORDER BY season) AS prev_season FROM teams_in_finals ) SELECT DISTINCT team, season, prev_season FROM ranked WHERE prev_season IS NOT NULL ORDER BY season;",
+    "question_english": "Which teams have played consecutive T20 World Cup finals?",
+    "question_hindi": "लगातार T20 World Cup फाइनल में कौन सी टीमें खेली हैं?",
+    "question_punjabi": "ਲਗਾਤਾਰ T20 World Cup ਫਾਈਨਲ ਵਿੱਚ ਕਿਹੜੀਆਂ ਟੀਮਾਂ ਖੇਡੀਆਂ ਹਨ?",
+    "question_telugu": "వరుస T20 World Cup ఫైనల్స్‌లో ఆడిన జట్లు ఏవి?",
+    "column_names": [
+      "team",
+      "season",
+      "prev_season"
+    ],
+    "answer": [
+      "('Australia', '2010', '2010')",
+      "('Australia', '2021/22', '2010')",
+      "('New Zealand', '2021/22', '2010')",
+      "('Australia', '2022/23', '2021/22')",
+      "('England', '2022/23', '2010')",
+      "('India', '2022/23', '2022/23')",
+      "('New Zealand', '2022/23', '2021/22')",
+      "('Pakistan', '2022/23', '2009')",
+      "('Pakistan', '2022/23', '2022/23')",
+      "('South Africa', '2022/23', '2022/23')",
+      "('Sri Lanka', '2022/23', '2009')",
+      "('India', '2024', '2022/23')",
+      "('India', '2024', '2024')",
+      "('South Africa', '2024', '2022/23')",
+      "('Sri Lanka', '2024', '2022/23')",
+      "('India', '2025/26', '2024')",
+      "('New Zealand', '2025/26', '2022/23')",
+      "('Pakistan', '2025/26', '2022/23')",
+      "('Sri Lanka', '2025/26', '2024')"
+    ],
+    "difficulty": "Hard"
+  },
+  {
+    "db_id": "t20i.db",
+    "context_url": "https://www.cricbuzz.com/live-cricket-scores/139478/ind-vs-eng-2nd-semi-final-icc-mens-t20-world-cup-2026",
+    "question": "What are the most expensive bowling figures in season 2026?",
+    "query": "WITH bi AS (SELECT d.match_id, d.inning, d.bowler_id, SUM(d.runs_scored + d.wides + d.noballs) AS runs_conceded, COUNT(CASE WHEN d.player_out_id IS NOT NULL AND d.wicket_type NOT IN ('run out','retired hurt','retired out','retired not out','obstructing the field') THEN 1 END) AS wickets FROM Deliveries d JOIN Matches m ON d.match_id = m.match_id WHERE m.match_date >= '2026-01-01' AND m.match_date < '2027-01-01' GROUP BY d.match_id, d.inning, d.bowler_id), ranked AS (SELECT *, RANK() OVER (ORDER BY runs_conceded DESC) AS rk FROM bi) SELECT p.player_name, r.wickets, r.runs_conceded, r.wickets || '/' || r.runs_conceded AS figures, m.team1, m.team2, '2026' AS season FROM ranked r JOIN Players p ON r.bowler_id = p.player_id JOIN Matches m ON r.match_id = m.match_id WHERE r.rk <= 5 ORDER BY r.runs_conceded DESC;",
+    "question_english": "What are the most expensive bowling figures in season 2026?",
+    "question_hindi": "सीज़न 2026 में सबसे महंगे गेंदबाजी आंकड़े कौन से हैं?",
+    "question_punjabi": "ਸੀਜ਼ਨ 2026 ਵਿੱਚ ਸਭ ਤੋਂ ਮਹਿੰਗੇ ਗੇਂਦਬਾਜ਼ੀ ਅੰਕੜੇ ਕਿਹੜੇ ਹਨ?",
+    "question_telugu": "సీజన్ 2026 లో అత్యంత ఖరీదైన బౌలింగ్ ఫిగర్స్ ఏవి?",
+    "column_names": [
+      "player_name",
+      "wickets",
+      "runs_conceded",
+      "figures",
+      "team1",
+      "team2",
+      "season"
+    ],
+    "answer": [
+      "('ZGF Foulkes', 0, 67, '0/67', 'New Zealand', 'India', '2026')",
+      "('SN Netravalkar', 0, 65, '0/65', 'India', 'United States of America', '2026')",
+      "('CV Varun', 1, 64, '1/64', 'India', 'England', '2026')",
+      "('R Ngarava', 1, 62, '1/62', 'India', 'Zimbabwe', '2026')",
+      "('JC Archer', 1, 61, '1/61', 'India', 'England', '2026')",
+      "('Aqif Farooq', 1, 61, '1/61', 'Hong Kong', 'Kuwait', '2026')"
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "db_id": "t20i.db",
+    "context_url": "https://www.cricbuzz.com/live-cricket-scores/139478/ind-vs-eng-2nd-semi-final-icc-mens-t20-world-cup-2026",
+    "question": "What are the fastest team 100s in T20 World Cup knockouts?",
+    "query": "WITH knockout_cte AS ( SELECT m.match_id FROM Matches m WHERE m.season IN ('2007','2009','2010','2012','2014','2016','2021/22','2022/23','2024','2025/26') AND m.team1 IN ('Afghanistan','Australia','Bangladesh','England','India','Ireland','New Zealand','Pakistan','South Africa','Sri Lanka','West Indies','Zimbabwe') AND m.team2 IN ('Afghanistan','Australia','Bangladesh','England','India','Ireland','New Zealand','Pakistan','South Africa','Sri Lanka','West Indies','Zimbabwe') AND m.stage IN ('Semi Final', 'Final') ), cumulative AS ( SELECT d.match_id, d.inning, d.batting_team, d.over_number, d.ball_number, d.delivery_id, SUM(d.runs_scored + d.extra_runs) OVER (PARTITION BY d.match_id, d.inning ORDER BY d.delivery_id ROWS UNBOUNDED PRECEDING) AS running_total FROM Deliveries d JOIN knockout_cte kc ON d.match_id = kc.match_id ), first_100 AS ( SELECT match_id, inning, batting_team, MIN(over_number) AS over_when_100, MIN(ball_number) AS ball_when_100 FROM cumulative WHERE running_total >= 100 GROUP BY match_id, inning, batting_team ) SELECT f.batting_team, f.over_when_100, f.ball_when_100, m.team1, m.team2, m.season FROM first_100 f JOIN Matches m ON f.match_id = m.match_id WHERE f.batting_team IN ('Afghanistan','Australia','Bangladesh','England','India','Ireland','New Zealand','Pakistan','South Africa','Sri Lanka','West Indies','Zimbabwe') ORDER BY f.over_when_100, f.ball_when_100 LIMIT 10;",
+    "question_english": "What are the fastest team 100s in T20 World Cup knockouts?",
+    "question_hindi": "T20 World Cup नॉकआउट में टीम के 100 रन पूरे करने के सबसे तेज़ रिकॉर्ड कौन से हैं?",
+    "question_punjabi": "T20 World Cup ਨਾਕਆਊਟ ਵਿੱਚ ਟੀਮ ਦੇ 100 ਰਨ ਪੂਰੇ ਕਰਨ ਦੇ ਸਭ ਤੋਂ ਤੇਜ਼ ਰਿਕਾਰਡ ਕਿਹੜੇ ਹਨ?",
+    "question_telugu": "T20 World Cup నాకౌట్‌లలో జట్టు 100 రన్లు పూర్తి చేయడంలో అత్యంత వేగంగా సాధించిన రికార్డులు ఏవి?",
+    "column_names": [
+      "batting_team",
+      "over_when_100",
+      "ball_when_100",
+      "team1",
+      "team2",
+      "season"
+    ],
+    "answer": [
+      "('New Zealand', 7, 1, 'South Africa', 'New Zealand', '2025/26')",
+      "('India', 7, 1, 'India', 'New Zealand', '2025/26')",
+      "('England', 8, 0, 'India', 'England', '2025/26')",
+      "('India', 8, 1, 'India', 'England', '2025/26')",
+      "('New Zealand', 10, 0, 'India', 'New Zealand', '2025/26')",
+      "('England', 10, 1, 'India', 'England', '2022/23')",
+      "('Australia', 11, 0, 'New Zealand', 'Australia', '2021/22')",
+      "('Pakistan', 11, 0, 'New Zealand', 'Pakistan', '2022/23')",
+      "('India', 11, 0, 'Australia', 'India', '2022/23')",
+      "('England', 11, 1, 'Australia', 'England', '2010')"
+    ],
+    "difficulty": "Hard"
+  },
+  {
+    "db_id": "t20i.db",
+    "context_url": "https://www.cricbuzz.com/live-cricket-scores/139478/ind-vs-eng-2nd-semi-final-icc-mens-t20-world-cup-2026",
+    "question": "Who has hit the most sixes for India in a T20 World Cup edition?",
+    "query": "SELECT p.player_name, m.season, COUNT(CASE WHEN d.runs_scored = 6 AND d.wides = 0 THEN 1 END) AS sixes FROM Deliveries d JOIN Players p ON d.striker_id = p.player_id JOIN Matches m ON d.match_id = m.match_id WHERE d.batting_team = 'India' GROUP BY d.striker_id, p.player_name, m.season ORDER BY sixes DESC LIMIT 10;",
+    "question_english": "Who has hit the most sixes for India in a T20 World Cup edition?",
+    "question_hindi": "T20 World Cup के किसी एक संस्करण में India के लिए सबसे अधिक छक्के किसने लगाए?",
+    "question_punjabi": "T20 World Cup ਦੇ ਕਿਸੇ ਇੱਕ ਐਡੀਸ਼ਨ ਵਿੱਚ India ਲਈ ਸਭ ਤੋਂ ਵੱਧ ਛੱਕੇ ਕਿਸਨੇ ਲਗਾਏ?",
+    "question_telugu": "T20 World Cup ఒక ఎడిషన్‌లో India తరఫున అత్యధిక సిక్సర్లు కొట్టిన ఆటగాడు ఎవరు?",
+    "column_names": [
+      "player_name",
+      "season",
+      "sixes"
+    ],
+    "answer": [
+      "('SA Yadav', '2022/23', 42)",
+      "('Abhishek Sharma', '2025/26', 36)",
+      "('Ishan Kishan', '2025/26', 34)",
+      "('SA Yadav', '2022', 33)",
+      "('S Dube', '2025/26', 32)",
+      "('Abhishek Sharma', '2024/25', 32)",
+      "('SA Yadav', '2025/26', 31)",
+      "('SV Samson', '2024/25', 30)",
+      "('HH Pandya', '2025/26', 30)",
+      "('SV Samson', '2025/26', 28)"
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "db_id": "t20i.db",
+    "context_url": "https://www.cricbuzz.com/live-cricket-scores/139478/ind-vs-eng-2nd-semi-final-icc-mens-t20-world-cup-2026",
+    "question": "Which teams have hit the most sixes in a T20 World Cup edition?",
+    "query": "SELECT d.batting_team, m.season, COUNT(CASE WHEN d.runs_scored=6 AND d.wides=0 THEN 1 END) AS sixes, ROUND(COUNT(CASE WHEN d.wides=0 THEN 1 END) * 1.0 / NULLIF(COUNT(CASE WHEN d.runs_scored=6 AND d.wides=0 THEN 1 END),0),2) AS balls_per_six FROM Deliveries d JOIN Matches m ON d.match_id = m.match_id WHERE m.season IN ('2007','2009','2010','2012','2014','2016','2021/22','2022/23','2024','2025/26') AND d.batting_team IN ('Afghanistan','Australia','Bangladesh','England','India','Ireland','New Zealand','Pakistan','South Africa','Sri Lanka','West Indies','Zimbabwe') GROUP BY d.batting_team, m.season ORDER BY sixes DESC LIMIT 10;",
+    "question_english": "Which teams have hit the most sixes in a T20 World Cup edition?",
+    "question_hindi": "T20 World Cup के किसी एक संस्करण में सबसे अधिक छक्के किस टीम ने लगाए?",
+    "question_punjabi": "T20 World Cup ਦੇ ਕਿਸੇ ਇੱਕ ਐਡੀਸ਼ਨ ਵਿੱਚ ਸਭ ਤੋਂ ਵੱਧ ਛੱਕੇ ਕਿਹੜੀ ਟੀਮ ਨੇ ਲਗਾਏ?",
+    "question_telugu": "T20 World Cup ఒక ఎడిషన్‌లో అత్యధిక సిక్సర్లు కొట్టిన జట్లు ఏవి?",
+    "column_names": [
+      "batting_team",
+      "season",
+      "sixes",
+      "balls_per_six"
+    ],
+    "answer": [
+      "('India', '2025/26', 255, 12.61)",
+      "('South Africa', '2025/26', 202, 18.05)",
+      "('New Zealand', '2025/26', 194, 18.35)",
+      "('India', '2022/23', 191, 23.09)",
+      "('West Indies', '2025/26', 190, 13.63)",
+      "('Pakistan', '2025/26', 134, 18.19)",
+      "('India', '2024', 133, 21.05)",
+      "('West Indies', '2024', 128, 16.99)",
+      "('West Indies', '2021/22', 127, 14.72)",
+      "('Zimbabwe', '2025/26', 105, 29.7)"
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "db_id": "t20i.db",
+    "context_url": "https://www.cricbuzz.com/live-cricket-scores/139478/ind-vs-eng-2nd-semi-final-icc-mens-t20-world-cup-2026",
+    "question": "What is India’s head-to-head record against England in T20Is and T20 World Cups?",
+    "query": "SELECT 'Overall T20Is' AS context, SUM(CASE WHEN m.match_winner='India' THEN 1 ELSE 0 END) AS india_wins, SUM(CASE WHEN m.match_winner='England' THEN 1 ELSE 0 END) AS england_wins, COUNT(*) AS total FROM Matches m WHERE (m.team1='India' AND m.team2='England') OR (m.team1='England' AND m.team2='India') UNION ALL SELECT 'T20 World Cups', SUM(CASE WHEN m.match_winner='India' THEN 1 ELSE 0 END), SUM(CASE WHEN m.match_winner='England' THEN 1 ELSE 0 END), COUNT(*) FROM Matches m WHERE ((m.team1='India' AND m.team2='England') OR (m.team1='England' AND m.team2='India'));",
+    "question_english": "What is India’s head-to-head record against England in T20Is and T20 World Cups?",
+    "question_hindi": "T20Is और T20 World Cups में India का England के खिलाफ आमना-सामना रिकॉर्ड क्या है?",
+    "question_punjabi": "T20Is ਅਤੇ T20 World Cups ਵਿੱਚ India ਦਾ England ਦੇ ਖਿਲਾਫ਼ ਆਹਮਣੇ-ਸਾਹਮਣੇ ਦਾ ਰਿਕਾਰਡ ਕੀ ਹੈ?",
+    "question_telugu": "T20Is మరియు T20 World Cups లో India vs England హెడ్-టు-హెడ్ రికార్డు ఏమిటి?",
+    "column_names": [
+      "context",
+      "india_wins",
+      "england_wins",
+      "total"
+    ],
+    "answer": [
+      "('Overall T20Is', 27, 33, 60)",
+      "('T20 World Cups', 27, 33, 60)"
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "db_id": "t20i.db",
+    "context_url": "https://www.cricbuzz.com/live-cricket-scores/139478/ind-vs-eng-2nd-semi-final-icc-mens-t20-world-cup-2026",
+    "question": "Which players have won the most Player of the Match awards in a single T20 World Cup edition?",
+    "query": "SELECT p.player_name, m.season, COUNT(*) AS potm_awards FROM Matches m JOIN Players p ON m.player_of_match_id = p.player_id WHERE m.player_of_match_id IS NOT NULL GROUP BY m.player_of_match_id, p.player_name, m.season ORDER BY potm_awards DESC LIMIT 10;",
+    "question_english": "Which players have won the most Player of the Match awards in a single T20 World Cup edition?",
+    "question_hindi": "T20 World Cup के किसी एक संस्करण में सबसे अधिक Player of the Match पुरस्कार किसने जीते?",
+    "question_punjabi": "T20 World Cup ਦੇ ਕਿਸੇ ਇੱਕ ਐਡੀਸ਼ਨ ਵਿੱਚ ਸਭ ਤੋਂ ਵੱਧ Player of the Match ਪੁਰਸਕਾਰ ਕਿਸਨੇ ਜਿੱਤੇ?",
+    "question_telugu": "T20 World Cup ఒక ఎడిషన్‌లో అత్యధిక Player of the Match అవార్డులు గెలుచుకున్న ఆటగాళ్ళు ఎవరు?",
+    "column_names": [
+      "player_name",
+      "season",
+      "potm_awards"
+    ],
+    "answer": [
+      "('J Gunasekar', '2025/26', 8)",
+      "('Bilal Zalmai', '2025', 7)",
+      "('Karanbir Singh', '2025', 7)",
+      "('MD Bimenyimana', '2024', 7)",
+      "('Sikandar Raza', '2023/24', 6)",
+      "('Virandeep Singh', '2025', 6)",
+      "('V Kohli', '2015/16', 6)",
+      "('H Ishimwe', '2025', 6)",
+      "('Asif Ali', '2025', 5)",
+      "('SA Yadav', '2022/23', 5)"
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "db_id": "t20i.db",
+    "context_url": "https://www.cricbuzz.com/live-cricket-scores/139478/ind-vs-eng-2nd-semi-final-icc-mens-t20-world-cup-2026",
+    "question": "What are the biggest win margins against Full Member sides in T20 World Cups?",
+    "query": "SELECT m.match_winner, CASE WHEN m.team1 = m.match_winner THEN m.team2 ELSE m.team1 END AS loser, m.result_type, m.result_margin, m.season FROM Matches m WHERE m.match_winner IS NOT NULL AND m.result_type IN ('runs', 'wickets') AND CASE WHEN m.team1 = m.match_winner THEN m.team2 ELSE m.team1 END IN ( 'Afghanistan','Australia','Bangladesh','England','India','Ireland', 'New Zealand','Pakistan','South Africa','Sri Lanka','West Indies','Zimbabwe' ) ORDER BY m.result_margin DESC LIMIT 10;",
+    "question_english": "What are the biggest win margins against Full Member sides in T20 World Cups?",
+    "question_hindi": "T20 World Cups में Full Member टीमों के खिलाफ सबसे बड़े जीत के अंतर कौन से हैं?",
+    "question_punjabi": "T20 World Cups ਵਿੱਚ Full Member ਟੀਮਾਂ ਦੇ ਖਿਲਾਫ਼ ਸਭ ਤੋਂ ਵੱਧ ਜਿੱਤ ਦੇ ਫ਼ਰਕ ਕਿਹੜੇ ਹਨ?",
+    "question_telugu": "T20 World Cups లో Full Member జట్లపై అత్యధిక విజయ వ్యత్యాసాలు ఏవి?",
+    "column_names": [
+      "match_winner",
+      "loser",
+      "result_type",
+      "result_margin",
+      "season"
+    ],
+    "answer": [
+      "('India', 'New Zealand', 'runs', 168, '2022/23')",
+      "('India', 'England', 'runs', 150, '2024/25')",
+      "('England', 'South Africa', 'runs', 146, '2025')",
+      "('Pakistan', 'West Indies', 'runs', 143, '2018')",
+      "('India', 'Ireland', 'runs', 143, '2018')",
+      "('England', 'West Indies', 'runs', 137, '2018/19')",
+      "('India', 'South Africa', 'runs', 135, '2024/25')",
+      "('Australia', 'Sri Lanka', 'runs', 134, '2019/20')",
+      "('India', 'Bangladesh', 'runs', 133, '2024/25')",
+      "('Australia', 'Sri Lanka', 'runs', 132, '2019/20')"
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "db_id": "t20i.db",
+    "context_url": "https://www.cricbuzz.com/live-cricket-scores/139478/ind-vs-eng-2nd-semi-final-icc-mens-t20-world-cup-2026",
+    "question": "Which teams have lost multiple T20 World Cup finals?",
+    "query": "WITH finals_cte AS ( SELECT m.match_id, m.season FROM Matches m WHERE m.season IN ('2007','2009','2010','2012','2014','2016','2021/22','2022/23','2024','2025/26') AND m.team1 IN ('Afghanistan','Australia','Bangladesh','England','India','Ireland','New Zealand','Pakistan','South Africa','Sri Lanka','West Indies','Zimbabwe') AND m.team2 IN ('Afghanistan','Australia','Bangladesh','England','India','Ireland','New Zealand','Pakistan','South Africa','Sri Lanka','West Indies','Zimbabwe') AND m.stage = 'Final' ) SELECT CASE WHEN m.team1 = m.match_winner THEN m.team2 ELSE m.team1 END AS loser, COUNT(*) AS final_losses, GROUP_CONCAT(m.season, ', ') AS seasons FROM finals_cte f JOIN Matches m ON f.match_id = m.match_id WHERE m.match_winner IS NOT NULL GROUP BY loser HAVING COUNT(*) >= 2 ORDER BY final_losses DESC;",
+    "question_english": "Which teams have lost multiple T20 World Cup finals?",
+    "question_hindi": "एक से अधिक T20 World Cup फाइनल हारने वाली टीमें कौन सी हैं?",
+    "question_punjabi": "ਇੱਕ ਤੋਂ ਵੱਧ T20 World Cup ਫਾਈਨਲ ਹਾਰਨ ਵਾਲੀਆਂ ਟੀਮਾਂ ਕਿਹੜੀਆਂ ਹਨ?",
+    "question_telugu": "బహుళ T20 World Cup ఫైనల్స్ ఓడిపోయిన జట్లు ఏవి?",
+    "column_names": [
+      "loser",
+      "final_losses",
+      "seasons"
+    ],
+    "answer": [
+      "('New Zealand', 4, '2010, 2021/22, 2022/23, 2025/26')",
+      "('Sri Lanka', 3, '2009, 2022/23, 2025/26')",
+      "('South Africa', 2, '2022/23, 2024')",
+      "('India', 2, '2022/23, 2024')"
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "db_id": "t20i.db",
+    "context_url": "https://www.cricbuzz.com/live-cricket-scores/139478/ind-vs-eng-2nd-semi-final-icc-mens-t20-world-cup-2026",
+    "question": "What is India’s record in ICC white-ball tournaments since 2023?",
+    "query": "SELECT COUNT(*) AS total_matches, SUM(CASE WHEN m.match_winner='India' THEN 1 ELSE 0 END) AS wins, SUM(CASE WHEN m.match_winner!='India' AND m.match_winner IS NOT NULL AND m.result_type!='tie' THEN 1 ELSE 0 END) AS losses, SUM(CASE WHEN m.match_winner IS NULL THEN 1 ELSE 0 END) AS no_results FROM Matches m WHERE (m.team1='India' OR m.team2='India') AND m.match_date >= '2023-01-01';",
+    "question_english": "What is India’s record in ICC white-ball tournaments since 2023?",
+    "question_hindi": "2023 से ICC white-ball टूर्नामेंटों में India का रिकॉर्ड क्या है?",
+    "question_punjabi": "2023 ਤੋਂ ICC white-ball ਟੂਰਨਾਮੈਂਟਾਂ ਵਿੱਚ India ਦਾ ਰਿਕਾਰਡ ਕੀ ਹੈ?",
+    "question_telugu": "2023 నుండి ICC వైట్-బాల్ టోర్నమెంట్లలో India రికార్డు ఏమిటి?",
+    "column_names": [
+      "total_matches",
+      "wins",
+      "losses",
+      "no_results"
+    ],
+    "answer": [
+      "(134, 97, 30, 7)"
+    ],
+    "difficulty": "Hard"
+  },
+  {
+    "db_id": "t20i.db",
+    "context_url": "https://www.cricbuzz.com/live-cricket-scores/139478/ind-vs-eng-2nd-semi-final-icc-mens-t20-world-cup-2026",
+    "question": "What are India’s T20 World Cup titles and milestones?",
+    "query": "WITH finals_cte AS ( SELECT m.match_id, m.season FROM Matches m WHERE m.season IN ('2007','2009','2010','2012','2014','2016','2021/22','2022/23','2024','2025/26') AND m.team1 IN ('Afghanistan','Australia','Bangladesh','England','India','Ireland','New Zealand','Pakistan','South Africa','Sri Lanka','West Indies','Zimbabwe') AND m.team2 IN ('Afghanistan','Australia','Bangladesh','England','India','Ireland','New Zealand','Pakistan','South Africa','Sri Lanka','West Indies','Zimbabwe') AND m.stage = 'Final' ) SELECT m.season, m.match_winner, m.venue, CASE WHEN m.team1='India' THEN m.team2 ELSE m.team1 END AS runner_up, m.result_type, m.result_margin FROM finals_cte f JOIN Matches m ON f.match_id = m.match_id WHERE m.match_winner = 'India' ORDER BY m.season;",
+    "question_english": "What are India’s T20 World Cup titles and milestones?",
+    "question_hindi": "India के T20 World Cup खिताब और मील के पत्थर कौन से हैं?",
+    "question_punjabi": "India ਦੇ T20 World Cup ਖਿਤਾਬ ਅਤੇ ਮੀਲਪੱਥਰ ਕਿਹੜੇ ਹਨ?",
+    "question_telugu": "India T20 World Cup టైటిల్స్ మరియు మైలురాళ్ళు ఏవి?",
+    "column_names": [
+      "season",
+      "match_winner",
+      "venue",
+      "runner_up",
+      "result_type",
+      "result_margin"
+    ],
+    "answer": [
+      "('2022/23', 'India', 'Sylhet International Cricket Stadium', 'Sri Lanka', 'wickets', 8)",
+      "('2024', 'India', 'Kensington Oval, Bridgetown, Barbados', 'South Africa', 'runs', 7)",
+      "('2025/26', 'India', 'Narendra Modi Stadium, Ahmedabad', 'New Zealand', 'runs', 96)"
+    ],
+    "difficulty": "Hard"
+  },
+  {
+    "db_id": "t20i.db",
+    "context_url": "https://www.cricbuzz.com/live-cricket-scores/139478/ind-vs-eng-2nd-semi-final-icc-mens-t20-world-cup-2026",
+    "question": "What are the highest boundary counts in a team innings in season 2026?",
+    "query": "WITH b AS (SELECT d.match_id, d.inning, d.batting_team, COUNT(CASE WHEN d.runs_scored IN (4,6) THEN 1 END) AS total_boundaries FROM Deliveries d JOIN Matches m ON d.match_id = m.match_id WHERE m.match_date >= '2026-01-01' AND m.match_date < '2027-01-01' GROUP BY d.match_id, d.inning, d.batting_team), ranked AS (SELECT *, RANK() OVER (ORDER BY total_boundaries DESC) AS rk FROM b) SELECT r.batting_team, r.total_boundaries, '2026' AS season, CASE WHEN m.team1 = r.batting_team THEN m.team2 ELSE m.team1 END AS opponent FROM ranked r JOIN Matches m ON r.match_id = m.match_id WHERE r.rk <= 5 ORDER BY r.total_boundaries DESC;",
+    "question_english": "What are the highest boundary counts in a team innings in season 2026?",
+    "question_hindi": "सीज़न 2026 में किसी टीम की एक पारी में सबसे अधिक बाउंड्री की संख्या कितनी है?",
+    "question_punjabi": "ਸੀਜ਼ਨ 2026 ਵਿੱਚ ਕਿਸੇ ਟੀਮ ਦੀ ਇੱਕ ਪਾਰੀ ਵਿੱਚ ਸਭ ਤੋਂ ਵੱਧ ਬਾਊਂਡਰੀਆਂ ਦੀ ਗਿਣਤੀ ਕਿੰਨੀ ਹੈ?",
+    "question_telugu": "సీజన్ 2026 లో ఒక జట్టు ఇన్నింగ్స్‌లో అత్యధిక బౌండరీల సంఖ్య ఎంత?",
+    "column_names": [
+      "batting_team",
+      "total_boundaries",
+      "season",
+      "opponent"
+    ],
+    "answer": [
+      "('India', 40, '2026', 'New Zealand')",
+      "('India', 37, '2026', 'England')",
+      "('India', 37, '2026', 'New Zealand')",
+      "('England', 36, '2026', 'India')",
+      "('India', 35, '2026', 'New Zealand')",
+      "('West Indies', 35, '2026', 'Zimbabwe')"
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "db_id": "t20i.db",
+    "context_url": "https://www.cricbuzz.com/live-cricket-scores/139478/ind-vs-eng-2nd-semi-final-icc-mens-t20-world-cup-2026",
+    "question": "What are the most sixes in a innings in season 2026?",
+    "query": "WITH b AS (SELECT d.match_id, d.inning, d.batting_team, COUNT(CASE WHEN d.runs_scored = 6 THEN 1 END) AS sixes FROM Deliveries d JOIN Matches m ON d.match_id = m.match_id WHERE m.match_date >= '2026-01-01' AND m.match_date < '2027-01-01' GROUP BY d.match_id, d.inning, d.batting_team), ranked AS (SELECT *, RANK() OVER (ORDER BY sixes DESC) AS rk FROM b) SELECT r.batting_team, r.sixes, m.team1, m.team2, '2026' AS season FROM ranked r JOIN Matches m ON r.match_id = m.match_id WHERE r.rk <= 5 ORDER BY r.sixes DESC;",
+    "question_english": "What are the most sixes in a innings in season 2026?",
+    "question_hindi": "सीज़न 2026 की एक पारी में सबसे अधिक छक्के कितने पड़े हैं?",
+    "question_punjabi": "ਸੀਜ਼ਨ 2026 ਦੀ ਇੱਕ ਪਾਰੀ ਵਿੱਚ ਸਭ ਤੋਂ ਵੱਧ ਛੱਕੇ ਕਿੰਨੇ ਪਏ ਹਨ?",
+    "question_telugu": "సీజన్ 2026 ఒక ఇన్నింగ్స్‌లో అత్యధిక సిక్సర్లు ఎన్ని?",
+    "column_names": [
+      "batting_team",
+      "sixes",
+      "team1",
+      "team2",
+      "season"
+    ],
+    "answer": [
+      "('India', 23, 'India', 'New Zealand', '2026')",
+      "('West Indies', 19, 'West Indies', 'Zimbabwe', '2026')",
+      "('India', 19, 'India', 'England', '2026')",
+      "('India', 18, 'India', 'New Zealand', '2026')",
+      "('India', 17, 'India', 'Zimbabwe', '2026')"
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "db_id": "t20i.db",
+    "context_url": "https://www.cricbuzz.com/live-cricket-scores/139478/ind-vs-eng-2nd-semi-final-icc-mens-t20-world-cup-2026",
+    "question": "What is the India vs New Zealand record in ICC tournament finals?",
+    "query": "SELECT SUM(CASE WHEN m.match_winner='India' THEN 1 ELSE 0 END) AS india_wins, SUM(CASE WHEN m.match_winner='New Zealand' THEN 1 ELSE 0 END) AS nz_wins, COUNT(*) AS total FROM Matches m WHERE ((m.team1='India' AND m.team2='New Zealand') OR (m.team1='New Zealand' AND m.team2='India'));",
+    "question_english": "What is the India vs New Zealand record in ICC tournament finals?",
+    "question_hindi": "ICC टूर्नामेंट फाइनल में India बनाम New Zealand का रिकॉर्ड क्या है?",
+    "question_punjabi": "ICC ਟੂਰਨਾਮੈਂਟ ਫਾਈਨਲ ਵਿੱਚ India ਬਨਾਮ New Zealand ਦਾ ਰਿਕਾਰਡ ਕੀ ਹੈ?",
+    "question_telugu": "ICC టోర్నమెంట్ ఫైనల్స్‌లో India vs New Zealand రికార్డు ఏమిటి?",
+    "column_names": [
+      "india_wins",
+      "nz_wins",
+      "total"
+    ],
+    "answer": [
+      "(19, 17, 39)"
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "db_id": "t20i.db",
+    "context_url": "https://www.cricbuzz.com/live-cricket-scores/139478/ind-vs-eng-2nd-semi-final-icc-mens-t20-world-cup-2026",
+    "question": "What is the chasing vs defending record in T20 World Cup finals?",
+    "query": "WITH finals_cte AS ( SELECT m.match_id, m.season FROM Matches m WHERE m.season IN ('2007','2009','2010','2012','2014','2016','2021/22','2022/23','2024','2025/26') AND m.team1 IN ('Afghanistan','Australia','Bangladesh','England','India','Ireland','New Zealand','Pakistan','South Africa','Sri Lanka','West Indies','Zimbabwe') AND m.team2 IN ('Afghanistan','Australia','Bangladesh','England','India','Ireland','New Zealand','Pakistan','South Africa','Sri Lanka','West Indies','Zimbabwe') AND m.stage = 'Final' ), second_bat AS ( SELECT DISTINCT match_id, batting_team AS chasing_team FROM Deliveries WHERE inning = 2 ) SELECT SUM(CASE WHEN m.match_winner = sb.chasing_team THEN 1 ELSE 0 END) AS chasing_wins, SUM(CASE WHEN m.match_winner != sb.chasing_team THEN 1 ELSE 0 END) AS defending_wins, COUNT(*) AS total_finals FROM finals_cte f JOIN Matches m ON f.match_id = m.match_id JOIN second_bat sb ON f.match_id = sb.match_id WHERE m.match_winner IS NOT NULL;",
+    "question_english": "What is the chasing vs defending record in T20 World Cup finals?",
+    "question_hindi": "T20 World Cup फाइनल में चेजिंग बनाम बचाव का रिकॉर्ड क्या है?",
+    "question_punjabi": "T20 World Cup ਫਾਈਨਲ ਵਿੱਚ ਚੇਜ਼ਿੰਗ ਬਨਾਮ ਬਚਾਅ ਦਾ ਰਿਕਾਰਡ ਕੀ ਹੈ?",
+    "question_telugu": "T20 World Cup ఫైనల్స్‌లో చేజింగ్ vs డిఫెండింగ్ రికార్డు ఏమిటి?",
+    "column_names": [
+      "chasing_wins",
+      "defending_wins",
+      "total_finals"
+    ],
+    "answer": [
+      "(9, 4, 13)"
+    ],
+    "difficulty": "Medium"
+  }
+]
