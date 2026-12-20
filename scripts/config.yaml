@@ -56,6 +56,15 @@ codex:
   max_output_tokens: 4096
   reasoning_effort: "low"
 
+# Generation settings for --client local (any OpenAI-compatible chat-completions
+# server: Ollama, vLLM, LM Studio). 512 tokens at temperature 0 is the paper's setting
+# for Llama 3.1 8B (greedy, 512 new tokens). Responses that hit max_tokens are recorded
+# with "truncated": true. Set temperature to null to leave it out of the request, for
+# models that reject sampling parameters.
+local:
+  max_tokens: 512
+  temperature: 0
+
 # Retry logic
 retry:
   max_attempts: 3

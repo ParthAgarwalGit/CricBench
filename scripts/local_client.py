@@ -41,6 +41,7 @@ def _request_chat_completion(
     model_slug: str,
     timeout_sec: float,
     max_tokens: int = 512,
+    temperature: Optional[float] = 0,
 ) -> dict:
     payload = {
         "model": model_slug,
@@ -49,8 +50,9 @@ def _request_chat_completion(
             {"role": "user", "content": prompt},
         ],
         "max_tokens": max_tokens,
-        "temperature": 0,
     }
+    if temperature is not None:  # None: leave it out, for models that reject it
+        payload["temperature"] = temperature
 
     req = urllib.request.Request(
         f"{_base_url()}/chat/completions",
@@ -79,6 +81,21 @@ def _request_chat_completion(
         raise _RetryableError(str(e)) from e
 
 
+def _response_meta(response: dict) -> dict:
+    """Token usage and whether the response stopped at max_tokens (finish_reason "length")."""
+    try:
+        finish_reason = response["choices"][0].get("finish_reason")
+    except Exception:
+        finish_reason = None
+    usage = (response or {}).get("usage") or {}
+    return {
+        "truncated": finish_reason == "length",
+        "input_tokens": usage.get("prompt_tokens") or 0,
+        "output_tokens": usage.get("completion_tokens") or 0,
+        "reasoning_tokens": (usage.get("completion_tokens_details") or {}).get("reasoning_tokens") or 0,
+    }
+
+
 def _extract_text(response: dict) -> str:
     try:
         return (response["choices"][0]["message"]["content"] or "").strip()
@@ -94,6 +111,7 @@ def check_cli_auth(
         response = _request_chat_completion(
             prompt="ok", system_prompt="Reply with ok.",
             model_slug=model_slug, timeout_sec=timeout_sec, max_tokens=4,
+            temperature=None,  # the probe only checks reachability; some models reject temperature
         )
     except SessionLimitError as e:
         return str(e)
@@ -117,24 +135,48 @@ def call_local(
     timeout_sec: float = 120.0,
     max_retries: int = 3,
     backoff_factor: float = 2.0,
-) -> Optional[str]:
+    max_tokens: int = 512,
+    temperature: Optional[float] = 0,
+    return_meta: bool = False,
+):
+    """
+    Returns the response text, or None on an infrastructure failure.
+
+    With return_meta=True, returns (text, meta) instead: meta has "truncated" (the
+    response stopped at max_tokens) and input/output/reasoning token counts summed
+    over attempts. A truncated response is returned as is, even if empty: it is the
+    model's answer within the budget, and retrying would hit the same limit.
+    """
+    meta = {"truncated": False, "input_tokens": 0, "output_tokens": 0, "reasoning_tokens": 0}
+
+    def done(text):
+        return (text, meta) if return_meta else text
+
     for attempt in range(max_retries):
         try:
             logger.debug(f"Call attempt {attempt + 1}/{max_retries}")
             response = _request_chat_completion(
                 prompt=prompt, system_prompt=system_prompt,
                 model_slug=model_slug, timeout_sec=timeout_sec,
+                max_tokens=max_tokens, temperature=temperature,
             )
             text = _extract_text(response)
+            call_meta = _response_meta(response)
+            for k in ("input_tokens", "output_tokens", "reasoning_tokens"):
+                meta[k] += call_meta[k]
+            if call_meta["truncated"]:
+                meta["truncated"] = True
+                logger.warning(f"Response hit max_tokens={max_tokens}")
+                return done(text)
             if text:
                 logger.info(f"Success on attempt {attempt + 1}")
-                return text
+                return done(text)
 
             logger.error(f"Empty response (attempt {attempt + 1})")
             if attempt < max_retries - 1:
                 _sleep_with_backoff(attempt, backoff_factor)
                 continue
-            return None
+            return done(None)
 
         except SessionLimitError:
             raise
@@ -144,17 +186,17 @@ def call_local(
             if attempt < max_retries - 1:
                 _sleep_with_backoff(attempt, backoff_factor)
                 continue
-            return None
+            return done(None)
 
         except Exception as e:
             logger.error(f"Exception: {type(e).__name__}: {e}")
             if attempt < max_retries - 1:
                 _sleep_with_backoff(attempt, backoff_factor)
                 continue
-            return None
+            return done(None)
 
     logger.error("All retries exhausted")
-    return None
+    return done(None)
 
 
 def _sleep_with_backoff(attempt: int, factor: float = 2.0) -> None:

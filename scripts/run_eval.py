@@ -256,8 +256,8 @@ def evaluate_benchmark(
 
     client_impl = _get_client_impl(client)
     call_model = client_impl["call"]
-    # codex returns (text, meta) with token usage and a truncation flag; its output cap
-    # and reasoning effort come from config.yaml (512/low when the section is absent)
+    # codex and local return (text, meta) with token usage and a truncation flag; their
+    # generation settings come from config.yaml (the old hard-coded values when absent)
     call_kwargs = {}
     if client == "codex":
         codex_cfg = config.get("codex", {})
@@ -266,6 +266,12 @@ def evaluate_benchmark(
                        "return_meta": True}
         logger.info(f"  max_output_tokens={call_kwargs['max_output_tokens']}, "
                     f"reasoning_effort={call_kwargs['reasoning_effort']}")
+    elif client == "local":
+        local_cfg = config.get("local", {})
+        call_kwargs = {"max_tokens": local_cfg.get("max_tokens", 512),
+                       "temperature": local_cfg.get("temperature", 0),
+                       "return_meta": True}
+        logger.info(f"  max_tokens={call_kwargs['max_tokens']}, temperature={call_kwargs['temperature']}")
     check_auth = client_impl["check"]
     limit_error = client_impl["limit_error"]
     if model_slug is None:
@@ -543,9 +549,9 @@ def evaluate_benchmark(
     logger.info(f"Final {benchmark.upper()} DMA accuracy: {agg['dma_accuracy']:.3f}")
     n_cut = sum(1 for r in records if r.get("truncated"))
     if n_cut:
-        logger.warning(f"{n_cut} of {len(records)} responses hit max_output_tokens and were cut off "
+        logger.warning(f"{n_cut} of {len(records)} responses hit the output cap and were cut off "
                        f"(marked CUT above, \"truncated\": true in the records); consider raising "
-                       f"codex.max_output_tokens in config.yaml")
+                       f"the output cap in config.yaml (codex.max_output_tokens / local.max_tokens)")
 
     records_file.parent.mkdir(parents=True, exist_ok=True)
     with open(records_file, "w") as f:

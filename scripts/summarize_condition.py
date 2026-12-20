@@ -64,8 +64,9 @@ def main():
                   f"(rerun run_eval.py with --resume)")
     if any("truncated" in r for r in records):
         n_cut = sum(1 for r in records if r.get("truncated"))
-        print(f"{n_cut} of {len(records)} responses hit max_output_tokens"
-              + (" (cut off; consider raising codex.max_output_tokens)" if n_cut else ""))
+        print(f"{n_cut} of {len(records)} responses hit the output cap"
+              + (" (cut off; consider raising codex.max_output_tokens / local.max_tokens in config.yaml)"
+                 if n_cut else ""))
     if any("output_tokens" in r for r in records):
         avg = lambda k: sum(r.get(k) or 0 for r in records) / len(records)
         print(f"avg tokens per instance: {avg('input_tokens'):.0f} in, {avg('output_tokens'):.0f} out "
