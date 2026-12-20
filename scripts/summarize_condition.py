@@ -13,6 +13,7 @@ Prints a table and writes outputs/results/<model>_<format>[_stratified][_dk]_res
 
 import argparse
 import csv
+import re
 from pathlib import Path
 
 from bootstrap_ci import bootstrap_metric, load_results
@@ -20,6 +21,17 @@ from cric_loader import load_cricbench
 from run_eval import BENCHMARK_ALIASES, CRIC_FORMATS, _record_key, load_config, output_stem
 
 LANGS = ["english", "hindi", "punjabi", "telugu"]
+
+# The prompt asks for raw SQL only. A response "starts with SQL" if it opens with a code
+# fence (clean_sql extracts it), a SQL keyword, a comment or a parenthesis. Anything else
+# is an explanation or refusal before (or instead of) the query: a format violation,
+# which clean_sql passes on as is, so it usually fails to execute.
+SQL_START = re.compile(r"\s*(```|select\b|with\b|--|/\*|\()", re.IGNORECASE)
+
+
+def format_violation(record: dict) -> bool:
+    text = (record.get("raw_response") or "").strip()
+    return bool(text) and not SQL_START.match(text)
 
 
 def main():
@@ -86,13 +98,21 @@ def main():
             "ex_ci_low": round(100 * ex["ci_low"], 1), "ex_ci_high": round(100 * ex["ci_high"], 1),
             "dma": round(100 * dma["point_estimate"], 1),
             "dma_ci_low": round(100 * dma["ci_low"], 1), "dma_ci_high": round(100 * dma["ci_high"], 1),
+            "format_violations": sum(format_violation(r) for r in g),
+            "format_violations_pct": round(100 * sum(format_violation(r) for r in g) / len(g), 1),
         })
 
-    print(f"{'group':<9} {'N':>5} {'base':>5}   {'EX % [95% CI]':<20} {'DMA % [95% CI]':<20}")
+    print(f"{'group':<9} {'N':>5} {'base':>5}   {'EX % [95% CI]':<20} {'DMA % [95% CI]':<20}  non-SQL start")
     for r in rows:
         print(f"{r['group']:<9} {r['n_instances']:>5} {r['n_base_questions']:>5}   "
               f"{r['ex']:>5.1f} [{r['ex_ci_low']:.1f}, {r['ex_ci_high']:.1f}]".ljust(42)
-              + f"{r['dma']:>5.1f} [{r['dma_ci_low']:.1f}, {r['dma_ci_high']:.1f}]")
+              + f"{r['dma']:>5.1f} [{r['dma_ci_low']:.1f}, {r['dma_ci_high']:.1f}]".ljust(22)
+              + f"{r['format_violations']:>4} ({r['format_violations_pct']:.1f}%)")
+    fv = [r for r in records if format_violation(r)]
+    if fv:
+        print(f"\nnon-SQL start = response opens with an explanation or refusal instead of SQL, "
+              f"against the prompt's 'Output ONLY raw SQL'; scored as is (paper's rule). "
+              f"{sum(not r['ex_correct'] for r in fv)} of these {len(fv)} failed to execute.")
 
     out = outputs / "results" / f"{stem}_results.csv"
     out.parent.mkdir(parents=True, exist_ok=True)
