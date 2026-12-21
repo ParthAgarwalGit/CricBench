@@ -209,13 +209,17 @@ def resolve_db_path(path: str) -> str:
     return Path(path).as_posix()
 
 
-def get_gold_rows(db_path: str, gold_sql: str) -> Optional[List]:
-    """Execute gold SQL to get expected result set."""
-    gold_rows = execute_sql(db_path, gold_sql)
-    if gold_rows is None:
-        logger.warning(f"Gold SQL failed to execute: {gold_sql[:100]}")
-        return None
-    return gold_rows
+_GOLD_CACHE = {}
+
+
+def get_gold_rows(db_path: str, gold_sql: str, timeout_sec: float = 20.0) -> Optional[List]:
+    """Execute gold SQL to get expected result set (once per query; failures cached too)."""
+    key = (db_path, gold_sql)
+    if key not in _GOLD_CACHE:
+        _GOLD_CACHE[key] = execute_sql(db_path, gold_sql, timeout_sec=timeout_sec)
+        if _GOLD_CACHE[key] is None:
+            logger.warning(f"Gold SQL failed to execute (error or over {timeout_sec:g}s): {gold_sql[:100]}")
+    return _GOLD_CACHE[key]
 
 
 def _get_client_impl(client_name: str) -> dict:
@@ -397,6 +401,7 @@ def evaluate_benchmark(
 
     # Evaluation loop
     errors = 0
+    gold_failed = set()
     new_processed = 0
     n_todo = sum(1 for inst in instances if _record_key(inst) not in completed_keys)
     if limit is not None:
@@ -448,10 +453,15 @@ def evaluate_benchmark(
                 question, db_path, benchmark=benchmark, dk_prompt_path=dk_prompt_path
             )
 
-            # Get gold result rows
-            gold_rows = get_gold_rows(db_path, instance["gold_sql"])
+            # Get gold result rows. If the gold query fails or times out, skip the instance
+            # before calling the model: scoring against [] would mark every answer wrong.
+            # It is not recorded, so --resume runs it once the gold query is fixed.
+            gold_rows = get_gold_rows(db_path, instance["gold_sql"],
+                                      timeout_sec=config["timeouts"]["sql_execution_sec"])
             if gold_rows is None:
-                gold_rows = []  # Treat failure as empty result
+                gold_failed.add(label.split()[0] if benchmark in CRIC_FORMATS else label)
+                raise RuntimeError(f"{label}: gold SQL failed or timed out; skipped, not scored "
+                                   f"(check it with check_gold.py)")
               
             meta = {}
             if dry_run:
@@ -545,6 +555,9 @@ def evaluate_benchmark(
 
     # Aggregate and save records
     logger.info(f"Evaluation complete: {len(records)} scored, {errors} errors")
+    if gold_failed:
+        logger.error(f"Skipped, gold SQL failed or timed out: {', '.join(sorted(gold_failed))}. "
+                     f"Fix those gold queries (python check_gold.py), then rerun with --resume.")
     agg = aggregate_scores(records)
     logger.info(f"Final {benchmark.upper()} DMA accuracy: {agg['dma_accuracy']:.3f}")
     n_cut = sum(1 for r in records if r.get("truncated"))

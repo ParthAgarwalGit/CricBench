@@ -1,10 +1,13 @@
 """
 SQLite query execution with timeout.
-Read-only connection. Per-query execution timeout: 20 s via interrupt watchdog.
+Read-only connection. Per-query execution timeout (20 s by default): SQLite aborts the
+query at the deadline through a progress handler, so a timed-out query does not keep
+running in the background.
 """
 
 import sqlite3
 import threading
+import time
 from typing import Optional, List, Tuple, Any
 
 
@@ -37,6 +40,10 @@ def execute_sql(
                 # Create connection inside thread (thread-safe)
                 conn = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True, timeout=2.0)
                 conn.isolation_level = None  # Autocommit mode
+                # Abort at the deadline: a nonzero return interrupts the running statement.
+                # Without this, a timed-out query kept running in its thread and slowed
+                # every query after it.
+                conn.set_progress_handler(lambda: time.monotonic() > deadline, 10_000)
                 cursor = conn.cursor()
                 cursor.execute(sql_query)
                 result[0] = cursor.fetchall()
@@ -44,10 +51,12 @@ def execute_sql(
             except Exception as e:
                 error[0] = e
 
-        # Run query in thread with timeout
+        # Run query in thread with timeout; the join waits a little longer than the
+        # deadline so the interrupted query can return first
+        deadline = time.monotonic() + timeout_sec
         thread = threading.Thread(target=execute_with_timeout, daemon=True)
         thread.start()
-        thread.join(timeout=timeout_sec)
+        thread.join(timeout=timeout_sec + 5)
 
         if thread.is_alive():
             # Timeout occurred

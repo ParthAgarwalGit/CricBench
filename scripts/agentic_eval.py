@@ -1,19 +1,27 @@
 #!/usr/bin/env python3
 """
-Agentic run on a CricBench format (schema-only condition), compared against an
-existing non-agentic run produced by run_eval.py. Lives in scripts/ next to it.
+Agentic run on a CricBench format, schema-only or (--dk) domain-knowledge condition,
+compared against the matching non-agentic run produced by run_eval.py. Lives in
+scripts/ next to it.
 
 The agentic side is text2sql-framework's own loop and tracer.
 
 Defaults mirror run_eval.py: the database and gold file come from config.yaml
 (--stratified picks the stratified gold file), and the non-agentic records are read
-from outputs/records/<model>_<format>[_stratified].json, the file run_eval writes.
+from outputs/records/<model>_<format>[_stratified][_dk].json, the file run_eval writes.
+
+What the agent is told, on top of the framework's own system prompt:
+  schema-only     the schema prompt's IMPORTANT hints; the schema itself only with
+                  --agentic-schema (otherwise the agent looks it up with its tool)
+  --dk            the same DK prompt run_eval --dk uses, schema included, minus its
+                  "Output ONLY raw SQL" sentence (the framework asks for a ```sql block)
 
 Run from scripts/, after run_eval.py has produced the non-agentic records:
   pip install "text2sql-framework[openai] @ git+https://github.com/Text2SqlAgent/text2sql-framework" pandas tabulate numpy pyyaml huggingface_hub
   export OPENAI_BASE_URL=https://openrouter.ai/api/v1   # OpenRouter key; omit for an OpenAI key
   export OPENAI_API_KEY=sk-or-...
   python agentic_eval.py --model openai/gpt-6-luna --stratified
+  python agentic_eval.py --model openai/gpt-6-luna --stratified --dk
 """
 
 from __future__ import annotations
@@ -58,7 +66,10 @@ def main():
     ap.add_argument("--non-agentic-results",
                     help="override the run_eval records file (JSON array or JSONL checkpoint)")
     ap.add_argument("--agentic-schema", action="store_true",
-                    help="also give the agent the live schema DDL up front")
+                    help="also give the agent the live schema DDL up front (schema-only condition)")
+    ap.add_argument("--dk", action="store_true",
+                    help="domain-knowledge condition: the agent gets run_eval's DK prompt (schema included) "
+                         "and is compared with the *_dk non-agentic records")
     ap.add_argument("--max-rows-shown", type=int, default=100,
                     help="rows of each execute_sql result the agent sees (scoring always uses all rows); "
                          "0 = no cap")
@@ -75,7 +86,9 @@ def main():
     # Same paths and file naming as run_eval.py
     args.benchmark = BENCHMARK_ALIASES.get(args.benchmark, args.benchmark)
     fmt = CRIC_FORMATS[args.benchmark]
-    suffix = "_stratified" if args.stratified else ""
+    if args.dk and args.agentic_schema:
+        raise SystemExit("--agentic-schema has no effect with --dk: the DK prompt already contains the schema.")
+    suffix = ("_stratified" if args.stratified else "") + ("_dk" if args.dk else "")
     outputs = Path(cfg["paths"]["outputs"])
     args.queries = args.queries or cfg["paths"][fmt["stratified_gold_key" if args.stratified else "gold_key"]]
     args.non_agentic_results = (args.non_agentic_results
@@ -83,10 +96,12 @@ def main():
     if not Path(args.non_agentic_results).is_file():  # check before spending any API calls
         raise SystemExit(f"Non-agentic records not found: {args.non_agentic_results}\n"
                          f"Run run_eval.py --benchmark {args.benchmark} --model-slug {args.model}"
-                         f"{' --stratified' if args.stratified else ''} first, or pass --non-agentic-results.")
+                         f"{' --stratified' if args.stratified else ''}{' --dk' if args.dk else ''} first, or pass --non-agentic-results.")
     limit = args.limit or float("inf")
 
-    out = Path(args.out) if args.out else outputs / "agentic" / output_stem(args.model, args.benchmark, suffix)
+    # agentic folder: <model>_<format>[_stratified][_dk][_schema]; _schema = --agentic-schema
+    out = Path(args.out) if args.out else (outputs / "agentic" / (
+        output_stem(args.model, args.benchmark, suffix) + ("_schema" if args.agentic_schema else "")))
     out.mkdir(parents=True, exist_ok=True)
     results_path = out / "agentic_records.jsonl"
     if args.fresh:
@@ -97,9 +112,20 @@ def main():
     instances = [i for i in load_cricbench(args.queries, args.db) if i["base_question_id"] < limit]
 
     # ---------------- agent ----------------
-    schema_only_prompt, _ = build_prompts("", args.db)
-    hints = "\n".join(l for l in schema_only_prompt.split("IMPORTANT:")[1].splitlines()
-                      if l.startswith("- ") and "ONLY" not in l)
+    if args.dk:
+        dk_path = cfg["paths"].get(fmt["dk_key"])
+        if not dk_path or not Path(dk_path).is_file():
+            raise SystemExit(f"DK prompt not found: {dk_path} (config.yaml paths.{fmt['dk_key']})")
+        dk_prompt, _ = build_prompts("", args.db, dk_prompt_path=dk_path)
+        raw_only = "Output ONLY raw SQL -- no markdown, no explanation, no commentary."
+        if dk_prompt.count(raw_only) != 1:
+            raise SystemExit(f"{dk_path}: expected one '{raw_only}' sentence")
+        hints = dk_prompt.replace(raw_only, "").rstrip()
+        logger.info(f"Domain-knowledge mode ON -> prompt: {dk_path}")
+    else:
+        schema_only_prompt, _ = build_prompts("", args.db)
+        hints = "\n".join(l for l in schema_only_prompt.split("IMPORTANT:")[1].splitlines()
+                          if l.startswith("- ") and "ONLY" not in l)
     engine = TextSQL(
         f"sqlite:///file:{Path(args.db).resolve().as_posix()}?mode=ro&uri=true",
         model=f"openai:{args.model}",
@@ -167,14 +193,19 @@ def main():
         logger.info(f"[{n}/{len(todo)}] {label:<18} {outcome:<14} {agent:<29} "
                     f"{time.monotonic() - started:5.1f}s{running} | ETA {_fmt_duration(eta)}")
 
-    gold_cache = {}
+    gold_cache, gold_failed = {}, set()
     for n, inst in enumerate(todo, start=1):
         bid = inst["base_question_id"]
         rec = {"base_question_id": bid, "language": inst["language"], "variant_num": inst.get("variant_num")}
         label = f"q{bid} {inst['language']}" + (f" v{inst['variant_num']}" if inst.get("variant_num") else "")
         _, user_prompt = build_prompts(inst["question"], inst["db_path"])
         if bid not in gold_cache:
-            gold_cache[bid] = get_gold_rows(inst["db_path"], inst["gold_sql"]) or []  # as run_eval
+            gold_cache[bid] = get_gold_rows(inst["db_path"], inst["gold_sql"], timeout_sec=sql_timeout)
+        if gold_cache[bid] is None:  # as run_eval: never score against a failed gold query
+            gold_failed.add(f"q{bid}")
+            logger.error(f"{label}: gold SQL failed or timed out; skipped before calling the model, "
+                         f"not scored (check it with check_gold.py)")
+            continue
         started = time.monotonic()
         try:
             # TextSQL.ask() split into its three steps so the messages can be counted;
@@ -217,6 +248,10 @@ def main():
                      + (f" CUT{len(cut_calls)}" if cut_calls else "")
                      + (f" ROWS{len(capped_results)}" if capped_results else "")
                      + (" CAP" if capped else ""))
+
+    if gold_failed:
+        logger.error(f"Skipped, gold SQL failed or timed out: {', '.join(sorted(gold_failed))}. "
+                     f"Fix those gold queries (python check_gold.py), then rerun.")
 
     # ---------------- comparison ----------------
     def load(path, mode):
@@ -281,11 +316,11 @@ def main():
     table, gaps = pd.DataFrame(rows), pd.DataFrame(gap_rows)
 
     md = "\n\n".join([
-        f"# CricBench {args.benchmark}{suffix}, schema-only: agentic vs non-agentic ({args.model}, "
+        f"# CricBench {args.benchmark}{suffix}, {'domain-knowledge' if args.dk else 'schema-only'}: agentic vs non-agentic ({args.model}, "
         f"{'all base questions' if args.limit == 0 else f'base questions 0–{args.limit - 1}'})",
         f"Non-agentic: `{args.non_agentic_results}` (run_eval.py). Instance-weighted; 95% CIs by cluster "
         f"bootstrap over base questions ({boot['n_resamples']} resamples, seed {boot['seed']}). "
-        f"Agent given schema up front: {args.agentic_schema}; rows shown per tool result: {args.max_rows_shown or 'all'}.",
+        f"Agent given schema up front: {args.agentic_schema or args.dk}; rows shown per tool result: {args.max_rows_shown or 'all'}.",
         table.to_markdown(index=False),
         "## Agentic − non-agentic (paired by instance, cluster bootstrap)",
         gaps.to_markdown(index=False),
