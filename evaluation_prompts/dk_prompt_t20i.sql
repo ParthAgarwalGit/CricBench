@@ -29,16 +29,19 @@ A match groups into innings (`inning`) -> overs (`over_number`) -> balls
 ==============================================================================
 A wide or no-ball is re-bowled, so it does NOT count toward the 6-ball over.
 A LEGAL ball is:  wides = 0 AND noballs = 0.
-Count ONLY legal balls for overs bowled, balls faced, strike rate and economy.
+Count ONLY legal balls for overs bowled, bowling strike rate and economy.
+A batter's BALLS FACED is different (wides excluded, no-balls included): see below.
 A plain COUNT(*) over-counts because it includes wides and no-balls.
 
   Legal balls (proven idiom that runs in this harness):
     COUNT(CASE WHEN wides = 0 AND noballs = 0 THEN 1 END)
   Overs = legal_balls / 6.0   (decimal overs; use 6.0, not 6).
 
-Nuance: a batter "faces" a no-ball, so some batting-only "balls faced"
-questions use wides = 0 alone. Byes and leg-byes ARE faced. For bowling metrics
-always require both wides = 0 AND noballs = 0.
+BALLS FACED by a batter = every delivery received as striker EXCEPT wides.
+A no-ball IS a ball faced (the batter can score off it); byes and leg-byes
+are faced too. Use this for batting balls faced and batting strike rate:
+    COUNT(CASE WHEN wides = 0 THEN 1 END)      -- as striker
+For overs and all bowling metrics always require both wides = 0 AND noballs = 0.
 
 ==============================================================================
 3. RUNS: BAT vs EXTRAS vs TEAM vs BOWLER (four different totals)
@@ -90,9 +93,9 @@ BATTING AVERAGE = runs / times dismissed (NOT / innings; not-outs excluded):
   GROUP BY p.player_id, p.player_name;
   TRAP: HIGHEST batting average = best batter.
 
-BATTING STRIKE RATE = 100 * runs / balls faced:
+BATTING STRIKE RATE = 100 * runs / balls faced (wides excluded, no-balls included):
   SUM(d.runs_scored) * 100.0
-    / NULLIF(COUNT(CASE WHEN d.wides = 0 AND d.noballs = 0 THEN 1 END),0)
+    / NULLIF(COUNT(CASE WHEN d.wides = 0 THEN 1 END),0)
 
 BOWLING ECONOMY = runs conceded * 6 / legal balls:
   SUM(d.runs_scored + d.wides + d.noballs) * 6.0
