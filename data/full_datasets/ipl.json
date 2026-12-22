@@ -814,9 +814,9 @@
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118916/gt-vs-mi-eliminator-indian-premier-league-2025",
     "question": "Show the highest individual run tally by an MI batter in any IPL season.",
-    "query": "SELECT T2.\"player_name\", SUM(T1.\"runs_scored\") AS \"total_runs\" FROM Deliveries AS T1 INNER JOIN Players AS T2 ON T1.\"striker_id\" = T2.\"player_id\" INNER JOIN PlayerInMatch AS T3 ON T1.\"match_id\" = T3.\"match_id\" AND T1.\"striker_id\" = T3.\"player_id\" WHERE T3.\"team_name\" = 'Mumbai Indians' GROUP BY T1.\"match_id\", T2.\"player_name\" ORDER BY \"total_runs\" DESC LIMIT 1",
+    "query": "SELECT p.player_name, SUM(d.runs_scored) AS total_runs FROM Deliveries d JOIN Players p ON p.player_id = d.striker_id JOIN Matches m ON m.match_id = d.match_id WHERE d.batting_team = 'Mumbai Indians' AND d.inning <= 2 GROUP BY d.striker_id, m.season ORDER BY total_runs DESC LIMIT 1",
     "answer": [
-      "('ST Jayasuriya', 114)"
+      "('SA Yadav', 717)"
     ],
     "question_english": "Show the highest individual run tally by an MI batter in any IPL season.",
     "question_hindi_1": "किसी भी IPL सीज़न में MI के किसी बल्लेबाज़ का सर्वोच्च व्यक्तिगत स्कोर बताइए।",
@@ -1498,9 +1498,9 @@
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118862/gt-vs-lsg-64th-match-indian-premier-league-2025",
     "question": "highest average for a batsman in powerplay with minimum 20 innnings.",
-    "query": "SELECT T2.\"player_name\", CAST(SUM(T1.\"runs_scored\") AS REAL) / NULLIF(COUNT(CASE WHEN T1.\"player_out_id\" = T1.\"striker_id\" AND T1.\"wicket_type\" NOT IN ('retired hurt', 'obstructing the field') THEN 1 END), 0) AS \"average\" FROM \"Deliveries\" AS T1 INNER JOIN \"Players\" AS T2 ON T1.\"striker_id\" = T2.\"player_id\" WHERE T1.\"over_number\" <= 5 GROUP BY T2.\"player_name\" HAVING COUNT(DISTINCT T1.\"match_id\") >= 20 ORDER BY \"average\" DESC LIMIT 1",
+    "query": "WITH pp AS ( SELECT * FROM Deliveries WHERE over_number <= 5 AND inning <= 2 ), bat AS ( SELECT striker_id AS player_id, SUM(runs_scored) AS runs, COUNT(DISTINCT match_id) AS innings FROM pp GROUP BY striker_id ), outs AS ( SELECT player_out_id AS player_id, COUNT(*) AS dismissals FROM pp WHERE player_out_id IS NOT NULL AND wicket_type NOT IN ('retired hurt', 'obstructing the field') GROUP BY player_out_id ) SELECT p.player_name, bat.runs * 1.0 / outs.dismissals AS average FROM bat JOIN outs ON outs.player_id = bat.player_id JOIN Players p ON p.player_id = bat.player_id WHERE bat.innings >= 20 ORDER BY average DESC LIMIT 1",
     "answer": [
-      "('B Sai Sudharsan', 112.33333333333333)"
+      "('KP Pietersen', 98.0)"
     ],
     "question_english": "highest average for a batsman in powerplay with minimum 20 innnings.",
     "question_hindi_1": "पॉवरप्ले में किसी बल्लेबाज़ का सर्वोच्च औसत (कम से कम 20 पारियां)।",
@@ -1706,8 +1706,9 @@
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118847/csk-vs-rr-62nd-match-indian-premier-league-2025",
     "question": "Most defeats for csk in an ipl season.",
-    "query": "SELECT \"season\", COUNT(*) FROM \"Matches\" WHERE (\"team1\" = 'Chennai Super Kings' OR \"team2\" = 'Chennai Super Kings') AND \"match_winner\" != 'Chennai Super Kings' GROUP BY \"season\" ORDER BY COUNT(*) DESC LIMIT 1",
+    "query": "WITH L AS ( SELECT season, COUNT(*) AS defeats FROM Matches WHERE (team1 = 'Chennai Super Kings' OR team2 = 'Chennai Super Kings') AND match_winner != 'Chennai Super Kings' GROUP BY season ) SELECT season, defeats FROM L WHERE defeats = (SELECT MAX(defeats) FROM L) ORDER BY season",
     "answer": [
+      "('2022', 10)",
       "('2025', 10)"
     ],
     "question_english": "Most defeats for csk in an ipl season.",
