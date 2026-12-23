@@ -3,7 +3,7 @@
  "condition": "SO",
  "condition_meaning": "SO = schema only",
  "gold": "IPL v4 (fixes/ipl_v4.json = v3 + q35, q66, q76 fixes)",
- "metric": "EX = query runs; DMA = tolerant DMA (tools/tolerant_dma.py), SQL time limit 20 s. source: rescored = re-run against v3; stored = SQL saved cut at 500 chars, gold unchanged, stored run-time flags kept (strict DMA, so a lower bound); unscorable = SQL cut and gold changed, counted as not correct. reextracted = saved SQL began with prose, SQL taken from the raw response from the first SELECT/WITH line",
+ "metric": "EX = query runs; DMA = tolerant DMA (tools/tolerant_dma.py), SQL time limit 20 s. source: rescored = re-run against v4; stored = SQL saved cut at 500 chars, gold unchanged, stored run-time flags kept (strict DMA, so a lower bound); unscorable = SQL cut and gold changed, counted as not correct. reextracted = saved SQL began with prose, SQL taken from the raw response from the first SELECT/WITH line",
  "source_file": "rescored/final/gpt-5.4-mini_ipl.json",
  "summary": {
   "n": 922,
