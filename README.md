@@ -59,6 +59,7 @@ CricBench/
 │   ├── claude_client.py         #  Claude via the Claude Code CLI (`claude -p`)
 │   ├── codex_client.py          #  OpenAI Responses API (OpenAI, or OpenRouter for any model it serves)
 │   └── local_client.py          #  OpenAI-compatible chat-completions servers (Ollama, vLLM, ...)
+├── tests/                       # Unit tests: python -m unittest discover tests
 ├── results/                     # Final results per model and format, and raw run outputs; see results/README.md
 ├── CITATION.cff
 └── LICENSE

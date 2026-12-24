@@ -197,7 +197,10 @@ def main():
         bid = inst["base_question_id"]
         rec = {"base_question_id": bid, "language": inst["language"], "variant_num": inst.get("variant_num")}
         label = f"q{bid} {inst['language']}" + (f" v{inst['variant_num']}" if inst.get("variant_num") else "")
+        # run_eval's user message ends with "Output ONLY raw SQL."; the framework's own
+        # prompt asks for the final query in a ```sql block, so leave that sentence out
         _, user_prompt = build_prompts(inst["question"], inst["db_path"])
+        user_prompt = user_prompt.replace("\nOutput ONLY raw SQL.", "")
         if bid not in gold_cache:
             gold_cache[bid] = get_gold_rows(inst["db_path"], inst["gold_sql"], timeout_sec=sql_timeout)
         if gold_cache[bid] is None:  # as run_eval: never score against a failed gold query
