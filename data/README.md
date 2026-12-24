@@ -17,16 +17,19 @@ code-mixed Hindi/Punjabi/Telugu) paired with hand-authored, validated gold SQL.
 | **Total**   | | **573** | **2,414** | |
 
 An instance is one question in one language; IPL has extra code-mixed Hindi and
-Telugu variants, so it has more than four instances per base question.
+Telugu variants, so it has more than four instances per base question. A question marked `"excluded": true` is
+skipped by the harness and keeps its position in the file: ODI question 11 is excluded as a duplicate of question 6,
+so ODI is scored on 99 questions (396 instances).
 
 ## Test gold audit
 
 [`test_gold_audit/gold_audit_test.md`](test_gold_audit/gold_audit_test.md) lists every Test question whose gold SQL has a
-problem. `full_datasets/test.json` is the corrected Test gold: all 169 questions, 74 with corrected SQL, 60 unchanged,
-and 35 marked `"excluded": true` because they are unanswerable, tied or ambiguous. Each entry has an `audit` field with
-its status and problems. The Test results are scored on the 134 questions that are not excluded: `scripts/cric_loader.py`
-skips the excluded entries, so the others keep their position in the file as `base_question_id` (the same ids as in the
-published Test results).
+problem. `full_datasets/test.json` is the corrected Test gold: all 169 questions, 37 marked `"excluded": true`, 72 with
+corrected SQL and 60 unchanged. 35 are excluded because they are unanswerable, tied or ambiguous, and Q8 and Q13 because
+their corrected query returns no rows, which DMA would score as correct for any empty answer. Each entry has an `audit`
+field with its status and problems. The Test results are scored on the 132 questions that are not excluded:
+`scripts/cric_loader.py` skips the excluded entries, so the others keep their position in the file as `base_question_id`
+(the same ids as in the published Test results).
 
 `test_gold_audit/test_old_version.json` is the old Test gold from before the audit, in the same order. Result files
 made before the move name the corrected gold by its earlier file name, `gold_dataset_test_audit_corrected.json`.

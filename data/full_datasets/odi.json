@@ -261,7 +261,9 @@
     "column_names": [
       "Player Name",
       "Wickets"
-    ]
+    ],
+    "excluded": true,
+    "excluded_reason": "duplicate of question 6 (same question and gold SQL)"
   },
   {
     "db_id": "wc_db",

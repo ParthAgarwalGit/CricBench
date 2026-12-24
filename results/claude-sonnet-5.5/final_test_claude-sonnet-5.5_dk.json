@@ -2,37 +2,37 @@
  "model": "claude-sonnet-5.5",
  "condition": "DK",
  "condition_meaning": "schema + Test domain-knowledge prompt",
- "benchmark": "CricBench Test, corrected gold: 134 questions x 4 languages = 536 instances (74 gold queries corrected, 35 of 169 questions excluded)",
+ "benchmark": "CricBench Test, corrected gold: 132 questions x 4 languages = 528 instances (72 gold queries corrected, 37 of 169 questions excluded)",
  "gold": "corrected Test gold (gold_dataset_test_audit_corrected.json, audit in gold_audit_test.md); each record carries its gold_sql and whether the audit changed it (gold_audit)",
  "database": "tests.db (sha256 f261ce77...)",
  "metric": "EX = the query executes within the time limit. DMA = the answer contains the gold result: same rows in any order, every gold column present, extra columns and a different column order accepted, floats rounded to 2 decimals (scripts/dma_eval.py)",
  "setting": "provider-default adaptive thinking (effort high); max output tokens 16000; OpenRouter Batch API (2 answers through the sync endpoint with the same request); SQL time limit 60 s plus one 300 s retry",
  "summary": {
-  "n": 536,
-  "EX": 98.13,
-  "DMA": 70.15,
+  "n": 528,
+  "EX": 98.11,
+  "DMA": 70.83,
   "by_language": {
    "english": {
-    "EX": 97.76,
-    "DMA": 73.88
+    "EX": 97.73,
+    "DMA": 75.0
    },
    "hindi": {
-    "EX": 99.25,
-    "DMA": 72.39
+    "EX": 99.24,
+    "DMA": 73.48
    },
    "punjabi": {
-    "EX": 97.76,
-    "DMA": 61.94
+    "EX": 97.73,
+    "DMA": 62.12
    },
    "telugu": {
-    "EX": 97.76,
-    "DMA": 72.39
+    "EX": 97.73,
+    "DMA": 72.73
    }
   },
   "truncated": 0,
-  "prompt_tokens": 2979784,
-  "output_tokens": 243277,
-  "cost_usd": 4.2046
+  "prompt_tokens": 2935237,
+  "output_tokens": 240824,
+  "cost_usd": 4.1478
  },
  "records": [
   {
@@ -420,70 +420,6 @@
    "cost_usd": 0.008951
   },
   {
-   "base_question_id": 8,
-   "language": "english",
-   "difficulty": "Hard",
-   "question": "Find the wicketkeepers who have taken more than 5 stumpings in a single series.",
-   "gold_audit": "corrected",
-   "gold_sql": "SELECT p.player_name, COUNT(*) stumpings FROM FielderDismissals fd JOIN Deliveries d ON fd.delivery_id = d.delivery_id JOIN Matches m ON d.match_id = m.match_id JOIN Players p ON fd.fielder_id = p.player_id WHERE d.wicket_type = 'stumped' GROUP BY p.player_id, m.series_name, m.season HAVING stumpings > 5",
-   "generated_sql": "SELECT p.player_name, m.series_name, COUNT(*) AS stumpings\nFROM FielderDismissals fd\nJOIN Deliveries d ON fd.delivery_id = d.delivery_id\nJOIN Matches m ON d.match_id = m.match_id\nJOIN Players p ON fd.fielder_id = p.player_id\nWHERE d.wicket_type = 'stumped'\n  AND m.series_name IS NOT NULL\nGROUP BY m.series_name, fd.fielder_id, p.player_name\nHAVING COUNT(*) > 5\nORDER BY stumpings DESC;",
-   "ex_correct": 1,
-   "dma": 0,
-   "truncated": false,
-   "input_tokens": 5519,
-   "output_tokens": 212,
-   "reasoning_tokens": 0,
-   "cost_usd": 0.006579
-  },
-  {
-   "base_question_id": 8,
-   "language": "hindi",
-   "difficulty": "Hard",
-   "question": "एक सीरीज़ में 5 से ज़्यादा स्टम्पिंग करने वाले विकेटकीपरों को खोजें।",
-   "gold_audit": "corrected",
-   "gold_sql": "SELECT p.player_name, COUNT(*) stumpings FROM FielderDismissals fd JOIN Deliveries d ON fd.delivery_id = d.delivery_id JOIN Matches m ON d.match_id = m.match_id JOIN Players p ON fd.fielder_id = p.player_id WHERE d.wicket_type = 'stumped' GROUP BY p.player_id, m.series_name, m.season HAVING stumpings > 5",
-   "generated_sql": "SELECT p.player_name, m.series_name, COUNT(*) AS stumpings\nFROM FielderDismissals fd\nJOIN Deliveries d ON fd.delivery_id = d.delivery_id\nJOIN Matches m ON d.match_id = m.match_id\nJOIN Players p ON fd.fielder_id = p.player_id\nWHERE d.wicket_type = 'stumped'\n  AND m.series_name IS NOT NULL\nGROUP BY m.series_name, p.player_id, p.player_name\nHAVING COUNT(*) > 5\nORDER BY stumpings DESC;",
-   "ex_correct": 1,
-   "dma": 0,
-   "truncated": false,
-   "input_tokens": 5541,
-   "output_tokens": 324,
-   "reasoning_tokens": 115,
-   "cost_usd": 0.007161
-  },
-  {
-   "base_question_id": 8,
-   "language": "punjabi",
-   "difficulty": "Hard",
-   "question": "ਉਨ੍ਹਾਂ wicketkeepers ਨੂੰ ਲੱਭੋ ਜਿਨ੍ਹਾਂ ਨੇ ਇੱਕ ਲੜੀ ਵਿੱਚ 5 ਤੋਂ ਵੱਧ ਸਟੰਪਿੰਗ ਕੀਤੇ ਹਨ।",
-   "gold_audit": "corrected",
-   "gold_sql": "SELECT p.player_name, COUNT(*) stumpings FROM FielderDismissals fd JOIN Deliveries d ON fd.delivery_id = d.delivery_id JOIN Matches m ON d.match_id = m.match_id JOIN Players p ON fd.fielder_id = p.player_id WHERE d.wicket_type = 'stumped' GROUP BY p.player_id, m.series_name, m.season HAVING stumpings > 5",
-   "generated_sql": "SELECT p.player_name, m.series_name, m.season, COUNT(*) AS stumpings\nFROM FielderDismissals fd\nJOIN Deliveries d ON fd.delivery_id = d.delivery_id\nJOIN Matches m ON d.match_id = m.match_id\nJOIN Players p ON fd.fielder_id = p.player_id\nWHERE d.wicket_type = 'stumped'\n  AND m.series_name IS NOT NULL\nGROUP BY p.player_id, p.player_name, m.series_name, m.season\nHAVING COUNT(*) > 5\nORDER BY stumpings DESC;",
-   "ex_correct": 1,
-   "dma": 1,
-   "truncated": false,
-   "input_tokens": 5634,
-   "output_tokens": 455,
-   "reasoning_tokens": 238,
-   "cost_usd": 0.007909
-  },
-  {
-   "base_question_id": 8,
-   "language": "telugu",
-   "difficulty": "Hard",
-   "question": "ఒక సిరీస్లో 5 కన్నా ఎక్కువ స్టంపింగ్లు చేసిన వికకెట్కీపర్లు ఎవరు?",
-   "gold_audit": "corrected",
-   "gold_sql": "SELECT p.player_name, COUNT(*) stumpings FROM FielderDismissals fd JOIN Deliveries d ON fd.delivery_id = d.delivery_id JOIN Matches m ON d.match_id = m.match_id JOIN Players p ON fd.fielder_id = p.player_id WHERE d.wicket_type = 'stumped' GROUP BY p.player_id, m.series_name, m.season HAVING stumpings > 5",
-   "generated_sql": "SELECT p.player_name, m.series_name, m.season, COUNT(*) AS stumpings\nFROM FielderDismissals fd\nJOIN Deliveries d ON fd.delivery_id = d.delivery_id\nJOIN Matches m ON d.match_id = m.match_id\nJOIN Players p ON fd.fielder_id = p.player_id\nWHERE d.wicket_type = 'stumped'\n  AND m.series_name IS NOT NULL\nGROUP BY p.player_id, p.player_name, m.series_name, m.season\nHAVING COUNT(*) > 5\nORDER BY stumpings DESC;",
-   "ex_correct": 1,
-   "dma": 1,
-   "truncated": false,
-   "input_tokens": 5555,
-   "output_tokens": 419,
-   "reasoning_tokens": 202,
-   "cost_usd": 0.0076500000000000005
-  },
-  {
    "base_question_id": 9,
    "language": "english",
    "difficulty": "Medium",
@@ -738,70 +674,6 @@
    "output_tokens": 1143,
    "reasoning_tokens": 654,
    "cost_usd": 0.01127
-  },
-  {
-   "base_question_id": 13,
-   "language": "english",
-   "difficulty": "Hard",
-   "question": "List the players who have been dismissed 'stumped' more than twice in the same series.",
-   "gold_audit": "corrected",
-   "gold_sql": "SELECT p.player_name, COUNT(*) FROM Deliveries d JOIN Players p ON d.player_out_id = p.player_id JOIN Matches m ON d.match_id = m.match_id WHERE d.wicket_type = 'stumped' GROUP BY p.player_id, m.series_name, m.season HAVING COUNT(*) > 2",
-   "generated_sql": "SELECT p.player_name, m.series_name, COUNT(*) AS times_stumped\nFROM Deliveries d\nJOIN Matches m ON d.match_id = m.match_id\nJOIN Players p ON d.player_out_id = p.player_id\nWHERE d.wicket_type = 'stumped'\n  AND d.player_out_id IS NOT NULL\n  AND m.series_name IS NOT NULL\nGROUP BY p.player_id, p.player_name, m.series_name\nHAVING COUNT(*) > 2\nORDER BY times_stumped DESC, p.player_name;",
-   "ex_correct": 1,
-   "dma": 0,
-   "truncated": false,
-   "input_tokens": 5516,
-   "output_tokens": 203,
-   "reasoning_tokens": 0,
-   "cost_usd": 0.006531
-  },
-  {
-   "base_question_id": 13,
-   "language": "hindi",
-   "difficulty": "Hard",
-   "question": "वे खिलाड़ी सूचीबद्ध करें जो एक ही सीरीज़ में 2 से ज़्यादा बार 'स्टम्प्ड' आउट हुए।",
-   "gold_audit": "corrected",
-   "gold_sql": "SELECT p.player_name, COUNT(*) FROM Deliveries d JOIN Players p ON d.player_out_id = p.player_id JOIN Matches m ON d.match_id = m.match_id WHERE d.wicket_type = 'stumped' GROUP BY p.player_id, m.series_name, m.season HAVING COUNT(*) > 2",
-   "generated_sql": "SELECT p.player_name, m.series_name, COUNT(*) AS stumped_count\nFROM Deliveries d\nJOIN Matches m ON d.match_id = m.match_id\nJOIN Players p ON d.player_out_id = p.player_id\nWHERE d.wicket_type = 'stumped'\n  AND d.player_out_id IS NOT NULL\n  AND m.series_name IS NOT NULL\nGROUP BY p.player_id, p.player_name, m.series_name\nHAVING COUNT(*) > 2\nORDER BY stumped_count DESC, p.player_name;",
-   "ex_correct": 1,
-   "dma": 0,
-   "truncated": false,
-   "input_tokens": 5558,
-   "output_tokens": 203,
-   "reasoning_tokens": 0,
-   "cost_usd": 0.006573
-  },
-  {
-   "base_question_id": 13,
-   "language": "punjabi",
-   "difficulty": "Hard",
-   "question": "ਉਨ੍ਹਾਂ ਖਿਡਾਰੀਆਂ ਦੀ ਸੂਚੀ ਬਣਾਓ ਜੋ ਇੱਕੋ ਲੜੀ ਵਿੱਚ ਦੋ ਤੋਂ ਵੱਧ ਵਾਰ 'ਸਟੰਪਡ' ਆਊਟ ਹੋਏ ਹਨ।",
-   "gold_audit": "corrected",
-   "gold_sql": "SELECT p.player_name, COUNT(*) FROM Deliveries d JOIN Players p ON d.player_out_id = p.player_id JOIN Matches m ON d.match_id = m.match_id WHERE d.wicket_type = 'stumped' GROUP BY p.player_id, m.series_name, m.season HAVING COUNT(*) > 2",
-   "generated_sql": "SELECT p.player_name, m.series_name, COUNT(*) AS stumped_count\nFROM Deliveries d\nJOIN Matches m ON d.match_id = m.match_id\nJOIN Players p ON d.player_out_id = p.player_id\nWHERE d.wicket_type = 'stumped'\n  AND m.series_name IS NOT NULL\nGROUP BY p.player_id, p.player_name, m.series_name\nHAVING COUNT(*) > 2\nORDER BY stumped_count DESC, p.player_name;",
-   "ex_correct": 1,
-   "dma": 0,
-   "truncated": false,
-   "input_tokens": 5653,
-   "output_tokens": 311,
-   "reasoning_tokens": 127,
-   "cost_usd": 0.007208
-  },
-  {
-   "base_question_id": 13,
-   "language": "telugu",
-   "difficulty": "Hard",
-   "question": "ఏ క్రీడాకార్లు ఒకే సేరీస్లో 2 కన్నా ఎక్కువ సార్లు స్టంపింగ్ ద్వారా అవుట్ అయ్యాడు?",
-   "gold_audit": "corrected",
-   "gold_sql": "SELECT p.player_name, COUNT(*) FROM Deliveries d JOIN Players p ON d.player_out_id = p.player_id JOIN Matches m ON d.match_id = m.match_id WHERE d.wicket_type = 'stumped' GROUP BY p.player_id, m.series_name, m.season HAVING COUNT(*) > 2",
-   "generated_sql": "SELECT p.player_name, m.series_name, COUNT(*) AS stumped_times\nFROM Deliveries d\nJOIN Matches m ON d.match_id = m.match_id\nJOIN Players p ON d.player_out_id = p.player_id\nWHERE d.wicket_type = 'stumped'\n  AND d.player_out_id IS NOT NULL\n  AND m.series_name IS NOT NULL\nGROUP BY p.player_id, p.player_name, m.series_name\nHAVING COUNT(*) > 2\nORDER BY stumped_times DESC;",
-   "ex_correct": 1,
-   "dma": 0,
-   "truncated": false,
-   "input_tokens": 5571,
-   "output_tokens": 326,
-   "reasoning_tokens": 129,
-   "cost_usd": 0.007201
   },
   {
    "base_question_id": 14,

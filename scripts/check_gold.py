@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """
 Run every gold query of the CricBench formats and report the ones that fail, are slow,
-or whose result does not match the record's "answer" field.
+or whose result does not match the record's "answer" field. Questions marked "excluded"
+are skipped, as the harness skips them.
 
 The harness scores with a time limit (config.yaml timeouts.sql_execution_sec, 20 s).
 A gold query that runs longer than that on a machine is skipped by run_eval.py there,
@@ -57,9 +58,13 @@ def main():
         gold_path = cfg["paths"][keys["gold_key"]]
         db = resolve_db_path(cfg["paths"][keys["db_key"]])
         records = json.loads(Path(gold_path).read_text(encoding="utf-8"))
-        print(f"\n== {fmt}: {gold_path} ({len(records)} questions), harness limit {limit:g}s")
+        excluded = sum(1 for r in records if r.get("excluded"))
+        print(f"\n== {fmt}: {gold_path} ({len(records) - excluded} questions"
+              + (f", {excluded} excluded and not checked" if excluded else "") + f"), harness limit {limit:g}s")
         for i, r in enumerate(records):
             if args.only and i not in args.only:
+                continue
+            if r.get("excluded"):  # not scored by the harness (cric_loader skips it)
                 continue
             start = time.monotonic()
             rows = execute_sql(db, r["query"], timeout_sec=args.max_seconds)
