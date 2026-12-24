@@ -26,6 +26,11 @@ different column order are accepted.
   of each run.
 - **ODI, T20I and IPL** are scored on `data/full_datasets/`: 396, 416 and 922 instances (ODI question 11 is excluded as a
   duplicate of question 6).
+- **ODI** for GPT-6.2 Sol, GPT-6 Luna (single call and agentic) and Claude Sonnet 5.5: the saved SQL was scored again with
+  `scripts/dma_eval.py`. The original single-call files needed exactly the gold's columns in the gold's order, so their
+  scores were 6 to 13 points lower. The schema-only single-call runs did not record token counts or generation limits.
+- **T20I** final runs used the database version without `Matches.series_name` and `Matches.gender`. The hosted
+  `t20_I.db` now has both columns, so a new run shows the model a slightly different schema.
 - **IPL:** some saved queries are cut at 500 characters and could not be executed. Their `source` is `stored` or
   `unscorable`, and the file's `metric` field explains how they count. This matters for GPT-5.4 Mini (637 of 922), whose
   IPL DMA is therefore a minimum. Qwen3-235B has 895 of the 922 IPL instances.

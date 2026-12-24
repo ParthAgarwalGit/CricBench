@@ -11,6 +11,8 @@ CREATE TABLE IF NOT EXISTS Matches (
     match_date          TEXT    NOT NULL,
     venue               TEXT    NOT NULL,
     city                TEXT,
+    series_name         TEXT,       -- tournament or series name
+    gender              TEXT,       -- 'male' or 'female'
     stage               TEXT,
     team1               TEXT    NOT NULL,
     team2               TEXT    NOT NULL,
