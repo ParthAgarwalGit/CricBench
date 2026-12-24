@@ -7,7 +7,7 @@ code-mixed Hindi/Punjabi/Telugu) paired with hand-authored, validated gold SQL.
 |--------|----------|
 | [`full_datasets/`](full_datasets) | The complete benchmark: all 573 base questions, one file per format |
 | [`stratified_datasets/`](stratified_datasets) | Half of each format's questions, for cheaper runs |
-| [`test_gold_audit/`](test_gold_audit) | Audit of the Test gold SQL, and the corrected gold that the Test results use |
+| [`test_gold_audit/`](test_gold_audit) | Audit of the Test gold SQL, and the old Test gold from before the audit |
 
 | File | Format | Base questions (full) | Base questions (stratified) | Instances (full) | Instances (stratified) | `db_id` |
 |------|--------|:---------------------:|:---------------------------:|:----------------:|:----------------------:|---------|
@@ -25,18 +25,21 @@ so ODI is scored on 99 questions (396 instances).
 ## Test gold audit
 
 [`test_gold_audit/gold_audit_test.md`](test_gold_audit/gold_audit_test.md) lists every Test question whose gold SQL has a
-problem. `gold_dataset_test_audit_corrected.json` has all 169 questions in the order of `full_datasets/test.json`: 37 marked
-`"excluded": true`, 72 with corrected SQL and 60 unchanged. 35 are excluded because they are unanswerable, tied or
-ambiguous, and Q8 and Q13 because their corrected query returns no rows, which DMA would score as correct for any empty
-answer. The Test results are scored on the 132 questions that are not excluded. `test_gold` in `scripts/config.yaml` points to this file,
-and `scripts/cric_loader.py` skips the excluded entries, so the others keep their position in the file as
-`base_question_id` (the same ids as in the published Test results).
+problem. `full_datasets/test.json` is the corrected Test gold: all 169 questions, 37 marked `"excluded": true`, 72 with
+corrected SQL and 60 unchanged. 35 are excluded because they are unanswerable, tied or ambiguous, and Q8 and Q13 because
+their corrected query returns no rows, which DMA would score as correct for any empty answer. Each entry has an `audit`
+field with its status and problems. The Test results are scored on the 132 questions that are not excluded:
+`scripts/cric_loader.py` skips the excluded entries, so the others keep their position in the file as `base_question_id`
+(the same ids as in the published Test results).
+
+`test_gold_audit/test_old_version.json` is the old Test gold from before the audit, in the same order. Result files
+made before the move name the corrected gold by its earlier file name, `gold_dataset_test_audit_corrected.json`.
 
 ## Stratified subsets
 
 Excluded questions are never drawn. Each file in `stratified_datasets/` is a subset of the file with the same name in
-`full_datasets/`, except Test, which is drawn from the 132 questions of the corrected gold that are not
-excluded (`test_gold_audit/gold_dataset_test_audit_corrected.json`). Records are copied unchanged: same fields, gold SQL, answers and
+`full_datasets/`, without the questions marked `"excluded"` (so Test is drawn from 132 of its 169 questions).
+Records are copied unchanged: same fields, gold SQL, answers and
 language variants.
 
 Each format is sampled to half on its own, stratified on the SQL feature

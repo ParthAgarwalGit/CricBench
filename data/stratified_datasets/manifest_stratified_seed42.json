@@ -4,7 +4,7 @@
   "stratify_by": "SQL feature combination (classify_sql_features.py)",
   "formats": {
     "test": {
-      "source": "data/test_gold_audit/gold_dataset_test_audit_corrected.json",
+      "source": "data/full_datasets/test.json",
       "full_base_questions": 132,
       "stratified_base_questions": 66,
       "full_instances": 528,
