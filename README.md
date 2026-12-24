@@ -28,11 +28,11 @@ CricBench/
 ├── data/                        # Gold datasets (NL questions + gold SQL), one file per format
 │   ├── full_datasets/
 │   │   ├── test.json            #  169 base questions
-│   │   ├── odi.json             #  100 base questions
+│   │   ├── odi.json             #  100 base questions (Q11, a duplicate of Q6, is excluded)
 │   │   ├── t20i.json            #  104 base questions
 │   │   └── ipl.json             #  200 base questions (+ extra code-mixed HI/TE variants)
 │   ├── stratified_datasets/     #  half of each format's questions, for cheaper runs
-│   │   ├── test.json            #  67 base questions, drawn from the corrected Test gold
+│   │   ├── test.json            #  66 base questions, drawn from the corrected Test gold
 │   │   ├── odi.json             #  50 base questions
 │   │   ├── t20i.json            #  52 base questions
 │   │   ├── ipl.json             #  100 base questions (+ extra code-mixed HI/TE variants)
@@ -76,20 +76,23 @@ CricBench/
 
 | Format | Base Q | Instances | Stratified base Q | Stratified instances |
 |:------:|:------:|:---------:|:-----------------:|:--------------------:|
-| Test   | 169    | 676       | 67                | 268                  |
+| Test   | 169    | 676       | 66                | 264                  |
 | ODI    | 100    | 400       | 50                | 200                  |
 | T20I   | 104    | 416       | 52                | 208                  |
 | IPL    | 200    | 922       | 100               | 463                  |
-| **Total** | **573** | **2,414** | **269**       | **1,139**            |
+| **Total** | **573** | **2,414** | **268**       | **1,135**            |
 
 Accounting: 573 base × 4 languages = 2,292 variants, **+122** additional IPL
 code-mixed Hindi/Telugu variants = 2,414.
 
-The Test results use 134 of the 169 Test questions (536 instances), with corrected gold SQL where
+The Test results use 132 of the 169 Test questions (528 instances), with corrected gold SQL where
 the audit in [`data/test_gold_audit/`](data/test_gold_audit/gold_audit_test.md) found an error; the other
-35 are left out as unanswerable, tied or ambiguous. `scripts/config.yaml` points `test_gold` to the corrected gold,
-and the harness skips its excluded questions, so a Test run scores those 134 questions with the same
-`base_question_id`s as the published results. The stratified Test subset is half of these 134.
+37 are left out: 35 as unanswerable, tied or ambiguous, and Q8 and Q13 because their corrected query returns
+no rows, which DMA would score as correct for any empty answer. `scripts/config.yaml` points `test_gold` to the corrected gold,
+and the harness skips its excluded questions, so a Test run scores those 132 questions with the same
+`base_question_id`s as the published results. The stratified Test subset is half of these 132.
+ODI question 11 repeats question 6 (same question and gold SQL), so it is marked `"excluded": true` in
+`odi.json` and ODI is scored on 99 questions (396 instances).
 
 The stratified subsets are drawn per format, stratified on the gold queries' SQL
 feature categories (paper Table 2), with seed 42; see [`data/README.md`](data/README.md).
@@ -122,19 +125,21 @@ DK = schema + domain knowledge, – = no final run.
 
 | Model | Test SO | Test DK | ODI SO | ODI DK | T20I SO | T20I DK | IPL SO | IPL DK |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| GPT-6.2 Sol | 52.2 | 69.4 | – | – | 59.4 | 68.5 | 44.0 | – |
-| GPT-6 Luna | 38.2 | 62.9 | – | – | 55.3 | 69.0 | 27.7 | – |
-| GPT-6 Luna, agentic | 64.9 | 71.8 | – | – | 64.4 | 68.8 | – | – |
-| Claude Sonnet 5.5 | 62.1 | 70.1 | – | – | 67.5 | 71.6 | 43.2 | – |
-| DeepSeek V4-Pro | 39.4 | 57.5 | – | – | – | – | – | – |
-| Claude Haiku 4.5 | 17.4 | 44.2 | – | – | 7.2 | 23.8 | 7.9 | – |
-| GPT-5.4 Mini | 10.6 | 34.7 | – | – | 33.9 | 48.3 | ≥13.2 | – |
-| Qwen3-235B | 11.9 | 20.1 | – | – | – | – | 6.1 | – |
-| Gemma 2 9B | – | – | 0.2 | 3.8 | 0.2 | 1.4 | 0.3 | 2.1 |
-| Llama 3.1 8B | – | – | 0.0 | 1.8 | 0.0 | 1.9 | 0.5 | 1.8 |
+| GPT-6.2 Sol | 51.5 | 68.9 | – | – | 59.4 | 68.5 | 44.0 | – |
+| GPT-6 Luna | 38.8 | 63.8 | – | – | 55.3 | 69.0 | 27.7 | – |
+| GPT-6 Luna, agentic | 65.9 | 72.9 | – | – | 64.4 | 68.8 | – | – |
+| Claude Sonnet 5.5 | 62.7 | 70.8 | – | – | 67.5 | 71.6 | 43.2 | – |
+| DeepSeek V4-Pro | 38.8 | 58.3 | – | – | – | – | – | – |
+| Claude Haiku 4.5 | 16.9 | 44.5 | – | – | 7.2 | 23.8 | 7.9 | – |
+| GPT-5.4 Mini | 10.8 | 35.2 | – | – | 33.9 | 48.3 | ≥13.2 | – |
+| Qwen3-235B | 11.7 | 20.3 | – | – | – | – | 6.1 | – |
+| Gemma 2 9B | 2.5 | 4.4 | 0.3 | 3.8 | 0.2 | 1.4 | 0.3 | 2.1 |
+| Llama 3.1 8B | 1.5 | 5.3 | 0.0 | 1.8 | 0.0 | 1.9 | 0.5 | 1.8 |
 
-- Test is scored on the corrected gold (536 instances). Confidence intervals and execution accuracy are in
-  [`results/final_test_summary.md`](results/final_test_summary.md).
+- Test is scored on the corrected gold (528 instances) and ODI on 99 questions (396 instances); see Dataset.
+  Confidence intervals and execution accuracy are in [`results/final_test_summary.md`](results/final_test_summary.md).
+- The Gemma 2 9B and Llama 3.1 8B Test scores rescore their earlier answers with a 20 s SQL time limit; the other
+  Test runs allow 60 s plus one retry.
 - GPT-5.4 Mini's IPL score is a minimum, because many of its saved queries are cut off and cannot be executed.
 - The GPT-6 Luna agent also has raw IPL runs. Scored with the same rule on the current gold, they reach 38.5 (SO) and
   36.6 (DK), so there the domain-knowledge prompt did not help.

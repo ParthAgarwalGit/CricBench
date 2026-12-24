@@ -11,28 +11,31 @@ code-mixed Hindi/Punjabi/Telugu) paired with hand-authored, validated gold SQL.
 
 | File | Format | Base questions (full) | Base questions (stratified) | Instances (full) | Instances (stratified) | `db_id` |
 |------|--------|:---------------------:|:---------------------------:|:----------------:|:----------------------:|---------|
-| `test.json` | Test cricket | 169 | 67 | 676 | 268 | `tests` |
+| `test.json` | Test cricket | 169 | 66 | 676 | 264 | `tests` |
 | `odi.json`  | ODI          | 100 | 50 | 400 | 200 | `wc_db` |
 | `t20i.json` | T20 International | 104 | 52 | 416 | 208 | `t20i.db` |
 | `ipl.json`  | Indian Premier League | 200 | 100 | 922 | 463 | `ipl_db` |
-| **Total**   | | **573** | **269** | **2,414** | **1,139** | |
+| **Total**   | | **573** | **268** | **2,414** | **1,135** | |
 
 An instance is one question in one language; IPL has extra code-mixed Hindi and
-Telugu variants, so it has more than four instances per base question.
+Telugu variants, so it has more than four instances per base question. A question marked `"excluded": true` is
+skipped by the harness and keeps its position in the file: ODI question 11 is excluded as a duplicate of question 6,
+so ODI is scored on 99 questions (396 instances).
 
 ## Test gold audit
 
 [`test_gold_audit/gold_audit_test.md`](test_gold_audit/gold_audit_test.md) lists every Test question whose gold SQL has a
-problem. `gold_dataset_test_audit_corrected.json` has all 169 questions in the order of `full_datasets/test.json`: 74 with
-corrected SQL, 60 unchanged, and 35 marked `"excluded": true` because they are unanswerable, tied or ambiguous. The Test
-results are scored on the 134 questions that are not excluded. `test_gold` in `scripts/config.yaml` points to this file,
+problem. `gold_dataset_test_audit_corrected.json` has all 169 questions in the order of `full_datasets/test.json`: 37 marked
+`"excluded": true`, 72 with corrected SQL and 60 unchanged. 35 are excluded because they are unanswerable, tied or
+ambiguous, and Q8 and Q13 because their corrected query returns no rows, which DMA would score as correct for any empty
+answer. The Test results are scored on the 132 questions that are not excluded. `test_gold` in `scripts/config.yaml` points to this file,
 and `scripts/cric_loader.py` skips the excluded entries, so the others keep their position in the file as
 `base_question_id` (the same ids as in the published Test results).
 
 ## Stratified subsets
 
-Each file in `stratified_datasets/` is a subset of the file with the same name in
-`full_datasets/`, except Test, which is drawn from the 134 questions of the corrected gold that are not
+Excluded questions are never drawn. Each file in `stratified_datasets/` is a subset of the file with the same name in
+`full_datasets/`, except Test, which is drawn from the 132 questions of the corrected gold that are not
 excluded (`test_gold_audit/gold_dataset_test_audit_corrected.json`). Records are copied unchanged: same fields, gold SQL, answers and
 language variants.
 
@@ -43,8 +46,8 @@ categories computed by
 paper). Each stratum is one combination of these features, and questions are drawn
 from it in proportion to its size, using the same sampler as the BIRD subset
 (`bird_loader.stratified_sample_bird`, seed 42). Every feature's share in a subset is
-within 2 percentage points of its share in the full format, except Aggregation in Test (73.1% against 70.9%);
-the manifest lists each, with the file each format was drawn from.
+within 2 percentage points of its share in the full format; the manifest lists each, with the file each format was
+drawn from.
 
 To rebuild the subsets after a change to the full files, run from the repo root:
 

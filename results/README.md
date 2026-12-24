@@ -20,10 +20,11 @@ Each file has the run settings, a `summary` (EX and DMA overall and per language
 ([`scripts/dma_eval.py`](../scripts/dma_eval.py)): the answer has to contain the gold result, and extra columns or a
 different column order are accepted.
 
-- **Test** is scored on the corrected gold in [`data/test_gold_audit/`](../data/test_gold_audit): 134 questions, 536
+- **Test** is scored on the corrected gold in [`data/test_gold_audit/`](../data/test_gold_audit): 132 questions, 528
   instances. [`final_test_summary.md`](final_test_summary.md) has the tables with confidence intervals and the settings
   of each run.
-- **ODI, T20I and IPL** are scored on `data/full_datasets/`: 400, 416 and 922 instances.
+- **ODI, T20I and IPL** are scored on `data/full_datasets/`: 396, 416 and 922 instances (ODI question 11 is excluded as a
+  duplicate of question 6).
 - **IPL:** some saved queries are cut at 500 characters and could not be executed. Their `source` is `stored` or
   `unscorable`, and the file's `metric` field explains how they count. This matters for GPT-5.4 Mini (637 of 922), whose
   IPL DMA is therefore a minimum. Qwen3-235B has 895 of the 922 IPL instances.

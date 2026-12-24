@@ -725,14 +725,17 @@
    ]
   ],
   "audit": {
-   "status": "corrected",
+   "status": "excluded",
    "categories": [
-    "sql_bug"
+    "sql_bug",
+    "no_rows"
    ],
    "problems": [
-    "Groups by `series_name` only, but 108 of 186 series names recur across seasons, so separate series are merged (Dhoni '13 stumpings in a series')."
+    "Groups by `series_name` only, but 108 of 186 series names recur across seasons, so separate series are merged (Dhoni '13 stumpings in a series').",
+    "The corrected query returns no rows. An empty gold result would score any query that returns nothing as correct, so the question is excluded."
    ]
-  }
+  },
+  "excluded": true
  },
  {
   "db_id": "tests",
@@ -950,14 +953,17 @@
    ]
   ],
   "audit": {
-   "status": "corrected",
+   "status": "excluded",
    "categories": [
-    "sql_bug"
+    "sql_bug",
+    "no_rows"
    ],
    "problems": [
-    "Series names recur across seasons (as Q8)."
+    "Series names recur across seasons (as Q8).",
+    "The corrected query returns no rows. An empty gold result would score any query that returns nothing as correct, so the question is excluded."
    ]
-  }
+  },
+  "excluded": true
  },
  {
   "db_id": "tests",

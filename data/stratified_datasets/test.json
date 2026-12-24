@@ -296,54 +296,23 @@
   },
   {
     "db_id": "tests",
-    "question": "Identify the match where a team won despite being bowled out for less than 100 runs in their first innings.",
-    "query": "SELECT DISTINCT m.match_id, m.venue FROM Matches m JOIN (SELECT d.match_id, d.batting_team, MIN(d.inning) AS inning FROM Deliveries d GROUP BY d.match_id, d.batting_team) fi ON fi.match_id = m.match_id AND fi.batting_team = m.match_winner JOIN Deliveries d ON d.match_id = fi.match_id AND d.inning = fi.inning GROUP BY m.match_id HAVING SUM(d.runs_scored + d.extra_runs) < 100",
-    "question_english": "Identify the match where a team won despite being bowled out for less than 100 runs in their first innings.",
-    "question_hindi_1": "वह मैच पहचानें जिसमें एक टीम पहली पारी में 100 से कम रन पर आउट होने के बावजूद जीती।",
-    "question_punjabi": "ਉਸ ਮੈਚ ਦੀ ਪਛਾਣ ਕਰੋ ਜਿੱਥੇ ਇੱਕ ਟੀਮ ਆਪਣੀ ਪਹਿਲੀ ਪਾਰੀ ਵਿੱਚ 100 ਤੋਂ ਘੱਟ ਰਨ 'ਤੇ ਆਊਟ ਹੋਣ ਦੇ ਬਾਵਜੂਦ ਜਿੱਤ ਗਈ ਸੀ।",
-    "question_telugu": "ఏ మ్యాచ్లో ఒక టీం మొదటి ఇన్నింగ్స్లో 100 కన్నా తక్కువ పరుగులు సంపాదించినా గెలిచింది?",
+    "question": "Who was the fielder who took the catch to dismiss Ricky Ponting in his last Test innings?",
+    "query": "SELECT p_f.player_name FROM FielderDismissals fd JOIN Deliveries d ON fd.delivery_id = d.delivery_id JOIN Players p_s ON d.striker_id = p_s.player_id JOIN Players p_f ON fd.fielder_id = p_f.player_id JOIN Matches m ON d.match_id = m.match_id WHERE p_s.player_name = 'RT Ponting' AND m.start_date = (SELECT MAX(start_date) FROM Matches m2 JOIN PlayerInMatch pim ON m2.match_id = pim.match_id JOIN Players p2 ON pim.player_id = p2.player_id WHERE p2.player_name = 'RT Ponting') AND d.wicket_type = 'caught' ORDER BY d.inning DESC LIMIT 1",
+    "question_english": "Who was the fielder who took the catch to dismiss Ricky Ponting in his last Test innings?",
+    "question_hindi_1": "रिकी पॉन्टिंग की आखिरी टेस्ट पारी में उन्हें कैच आउट करने वाला फील्डर कौन था?",
+    "question_punjabi": "ਉਹ ਫੀਲਡਰ ਕੌਣ ਸੀ ਜਿਸ ਨੇ ਆਪਣੀ ਆਖਰੀ ਟੈਸਟ ਪਾਰੀ ਵਿੱਚ Ricky Ponting ਨੂੰ ਆਊਟ ਕਰਨ ਲਈ ਕੈਚ ਲਿਆ ਸੀ?",
+    "question_telugu": "రికీ పోంటింగ్ యొక్క ఆఖరి టెస్ట్ ఇన్నింగ్స్లో అతనని క్యాచ్ అవుట్ చేసిన ఫీల్డర్ ఎవరు?",
     "column_names": [
-      "match_id",
-      "venue"
+      "player_name"
     ],
     "answer": [
       [
-        514029,
-        "Newlands"
-      ],
-      [
-        531630,
-        "Dubai International Cricket Stadium"
-      ],
-      [
-        1152839,
-        "Lord's"
-      ],
-      [
-        1152848,
-        "Headingley"
+        "JH Kallis"
       ]
     ],
     "difficulty": "Hard",
-    "query_released": "SELECT DISTINCT m.match_id, m.venue FROM Matches m JOIN Deliveries d ON m.match_id = d.match_id WHERE d.inning = 1 AND m.match_winner = d.batting_team GROUP BY m.match_id, batting_team, d.inning HAVING SUM(d.runs_scored + d.extra_runs) < 100",
-    "answer_released": [
-      [
-        531630,
-        "Dubai International Cricket Stadium"
-      ],
-      [
-        1152839,
-        "Lord's"
-      ]
-    ],
     "audit": {
-      "status": "corrected",
-      "categories": [
-        "sql_bug"
-      ],
-      "problems": [
-        "Only checks inning 1, so it misses the first innings of the side batting second."
-      ]
+      "status": "unchanged"
     }
   },
   {
@@ -440,6 +409,146 @@
   },
   {
     "db_id": "tests",
+    "question": "Identify the match where a bowler took 7 or more wickets in an innings and still ended up on the losing side.",
+    "query": "SELECT m.match_id, m.venue, p.player_name FROM Matches m JOIN Deliveries d ON m.match_id = d.match_id JOIN Players p ON d.bowler_id = p.player_id JOIN PlayerInMatch pim ON m.match_id = pim.match_id AND p.player_id = pim.player_id WHERE m.match_winner IS NOT NULL AND pim.team_name != m.match_winner AND d.wicket_type NOT IN ('run out','retired hurt','obstructing the field') GROUP BY d.match_id, d.inning, d.bowler_id HAVING COUNT(*) >= 7",
+    "question_english": "Identify the match where a bowler took 7 or more wickets in an innings and still ended up on the losing side.",
+    "question_hindi_1": "वह मैच पहचानें जिसमें किसी गेंदबाज़ ने एक पारी में 7 या उससे अधिक विकेट लिए और फिर भी हारने वाली टीम में रहे।",
+    "question_punjabi": "ਉਸ ਮੈਚ ਦੀ ਪਛਾਣ ਕਰੋ ਜਿੱਥੇ ਇੱਕ ਗੇਂਦਬਾਜ਼ ਨੇ ਇੱਕ ਪਾਰੀ ਵਿੱਚ 7 ​​ਜਾਂ ਵੱਧ ਵਿਕਟਾਂ ਲਈਆਂ ਅਤੇ ਫਿਰ ਵੀ ਹਾਰਨ ਵਾਲੇ ਪਾਸੇ ਹੀ ਖਤਮ ਹੋਇਆ।",
+    "question_telugu": "ఏ మ్యాచ్లో ఒక బౌలర్ ఒక ఇన్నింగ్స్లో 7 లేదా దానికన్నా ఎక్కువ వికెట్లు తీసుకున్న సరే అతన టీం ఓడిపోయింది?",
+    "column_names": [
+      "match_id",
+      "venue",
+      "player_name"
+    ],
+    "answer": [
+      [
+        64050,
+        "Gaddafi Stadium, Lahore",
+        "PR Adams"
+      ],
+      [
+        249223,
+        "Adelaide Oval",
+        "MJ Hoggard"
+      ],
+      [
+        251486,
+        "Basin Reserve",
+        "DL Vettori"
+      ],
+      [
+        258461,
+        "Old Trafford",
+        "DJG Sammy"
+      ],
+      [
+        345672,
+        "Vidarbha Cricket Association Stadium, Jamtha",
+        "JJ Krejza"
+      ],
+      [
+        351681,
+        "Western Australia Cricket Association Ground",
+        "MG Johnson"
+      ],
+      [
+        514033,
+        "Kingsmead",
+        "M de Lange"
+      ],
+      [
+        565818,
+        "M Chinnaswamy Stadium",
+        "TG Southee"
+      ],
+      [
+        566935,
+        "Riverside Ground",
+        "RJ Harris"
+      ],
+      [
+        598815,
+        "Feroz Shah Kotla",
+        "NM Lyon"
+      ],
+      [
+        1050229,
+        "Dubai International Cricket Stadium",
+        "D Bishoo"
+      ],
+      [
+        1062574,
+        "M Chinnaswamy Stadium",
+        "NM Lyon"
+      ],
+      [
+        1077954,
+        "Kensington Oval, Bridgetown",
+        "Yasir Shah"
+      ],
+      [
+        1142582,
+        "Sinhalese Sports Club Ground",
+        "KA Maharaj"
+      ],
+      [
+        1243016,
+        "Galle International Stadium",
+        "L Embuldeniya"
+      ],
+      [
+        1277080,
+        "The Wanderers Stadium, Johannesburg",
+        "SN Thakur"
+      ],
+      [
+        1277977,
+        "Zahur Ahmed Chowdhury Stadium, Chattogram",
+        "Taijul Islam"
+      ],
+      [
+        1278675,
+        "Wankhede Stadium, Mumbai",
+        "AY Patel"
+      ],
+      [
+        1330872,
+        "Multan Cricket Stadium",
+        "Abrar Ahmed"
+      ],
+      [
+        1348652,
+        "Vidarbha Cricket Association Stadium, Jamtha, Nagpur",
+        "T Murphy"
+      ],
+      [
+        1388227,
+        "Hagley Oval, Christchurch",
+        "MJ Henry"
+      ],
+      [
+        1439897,
+        "Maharashtra Cricket Association Stadium, Pune",
+        "Washington Sundar"
+      ],
+      [
+        1442218,
+        "Multan Cricket Stadium",
+        "JA Warrican"
+      ],
+      [
+        1467700,
+        "Queens Sports Club, Bulawayo",
+        "B Muzarabani"
+      ]
+    ],
+    "difficulty": "Hard",
+    "audit": {
+      "status": "unchanged"
+    }
+  },
+  {
+    "db_id": "tests",
     "question": "Identify the match where a player was dismissed 'obstructing the field'.",
     "query": "SELECT m.match_id, m.venue FROM Matches m JOIN Deliveries d ON m.match_id = d.match_id WHERE d.wicket_type = 'obstructing the field'",
     "question_english": "Identify the match where a player was dismissed 'obstructing the field'.",
@@ -463,213 +572,6 @@
   },
   {
     "db_id": "tests",
-    "question": "List the players who have taken a catch and a stumping in the same innings.",
-    "query": "SELECT DISTINCT p.player_name FROM Players p JOIN FielderDismissals fd1 ON p.player_id = fd1.fielder_id JOIN Deliveries d1 ON fd1.delivery_id = d1.delivery_id JOIN FielderDismissals fd2 ON p.player_id = fd2.fielder_id JOIN Deliveries d2 ON fd2.delivery_id = d2.delivery_id WHERE d1.wicket_type = 'caught' AND d2.wicket_type = 'stumped' AND d1.match_id = d2.match_id AND d1.inning = d2.inning",
-    "question_english": "List the players who have taken a catch and a stumping in the same innings.",
-    "question_hindi_1": "वे खिलाड़ी सूचीबद्ध करें जिन्होंने एक ही पारी में एक कैच और एक स्टम्पिंग किया।",
-    "question_punjabi": "ਉਨ੍ਹਾਂ ਖਿਡਾਰੀਆਂ ਦੀ ਸੂਚੀ ਬਣਾਓ ਜਿਨ੍ਹਾਂ ਨੇ ਇੱਕੋ ਪਾਰੀ ਵਿੱਚ ਇੱਕ ਕੈਚ ਅਤੇ ਸਟੰਪਿੰਗ ਕੀਤੀ ਹੈ।",
-    "question_telugu": "ఏ క్రీడాకార్లు ఒకే ఇన్నింగ్స్లో క్యాచ్ మరియు స్టంపింగ్ తీసుకున్నారు?",
-    "column_names": [
-      "player_name"
-    ],
-    "answer": [
-      [
-        "JS Foster"
-      ],
-      [
-        "AC Gilchrist"
-      ],
-      [
-        "MV Boucher"
-      ],
-      [
-        "T Taibu"
-      ],
-      [
-        "KC Sangakkara"
-      ],
-      [
-        "PA Patel"
-      ],
-      [
-        "Kamran Akmal"
-      ],
-      [
-        "RD Jacobs"
-      ],
-      [
-        "AB de Villiers"
-      ],
-      [
-        "BB McCullum"
-      ],
-      [
-        "GO Jones"
-      ],
-      [
-        "KV Jain"
-      ],
-      [
-        "CMW Read"
-      ],
-      [
-        "MS Dhoni"
-      ],
-      [
-        "HAPW Jayawardene"
-      ],
-      [
-        "D Ramdin"
-      ],
-      [
-        "KD Karthik"
-      ],
-      [
-        "Mushfiqur Rahim"
-      ],
-      [
-        "BJ Haddin"
-      ],
-      [
-        "MJ Prior"
-      ],
-      [
-        "TD Paine"
-      ],
-      [
-        "Adnan Akmal"
-      ],
-      [
-        "CS Baugh"
-      ],
-      [
-        "LD Chandimal"
-      ],
-      [
-        "JK Silva"
-      ],
-      [
-        "MS Wade"
-      ],
-      [
-        "CFK van Wyk"
-      ],
-      [
-        "R Mutumbami"
-      ],
-      [
-        "Q de Kock"
-      ],
-      [
-        "N Dickwella"
-      ],
-      [
-        "Sarfraz Ahmed"
-      ],
-      [
-        "BJ Watling"
-      ],
-      [
-        "JM Bairstow"
-      ],
-      [
-        "Mahmudullah"
-      ],
-      [
-        "WP Saha"
-      ],
-      [
-        "PM Nevill"
-      ],
-      [
-        "MDKJ Perera"
-      ],
-      [
-        "NV Ojha"
-      ],
-      [
-        "SO Dowrich"
-      ],
-      [
-        "PJ Moor"
-      ],
-      [
-        "Liton Das"
-      ],
-      [
-        "RW Chakabva"
-      ],
-      [
-        "BT Foakes"
-      ],
-      [
-        "RR Pant"
-      ],
-      [
-        "SD Hope"
-      ],
-      [
-        "H Klaasen"
-      ],
-      [
-        "Mohammad Rizwan"
-      ],
-      [
-        "JC Buttler"
-      ],
-      [
-        "J Da Silva"
-      ],
-      [
-        "TA Blundell"
-      ],
-      [
-        "K Verreynne"
-      ],
-      [
-        "KS Bharat"
-      ],
-      [
-        "OJ Pope"
-      ],
-      [
-        "AT Carey"
-      ],
-      [
-        "AJ Healy"
-      ],
-      [
-        "Nurul Hasan"
-      ],
-      [
-        "L Tucker"
-      ],
-      [
-        "S Samarawickrama"
-      ],
-      [
-        "C Fortuin"
-      ],
-      [
-        "Dhruv Jurel"
-      ],
-      [
-        "JL Smith"
-      ],
-      [
-        "Jaker Ali"
-      ],
-      [
-        "BKG Mendis"
-      ]
-    ],
-    "difficulty": "Hard",
-    "audit": {
-      "status": "unchanged"
-    }
-  },
-  {
-    "db_id": "tests",
     "question": "Who was the leading run-scorer for Australia in the 2003/04 season?",
     "query": "SELECT p.player_name, SUM(d.runs_scored) as total_runs FROM Deliveries d JOIN Players p ON d.striker_id = p.player_id JOIN Matches m ON d.match_id = m.match_id WHERE d.batting_team = 'Australia' AND m.season = '2003/04' GROUP BY p.player_id ORDER BY total_runs DESC LIMIT 1",
     "question_english": "Who was the leading run-scorer for Australia in the 2003/04 season?",
@@ -687,139 +589,6 @@
       ]
     ],
     "difficulty": "Medium",
-    "audit": {
-      "status": "unchanged"
-    }
-  },
-  {
-    "db_id": "tests",
-    "question": "Identify the match where a team won by 1 wicket.",
-    "query": "SELECT m.match_id, m.venue FROM Matches m WHERE m.result_type = 'wickets' AND m.result_margin = 1",
-    "question_english": "Identify the match where a team won by 1 wicket.",
-    "question_hindi_1": "वह मैच पहचानें जिसमें किसी टीम ने 1 विकेट से जीत दर्ज की।",
-    "question_punjabi": "ਉਸ ਮੈਚ ਦੀ ਪਛਾਣ ਕਰੋ ਜਿੱਥੇ ਇੱਕ ਟੀਮ 1 ਵਿਕਟ ਨਾਲ ਜਿੱਤੀ ਸੀ।",
-    "question_telugu": "ఏ మ్యాచ్లో ఒక టీం ఒక వికెట్ తో గెలిచారు?",
-    "column_names": [
-      "match_id",
-      "venue"
-    ],
-    "answer": [
-      [
-        64045,
-        "Multan Cricket Stadium"
-      ],
-      [
-        249194,
-        "P Sara Oval"
-      ],
-      [
-        464526,
-        "Punjab Cricket Association Stadium, Mohali"
-      ],
-      [
-        1144164,
-        "Kingsmead"
-      ],
-      [
-        1152848,
-        "Headingley"
-      ],
-      [
-        1263169,
-        "Sabina Park, Kingston, Jamaica"
-      ]
-    ],
-    "difficulty": "Easy",
-    "audit": {
-      "status": "unchanged"
-    }
-  },
-  {
-    "db_id": "tests",
-    "question": "How many lbw dismissals were made by Ravichandran Ashwin in home Tests?",
-    "query": "WITH city_country(city, country) AS (VALUES ('Abu Dhabi', 'UAE'), ('Adelaide', 'Australia'), ('Ahmedabad', 'India'), ('Antigua', 'West Indies'), ('Auckland', 'New Zealand'), ('Bangalore', 'India'), ('Barbados', 'West Indies'), ('Belfast', 'Ireland'), ('Bengaluru', 'India'), ('Birmingham', 'England'), ('Bloemfontein', 'South Africa'), ('Bogra', 'Bangladesh'), ('Bowral', 'Australia'), ('Bridgetown', 'West Indies'), ('Brisbane', 'Australia'), ('Bristol', 'England'), ('Bulawayo', 'Zimbabwe'), ('Canberra', 'Australia'), ('Canterbury', 'England'), ('Cape Town', 'South Africa'), ('Cardiff', 'England'), ('Carrara', 'Australia'), ('Centurion', 'South Africa'), ('Chandigarh', 'India'), ('Chattogram', 'Bangladesh'), ('Chennai', 'India'), ('Chester-le-Street', 'England'), ('Chittagong', 'Bangladesh'), ('Christchurch', 'New Zealand'), ('Colombo', 'Sri Lanka'), ('Darwin', 'Australia'), ('Delhi', 'India'), ('Dhaka', 'Bangladesh'), ('Dharamsala', 'India'), ('Dominica', 'West Indies'), ('Dublin', 'Ireland'), ('Dunedin', 'New Zealand'), ('Durban', 'South Africa'), ('Faisalabad', 'Pakistan'), ('Fatullah', 'Bangladesh'), ('Galle', 'Sri Lanka'), ('Gqeberha', 'South Africa'), ('Grenada', 'West Indies'), ('Gros Islet', 'West Indies'), ('Guwahati', 'India'), ('Guyana', 'West Indies'), ('Hamilton', 'New Zealand'), ('Harare', 'Zimbabwe'), ('Hobart', 'Australia'), ('Hyderabad', 'India'), ('Indore', 'India'), ('Jamaica', 'West Indies'), ('Johannesburg', 'South Africa'), ('Kandy', 'Sri Lanka'), ('Kanpur', 'India'), ('Karachi', 'Pakistan'), ('Khulna', 'Bangladesh'), ('Kingston', 'West Indies'), ('Kolkata', 'India'), ('Lahore', 'Pakistan'), ('Leeds', 'England'), ('Leicester', 'England'), ('London', 'England'), ('Manchester', 'England'), ('Melbourne', 'Australia'), ('Mirpur', 'Bangladesh'), ('Mount Maunganui', 'New Zealand'), ('Multan', 'Pakistan'), ('Mumbai', 'India'), ('Nagpur', 'India'), ('Napier', 'New Zealand'), ('Navi Mumbai', 'India'), ('North Sound', 'West Indies'), ('Nottingham', 'England'), ('Pallekele', 'Sri Lanka'), ('Perth', 'Australia'), ('Port Elizabeth', 'South Africa'), ('Port of Spain', 'West Indies'), ('Potchefstroom', 'South Africa'), ('Providence', 'West Indies'), ('Pune', 'India'), ('Rajkot', 'India'), ('Ranchi', 'India'), ('Rawalpindi', 'Pakistan'), ('Roseau', 'West Indies'), ('Southampton', 'England'), ('St George''s', 'West Indies'), ('St John''s', 'West Indies'), ('St Kitts', 'West Indies'), ('St Lucia', 'West Indies'), ('St Vincent', 'West Indies'), ('Sydney', 'Australia'), ('Sylhet', 'Bangladesh'), ('Taunton', 'England'), ('Trinidad', 'West Indies'), ('Visakhapatnam', 'India'), ('Wellington', 'New Zealand'), ('Worcester', 'England'), ('Wormsley', 'England')), venue_country(venue, country) AS (VALUES ('Adelaide Oval', 'Australia'), ('Chittagong Divisional Stadium', 'Bangladesh'), ('Dubai International Cricket Stadium', 'UAE'), ('Galle International Stadium', 'Sri Lanka'), ('Harare Sports Club', 'Zimbabwe'), ('Melbourne Cricket Ground', 'Australia'), ('Multan Cricket Stadium', 'Pakistan'), ('Pallekele International Cricket Stadium', 'Sri Lanka'), ('Perth Stadium', 'Australia'), ('Sharjah Cricket Stadium', 'UAE'), ('Sydney Cricket Ground', 'Australia'), ('Sylhet International Cricket Stadium', 'Bangladesh')), match_country AS (SELECT m.match_id, COALESCE(cc.country, vc.country) AS country, CASE WHEN COALESCE(cc.country, vc.country) IN (m.team1, m.team2) THEN COALESCE(cc.country, vc.country) END AS home FROM Matches m LEFT JOIN city_country cc ON cc.city = m.city LEFT JOIN venue_country vc ON m.city IS NULL AND vc.venue = m.venue) SELECT COUNT(*) FROM Deliveries d JOIN Players p ON d.bowler_id = p.player_id JOIN match_country mc ON mc.match_id = d.match_id WHERE p.player_name = 'R Ashwin' AND d.wicket_type = 'lbw' AND mc.country = 'India'",
-    "question_english": "How many lbw dismissals were made by Ravichandran Ashwin in home Tests?",
-    "question_hindi_1": "घरेलू टेस्ट में रविचंद्रन अश्विन ने कितने एलबीडब्ल्यू विकेट लिए?",
-    "question_punjabi": "ਘਰੇਲੂ ਟੈਸਟਾਂ ਵਿੱਚ Ravichandran Ashwin ਨੇ ਕਿੰਨੇ lbw ਆਊਟ ਕੀਤੇ?",
-    "question_telugu": "ఇంటి మైదానంలో జరిగిన టెస్ట్ మ్యాచ్చులలో రవిచంద్రన్ అశ్విన్ ఎన్ని LBW వికెట్లు తీసుకున్నాడు?",
-    "column_names": [
-      "COUNT(*)"
-    ],
-    "answer": [
-      [
-        92
-      ]
-    ],
-    "difficulty": "Medium",
-    "query_released": "SELECT COUNT(*) FROM Deliveries d JOIN Players p ON d.bowler_id = p.player_id JOIN Matches m ON d.match_id = m.match_id WHERE p.player_name = 'R Ashwin' AND d.wicket_type = 'lbw' AND (m.team1 = 'India' OR m.team2 = 'India')",
-    "answer_released": [
-      [
-        116
-      ]
-    ],
-    "audit": {
-      "status": "corrected",
-      "categories": [
-        "sql_bug"
-      ],
-      "problems": [
-        "'Home Tests' is coded as any Test involving India."
-      ]
-    }
-  },
-  {
-    "db_id": "tests",
-    "question": "Which team has the best win percentage at the WACA, Perth?",
-    "query": "SELECT team_name, 100.0 * SUM(match_winner = team_name) / COUNT(*) win_pc FROM (SELECT team1 team_name, match_winner FROM Matches WHERE venue LIKE '%WACA%' OR venue LIKE 'Western Australia Cricket Association%' UNION ALL SELECT team2, match_winner FROM Matches WHERE venue LIKE '%WACA%' OR venue LIKE 'Western Australia Cricket Association%') GROUP BY team_name ORDER BY win_pc DESC LIMIT 1",
-    "question_english": "Which team has the best win percentage at the WACA, Perth?",
-    "question_hindi_1": "पर्थ के WACA में सबसे अच्छी जीत प्रतिशत किस टीम की है?",
-    "question_punjabi": "WACA, ਪਰਥ ਵਿੱਚ ਕਿਹੜੀ ਟੀਮ ਦੀ ਜਿੱਤ ਦੀ ਸਭ ਤੋਂ ਵਧੀਆ ਪ੍ਰਤੀਸ਼ਤਤਾ ਹੈ?",
-    "question_telugu": "పెర్త్ యొక్క WACA లో అన్నిటికన్నా మంచి విజయ శాతం ఏ టీముది?",
-    "column_names": [
-      "team_name",
-      "win_pc"
-    ],
-    "answer": [
-      [
-        "South Africa",
-        75.0
-      ]
-    ],
-    "difficulty": "Medium",
-    "query_released": "SELECT team_name, (CAST(wins AS FLOAT) / total) * 100 as win_pc FROM (SELECT team_name, COUNT(*) as total, SUM(CASE WHEN match_winner = team_name THEN 1 ELSE 0 END) as wins FROM (SELECT team1 as team_name, match_winner FROM Matches WHERE venue LIKE '%Perth%' UNION ALL SELECT team2 as team_name, match_winner FROM Matches WHERE venue LIKE '%Perth%') GROUP BY team_name) GROUP BY team_name ORDER BY win_pc DESC LIMIT 1",
-    "answer_released": [
-      [
-        "Australia",
-        87.5
-      ]
-    ],
-    "audit": {
-      "status": "corrected",
-      "categories": [
-        "sql_bug"
-      ],
-      "problems": [
-        "`LIKE '%Perth%'` takes in Perth Stadium and misses WACA rows named without 'Perth'."
-      ]
-    }
-  },
-  {
-    "db_id": "tests",
-    "question": "List the venues where Australia has never lost a Test match (min 5 matches).",
-    "query": "SELECT venue FROM Matches WHERE (team1 = 'Australia' OR team2 = 'Australia') GROUP BY venue HAVING COUNT(*) >= 5 AND SUM(CASE WHEN match_winner != 'Australia' AND match_winner IS NOT NULL THEN 1 ELSE 0 END) = 0",
-    "question_english": "List the venues where Australia has never lost a Test match (min 5 matches).",
-    "question_hindi_1": "वे स्थल सूचीबद्ध करें जहाँ ऑस्ट्रेलिया ने कभी कोई टेस्ट मैच नहीं हारा (न्यूनतम 5 मैच)।",
-    "question_punjabi": "ਉਹਨਾਂ ਸਥਾਨਾਂ ਦੀ ਸੂਚੀ ਬਣਾਓ ਜਿੱਥੇ Australia ਕਦੇ ਵੀ ਟੈਸਟ ਮੈਚ ਨਹੀਂ ਹਾਰਿਆ (ਘੱਟੋ-ਘੱਟ 5 ਮੈਚ)।",
-    "question_telugu": "ఏ స్థానాల్లో ఆస్ట్రేలియా ఒక టెస్ట్ మ్యాచ్ లో కూడా ఒడిపోలేదు? (కనీసం 5 మ్యాచులు)",
-    "column_names": [
-      "venue"
-    ],
-    "answer": [
-      [
-        "Brisbane Cricket Ground, Woolloongabba"
-      ]
-    ],
-    "difficulty": "Hard",
     "audit": {
       "status": "unchanged"
     }
@@ -1336,29 +1105,113 @@
   },
   {
     "db_id": "tests",
-    "question": "List the players who have scored 150+ runs in a single Test innings for Pakistan against India.",
-    "query": "SELECT DISTINCT p.player_name FROM Deliveries d JOIN Players p ON d.striker_id = p.player_id WHERE d.batting_team = 'Pakistan' AND d.bowling_team = 'India' GROUP BY d.match_id, d.inning, d.striker_id HAVING SUM(d.runs_scored) >= 150",
-    "question_english": "List the players who have scored 150+ runs in a single Test innings for Pakistan against India.",
-    "question_hindi_1": "पाकिस्तान के खिलाफ एक टेस्ट पारी में 150 से ज़्यादा रन बनाने वाले खिलाड़ियों की सूची बनाएं।",
-    "question_punjabi": "ਉਨ੍ਹਾਂ ਖਿਡਾਰੀਆਂ ਦੀ ਸੂਚੀ ਬਣਾਓ ਜਿਨ੍ਹਾਂ ਨੇ India ਵਿਰੁੱਧ Pakistan ਲਈ ਇੱਕ ਟੈਸਟ ਪਾਰੀ ਵਿੱਚ 150+ ਰਨ ਬਣਾਏ ਹਨ।",
-    "question_telugu": "పాకిస్థాన్ కి వ్యతిరేకంగా ఒక టెస్ట్ ఇన్నింగ్స్లో 150 కన్నా ఎక్కువ పరుగులు సంపాదించిన క్రీడాకార్లు ఎవరు?",
+    "question": "List the bowlers who have taken 8 or more wickets in a single Test innings in the 21st century.",
+    "query": "SELECT DISTINCT p.player_name FROM Deliveries d JOIN Players p ON d.bowler_id = p.player_id JOIN Matches m ON d.match_id = m.match_id WHERE m.start_date >= '2000-01-01' AND d.wicket_type IS NOT NULL AND d.wicket_type NOT IN ('run out','retired hurt','obstructing the field') AND d.wicket_type NOT IN ('run out','retired hurt','obstructing the field') AND d.wicket_type NOT IN ('run out','retired hurt','obstructing the field') AND d.wicket_type NOT IN ('run out','retired hurt','obstructing the field') GROUP BY d.match_id, d.inning, d.bowler_id HAVING COUNT(*) >= 8",
+    "question_english": "List the bowlers who have taken 8 or more wickets in a single Test innings in the 21st century.",
+    "question_hindi_1": "21वीं सदी में एक टेस्ट पारी में 8 या उससे ज़्यादा विकेट लेने वाले गेंदबाज़ों की सूची बनाएं।",
+    "question_punjabi": "ਉਨ੍ਹਾਂ ਗੇਂਦਬਾਜ਼ਾਂ ਦੀ ਸੂਚੀ ਬਣਾਓ ਜਿਨ੍ਹਾਂ ਨੇ 21ਵੀਂ ਸਦੀ ਵਿੱਚ ਇੱਕ ਟੈਸਟ ਪਾਰੀ ਵਿੱਚ 8 ਜਾਂ ਵੱਧ ਵਿਕਟਾਂ ਲਈਆਂ ਹਨ।",
+    "question_telugu": "21వ శతాబ్దంలో ఒక టెస్ట్ ఇన్నింగ్స్లో 8 లేదా దానికన్నా ఎక్కువ వికెట్లు తీసుకున్న బౌలర్లు ఎవరు?",
     "column_names": [
       "player_name"
     ],
     "answer": [
       [
-        "Shahid Afridi"
+        "A Kumble"
       ],
       [
-        "Younis Khan"
+        "GD McGrath"
       ],
       [
-        "Misbah-ul-Haq"
+        "M Muralitharan"
+      ],
+      [
+        "SCG MacGill"
+      ],
+      [
+        "JJ Krejza"
+      ],
+      [
+        "MG Johnson"
+      ],
+      [
+        "SCJ Broad"
+      ],
+      [
+        "HMRKB Herath"
+      ],
+      [
+        "Taijul Islam"
+      ],
+      [
+        "D Bishoo"
+      ],
+      [
+        "NM Lyon"
+      ],
+      [
+        "ST Gabriel"
+      ],
+      [
+        "KA Maharaj"
+      ],
+      [
+        "Yasir Shah"
+      ],
+      [
+        "RL Chase"
+      ],
+      [
+        "Sajid Khan"
+      ],
+      [
+        "AY Patel"
+      ],
+      [
+        "A Gardner"
+      ],
+      [
+        "S Rana"
+      ],
+      [
+        "Nauman Ali"
       ]
     ],
     "difficulty": "Medium",
     "audit": {
       "status": "unchanged"
+    }
+  },
+  {
+    "db_id": "tests",
+    "question": "How many lbw dismissals were made by James Anderson in home Tests?",
+    "query": "WITH city_country(city, country) AS (VALUES ('Abu Dhabi', 'UAE'), ('Adelaide', 'Australia'), ('Ahmedabad', 'India'), ('Antigua', 'West Indies'), ('Auckland', 'New Zealand'), ('Bangalore', 'India'), ('Barbados', 'West Indies'), ('Belfast', 'Ireland'), ('Bengaluru', 'India'), ('Birmingham', 'England'), ('Bloemfontein', 'South Africa'), ('Bogra', 'Bangladesh'), ('Bowral', 'Australia'), ('Bridgetown', 'West Indies'), ('Brisbane', 'Australia'), ('Bristol', 'England'), ('Bulawayo', 'Zimbabwe'), ('Canberra', 'Australia'), ('Canterbury', 'England'), ('Cape Town', 'South Africa'), ('Cardiff', 'England'), ('Carrara', 'Australia'), ('Centurion', 'South Africa'), ('Chandigarh', 'India'), ('Chattogram', 'Bangladesh'), ('Chennai', 'India'), ('Chester-le-Street', 'England'), ('Chittagong', 'Bangladesh'), ('Christchurch', 'New Zealand'), ('Colombo', 'Sri Lanka'), ('Darwin', 'Australia'), ('Delhi', 'India'), ('Dhaka', 'Bangladesh'), ('Dharamsala', 'India'), ('Dominica', 'West Indies'), ('Dublin', 'Ireland'), ('Dunedin', 'New Zealand'), ('Durban', 'South Africa'), ('Faisalabad', 'Pakistan'), ('Fatullah', 'Bangladesh'), ('Galle', 'Sri Lanka'), ('Gqeberha', 'South Africa'), ('Grenada', 'West Indies'), ('Gros Islet', 'West Indies'), ('Guwahati', 'India'), ('Guyana', 'West Indies'), ('Hamilton', 'New Zealand'), ('Harare', 'Zimbabwe'), ('Hobart', 'Australia'), ('Hyderabad', 'India'), ('Indore', 'India'), ('Jamaica', 'West Indies'), ('Johannesburg', 'South Africa'), ('Kandy', 'Sri Lanka'), ('Kanpur', 'India'), ('Karachi', 'Pakistan'), ('Khulna', 'Bangladesh'), ('Kingston', 'West Indies'), ('Kolkata', 'India'), ('Lahore', 'Pakistan'), ('Leeds', 'England'), ('Leicester', 'England'), ('London', 'England'), ('Manchester', 'England'), ('Melbourne', 'Australia'), ('Mirpur', 'Bangladesh'), ('Mount Maunganui', 'New Zealand'), ('Multan', 'Pakistan'), ('Mumbai', 'India'), ('Nagpur', 'India'), ('Napier', 'New Zealand'), ('Navi Mumbai', 'India'), ('North Sound', 'West Indies'), ('Nottingham', 'England'), ('Pallekele', 'Sri Lanka'), ('Perth', 'Australia'), ('Port Elizabeth', 'South Africa'), ('Port of Spain', 'West Indies'), ('Potchefstroom', 'South Africa'), ('Providence', 'West Indies'), ('Pune', 'India'), ('Rajkot', 'India'), ('Ranchi', 'India'), ('Rawalpindi', 'Pakistan'), ('Roseau', 'West Indies'), ('Southampton', 'England'), ('St George''s', 'West Indies'), ('St John''s', 'West Indies'), ('St Kitts', 'West Indies'), ('St Lucia', 'West Indies'), ('St Vincent', 'West Indies'), ('Sydney', 'Australia'), ('Sylhet', 'Bangladesh'), ('Taunton', 'England'), ('Trinidad', 'West Indies'), ('Visakhapatnam', 'India'), ('Wellington', 'New Zealand'), ('Worcester', 'England'), ('Wormsley', 'England')), venue_country(venue, country) AS (VALUES ('Adelaide Oval', 'Australia'), ('Chittagong Divisional Stadium', 'Bangladesh'), ('Dubai International Cricket Stadium', 'UAE'), ('Galle International Stadium', 'Sri Lanka'), ('Harare Sports Club', 'Zimbabwe'), ('Melbourne Cricket Ground', 'Australia'), ('Multan Cricket Stadium', 'Pakistan'), ('Pallekele International Cricket Stadium', 'Sri Lanka'), ('Perth Stadium', 'Australia'), ('Sharjah Cricket Stadium', 'UAE'), ('Sydney Cricket Ground', 'Australia'), ('Sylhet International Cricket Stadium', 'Bangladesh')), match_country AS (SELECT m.match_id, COALESCE(cc.country, vc.country) AS country, CASE WHEN COALESCE(cc.country, vc.country) IN (m.team1, m.team2) THEN COALESCE(cc.country, vc.country) END AS home FROM Matches m LEFT JOIN city_country cc ON cc.city = m.city LEFT JOIN venue_country vc ON m.city IS NULL AND vc.venue = m.venue) SELECT COUNT(*) FROM Deliveries d JOIN Players p ON d.bowler_id = p.player_id JOIN match_country mc ON mc.match_id = d.match_id WHERE p.player_name = 'JM Anderson' AND d.wicket_type = 'lbw' AND mc.country = 'England'",
+    "question_english": "How many lbw dismissals were made by James Anderson in home Tests?",
+    "question_hindi_1": "घरेलू टेस्ट में जेम्स एंडर्सन ने कितने एलबीडब्ल्यू विकेट लिए?",
+    "question_punjabi": "ਘਰੇਲੂ ਟੈਸਟਾਂ ਵਿੱਚ James Anderson ਨੇ ਕਿੰਨੇ lbw ਆਊਟ ਕੀਤੇ?",
+    "question_telugu": "ఇంటి టెస్టులలో జేమ్స్ ఆండర్సన్ ఎన్ని LBW వికెట్లు తీసుకున్నాడు?",
+    "column_names": [
+      "COUNT(*)"
+    ],
+    "answer": [
+      [
+        59
+      ]
+    ],
+    "difficulty": "Medium",
+    "query_released": "SELECT COUNT(*) FROM Deliveries d JOIN Players p ON d.bowler_id = p.player_id JOIN Matches m ON d.match_id = m.match_id WHERE p.player_name = 'JM Anderson' AND d.wicket_type = 'lbw' AND m.venue LIKE '%Lord%' OR m.venue LIKE '%Oval%' OR m.venue LIKE '%Headingley%' OR m.venue LIKE '%Trent Bridge%' OR m.venue LIKE '%Edgbaston%'",
+    "answer_released": [
+      [
+        347633
+      ]
+    ],
+    "audit": {
+      "status": "corrected",
+      "categories": [
+        "sql_bug"
+      ],
+      "problems": [
+        "`AND`/`OR` precedence: `... AND venue LIKE '%Lord%' OR venue LIKE '%Oval%' OR ...` counts every delivery at those grounds."
+      ]
     }
   },
   {
@@ -1483,159 +1336,38 @@
   },
   {
     "db_id": "tests",
-    "question": "List all players who have been dismissed 'LBW' more than 50 times in Test matches.",
-    "query": "SELECT p.player_name, COUNT(*) as lbw_count FROM Deliveries d JOIN Players p ON d.player_out_id = p.player_id WHERE d.wicket_type = 'lbw' GROUP BY p.player_id HAVING lbw_count > 50 ORDER BY lbw_count DESC",
-    "question_english": "List all players who have been dismissed 'LBW' more than 50 times in Test matches.",
-    "question_hindi_1": "टेस्ट मैचों में 50 से ज़्यादा बार एलबीडब्ल्यू आउट होने वाले सभी खिलाड़ियों की सूची बनाएं।",
-    "question_punjabi": "ਟੈਸਟ ਮੈਚਾਂ ਵਿੱਚ 50 ਤੋਂ ਵੱਧ ਵਾਰ 'lbw' ਆਊਟ ਹੋਏ ਸਾਰੇ ਖਿਡਾਰੀਆਂ ਦੀ ਸੂਚੀ ਬਣਾਓ।",
-    "question_telugu": "టెస్ట్ మ్యాచులలో 50 కన్నా ఎక్కువ సార్లు LBW ద్వారా ఎవరు అవుట్ అయ్యారు?",
+    "question": "Which team has the highest percentage of drawn matches away from home?",
+    "query": "WITH city_country(city, country) AS (VALUES ('Abu Dhabi', 'UAE'), ('Adelaide', 'Australia'), ('Ahmedabad', 'India'), ('Antigua', 'West Indies'), ('Auckland', 'New Zealand'), ('Bangalore', 'India'), ('Barbados', 'West Indies'), ('Belfast', 'Ireland'), ('Bengaluru', 'India'), ('Birmingham', 'England'), ('Bloemfontein', 'South Africa'), ('Bogra', 'Bangladesh'), ('Bowral', 'Australia'), ('Bridgetown', 'West Indies'), ('Brisbane', 'Australia'), ('Bristol', 'England'), ('Bulawayo', 'Zimbabwe'), ('Canberra', 'Australia'), ('Canterbury', 'England'), ('Cape Town', 'South Africa'), ('Cardiff', 'England'), ('Carrara', 'Australia'), ('Centurion', 'South Africa'), ('Chandigarh', 'India'), ('Chattogram', 'Bangladesh'), ('Chennai', 'India'), ('Chester-le-Street', 'England'), ('Chittagong', 'Bangladesh'), ('Christchurch', 'New Zealand'), ('Colombo', 'Sri Lanka'), ('Darwin', 'Australia'), ('Delhi', 'India'), ('Dhaka', 'Bangladesh'), ('Dharamsala', 'India'), ('Dominica', 'West Indies'), ('Dublin', 'Ireland'), ('Dunedin', 'New Zealand'), ('Durban', 'South Africa'), ('Faisalabad', 'Pakistan'), ('Fatullah', 'Bangladesh'), ('Galle', 'Sri Lanka'), ('Gqeberha', 'South Africa'), ('Grenada', 'West Indies'), ('Gros Islet', 'West Indies'), ('Guwahati', 'India'), ('Guyana', 'West Indies'), ('Hamilton', 'New Zealand'), ('Harare', 'Zimbabwe'), ('Hobart', 'Australia'), ('Hyderabad', 'India'), ('Indore', 'India'), ('Jamaica', 'West Indies'), ('Johannesburg', 'South Africa'), ('Kandy', 'Sri Lanka'), ('Kanpur', 'India'), ('Karachi', 'Pakistan'), ('Khulna', 'Bangladesh'), ('Kingston', 'West Indies'), ('Kolkata', 'India'), ('Lahore', 'Pakistan'), ('Leeds', 'England'), ('Leicester', 'England'), ('London', 'England'), ('Manchester', 'England'), ('Melbourne', 'Australia'), ('Mirpur', 'Bangladesh'), ('Mount Maunganui', 'New Zealand'), ('Multan', 'Pakistan'), ('Mumbai', 'India'), ('Nagpur', 'India'), ('Napier', 'New Zealand'), ('Navi Mumbai', 'India'), ('North Sound', 'West Indies'), ('Nottingham', 'England'), ('Pallekele', 'Sri Lanka'), ('Perth', 'Australia'), ('Port Elizabeth', 'South Africa'), ('Port of Spain', 'West Indies'), ('Potchefstroom', 'South Africa'), ('Providence', 'West Indies'), ('Pune', 'India'), ('Rajkot', 'India'), ('Ranchi', 'India'), ('Rawalpindi', 'Pakistan'), ('Roseau', 'West Indies'), ('Southampton', 'England'), ('St George''s', 'West Indies'), ('St John''s', 'West Indies'), ('St Kitts', 'West Indies'), ('St Lucia', 'West Indies'), ('St Vincent', 'West Indies'), ('Sydney', 'Australia'), ('Sylhet', 'Bangladesh'), ('Taunton', 'England'), ('Trinidad', 'West Indies'), ('Visakhapatnam', 'India'), ('Wellington', 'New Zealand'), ('Worcester', 'England'), ('Wormsley', 'England')), venue_country(venue, country) AS (VALUES ('Adelaide Oval', 'Australia'), ('Chittagong Divisional Stadium', 'Bangladesh'), ('Dubai International Cricket Stadium', 'UAE'), ('Galle International Stadium', 'Sri Lanka'), ('Harare Sports Club', 'Zimbabwe'), ('Melbourne Cricket Ground', 'Australia'), ('Multan Cricket Stadium', 'Pakistan'), ('Pallekele International Cricket Stadium', 'Sri Lanka'), ('Perth Stadium', 'Australia'), ('Sharjah Cricket Stadium', 'UAE'), ('Sydney Cricket Ground', 'Australia'), ('Sylhet International Cricket Stadium', 'Bangladesh')), match_country AS (SELECT m.match_id, COALESCE(cc.country, vc.country) AS country, CASE WHEN COALESCE(cc.country, vc.country) IN (m.team1, m.team2) THEN COALESCE(cc.country, vc.country) END AS home FROM Matches m LEFT JOIN city_country cc ON cc.city = m.city LEFT JOIN venue_country vc ON m.city IS NULL AND vc.venue = m.venue) SELECT team, 100.0 * SUM(result_type = 'draw') / COUNT(*) draw_pc FROM (SELECT m.match_id, m.team1 AS team, m.match_winner, m.result_type, mc.home FROM Matches m JOIN match_country mc USING (match_id) UNION ALL SELECT m.match_id, m.team2, m.match_winner, m.result_type, mc.home FROM Matches m JOIN match_country mc USING (match_id)) WHERE home IS NOT NULL AND team != home GROUP BY team ORDER BY draw_pc DESC LIMIT 1",
+    "question_english": "Which team has the highest percentage of drawn matches away from home?",
+    "question_hindi_1": "घर से बाहर सबसे ज़्यादा ड्रॉ मैच प्रतिशत किस टीम का है?",
+    "question_punjabi": "ਘਰ ਤੋਂ ਦੂਰ ਡਰਾਅ ਮੈਚਾਂ ਦੀ ਸਭ ਤੋਂ ਵੱਧ ਪ੍ਰਤੀਸ਼ਤਤਾ ਕਿਸ ਟੀਮ ਕੋਲ ਹੈ?",
+    "question_telugu": "ఇంటి బయిట అన్నీటికన్న ఎక్కువ డ్రా మ్యాచుల శాతం ఏ టీముది?",
     "column_names": [
-      "player_name",
-      "lbw_count"
+      "team",
+      "draw_pc"
     ],
     "answer": [
       [
-        "AN Cook",
-        54
-      ],
-      [
-        "JE Root",
-        53
+        "India",
+        27.5
       ]
     ],
     "difficulty": "Medium",
-    "audit": {
-      "status": "unchanged"
-    }
-  },
-  {
-    "db_id": "tests",
-    "question": "List the wickets taken by Anil Kumble where the fielder was Rahul Dravid.",
-    "query": "SELECT m.start_date, p_out.player_name, d.wicket_type FROM FielderDismissals fd JOIN Deliveries d ON fd.delivery_id = d.delivery_id JOIN Players p_bowler ON d.bowler_id = p_bowler.player_id JOIN Players p_fielder ON fd.fielder_id = p_fielder.player_id JOIN Players p_out ON d.player_out_id = p_out.player_id JOIN Matches m ON d.match_id = m.match_id WHERE p_bowler.player_name = 'A Kumble' AND p_fielder.player_name = 'R Dravid'",
-    "question_english": "List the wickets taken by Anil Kumble where the fielder was Rahul Dravid.",
-    "question_hindi_1": "अनिल कुंबले के वे विकेट जहाँ फील्डर राहुल द्रविड़ थे।",
-    "question_punjabi": "Anil Kumble ਦੁਆਰਾ ਲਈਆਂ ਗਈਆਂ ਵਿਕਟਾਂ ਦੀ ਸੂਚੀ ਬਣਾਓ ਜਿੱਥੇ ਫੀਲਡਰ Rahul Dravid ਸਨ।",
-    "question_telugu": "అనిల్ కుంబ్లే తీసుకున్న వికెట్లలో, ఫీల్డర్ రాహుల్ ద్రావిడ్ ఉన్నవి ఏవి?",
-    "column_names": [
-      "start_date",
-      "player_name",
-      "wicket_type"
-    ],
-    "answer": [
+    "query_released": "SELECT away_team, (CAST(draws AS FLOAT) / total) * 100 as draw_pc FROM (SELECT team2 as away_team, COUNT(*) as total, SUM(CASE WHEN result_type = 'draw' THEN 1 ELSE 0 END) as draws FROM Matches GROUP BY team2) ORDER BY draw_pc DESC LIMIT 1",
+    "answer_released": [
       [
-        "2004-01-02",
-        "ML Hayden",
-        "caught"
-      ],
-      [
-        "2004-04-13",
-        "Mohammad Sami",
-        "caught"
-      ],
-      [
-        "2004-10-14",
-        "JL Langer",
-        "caught"
-      ],
-      [
-        "2004-11-28",
-        "SM Pollock",
-        "caught"
-      ],
-      [
-        "2004-11-28",
-        "M Ntini",
-        "caught"
-      ],
-      [
-        "2004-12-10",
-        "Tapash Baisya",
-        "caught"
-      ],
-      [
-        "2005-09-13",
-        "HH Streak",
-        "caught"
-      ],
-      [
-        "2006-03-09",
-        "MS Panesar",
-        "caught"
-      ],
-      [
-        "2006-03-09",
-        "PD Collingwood",
-        "caught"
-      ],
-      [
-        "2006-03-01",
-        "KP Pietersen",
-        "caught"
-      ],
-      [
-        "2006-06-02",
-        "CH Gayle",
-        "caught"
-      ],
-      [
-        "2006-06-02",
-        "S Chanderpaul",
-        "caught"
-      ],
-      [
-        "2006-06-10",
-        "DJ Bravo",
-        "caught"
-      ],
-      [
-        "2007-07-19",
-        "AJ Strauss",
-        "caught"
-      ],
-      [
-        "2007-07-19",
-        "RJ Sidebottom",
-        "caught"
-      ],
-      [
-        "2007-07-27",
-        "MJ Prior",
-        "caught"
-      ],
-      [
-        "2008-01-02",
-        "GB Hogg",
-        "caught"
-      ],
-      [
-        "2008-01-02",
-        "MJ Clarke",
-        "caught"
-      ],
-      [
-        "2008-01-16",
-        "A Symonds",
-        "caught"
-      ],
-      [
-        "2007-11-22",
-        "Salman Butt",
-        "caught"
-      ],
-      [
-        "2007-11-30",
-        "Sohail Tanvir",
-        "caught"
-      ],
-      [
-        "2008-03-26",
-        "HM Amla",
-        "caught"
+        "India",
+        27.67857142857143
       ]
     ],
-    "difficulty": "Medium",
     "audit": {
-      "status": "unchanged"
+      "status": "corrected",
+      "categories": [
+        "home_away"
+      ],
+      "problems": [
+        "Treats `team1` as the home side, but `team1` is the home team in only 638 of the 899 matches (team2 in 225; 36 are at neutral venues)."
+      ]
     }
   },
   {
@@ -4369,6 +4101,90 @@
   },
   {
     "db_id": "tests",
+    "question": "List all players who have been dismissed 'LBW' by Shane Warne.",
+    "query": "SELECT DISTINCT p.player_name FROM Deliveries d JOIN Players p ON d.player_out_id = p.player_id JOIN Players p_b ON d.bowler_id = p_b.player_id WHERE p_b.player_name = 'SK Warne' AND d.wicket_type = 'lbw'",
+    "question_english": "List all players who have been dismissed 'LBW' by Shane Warne.",
+    "question_hindi_1": "शेन वॉर्न द्वारा एलबीडब्ल्यू आउट किए गए सभी खिलाड़ियों की सूची बनाएं।",
+    "question_punjabi": "ਉਨ੍ਹਾਂ ਸਾਰੇ ਖਿਡਾਰੀਆਂ ਦੀ ਸੂਚੀ ਬਣਾਓ ਜਿਨ੍ਹਾਂ ਨੂੰ ਸ਼ੇਨ ਵਾਰਨ ਨੇ 'lbw' ਆਊਟ ਕੀਤਾ ਹੈ।",
+    "question_telugu": "షేన్ వార్న్ ఏ క్రీడాకార్లని LBW ద్వారా అవుట్ చేశాడు?",
+    "column_names": [
+      "player_name"
+    ],
+    "answer": [
+      [
+        "ST Jayasuriya"
+      ],
+      [
+        "HP Tillakaratne"
+      ],
+      [
+        "TM Dilshan"
+      ],
+      [
+        "SB Styris"
+      ],
+      [
+        "CS Martin"
+      ],
+      [
+        "JEC Franklin"
+      ],
+      [
+        "SP Fleming"
+      ],
+      [
+        "DL Vettori"
+      ],
+      [
+        "IE O'Brien"
+      ],
+      [
+        "IR Bell"
+      ],
+      [
+        "SJ Harmison"
+      ],
+      [
+        "AF Giles"
+      ],
+      [
+        "MJ Hoggard"
+      ],
+      [
+        "ME Trescothick"
+      ],
+      [
+        "AG Prince"
+      ],
+      [
+        "Mohammad Rafique"
+      ],
+      [
+        "Enamul Haque jnr"
+      ],
+      [
+        "GC Smith"
+      ],
+      [
+        "JH Kallis"
+      ],
+      [
+        "M Ntini"
+      ],
+      [
+        "SI Mahmood"
+      ],
+      [
+        "MS Panesar"
+      ]
+    ],
+    "difficulty": "Easy",
+    "audit": {
+      "status": "unchanged"
+    }
+  },
+  {
+    "db_id": "tests",
     "question": "List the wickets taken by Glenn McGrath where the fielder was Shane Warne.",
     "query": "SELECT m.start_date, p_out.player_name, d.wicket_type FROM FielderDismissals fd JOIN Deliveries d ON fd.delivery_id = d.delivery_id JOIN Players p_bowler ON d.bowler_id = p_bowler.player_id JOIN Players p_fielder ON fd.fielder_id = p_fielder.player_id JOIN Players p_out ON d.player_out_id = p_out.player_id JOIN Matches m ON d.match_id = m.match_id WHERE p_bowler.player_name = 'GD McGrath' AND p_fielder.player_name = 'SK Warne'",
     "question_english": "List the wickets taken by Glenn McGrath where the fielder was Shane Warne.",
@@ -4622,6 +4438,42 @@
   },
   {
     "db_id": "tests",
+    "question": "Which team has the highest run rate in the second innings of a Test match (min 10 matches)?",
+    "query": "SELECT batting_team, AVG(rr) avg_rr FROM (SELECT match_id, batting_team, SUM(runs_scored + extra_runs) * 6.0 / NULLIF(COUNT(CASE WHEN wides = 0 AND noballs = 0 THEN 1 END), 0) rr FROM Deliveries WHERE inning = 2 GROUP BY match_id, batting_team) GROUP BY batting_team HAVING COUNT(*) >= 10 ORDER BY avg_rr DESC LIMIT 1",
+    "question_english": "Which team has the highest run rate in the second innings of a Test match (min 10 matches)?",
+    "question_hindi_1": "टेस्ट मैच की दूसरी पारी में सबसे ज़्यादा रन रेट किस टीम का है (न्यूनतम 10 मैच)?",
+    "question_punjabi": "ਟੈਸਟ ਮੈਚ ਦੀ ਦੂਜੀ ਪਾਰੀ (ਘੱਟੋ-ਘੱਟ 10 ਮੈਚ) ਵਿੱਚ ਕਿਹੜੀ ਟੀਮ ਦੀ ਸਭ ਤੋਂ ਵੱਧ ਰਨ ਰੇਟ ਹੈ?",
+    "question_telugu": "టెస్ట్ మ్యాచ్ యొక్క రెండవ ఇన్నింగ్స్లో అన్నిటికన్నా ఎక్కువ రన్ రేట్ ఏ టీముది? (కనీసం 10 మ్యాచులు)",
+    "column_names": [
+      "batting_team",
+      "avg_rr"
+    ],
+    "answer": [
+      [
+        "Australia",
+        3.4246606320622055
+      ]
+    ],
+    "difficulty": "Hard",
+    "query_released": "SELECT batting_team, AVG(run_rate) as avg_rr FROM (SELECT match_id, batting_team, (SUM(runs_scored + extra_runs) * 6.0 / COUNT(*)) as run_rate FROM Deliveries WHERE inning = 2 GROUP BY match_id, batting_team) GROUP BY batting_team HAVING COUNT(*) >= 10 ORDER BY avg_rr DESC LIMIT 1",
+    "answer_released": [
+      [
+        "Australia",
+        3.3912936644606635
+      ]
+    ],
+    "audit": {
+      "status": "corrected",
+      "categories": [
+        "dk_conflict"
+      ],
+      "problems": [
+        "Run rate counts wides and no-balls (as Q66)."
+      ]
+    }
+  },
+  {
+    "db_id": "tests",
     "question": "Identify the match where a team won despite scoring less than 200 runs in their first innings in the 2020s.",
     "query": "SELECT DISTINCT m.match_id, m.venue FROM Matches m JOIN (SELECT match_id, batting_team, MIN(inning) AS inning FROM Deliveries GROUP BY match_id, batting_team) fi ON fi.match_id = m.match_id AND fi.batting_team = m.match_winner JOIN Deliveries d ON d.match_id = fi.match_id AND d.inning = fi.inning WHERE 1=1 AND m.start_date >= '2020-01-01' GROUP BY m.match_id HAVING SUM(d.runs_scored + d.extra_runs) < 200",
     "question_english": "Identify the match where a team won despite scoring less than 200 runs in their first innings in the 2020s.",
@@ -4758,42 +4610,6 @@
   },
   {
     "db_id": "tests",
-    "question": "Who has the highest batting average for Australia against India in India (min 5 matches)?",
-    "query": "WITH city_country(city, country) AS (VALUES ('Abu Dhabi', 'UAE'), ('Adelaide', 'Australia'), ('Ahmedabad', 'India'), ('Antigua', 'West Indies'), ('Auckland', 'New Zealand'), ('Bangalore', 'India'), ('Barbados', 'West Indies'), ('Belfast', 'Ireland'), ('Bengaluru', 'India'), ('Birmingham', 'England'), ('Bloemfontein', 'South Africa'), ('Bogra', 'Bangladesh'), ('Bowral', 'Australia'), ('Bridgetown', 'West Indies'), ('Brisbane', 'Australia'), ('Bristol', 'England'), ('Bulawayo', 'Zimbabwe'), ('Canberra', 'Australia'), ('Canterbury', 'England'), ('Cape Town', 'South Africa'), ('Cardiff', 'England'), ('Carrara', 'Australia'), ('Centurion', 'South Africa'), ('Chandigarh', 'India'), ('Chattogram', 'Bangladesh'), ('Chennai', 'India'), ('Chester-le-Street', 'England'), ('Chittagong', 'Bangladesh'), ('Christchurch', 'New Zealand'), ('Colombo', 'Sri Lanka'), ('Darwin', 'Australia'), ('Delhi', 'India'), ('Dhaka', 'Bangladesh'), ('Dharamsala', 'India'), ('Dominica', 'West Indies'), ('Dublin', 'Ireland'), ('Dunedin', 'New Zealand'), ('Durban', 'South Africa'), ('Faisalabad', 'Pakistan'), ('Fatullah', 'Bangladesh'), ('Galle', 'Sri Lanka'), ('Gqeberha', 'South Africa'), ('Grenada', 'West Indies'), ('Gros Islet', 'West Indies'), ('Guwahati', 'India'), ('Guyana', 'West Indies'), ('Hamilton', 'New Zealand'), ('Harare', 'Zimbabwe'), ('Hobart', 'Australia'), ('Hyderabad', 'India'), ('Indore', 'India'), ('Jamaica', 'West Indies'), ('Johannesburg', 'South Africa'), ('Kandy', 'Sri Lanka'), ('Kanpur', 'India'), ('Karachi', 'Pakistan'), ('Khulna', 'Bangladesh'), ('Kingston', 'West Indies'), ('Kolkata', 'India'), ('Lahore', 'Pakistan'), ('Leeds', 'England'), ('Leicester', 'England'), ('London', 'England'), ('Manchester', 'England'), ('Melbourne', 'Australia'), ('Mirpur', 'Bangladesh'), ('Mount Maunganui', 'New Zealand'), ('Multan', 'Pakistan'), ('Mumbai', 'India'), ('Nagpur', 'India'), ('Napier', 'New Zealand'), ('Navi Mumbai', 'India'), ('North Sound', 'West Indies'), ('Nottingham', 'England'), ('Pallekele', 'Sri Lanka'), ('Perth', 'Australia'), ('Port Elizabeth', 'South Africa'), ('Port of Spain', 'West Indies'), ('Potchefstroom', 'South Africa'), ('Providence', 'West Indies'), ('Pune', 'India'), ('Rajkot', 'India'), ('Ranchi', 'India'), ('Rawalpindi', 'Pakistan'), ('Roseau', 'West Indies'), ('Southampton', 'England'), ('St George''s', 'West Indies'), ('St John''s', 'West Indies'), ('St Kitts', 'West Indies'), ('St Lucia', 'West Indies'), ('St Vincent', 'West Indies'), ('Sydney', 'Australia'), ('Sylhet', 'Bangladesh'), ('Taunton', 'England'), ('Trinidad', 'West Indies'), ('Visakhapatnam', 'India'), ('Wellington', 'New Zealand'), ('Worcester', 'England'), ('Wormsley', 'England')), venue_country(venue, country) AS (VALUES ('Adelaide Oval', 'Australia'), ('Chittagong Divisional Stadium', 'Bangladesh'), ('Dubai International Cricket Stadium', 'UAE'), ('Galle International Stadium', 'Sri Lanka'), ('Harare Sports Club', 'Zimbabwe'), ('Melbourne Cricket Ground', 'Australia'), ('Multan Cricket Stadium', 'Pakistan'), ('Pallekele International Cricket Stadium', 'Sri Lanka'), ('Perth Stadium', 'Australia'), ('Sharjah Cricket Stadium', 'UAE'), ('Sydney Cricket Ground', 'Australia'), ('Sylhet International Cricket Stadium', 'Bangladesh')), match_country AS (SELECT m.match_id, COALESCE(cc.country, vc.country) AS country, CASE WHEN COALESCE(cc.country, vc.country) IN (m.team1, m.team2) THEN COALESCE(cc.country, vc.country) END AS home FROM Matches m LEFT JOIN city_country cc ON cc.city = m.city LEFT JOIN venue_country vc ON m.city IS NULL AND vc.venue = m.venue) SELECT p.player_name, SUM(d.runs_scored) * 1.0 / NULLIF((SELECT COUNT(*) FROM Deliveries x JOIN match_country xc ON xc.match_id = x.match_id WHERE x.player_out_id = p.player_id AND x.bowling_team = 'India' AND xc.country = 'India'), 0) avg FROM Deliveries d JOIN Players p ON d.striker_id = p.player_id JOIN match_country mc ON mc.match_id = d.match_id WHERE d.batting_team = 'Australia' AND d.bowling_team = 'India' AND mc.country = 'India' GROUP BY p.player_id HAVING COUNT(DISTINCT d.match_id) >= 5 ORDER BY avg DESC LIMIT 1",
-    "question_english": "Who has the highest batting average for Australia against India in India (min 5 matches)?",
-    "question_hindi_1": "भारत में भारत के खिलाफ ऑस्ट्रेलिया की सबसे ज़्यादा बल्लेबाज़ी औसत किसकी है (न्यूनतम 5 मैच)?",
-    "question_punjabi": "India ਵਿੱਚ Australia ਦੇ ਖਿਲਾਫ India ਵਿੱਚ ਸਭ ਤੋਂ ਵੱਧ ਬੱਲੇਬਾਜ਼ੀ ਔਸਤ ਕਿਸਦੀ ਹੈ (ਘੱਟੋ-ਘੱਟ 5 ਮੈਚ)?",
-    "question_telugu": "ఇండియాలో ఇండియా కి వ్యతిరేకంగా ఆస్ట్రేలియా యొక్క అన్నిటికన్నా ఎక్కువ బ్యాటింగ్ ఆవేరేజ్ ఎవరిది? (కనీసం 5 మ్యాచులు)",
-    "column_names": [
-      "player_name",
-      "avg"
-    ],
-    "answer": [
-      [
-        "SPD Smith",
-        50.3125
-      ]
-    ],
-    "difficulty": "Medium",
-    "query_released": "SELECT p.player_name, SUM(d.runs_scored) * 1.0 / NULLIF(COUNT(CASE WHEN d.player_out_id = p.player_id THEN 1 END), 0) AS avg FROM Deliveries d JOIN Players p ON d.striker_id = p.player_id JOIN Matches m ON d.match_id = m.match_id WHERE d.batting_team = 'Australia' AND d.bowling_team = 'India' AND (m.team1 = 'India' OR m.team2 = 'India') GROUP BY p.player_id HAVING COUNT(CASE WHEN d.player_out_id = p.player_id THEN 1 END) >= 5 ORDER BY avg DESC LIMIT 1",
-    "answer_released": [
-      [
-        "A Symonds",
-        68.33333333333333
-      ]
-    ],
-    "audit": {
-      "status": "corrected",
-      "categories": [
-        "sql_bug"
-      ],
-      "problems": [
-        "Not restricted to matches in India. 'Min 5 matches' is coded as 5 dismissals."
-      ]
-    }
-  },
-  {
-    "db_id": "tests",
     "question": "Which ground has seen the most Test match results decided by 'runs'?",
     "query": "SELECT venue, COUNT(*) as run_results FROM Matches WHERE result_type = 'runs' GROUP BY venue ORDER BY run_results DESC LIMIT 1",
     "question_english": "Which ground has seen the most Test match results decided by 'runs'?",
@@ -4811,27 +4627,6 @@
       ]
     ],
     "difficulty": "Medium",
-    "audit": {
-      "status": "unchanged"
-    }
-  },
-  {
-    "db_id": "tests",
-    "question": "Who was the non-striker when Nasser Hussain was dismissed in his last Test innings?",
-    "query": "SELECT p_ns.player_name FROM Deliveries d JOIN Players p_s ON d.striker_id = p_s.player_id JOIN Players p_ns ON d.non_striker_id = p_ns.player_id JOIN Matches m ON d.match_id = m.match_id WHERE p_s.player_name = 'N Hussain' AND m.start_date = (SELECT MAX(start_date) FROM Matches m2 JOIN PlayerInMatch pim ON m2.match_id = pim.match_id JOIN Players p2 ON pim.player_id = p2.player_id WHERE p2.player_name = 'N Hussain') AND d.wicket_type IS NOT NULL AND d.wicket_type NOT IN ('run out','retired hurt','obstructing the field') AND d.wicket_type NOT IN ('run out','retired hurt','obstructing the field') AND d.wicket_type NOT IN ('run out','retired hurt','obstructing the field') ORDER BY d.delivery_id DESC LIMIT 1",
-    "question_english": "Who was the non-striker when Nasser Hussain was dismissed in his last Test innings?",
-    "question_hindi_1": "नासिर हुसैन की आखिरी टेस्ट पारी में आउट होने पर नॉन-स्ट्राइकर पर कौन था?",
-    "question_punjabi": "ਜਦੋਂ ਨਾਸਿਰ ਹੁਸੈਨ ਨੂੰ ਆਪਣੀ ਆਖਰੀ ਟੈਸਟ ਪਾਰੀ ਵਿੱਚ ਆਊਟ ਕੀਤਾ ਗਿਆ ਤਾਂ ਉਹ ਨਾਨ-ਸਟਰਾਈਕਰ ਕੌਣ ਸੀ?",
-    "question_telugu": "నాసిర్ హుస్సైన్ అతన ఆఖరి టెస్ట్ ఇన్నింగ్స్లో అవుట్ ఆయపోయినప్పుడు నాన్ స్ట్రయికర్ ఎవరు?",
-    "column_names": [
-      "player_name"
-    ],
-    "answer": [
-      [
-        "GP Thorpe"
-      ]
-    ],
-    "difficulty": "Hard",
     "audit": {
       "status": "unchanged"
     }
@@ -4998,6 +4793,42 @@
     "difficulty": "Medium",
     "audit": {
       "status": "unchanged"
+    }
+  },
+  {
+    "db_id": "tests",
+    "question": "Which team has the highest percentage of drawn matches at home?",
+    "query": "WITH city_country(city, country) AS (VALUES ('Abu Dhabi', 'UAE'), ('Adelaide', 'Australia'), ('Ahmedabad', 'India'), ('Antigua', 'West Indies'), ('Auckland', 'New Zealand'), ('Bangalore', 'India'), ('Barbados', 'West Indies'), ('Belfast', 'Ireland'), ('Bengaluru', 'India'), ('Birmingham', 'England'), ('Bloemfontein', 'South Africa'), ('Bogra', 'Bangladesh'), ('Bowral', 'Australia'), ('Bridgetown', 'West Indies'), ('Brisbane', 'Australia'), ('Bristol', 'England'), ('Bulawayo', 'Zimbabwe'), ('Canberra', 'Australia'), ('Canterbury', 'England'), ('Cape Town', 'South Africa'), ('Cardiff', 'England'), ('Carrara', 'Australia'), ('Centurion', 'South Africa'), ('Chandigarh', 'India'), ('Chattogram', 'Bangladesh'), ('Chennai', 'India'), ('Chester-le-Street', 'England'), ('Chittagong', 'Bangladesh'), ('Christchurch', 'New Zealand'), ('Colombo', 'Sri Lanka'), ('Darwin', 'Australia'), ('Delhi', 'India'), ('Dhaka', 'Bangladesh'), ('Dharamsala', 'India'), ('Dominica', 'West Indies'), ('Dublin', 'Ireland'), ('Dunedin', 'New Zealand'), ('Durban', 'South Africa'), ('Faisalabad', 'Pakistan'), ('Fatullah', 'Bangladesh'), ('Galle', 'Sri Lanka'), ('Gqeberha', 'South Africa'), ('Grenada', 'West Indies'), ('Gros Islet', 'West Indies'), ('Guwahati', 'India'), ('Guyana', 'West Indies'), ('Hamilton', 'New Zealand'), ('Harare', 'Zimbabwe'), ('Hobart', 'Australia'), ('Hyderabad', 'India'), ('Indore', 'India'), ('Jamaica', 'West Indies'), ('Johannesburg', 'South Africa'), ('Kandy', 'Sri Lanka'), ('Kanpur', 'India'), ('Karachi', 'Pakistan'), ('Khulna', 'Bangladesh'), ('Kingston', 'West Indies'), ('Kolkata', 'India'), ('Lahore', 'Pakistan'), ('Leeds', 'England'), ('Leicester', 'England'), ('London', 'England'), ('Manchester', 'England'), ('Melbourne', 'Australia'), ('Mirpur', 'Bangladesh'), ('Mount Maunganui', 'New Zealand'), ('Multan', 'Pakistan'), ('Mumbai', 'India'), ('Nagpur', 'India'), ('Napier', 'New Zealand'), ('Navi Mumbai', 'India'), ('North Sound', 'West Indies'), ('Nottingham', 'England'), ('Pallekele', 'Sri Lanka'), ('Perth', 'Australia'), ('Port Elizabeth', 'South Africa'), ('Port of Spain', 'West Indies'), ('Potchefstroom', 'South Africa'), ('Providence', 'West Indies'), ('Pune', 'India'), ('Rajkot', 'India'), ('Ranchi', 'India'), ('Rawalpindi', 'Pakistan'), ('Roseau', 'West Indies'), ('Southampton', 'England'), ('St George''s', 'West Indies'), ('St John''s', 'West Indies'), ('St Kitts', 'West Indies'), ('St Lucia', 'West Indies'), ('St Vincent', 'West Indies'), ('Sydney', 'Australia'), ('Sylhet', 'Bangladesh'), ('Taunton', 'England'), ('Trinidad', 'West Indies'), ('Visakhapatnam', 'India'), ('Wellington', 'New Zealand'), ('Worcester', 'England'), ('Wormsley', 'England')), venue_country(venue, country) AS (VALUES ('Adelaide Oval', 'Australia'), ('Chittagong Divisional Stadium', 'Bangladesh'), ('Dubai International Cricket Stadium', 'UAE'), ('Galle International Stadium', 'Sri Lanka'), ('Harare Sports Club', 'Zimbabwe'), ('Melbourne Cricket Ground', 'Australia'), ('Multan Cricket Stadium', 'Pakistan'), ('Pallekele International Cricket Stadium', 'Sri Lanka'), ('Perth Stadium', 'Australia'), ('Sharjah Cricket Stadium', 'UAE'), ('Sydney Cricket Ground', 'Australia'), ('Sylhet International Cricket Stadium', 'Bangladesh')), match_country AS (SELECT m.match_id, COALESCE(cc.country, vc.country) AS country, CASE WHEN COALESCE(cc.country, vc.country) IN (m.team1, m.team2) THEN COALESCE(cc.country, vc.country) END AS home FROM Matches m LEFT JOIN city_country cc ON cc.city = m.city LEFT JOIN venue_country vc ON m.city IS NULL AND vc.venue = m.venue) SELECT team, 100.0 * SUM(result_type = 'draw') / COUNT(*) draw_pc FROM (SELECT m.match_id, m.team1 AS team, m.match_winner, m.result_type, mc.home FROM Matches m JOIN match_country mc USING (match_id) UNION ALL SELECT m.match_id, m.team2, m.match_winner, m.result_type, mc.home FROM Matches m JOIN match_country mc USING (match_id)) WHERE team = home GROUP BY team ORDER BY draw_pc DESC LIMIT 1",
+    "question_english": "Which team has the highest percentage of drawn matches at home?",
+    "question_hindi_1": "घर पर सबसे ज़्यादा ड्रॉ मैच प्रतिशत किस टीम का है?",
+    "question_punjabi": "ਕਿਹੜੀ ਟੀਮ ਦੇ ਘਰ ਵਿੱਚ ਡਰਾਅ ਮੈਚਾਂ ਦੀ ਸਭ ਤੋਂ ਵੱਧ ਪ੍ਰਤੀਸ਼ਤਤਾ ਹੈ?",
+    "question_telugu": "ఇంట్లో అన్నియికన్న ఎక్కువ డ్రా శాతం ఏ టీం దగ్గర ఉన్నది?",
+    "column_names": [
+      "team",
+      "draw_pc"
+    ],
+    "answer": [
+      [
+        "Pakistan",
+        33.333333333333336
+      ]
+    ],
+    "difficulty": "Medium",
+    "query_released": "SELECT team1 as home_team, (CAST(draws AS FLOAT) / total) * 100 as draw_pc FROM (SELECT team1, COUNT(*) as total, SUM(CASE WHEN result_type = 'draw' THEN 1 ELSE 0 END) as draws FROM Matches GROUP BY team1) ORDER BY draw_pc DESC LIMIT 1",
+    "answer_released": [
+      [
+        "Pakistan",
+        29.411764705882355
+      ]
+    ],
+    "audit": {
+      "status": "corrected",
+      "categories": [
+        "home_away"
+      ],
+      "problems": [
+        "Treats `team1` as the home side, but `team1` is the home team in only 638 of the 899 matches (team2 in 225; 36 are at neutral venues)."
+      ]
     }
   },
   {
@@ -5774,6 +5605,94 @@
   },
   {
     "db_id": "tests",
+    "question": "List the wickets taken by Glenn McGrath where the fielder was Shane Warne in the 2000s.",
+    "query": "SELECT m.start_date, p_out.player_name, d.wicket_type FROM FielderDismissals fd JOIN Deliveries d ON fd.delivery_id = d.delivery_id JOIN Players p_bowler ON d.bowler_id = p_bowler.player_id JOIN Players p_fielder ON fd.fielder_id = p_fielder.player_id JOIN Players p_out ON d.player_out_id = p_out.player_id JOIN Matches m ON d.match_id = m.match_id WHERE p_bowler.player_name = 'GD McGrath' AND p_fielder.player_name = 'SK Warne' AND m.start_date >= '2000-01-01'",
+    "question_english": "List the wickets taken by Glenn McGrath where the fielder was Shane Warne in the 2000s.",
+    "question_hindi_1": "2000 के दशक में ग्लेन मैक्ग्रा के वे विकेट जहाँ फील्डर शेन वॉर्न थे।",
+    "question_punjabi": "Glenn McGrath ਦੁਆਰਾ ਲਈਆਂ ਗਈਆਂ ਵਿਕਟਾਂ ਦੀ ਸੂਚੀ ਬਣਾਓ ਜਿੱਥੇ 2000 ਦੇ ਦਹਾਕੇ ਵਿੱਚ ਫੀਲਡਰ ਸ਼ੇਨ ਵਾਰਨ ਸਨ।",
+    "question_telugu": "2000లలో గ్లెన్ మెక్గ్రా తీసుకున్న వికెట్లలో, ఫీల్డర్ షేన్ వార్న్ ఉన్నవి ఏవి?",
+    "column_names": [
+      "start_date",
+      "player_name",
+      "wicket_type"
+    ],
+    "answer": [
+      [
+        "2004-12-16",
+        "Shoaib Akhtar",
+        "caught"
+      ],
+      [
+        "2004-12-16",
+        "Younis Khan",
+        "caught"
+      ],
+      [
+        "2005-07-21",
+        "AJ Strauss",
+        "caught"
+      ],
+      [
+        "2005-07-21",
+        "SP Jones",
+        "caught"
+      ],
+      [
+        "2005-09-08",
+        "A Flintoff",
+        "caught"
+      ],
+      [
+        "2005-09-08",
+        "IR Bell",
+        "caught"
+      ],
+      [
+        "2006-11-23",
+        "AN Cook",
+        "caught"
+      ]
+    ],
+    "difficulty": "Medium",
+    "audit": {
+      "status": "unchanged"
+    }
+  },
+  {
+    "db_id": "tests",
+    "question": "How many matches did India win after 2010?",
+    "query": "SELECT COUNT(*) FROM Matches WHERE match_winner = 'India' AND start_date >= '2011-01-01'",
+    "question_english": "How many matches did India win after 2010?",
+    "question_hindi_1": "2010 के बाद भारत ने कितने मैच जीते?",
+    "question_punjabi": "2010 ਤੋਂ ਬਾਅਦ India ਨੇ ਕਿੰਨੇ ਮੈਚ ਜਿੱਤੇ?",
+    "question_telugu": "2010 తరువాత ఇండియా ఎన్ని మ్యాచులు గెలిచింది?",
+    "column_names": [
+      "COUNT(*)"
+    ],
+    "answer": [
+      [
+        79
+      ]
+    ],
+    "difficulty": "Easy",
+    "query_released": "SELECT COUNT(*) FROM Matches WHERE match_winner = 'India' AND start_date >= '2010-01-01'",
+    "answer_released": [
+      [
+        87
+      ]
+    ],
+    "audit": {
+      "status": "corrected",
+      "categories": [
+        "after_year"
+      ],
+      "problems": [
+        "'after YYYY' is coded as `start_date >= 'YYYY-01-01'`, which includes YYYY itself. Q168 uses YYYY+1, and 94% of the models' answers leave YYYY out."
+      ]
+    }
+  },
+  {
+    "db_id": "tests",
     "question": "Which team has the most wins after 2015?",
     "query": "SELECT match_winner, COUNT(*) as wins FROM Matches WHERE start_date >= '2016-01-01' AND match_winner IS NOT NULL GROUP BY match_winner ORDER BY wins DESC LIMIT 1",
     "question_english": "Which team has the most wins after 2015?",
@@ -5810,75 +5729,6 @@
   },
   {
     "db_id": "tests",
-    "question": "How many matches ended in a draw after 2015?",
-    "query": "SELECT COUNT(*) FROM Matches WHERE result_type = 'draw' AND start_date >= '2016-01-01'",
-    "question_english": "How many matches ended in a draw after 2015?",
-    "question_hindi_1": "2015 के बाद कितने मैच ड्रॉ पर समाप्त हुए?",
-    "question_punjabi": "2015 ਤੋਂ ਬਾਅਦ ਕਿੰਨੇ ਮੈਚ ਡਰਾਅ ਹੋਏ?",
-    "question_telugu": "2015 తరువాత ఎన్ని మ్యాచులు డ్రా తో ముగిశాయి?",
-    "column_names": [
-      "COUNT(*)"
-    ],
-    "answer": [
-      [
-        57
-      ]
-    ],
-    "difficulty": "Easy",
-    "query_released": "SELECT COUNT(*) FROM Matches WHERE result_type = 'draw' AND start_date >= '2015-01-01'",
-    "answer_released": [
-      [
-        66
-      ]
-    ],
-    "audit": {
-      "status": "corrected",
-      "categories": [
-        "after_year"
-      ],
-      "problems": [
-        "'after YYYY' is coded as `start_date >= 'YYYY-01-01'`, which includes YYYY itself. Q168 uses YYYY+1, and 94% of the models' answers leave YYYY out."
-      ]
-    }
-  },
-  {
-    "db_id": "tests",
-    "question": "Which team played the most matches after 2015?",
-    "query": "SELECT team_name, COUNT(*) as matches FROM (SELECT team1 as team_name FROM Matches WHERE start_date >= '2016-01-01' UNION ALL SELECT team2 FROM Matches WHERE start_date >= '2016-01-01') GROUP BY team_name ORDER BY matches DESC LIMIT 1",
-    "question_english": "Which team played the most matches after 2015?",
-    "question_hindi_1": "2015 के बाद किस टीम ने सबसे अधिक मैच खेले?",
-    "question_punjabi": "2015 ਤੋਂ ਬਾਅਦ ਕਿਹੜੀ ਟੀਮ ਨੇ ਸਭ ਤੋਂ ਵੱਧ ਮੈਚ ਖੇਡੇ?",
-    "question_telugu": "2015 తరువాత ఏ టీం అన్నిటికన్నా ఎక్కువ మ్యాచులు ఆడింది?",
-    "column_names": [
-      "team_name",
-      "matches"
-    ],
-    "answer": [
-      [
-        "England",
-        137
-      ]
-    ],
-    "difficulty": "Easy",
-    "query_released": "SELECT team_name, COUNT(*) as matches FROM (SELECT team1 as team_name FROM Matches WHERE start_date >= '2015-01-01' UNION ALL SELECT team2 FROM Matches WHERE start_date >= '2015-01-01') GROUP BY team_name ORDER BY matches DESC LIMIT 1",
-    "answer_released": [
-      [
-        "England",
-        152
-      ]
-    ],
-    "audit": {
-      "status": "corrected",
-      "categories": [
-        "after_year"
-      ],
-      "problems": [
-        "'after YYYY' is coded as `start_date >= 'YYYY-01-01'`, which includes YYYY itself. Q168 uses YYYY+1, and 94% of the models' answers leave YYYY out."
-      ]
-    }
-  },
-  {
-    "db_id": "tests",
     "question": "How many matches were played in 2018?",
     "query": "SELECT COUNT(*) FROM Matches WHERE season LIKE '2018%'",
     "question_english": "How many matches were played in 2018?",
@@ -5896,6 +5746,39 @@
     "difficulty": "Easy",
     "audit": {
       "status": "unchanged"
+    }
+  },
+  {
+    "db_id": "tests",
+    "question": "How many matches did Australia lose after 2015?",
+    "query": "SELECT COUNT(*) FROM Matches WHERE (team1 = 'Australia' OR team2 = 'Australia') AND match_winner IS NOT NULL AND match_winner != 'Australia' AND start_date >= '2016-01-01'",
+    "question_english": "How many matches did Australia lose after 2015?",
+    "question_hindi_1": "2015 के बाद ऑस्ट्रेलिया ने कितने मैच हारे?",
+    "question_punjabi": "2015 ਤੋਂ ਬਾਅਦ Australia ਨੇ ਕਿੰਨੇ ਮੈਚ ਹਾਰੇ?",
+    "question_telugu": "2015 తరువాత ఆస్ట్రేలియా ఎన్ని మ్యాచులు ఓడిపోయింది?",
+    "column_names": [
+      "COUNT(*)"
+    ],
+    "answer": [
+      [
+        28
+      ]
+    ],
+    "difficulty": "Easy",
+    "query_released": "SELECT COUNT(*) FROM Matches WHERE (team1 = 'Australia' OR team2 = 'Australia') AND match_winner IS NOT NULL AND match_winner != 'Australia' AND start_date >= '2015-01-01'",
+    "answer_released": [
+      [
+        31
+      ]
+    ],
+    "audit": {
+      "status": "corrected",
+      "categories": [
+        "after_year"
+      ],
+      "problems": [
+        "'after YYYY' is coded as `start_date >= 'YYYY-01-01'`, which includes YYYY itself. Q168 uses YYYY+1, and 94% of the models' answers leave YYYY out."
+      ]
     }
   },
   {
@@ -5944,28 +5827,25 @@
   },
   {
     "db_id": "tests",
-    "question": "Which team has the most draws after 2015?",
-    "query": "SELECT team_name, COUNT(*) as draws FROM (SELECT team1 as team_name, result_type FROM Matches WHERE start_date >= '2016-01-01' UNION ALL SELECT team2, result_type FROM Matches WHERE start_date >= '2016-01-01') WHERE result_type = 'draw' AND team_name IS NOT NULL GROUP BY team_name ORDER BY draws DESC LIMIT 1",
-    "question_english": "Which team has the most draws after 2015?",
-    "question_hindi_1": "2015 के बाद किस टीम के सबसे अधिक ड्रॉ मैच हैं?",
-    "question_punjabi": "2015 ਤੋਂ ਬਾਅਦ ਕਿਹੜੀ ਟੀਮ ਨੇ ਸਭ ਤੋਂ ਵੱਧ ਡਰਾਅ ਕੀਤੇ ਹਨ?",
-    "question_telugu": "2015 తరువాత ఏ టీం దగ్గర అన్నిటికన్నా ఎక్కువ డ్రా శాతం ఉన్నది?",
+    "question": "How many matches ended by runs after 2015?",
+    "query": "SELECT COUNT(*) FROM Matches WHERE result_type = 'runs' AND start_date >= '2016-01-01'",
+    "question_english": "How many matches ended by runs after 2015?",
+    "question_hindi_1": "2015 के बाद कितने मैच रन से समाप्त हुए?",
+    "question_punjabi": "2015 ਤੋਂ ਬਾਅਦ ਕਿੰਨੇ ਮੈਚ ਰਨ ਨਾਲ ਖਤਮ ਹੋਏ?",
+    "question_telugu": "2015 తరువాత ఎన్ని మ్యాచులు పరుగులుతో ముగిశాయి?",
     "column_names": [
-      "team_name",
-      "draws"
+      "COUNT(*)"
     ],
     "answer": [
       [
-        "England",
-        21
+        173
       ]
     ],
     "difficulty": "Easy",
-    "query_released": "SELECT team_name, COUNT(*) as draws FROM (SELECT team1 as team_name, result_type FROM Matches WHERE start_date >= '2015-01-01' UNION ALL SELECT team2, result_type FROM Matches WHERE start_date >= '2015-01-01') WHERE result_type = 'draw' AND team_name IS NOT NULL GROUP BY team_name ORDER BY draws DESC LIMIT 1",
+    "query_released": "SELECT COUNT(*) FROM Matches WHERE result_type = 'runs' AND start_date >= '2015-01-01'",
     "answer_released": [
       [
-        "England",
-        23
+        194
       ]
     ],
     "audit": {
@@ -5975,6 +5855,108 @@
       ],
       "problems": [
         "'after YYYY' is coded as `start_date >= 'YYYY-01-01'`, which includes YYYY itself. Q168 uses YYYY+1, and 94% of the models' answers leave YYYY out."
+      ]
+    }
+  },
+  {
+    "db_id": "tests",
+    "question": "Which team has the most losses after 2010?",
+    "query": "SELECT team_name, COUNT(*) as losses FROM (SELECT team1 as team_name, match_winner FROM Matches WHERE start_date >= '2011-01-01' UNION ALL SELECT team2, match_winner FROM Matches WHERE start_date >= '2011-01-01') WHERE match_winner IS NOT NULL AND team_name != match_winner GROUP BY team_name ORDER BY losses DESC LIMIT 1",
+    "question_english": "Which team has the most losses after 2010?",
+    "question_hindi_1": "2010 के बाद किस टीम के सबसे अधिक हार हैं?",
+    "question_punjabi": "2010 ਤੋਂ ਬਾਅਦ ਕਿਹੜੀ ਟੀਮ ਨੂੰ ਸਭ ਤੋਂ ਵੱਧ ਨੁਕਸਾਨ ਹੋਇਆ?",
+    "question_telugu": "2010 తరువాత ఏ టీం అన్నిటికన్నా ఎక్కువ సార్లు ఓడిపోయింది?",
+    "column_names": [
+      "team_name",
+      "losses"
+    ],
+    "answer": [
+      [
+        "England",
+        79
+      ]
+    ],
+    "difficulty": "Easy",
+    "query_released": "SELECT team_name, COUNT(*) as losses FROM (SELECT team1 as team_name, match_winner FROM Matches WHERE start_date >= '2010-01-01' UNION ALL SELECT team2, match_winner FROM Matches WHERE start_date >= '2010-01-01') WHERE match_winner IS NOT NULL AND team_name != match_winner GROUP BY team_name ORDER BY losses DESC LIMIT 1",
+    "answer_released": [
+      [
+        "England",
+        82
+      ]
+    ],
+    "audit": {
+      "status": "corrected",
+      "categories": [
+        "after_year"
+      ],
+      "problems": [
+        "'after YYYY' is coded as `start_date >= 'YYYY-01-01'`, which includes YYYY itself. Q168 uses YYYY+1, and 94% of the models' answers leave YYYY out."
+      ]
+    }
+  },
+  {
+    "db_id": "tests",
+    "question": "How many matches did Pakistan lose after 2010?",
+    "query": "SELECT COUNT(*) FROM Matches WHERE (team1 = 'Pakistan' OR team2 = 'Pakistan') AND match_winner IS NOT NULL AND match_winner != 'Pakistan' AND start_date >= '2011-01-01'",
+    "question_english": "How many matches did Pakistan lose after 2010?",
+    "question_hindi_1": "2010 के बाद पाकिस्तान ने कितने मैच हारे?",
+    "question_punjabi": "2010 ਤੋਂ ਬਾਅਦ Pakistan ਨੇ ਕਿੰਨੇ ਮੈਚ ਹਾਰੇ?",
+    "question_telugu": "2010 తరువాత పాకిస్థాన్ ఎన్ని మ్యాచులు ఓడిపోయింది?",
+    "column_names": [
+      "COUNT(*)"
+    ],
+    "answer": [
+      [
+        50
+      ]
+    ],
+    "difficulty": "Easy",
+    "query_released": "SELECT COUNT(*) FROM Matches WHERE (team1 = 'Pakistan' OR team2 = 'Pakistan') AND match_winner IS NOT NULL AND match_winner != 'Pakistan' AND start_date >= '2010-01-01'",
+    "answer_released": [
+      [
+        56
+      ]
+    ],
+    "audit": {
+      "status": "corrected",
+      "categories": [
+        "after_year"
+      ],
+      "problems": [
+        "'after YYYY' is coded as `start_date >= 'YYYY-01-01'`, which includes YYYY itself. Q168 uses YYYY+1, and 94% of the models' answers leave YYYY out."
+      ]
+    }
+  },
+  {
+    "db_id": "tests",
+    "question": "How many matches were played in 2021?",
+    "query": "SELECT COUNT(*) FROM Matches WHERE strftime('%Y', start_date) = '2021'",
+    "question_english": "How many matches were played in 2021?",
+    "question_hindi_1": "2021 में कितने मैच खेले गए?",
+    "question_punjabi": "2021 ਵਿੱਚ ਕਿੰਨੇ ਮੈਚ ਖੇਡੇ ਗਏ ਸਨ?",
+    "question_telugu": "2021లో ఎన్ని మ్యాచులు జరిగాయి?",
+    "column_names": [
+      "COUNT(*)"
+    ],
+    "answer": [
+      [
+        44
+      ]
+    ],
+    "difficulty": "Easy",
+    "query_released": "SELECT COUNT(*) FROM Matches WHERE season LIKE '2021%'",
+    "answer_released": [
+      [
+        47
+      ]
+    ],
+    "audit": {
+      "status": "corrected",
+      "categories": [
+        "calendar_year"
+      ],
+      "problems": [
+        "'in YYYY' is coded as `season LIKE 'YYYY%'`, which counts the YYYY/YY+1 season and misses Jan-Mar matches of the YYYY-1/YY season. The DK prompt says to use the year of `start_date`."
       ]
     }
   },
@@ -6140,39 +6122,6 @@
       ],
       "problems": [
         "'in YYYY' is coded as `season LIKE 'YYYY%'`, which counts the YYYY/YY+1 season and misses Jan-Mar matches of the YYYY-1/YY season. The DK prompt says to use the year of `start_date`."
-      ]
-    }
-  },
-  {
-    "db_id": "tests",
-    "question": "How many matches ended by wickets after 2010?",
-    "query": "SELECT COUNT(*) FROM Matches WHERE result_type = 'wickets' AND start_date >= '2011-01-01'",
-    "question_english": "How many matches ended by wickets after 2010?",
-    "question_hindi_1": "2010 के बाद कितने मैच विकेट से समाप्त हुए?",
-    "question_punjabi": "2010 ਤੋਂ ਬਾਅਦ ਕਿੰਨੇ ਮੈਚ ਵਿਕਟਾਂ ਨਾਲ ਖਤਮ ਹੋਏ?",
-    "question_telugu": "2010 తరువాత ఎన్ని మ్యాచులు విక్కెట్లతో ముగిశాయి?",
-    "column_names": [
-      "COUNT(*)"
-    ],
-    "answer": [
-      [
-        166
-      ]
-    ],
-    "difficulty": "Easy",
-    "query_released": "SELECT COUNT(*) FROM Matches WHERE result_type = 'wickets' AND start_date >= '2010-01-01'",
-    "answer_released": [
-      [
-        178
-      ]
-    ],
-    "audit": {
-      "status": "corrected",
-      "categories": [
-        "after_year"
-      ],
-      "problems": [
-        "'after YYYY' is coded as `start_date >= 'YYYY-01-01'`, which includes YYYY itself. Q168 uses YYYY+1, and 94% of the models' answers leave YYYY out."
       ]
     }
   },
@@ -6612,116 +6561,6 @@
   },
   {
     "db_id": "tests",
-    "question": "List up to 10 players with the most runs in away matches after 2015.",
-    "query": "WITH city_country(city, country) AS (VALUES ('Abu Dhabi', 'UAE'), ('Adelaide', 'Australia'), ('Ahmedabad', 'India'), ('Antigua', 'West Indies'), ('Auckland', 'New Zealand'), ('Bangalore', 'India'), ('Barbados', 'West Indies'), ('Belfast', 'Ireland'), ('Bengaluru', 'India'), ('Birmingham', 'England'), ('Bloemfontein', 'South Africa'), ('Bogra', 'Bangladesh'), ('Bowral', 'Australia'), ('Bridgetown', 'West Indies'), ('Brisbane', 'Australia'), ('Bristol', 'England'), ('Bulawayo', 'Zimbabwe'), ('Canberra', 'Australia'), ('Canterbury', 'England'), ('Cape Town', 'South Africa'), ('Cardiff', 'England'), ('Carrara', 'Australia'), ('Centurion', 'South Africa'), ('Chandigarh', 'India'), ('Chattogram', 'Bangladesh'), ('Chennai', 'India'), ('Chester-le-Street', 'England'), ('Chittagong', 'Bangladesh'), ('Christchurch', 'New Zealand'), ('Colombo', 'Sri Lanka'), ('Darwin', 'Australia'), ('Delhi', 'India'), ('Dhaka', 'Bangladesh'), ('Dharamsala', 'India'), ('Dominica', 'West Indies'), ('Dublin', 'Ireland'), ('Dunedin', 'New Zealand'), ('Durban', 'South Africa'), ('Faisalabad', 'Pakistan'), ('Fatullah', 'Bangladesh'), ('Galle', 'Sri Lanka'), ('Gqeberha', 'South Africa'), ('Grenada', 'West Indies'), ('Gros Islet', 'West Indies'), ('Guwahati', 'India'), ('Guyana', 'West Indies'), ('Hamilton', 'New Zealand'), ('Harare', 'Zimbabwe'), ('Hobart', 'Australia'), ('Hyderabad', 'India'), ('Indore', 'India'), ('Jamaica', 'West Indies'), ('Johannesburg', 'South Africa'), ('Kandy', 'Sri Lanka'), ('Kanpur', 'India'), ('Karachi', 'Pakistan'), ('Khulna', 'Bangladesh'), ('Kingston', 'West Indies'), ('Kolkata', 'India'), ('Lahore', 'Pakistan'), ('Leeds', 'England'), ('Leicester', 'England'), ('London', 'England'), ('Manchester', 'England'), ('Melbourne', 'Australia'), ('Mirpur', 'Bangladesh'), ('Mount Maunganui', 'New Zealand'), ('Multan', 'Pakistan'), ('Mumbai', 'India'), ('Nagpur', 'India'), ('Napier', 'New Zealand'), ('Navi Mumbai', 'India'), ('North Sound', 'West Indies'), ('Nottingham', 'England'), ('Pallekele', 'Sri Lanka'), ('Perth', 'Australia'), ('Port Elizabeth', 'South Africa'), ('Port of Spain', 'West Indies'), ('Potchefstroom', 'South Africa'), ('Providence', 'West Indies'), ('Pune', 'India'), ('Rajkot', 'India'), ('Ranchi', 'India'), ('Rawalpindi', 'Pakistan'), ('Roseau', 'West Indies'), ('Southampton', 'England'), ('St George''s', 'West Indies'), ('St John''s', 'West Indies'), ('St Kitts', 'West Indies'), ('St Lucia', 'West Indies'), ('St Vincent', 'West Indies'), ('Sydney', 'Australia'), ('Sylhet', 'Bangladesh'), ('Taunton', 'England'), ('Trinidad', 'West Indies'), ('Visakhapatnam', 'India'), ('Wellington', 'New Zealand'), ('Worcester', 'England'), ('Wormsley', 'England')), venue_country(venue, country) AS (VALUES ('Adelaide Oval', 'Australia'), ('Chittagong Divisional Stadium', 'Bangladesh'), ('Dubai International Cricket Stadium', 'UAE'), ('Galle International Stadium', 'Sri Lanka'), ('Harare Sports Club', 'Zimbabwe'), ('Melbourne Cricket Ground', 'Australia'), ('Multan Cricket Stadium', 'Pakistan'), ('Pallekele International Cricket Stadium', 'Sri Lanka'), ('Perth Stadium', 'Australia'), ('Sharjah Cricket Stadium', 'UAE'), ('Sydney Cricket Ground', 'Australia'), ('Sylhet International Cricket Stadium', 'Bangladesh')), match_country AS (SELECT m.match_id, COALESCE(cc.country, vc.country) AS country, CASE WHEN COALESCE(cc.country, vc.country) IN (m.team1, m.team2) THEN COALESCE(cc.country, vc.country) END AS home FROM Matches m LEFT JOIN city_country cc ON cc.city = m.city LEFT JOIN venue_country vc ON m.city IS NULL AND vc.venue = m.venue) SELECT p.player_name, SUM(d.runs_scored) runs FROM Deliveries d JOIN Players p ON d.striker_id = p.player_id JOIN Matches m ON d.match_id = m.match_id JOIN match_country mc USING (match_id) WHERE m.start_date >= '2016-01-01' AND mc.home IS NOT NULL AND d.batting_team != mc.home GROUP BY p.player_id ORDER BY runs DESC LIMIT 10",
-    "question_english": "List up to 10 players with the most runs in away matches after 2015.",
-    "question_hindi_1": "2015 के बाद बाहर खेले गए मैचों में सबसे अधिक रन बनाने वाले अधिकतम 10 खिलाड़ियों की सूची बनाएं।",
-    "question_punjabi": "2015 ਤੋਂ ਬਾਅਦ ਦੂਰ ਮੈਚਾਂ ਵਿੱਚ ਸਭ ਤੋਂ ਵੱਧ ਰਨ ਬਣਾਉਣ ਵਾਲੇ 10 ਖਿਡਾਰੀਆਂ ਦੀ ਸੂਚੀ ਬਣਾਓ।",
-    "question_telugu": "2015 తరువాత బయిట ఆడిన మ్యాచులలో అన్నిటికన్నా ఎక్కువ పరుగులు సంపాదించిన 10 క్రీడాకార్లు ఎవరు?",
-    "column_names": [
-      "player_name",
-      "runs"
-    ],
-    "answer": [
-      [
-        "JE Root",
-        5499
-      ],
-      [
-        "SPD Smith",
-        3388
-      ],
-      [
-        "BA Stokes",
-        3307
-      ],
-      [
-        "V Kohli",
-        2839
-      ],
-      [
-        "UT Khawaja",
-        2515
-      ],
-      [
-        "KL Rahul",
-        2384
-      ],
-      [
-        "CA Pujara",
-        2353
-      ],
-      [
-        "RR Pant",
-        2321
-      ],
-      [
-        "JM Bairstow",
-        2256
-      ],
-      [
-        "DM de Silva",
-        2239
-      ]
-    ],
-    "difficulty": "Medium",
-    "query_released": "SELECT p.player_name, SUM(d.runs_scored) as runs FROM Deliveries d JOIN Players p ON d.striker_id = p.player_id JOIN Matches m ON d.match_id = m.match_id WHERE m.start_date >= '2015-01-01' AND d.batting_team != m.team1 GROUP BY p.player_id ORDER BY runs DESC LIMIT 10",
-    "answer_released": [
-      [
-        "JE Root",
-        5544
-      ],
-      [
-        "SPD Smith",
-        4203
-      ],
-      [
-        "BA Stokes",
-        3487
-      ],
-      [
-        "KC Brathwaite",
-        3047
-      ],
-      [
-        "KS Williamson",
-        2840
-      ],
-      [
-        "Azhar Ali",
-        2759
-      ],
-      [
-        "V Kohli",
-        2649
-      ],
-      [
-        "TWM Latham",
-        2589
-      ],
-      [
-        "BKG Mendis",
-        2561
-      ],
-      [
-        "FDM Karunaratne",
-        2532
-      ]
-    ],
-    "audit": {
-      "status": "corrected",
-      "categories": [
-        "home_away",
-        "after_year"
-      ],
-      "problems": [
-        "Treats `team1` as the home side, but `team1` is the home team in only 638 of the 899 matches (team2 in 225; 36 are at neutral venues). Also includes 2015.",
-        "Treats `team1` as the home side, but `team1` is the home team in only 638 of the 899 matches (team2 in 225; 36 are at neutral venues). Also includes 2015."
-      ]
-    }
-  },
-  {
-    "db_id": "tests",
     "question": "List the top 5 players with most runs in Test matches after 2015.",
     "query": "SELECT p.player_name, SUM(d.runs_scored) as runs FROM Deliveries d JOIN Players p ON d.striker_id = p.player_id JOIN Matches m ON d.match_id = m.match_id WHERE m.start_date >= '2016-01-01' GROUP BY p.player_id ORDER BY runs DESC LIMIT 5",
     "question_english": "List the top 5 players with most runs in Test matches after 2015.",
@@ -6844,6 +6683,74 @@
       [
         "K Rabada",
         340
+      ]
+    ],
+    "audit": {
+      "status": "corrected",
+      "categories": [
+        "after_year"
+      ],
+      "problems": [
+        "'after YYYY' is coded as `start_date >= 'YYYY-01-01'`, which includes YYYY itself. Q168 uses YYYY+1, and 94% of the models' answers leave YYYY out."
+      ]
+    }
+  },
+  {
+    "db_id": "tests",
+    "question": "List the top 5 players with most centuries after 2015.",
+    "query": "SELECT p.player_name, COUNT(*) as centuries FROM (SELECT d.match_id, d.inning, d.striker_id, SUM(d.runs_scored) as runs FROM Deliveries d JOIN Matches m ON d.match_id = m.match_id WHERE m.start_date >= '2016-01-01' GROUP BY d.match_id, d.inning, d.striker_id HAVING runs >= 100) t JOIN Players p ON t.striker_id = p.player_id GROUP BY p.player_id ORDER BY centuries DESC LIMIT 5",
+    "question_english": "List the top 5 players with most centuries after 2015.",
+    "question_hindi_1": "2015 के बाद सबसे अधिक शतक लगाने वाले शीर्ष 5 खिलाड़ियों की सूची बनाएं।",
+    "question_punjabi": "2015 ਤੋਂ ਬਾਅਦ ਸਭ ਤੋਂ ਵੱਧ ਸੈਂਕੜੇ ਲਗਾਉਣ ਵਾਲੇ ਚੋਟੀ ਦੇ 5 ਖਿਡਾਰੀਆਂ ਦੀ ਸੂਚੀ ਬਣਾਓ।",
+    "question_telugu": "2015 తరువాత అన్నిటికన్నా ఎక్కువ సార్లు శతకం సంపాదించిన 5 క్రీడాకార్లు ఎవరు?",
+    "column_names": [
+      "player_name",
+      "centuries"
+    ],
+    "answer": [
+      [
+        "JE Root",
+        33
+      ],
+      [
+        "SPD Smith",
+        24
+      ],
+      [
+        "KS Williamson",
+        20
+      ],
+      [
+        "V Kohli",
+        19
+      ],
+      [
+        "TWM Latham",
+        13
+      ]
+    ],
+    "difficulty": "Medium",
+    "query_released": "SELECT p.player_name, COUNT(*) as centuries FROM (SELECT d.match_id, d.inning, d.striker_id, SUM(d.runs_scored) as runs FROM Deliveries d JOIN Matches m ON d.match_id = m.match_id WHERE m.start_date >= '2015-01-01' GROUP BY d.match_id, d.inning, d.striker_id HAVING runs >= 100) t JOIN Players p ON t.striker_id = p.player_id GROUP BY p.player_id ORDER BY centuries DESC LIMIT 5",
+    "answer_released": [
+      [
+        "JE Root",
+        36
+      ],
+      [
+        "SPD Smith",
+        30
+      ],
+      [
+        "KS Williamson",
+        25
+      ],
+      [
+        "V Kohli",
+        21
+      ],
+      [
+        "UT Khawaja",
+        16
       ]
     ],
     "audit": {
@@ -6994,71 +6901,71 @@
   },
   {
     "db_id": "tests",
-    "question": "List the top 5 bowlers with most maiden overs after 2015.",
-    "query": "SELECT p2.player_name, COUNT(*) FROM (SELECT d.match_id, d.inning, d.over_number, d.bowler_id FROM Deliveries d JOIN Players p ON d.bowler_id = p.player_id JOIN Matches m ON d.match_id = m.match_id WHERE m.start_date >= '2016-01-01' GROUP BY d.match_id, d.inning, d.over_number, d.bowler_id HAVING SUM(d.runs_scored + d.wides + d.noballs) = 0) t JOIN Players p2 ON p2.player_id = t.bowler_id GROUP BY t.bowler_id ORDER BY COUNT(*) DESC LIMIT 5",
-    "question_english": "List the top 5 bowlers with most maiden overs after 2015.",
-    "question_hindi_1": "2015 के बाद सबसे अधिक मेडन ओवर डालने वाले शीर्ष 5 गेंदबाज़ों की सूची बनाएं।",
-    "question_punjabi": "2015 ਤੋਂ ਬਾਅਦ ਸਭ ਤੋਂ ਵੱਧ ਮੇਡਨ ਓਵਰਾਂ ਵਾਲੇ ਚੋਟੀ ਦੇ 5 ਗੇਂਦਬਾਜ਼ਾਂ ਦੀ ਸੂਚੀ ਬਣਾਓ।",
-    "question_telugu": "2015 తరువాత అన్నిటికన్నా ఎక్కువ మైడేన్ ఓవర్లు విసిరిన 5 బౌలర్లు ఎవరు?",
+    "question": "List the top 5 players with most ducks after 2015.",
+    "query": "SELECT p.player_name, COUNT(*) ducks FROM Deliveries d JOIN Matches m ON m.match_id = d.match_id JOIN Players p ON p.player_id = d.player_out_id LEFT JOIN (SELECT match_id, inning, striker_id, SUM(runs_scored) r FROM Deliveries GROUP BY 1,2,3) i ON i.match_id = d.match_id AND i.inning = d.inning AND i.striker_id = d.player_out_id WHERE m.start_date >= '2016-01-01' AND COALESCE(i.r, 0) = 0 GROUP BY p.player_id ORDER BY ducks DESC LIMIT 5",
+    "question_english": "List the top 5 players with most ducks after 2015.",
+    "question_hindi_1": "2015 के बाद सबसे अधिक डक पर आउट होने वाले शीर्ष 5 खिलाड़ियों की सूची बनाएं।",
+    "question_punjabi": "2015 ਤੋਂ ਬਾਅਦ ਸਭ ਤੋਂ ਵੱਧ ਖਿਲਵਾੜਾਂ ਵਾਲੇ ਚੋਟੀ ਦੇ 5 ਖਿਡਾਰੀਆਂ ਦੀ ਸੂਚੀ ਬਣਾਓ।",
+    "question_telugu": "2015 తరువాత అన్నిటికన్నా ఎక్కువ సార్లు డక్ తో అవుట్ అయ్యిన 5 క్రీడాకార్లు ఎవరు?",
     "column_names": [
       "player_name",
-      "COUNT(*)"
+      "ducks"
     ],
     "answer": [
       [
-        "JM Anderson",
-        747
+        "JJ Bumrah",
+        28
       ],
       [
-        "NM Lyon",
-        747
+        "K Rabada",
+        21
       ],
       [
         "SCJ Broad",
-        650
+        20
       ],
       [
-        "R Ashwin",
-        617
+        "KA Maharaj",
+        19
       ],
       [
-        "RA Jadeja",
-        576
+        "Mominul Haque",
+        17
       ]
     ],
     "difficulty": "Medium",
-    "query_released": "SELECT p.player_name, COUNT(*) as maidens FROM (SELECT d.match_id, d.inning, d.over_number, d.bowler_id FROM Deliveries d JOIN Matches m ON d.match_id = m.match_id WHERE m.start_date >= '2015-01-01' GROUP BY d.match_id, d.inning, d.over_number, d.bowler_id HAVING SUM(d.runs_scored + d.extra_runs) = 0) t JOIN Players p ON t.bowler_id = p.player_id GROUP BY p.player_id ORDER BY maidens DESC LIMIT 5",
+    "query_released": "SELECT p.player_name, COUNT(*) as ducks FROM (SELECT d.match_id, d.inning, d.player_out_id FROM Deliveries d JOIN Matches m ON d.match_id = m.match_id WHERE m.start_date >= '2015-01-01' GROUP BY d.match_id, d.inning, d.player_out_id HAVING SUM(d.runs_scored) = 0 AND d.player_out_id IS NOT NULL) t JOIN Players p ON t.player_out_id = p.player_id GROUP BY p.player_id ORDER BY ducks DESC LIMIT 5",
     "answer_released": [
       [
-        "NM Lyon",
-        799
+        "JE Root",
+        239
       ],
       [
-        "JM Anderson",
-        797
+        "BA Stokes",
+        195
       ],
       [
-        "SCJ Broad",
-        710
+        "FDM Karunaratne",
+        158
       ],
       [
-        "R Ashwin",
-        667
+        "KC Brathwaite",
+        152
       ],
       [
-        "JR Hazlewood",
-        612
+        "SPD Smith",
+        149
       ]
     ],
     "audit": {
       "status": "corrected",
       "categories": [
-        "after_year",
-        "dk_conflict"
+        "sql_bug",
+        "after_year"
       ],
       "problems": [
-        "Maiden definition (as Q62). Also includes 2015.",
-        "Maiden definition (as Q62). Also includes 2015."
+        "Duck logic as in Q21 (Root '239 ducks'). Also includes 2015.",
+        "Duck logic as in Q21 (Root '239 ducks'). Also includes 2015."
       ]
     }
   },
@@ -7264,27 +7171,6 @@
       "problems": [
         "'after YYYY' is coded as `start_date >= 'YYYY-01-01'`, which includes YYYY itself. Q168 uses YYYY+1, and 94% of the models' answers leave YYYY out."
       ]
-    }
-  },
-  {
-    "db_id": "tests",
-    "question": "How many matches did South Africa lose after 2015?",
-    "query": "SELECT COUNT(*) FROM Matches WHERE (team1 = 'South Africa' OR team2 = 'South Africa') AND match_winner IS NOT NULL AND match_winner != 'South Africa' AND start_date >= '2016-01-01'",
-    "question_english": "How many matches did South Africa lose after 2015?",
-    "question_hindi_1": "2015 के बाद दक्षिण अफ्रीका ने कितने मैच हारे?",
-    "question_punjabi": "2015 ਤੋਂ ਬਾਅਦ South Africa ਨੇ ਕਿੰਨੇ ਮੈਚ ਹਾਰੇ?",
-    "question_telugu": "2015 తరువాత సౌత్ ఆఫ్రికా ఎన్ని మ్యాచులు ఓడిపోయింది?",
-    "column_names": [
-      "COUNT(*)"
-    ],
-    "answer": [
-      [
-        32
-      ]
-    ],
-    "difficulty": "Easy",
-    "audit": {
-      "status": "unchanged"
     }
   }
 ]

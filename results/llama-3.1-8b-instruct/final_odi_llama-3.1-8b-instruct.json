@@ -2,36 +2,36 @@
  "model": "meta-llama/Llama-3.1-8B-Instruct",
  "condition": "SO",
  "condition_meaning": "schema only, no domain knowledge",
- "benchmark": "CricBench ODI, final set: 100 questions x 4 languages = 400 instances",
+ "benchmark": "CricBench ODI, final set: 99 questions x 4 languages = 396 instances (question 11 excluded as a duplicate of question 6)",
  "gold": "data/full_datasets/odi.json",
  "database": "odi.db (sha256 1e389b42...)",
  "metric": "EX = the query executes within the time limit. DMA = the answer contains the gold result: same rows in any order, every gold column present, extra columns and a different column order accepted, floats rounded to 2 decimals (scripts/dma_eval.py)",
  "setting": "local vLLM on SLURM, temperature 0, max output tokens 512; SQL time limit 20 s",
  "summary": {
-  "n": 400,
-  "EX": 72.25,
+  "n": 396,
+  "EX": 71.97,
   "DMA": 0.0,
   "by_language": {
    "english": {
-    "EX": 70.0,
+    "EX": 69.7,
     "DMA": 0.0
    },
    "hindi": {
-    "EX": 78.0,
+    "EX": 77.78,
     "DMA": 0.0
    },
    "telugu": {
-    "EX": 73.0,
+    "EX": 72.73,
     "DMA": 0.0
    },
    "punjabi": {
-    "EX": 68.0,
+    "EX": 67.68,
     "DMA": 0.0
    }
   },
   "truncated": 9,
-  "prompt_tokens": 311102,
-  "output_tokens": 49395,
+  "prompt_tokens": 308098,
+  "output_tokens": 48970,
   "upstream_cost_usd": null
  },
  "records": [
@@ -649,62 +649,6 @@
    "truncated": false,
    "input_tokens": 835,
    "output_tokens": 90,
-   "reasoning_tokens": 0
-  },
-  {
-   "base_question_id": 11,
-   "language": "english",
-   "difficulty": "Medium",
-   "question": "Which players took the most wickets in Powerplay 1 in the 2019 World Cup?",
-   "gold_sql": "WITH w AS (SELECT D.bowler_id, COUNT(*) AS wickets FROM Deliveries D JOIN Matches M ON D.match_id = M.match_id WHERE M.season = '2019' AND D.inning <= 2 AND D.over_number < 10 AND D.player_out_id IS NOT NULL AND D.wicket_type NOT IN ('run out','retired hurt','obstructing the field') GROUP BY D.bowler_id), ranked AS (SELECT *, RANK() OVER (ORDER BY wickets DESC) AS rk FROM w) SELECT P.player_name, R.wickets FROM ranked R JOIN Players P ON R.bowler_id = P.player_id WHERE R.rk <= 4 ORDER BY R.wickets DESC, P.player_name;",
-   "generated_sql": "SELECT T1.player_name \nFROM Players AS T1 \nJOIN Deliveries AS T2 ON T1.player_id = T2.bowler_id \nJOIN Matches AS T3 ON T2.match_id = T3.match_id \nWHERE T3.season = '2019' \nAND T2.inning = 1 \nAND T2.over_number <= 10 \nAND T2.ball_number <= 6 \nAND T2.wides = 0 \nAND T2.noballs = 0 \nGROUP BY T1.player_id \nORDER BY COUNT(T2.delivery_id) DESC \nLIMIT 1",
-   "ex_correct": 1,
-   "dma": 0,
-   "truncated": false,
-   "input_tokens": 690,
-   "output_tokens": 124,
-   "reasoning_tokens": 0
-  },
-  {
-   "base_question_id": 11,
-   "language": "hindi",
-   "difficulty": "Medium",
-   "question": "2019 विश्व कप में पावरप्ले 1 में सबसे अधिक विकेट किसने लिए?",
-   "gold_sql": "WITH w AS (SELECT D.bowler_id, COUNT(*) AS wickets FROM Deliveries D JOIN Matches M ON D.match_id = M.match_id WHERE M.season = '2019' AND D.inning <= 2 AND D.over_number < 10 AND D.player_out_id IS NOT NULL AND D.wicket_type NOT IN ('run out','retired hurt','obstructing the field') GROUP BY D.bowler_id), ranked AS (SELECT *, RANK() OVER (ORDER BY wickets DESC) AS rk FROM w) SELECT P.player_name, R.wickets FROM ranked R JOIN Players P ON R.bowler_id = P.player_id WHERE R.rk <= 4 ORDER BY R.wickets DESC, P.player_name;",
-   "generated_sql": "SELECT T1.player_name \nFROM Players AS T1 \nJOIN Deliveries AS T2 ON T1.player_id = T2.bowler_id \nJOIN Matches AS T3 ON T2.match_id = T3.match_id \nWHERE T3.season = '2019' \nAND T2.ball_number IN (1, 2, 3, 4, 5, 6) \nAND T2.wides = 0 \nAND T2.noballs = 0 \nGROUP BY T1.player_id \nORDER BY COUNT(T2.delivery_id) DESC \nLIMIT 1",
-   "ex_correct": 1,
-   "dma": 0,
-   "truncated": false,
-   "input_tokens": 702,
-   "output_tokens": 122,
-   "reasoning_tokens": 0
-  },
-  {
-   "base_question_id": 11,
-   "language": "telugu",
-   "difficulty": "Medium",
-   "question": "2019 వరల్డ్ కప్పులో పవర్ప్లే 1 లో ఏ క్రీడాకార్లు అన్నిటికన్నా ఎక్కువ వికెట్లు తీసుకున్నారు?",
-   "gold_sql": "WITH w AS (SELECT D.bowler_id, COUNT(*) AS wickets FROM Deliveries D JOIN Matches M ON D.match_id = M.match_id WHERE M.season = '2019' AND D.inning <= 2 AND D.over_number < 10 AND D.player_out_id IS NOT NULL AND D.wicket_type NOT IN ('run out','retired hurt','obstructing the field') GROUP BY D.bowler_id), ranked AS (SELECT *, RANK() OVER (ORDER BY wickets DESC) AS rk FROM w) SELECT P.player_name, R.wickets FROM ranked R JOIN Players P ON R.bowler_id = P.player_id WHERE R.rk <= 4 ORDER BY R.wickets DESC, P.player_name;",
-   "generated_sql": "SELECT T1.player_name \nFROM Players AS T1 \nJOIN Deliveries AS T2 ON T1.player_id = T2.bowler_id \nJOIN Matches AS T3 ON T2.match_id = T3.match_id \nWHERE T3.season = '2019' AND T3.match_id = 1 AND T2.wides = 0 AND T2.noballs = 0",
-   "ex_correct": 1,
-   "dma": 0,
-   "truncated": false,
-   "input_tokens": 824,
-   "output_tokens": 82,
-   "reasoning_tokens": 0
-  },
-  {
-   "base_question_id": 11,
-   "language": "punjabi",
-   "difficulty": "Medium",
-   "question": "2019 ਵਿਸ਼ਵ ਕੱਪ ਵਿੱਚ ਪਾਵਰਪਲੇ 1 ਵਿੱਚ ਸਭ ਤੋਂ ਵੱਧ ਵਿਕਟਾਂ ਕਿਹੜੇ ਖਿਡਾਰੀਆਂ ਨੇ ਲਈਆਂ?",
-   "gold_sql": "WITH w AS (SELECT D.bowler_id, COUNT(*) AS wickets FROM Deliveries D JOIN Matches M ON D.match_id = M.match_id WHERE M.season = '2019' AND D.inning <= 2 AND D.over_number < 10 AND D.player_out_id IS NOT NULL AND D.wicket_type NOT IN ('run out','retired hurt','obstructing the field') GROUP BY D.bowler_id), ranked AS (SELECT *, RANK() OVER (ORDER BY wickets DESC) AS rk FROM w) SELECT P.player_name, R.wickets FROM ranked R JOIN Players P ON R.bowler_id = P.player_id WHERE R.rk <= 4 ORDER BY R.wickets DESC, P.player_name;",
-   "generated_sql": "SELECT T1.player_name \nFROM Players AS T1 \nJOIN Deliveries AS T2 ON T1.player_id = T2.bowler_id \nJOIN Matches AS T3 ON T2.match_id = T3.match_id \nWHERE T3.season = '2019' AND T3.stage = 'Group' AND T3.match_winner IS NOT NULL AND T2.wicket_type NOT IN ('run out', 'retired hurt', 'obstructing the field')",
-   "ex_correct": 1,
-   "dma": 0,
-   "truncated": false,
-   "input_tokens": 788,
-   "output_tokens": 97,
    "reasoning_tokens": 0
   },
   {

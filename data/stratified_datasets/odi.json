@@ -51,6 +51,28 @@
   },
   {
     "db_id": "wc_db",
+    "context_url": "https://www.cricbuzz.com/live-cricket-scores/20284/nz-vs-eng-final-icc-cricket-world-cup-2019",
+    "question": "Which players have the most wickets in powerplay 1 in the 2019 World Cup? Mention the player name and the number of wickets.",
+    "query": "WITH w AS (SELECT D.bowler_id, COUNT(*) AS wickets FROM Deliveries D JOIN Matches M ON D.match_id = M.match_id WHERE M.season = '2019' AND D.inning <= 2 AND D.over_number < 10 AND D.player_out_id IS NOT NULL AND D.wicket_type NOT IN ('run out','retired hurt','obstructing the field') GROUP BY D.bowler_id), ranked AS (SELECT *, RANK() OVER (ORDER BY wickets DESC) AS rk FROM w) SELECT P.player_name, R.wickets FROM ranked R JOIN Players P ON R.bowler_id = P.player_id WHERE R.rk <= 4 ORDER BY R.wickets DESC, P.player_name;",
+    "difficulty": "Easy",
+    "answer": [
+      "('MJ Henry', 8)",
+      "('CR Woakes', 7)",
+      "('SS Cottrell', 7)",
+      "('JC Archer', 6)",
+      "('TA Boult', 6)"
+    ],
+    "question_english": "Which players have the most wickets in powerplay 1 in the 2019 World Cup? Mention the player name and the number of wickets.",
+    "question_hindi": "2019 विश्व कप में पावरप्ले 1 में सबसे अधिक विकेट किसने लिए? खिलाड़ी का नाम और विकेटों की संख्या बताएं।",
+    "question_punjabi": "2019 ਵਿਸ਼ਵ ਕੱਪ ਵਿੱਚ powerplay 1 ਵਿੱਚ ਸਭ ਤੋਂ ਵੱਧ ਵਿਕਟਾਂ ਕਿਹੜੇ ਖਿਡਾਰੀਆਂ ਨੇ ਲਈਆਂ? ਖਿਡਾਰੀ ਦਾ ਨਾਮ ਅਤੇ ਵਿਕਟਾਂ ਦੀ ਗਿਣਤੀ ਦੱਸੋ।",
+    "question_telugu": "ఏ క్రీడాకార్ల దగ్గర 2019 వరల్డ్ కప్పులో పవర్ప్లే 1 లో అన్నిటికన్నా ఎక్కువ వికెట్లు ఉన్నాయి? క్రీడాకార్ల పేరులు మరియు వికెట్ల సంఖ్య రాయండి.",
+    "column_names": [
+      "Player Name",
+      "Number of wickets"
+    ]
+  },
+  {
+    "db_id": "wc_db",
     "context_url": "https://www.cricbuzz.com/cricket-series/6732/icc-cricket-world-cup-2023/stats",
     "question": "After Virat Kohli's record 2023/24 World Cup campaign, which players scored the second and third highest runs in a single ODI World Cup edition after the 2002/03 season? Mention the player name, season and total runs.",
     "query": "SELECT P.player_name, M.season, SUM(D.runs_scored) AS total_runs FROM Deliveries D JOIN Matches M ON D.match_id = M.match_id JOIN Players P ON D.striker_id = P.player_id WHERE CAST(substr(M.season,1,4) AS INTEGER) >= 2002 GROUP BY P.player_name, M.season ORDER BY total_runs DESC LIMIT 2 OFFSET 1;",
@@ -86,24 +108,6 @@
       "Player Name",
       "Season",
       "Number of Wickets"
-    ]
-  },
-  {
-    "db_id": "wc_db",
-    "context_url": "https://www.cricbuzz.com/cricket-series/2697/icc-cricket-world-cup-2019/stats",
-    "question": "Which team took the highest average number of balls to reach a fifty in the 2019 ODI World Cup? Mention the team and the average balls taken.",
-    "query": "WITH cumulative AS (SELECT D.match_id, D.inning, D.striker_id, D.batting_team, SUM(D.runs_scored) OVER (PARTITION BY D.match_id, D.inning, D.striker_id ORDER BY D.delivery_id) AS running_runs, SUM(CASE WHEN D.wides = 0 THEN 1 ELSE 0 END) OVER (PARTITION BY D.match_id, D.inning, D.striker_id ORDER BY D.delivery_id) AS balls_faced FROM Deliveries D JOIN Matches M ON D.match_id = M.match_id WHERE M.season = '2019' AND D.inning <= 2), milestone AS (SELECT match_id, inning, striker_id, batting_team, MIN(balls_faced) AS balls_to_50 FROM cumulative WHERE running_runs >= 50 GROUP BY match_id, inning, striker_id), team_avg AS (SELECT batting_team, ROUND(AVG(balls_to_50), 0) AS avg_balls_to_50 FROM milestone GROUP BY batting_team) SELECT batting_team, avg_balls_to_50 FROM team_avg WHERE avg_balls_to_50 = (SELECT MAX(avg_balls_to_50) FROM team_avg);",
-    "difficulty": "Medium",
-    "answer": [
-      "('New Zealand', 61.0)"
-    ],
-    "question_english": "Which team took the highest average number of balls to reach a fifty in the 2019 ODI World Cup? Mention the team and the average balls taken.",
-    "question_hindi": "2019 ODI विश्व कप में किस टीम ने औसतन सबसे अधिक गेंदों में अपना पचासा पूरा किया? टीम का नाम और औसत गेंदों की संख्या बताइए।",
-    "question_punjabi": "2019 ODI ਵਿਸ਼ਵ ਕੱਪ ਵਿੱਚ ਕਿਸ ਟੀਮ ਨੇ ਔਸਤ ਤੌਰ 'ਤੇ ਸਭ ਤੋਂ ਵੱਧ ਗੇਂਦਾਂ ਵਿੱਚ ਆਪਣਾ ਪਚਾਸਾ ਪੂਰਾ ਕੀਤਾ? ਟੀਮ ਦਾ ਨਾਮ ਅਤੇ ਔਸਤ ਗੇਂਦਾਂ ਦੀ ਗਿਣਤੀ ਦੱਸੋ।",
-    "question_telugu": "2019 ODI వరల్డ్ కప్‌లో సగటున అత్యధిక బంతుల్లో అర్ధశతకం పూర్తి చేసిన జట్టు ఏది? జట్టు పేరు మరియు సగటు బంతుల సంఖ్యను రాయండి.",
-    "column_names": [
-      "Team",
-      "Average Balls to Fifty"
     ]
   },
   {
@@ -181,26 +185,6 @@
   {
     "db_id": "wc_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/20282/ind-vs-nz-1st-semi-final-1-v-4-icc-cricket-world-cup-2019",
-    "question": "Which were Kane Williamson's two fastest half-centuries in the 2019 ODI World Cup? Mention the opponent, venue and balls taken.",
-    "query": "WITH cumulative AS (SELECT D.match_id, M.venue, CASE WHEN M.team1 = 'New Zealand' THEN M.team2 ELSE M.team1 END AS opponent, SUM(D.runs_scored) OVER (PARTITION BY D.match_id, D.inning ORDER BY D.delivery_id) AS running_runs, SUM(CASE WHEN D.wides = 0 THEN 1 ELSE 0 END) OVER (PARTITION BY D.match_id, D.inning ORDER BY D.delivery_id) AS balls_faced FROM Deliveries D JOIN Matches M ON D.match_id = M.match_id JOIN Players P ON D.striker_id = P.player_id WHERE P.player_name = 'KS Williamson' AND M.season = '2019' AND D.inning <= 2), milestone AS (SELECT match_id, venue, opponent, MIN(balls_faced) AS balls_to_50 FROM cumulative WHERE running_runs >= 50 GROUP BY match_id), ranked AS (SELECT *, RANK() OVER (ORDER BY balls_to_50) AS rk FROM milestone) SELECT opponent, venue, balls_to_50 FROM ranked WHERE rk <= 2 ORDER BY balls_to_50;",
-    "difficulty": "Medium",
-    "answer": [
-      "('South Africa', 'Edgbaston', 72)",
-      "('West Indies', 'Old Trafford', 75)"
-    ],
-    "question_english": "Which were Kane Williamson's two fastest half-centuries in the 2019 ODI World Cup? Mention the opponent, venue and balls taken.",
-    "question_hindi": "2019 ODI विश्व कप में केन विलियमसन की दो सबसे तेज अर्धशतक पारियाँ कौन सी थीं? विपक्षी टीम, स्थान और गेंदों की संख्या बताइए।",
-    "question_punjabi": "2019 ODI ਵਿਸ਼ਵ ਕੱਪ ਵਿੱਚ Kane Williamson ਦੀਆਂ ਦੋ ਸਭ ਤੋਂ ਤੇਜ਼ ਅਰਧ ਸੈਂਕੜੀਆਂ ਕਿਹੜੀਆਂ ਸਨ? ਵਿਰੋਧੀ ਟੀਮ, ਮੈਦਾਨ ਅਤੇ ਗੇਂਦਾਂ ਦੀ ਗਿਣਤੀ ਦੱਸੋ।",
-    "question_telugu": "2019 ODI వరల్డ్ కప్‌లో కేన్ విలియమ్సన్ చేసిన రెండు అత్యంత వేగమైన అర్ధశతకాలు ఏవి? ప్రత్యర్థి జట్టు, వేదిక మరియు బంతుల సంఖ్యను రాయండి.",
-    "column_names": [
-      "Opponent",
-      "Venue",
-      "Balls to 50"
-    ]
-  },
-  {
-    "db_id": "wc_db",
-    "context_url": "https://www.cricbuzz.com/live-cricket-scores/20282/ind-vs-nz-1st-semi-final-1-v-4-icc-cricket-world-cup-2019",
     "question": "What were the lowest Powerplay 1 scores in the 2019 ODI World Cup? Mention the batting team, opponent, venue and score.",
     "query": "WITH powerplay_scores AS (SELECT D.match_id, D.batting_team, CASE WHEN M.team1 = D.batting_team THEN M.team2 ELSE M.team1 END AS opponent, M.venue, SUM(D.runs_scored + D.extra_runs) AS runs, SUM(CASE WHEN D.player_out_id IS NOT NULL AND D.wicket_type != 'retired hurt' THEN 1 ELSE 0 END) AS wickets FROM Deliveries D JOIN Matches M ON D.match_id = M.match_id WHERE M.season = '2019' AND D.inning <= 2 AND D.over_number < 10 GROUP BY D.match_id, D.batting_team), ranked AS (SELECT *, RANK() OVER (ORDER BY runs) AS rk FROM powerplay_scores) SELECT batting_team, opponent, venue, runs || '/' || wickets AS score FROM ranked WHERE rk <= 4 ORDER BY runs, wickets DESC;",
     "difficulty": "Medium",
@@ -248,6 +232,25 @@
   },
   {
     "db_id": "wc_db",
+    "context_url": "https://www.cricbuzz.com/cricket-series/6732/icc-cricket-world-cup-2023/stats",
+    "question": "Who took the most catches (including wicketkeeper dismissals) in a single ODI World Cup edition? Mention the player name, season and number of catches.",
+    "query": "WITH c AS (SELECT F.fielder_id, M.season, COUNT(*) AS catches FROM FielderDismissals F JOIN Deliveries D ON F.delivery_id = D.delivery_id JOIN Matches M ON D.match_id = M.match_id WHERE D.wicket_type IN ('caught', 'caught and bowled') GROUP BY F.fielder_id, M.season), ranked AS (SELECT *, RANK() OVER (ORDER BY catches DESC) AS rk FROM c) SELECT P.player_name, R.season, R.catches FROM ranked R JOIN Players P ON R.fielder_id = P.player_id WHERE R.rk = 1 ORDER BY P.player_name;",
+    "difficulty": "Medium",
+    "answer": [
+      "('AC Gilchrist', '2002/03', 21)"
+    ],
+    "question_english": "Who took the most catches (including wicketkeeper dismissals) in a single ODI World Cup edition? Mention the player name, season and number of catches.",
+    "question_hindi": "एक ODI विश्व कप संस्करण में सबसे अधिक कैच (विकेटकीपर कैच सहित) किसने लिए? खिलाड़ी का नाम, सीज़न और कैच की संख्या बताइए।",
+    "question_punjabi": "ਇੱਕ ODI ਵਿਸ਼ਵ ਕੱਪ ਐਡੀਸ਼ਨ ਵਿੱਚ ਸਭ ਤੋਂ ਵੱਧ ਕੈਚ (ਵਿਕੇਟਕੀਪਰ ਕੈਚ ਸਮੇਤ) ਕਿਸਨੇ ਫੜੇ? ਖਿਡਾਰੀ ਦਾ ਨਾਮ, ਸੀਜ਼ਨ ਅਤੇ ਕੈਚਾਂ ਦੀ ਗਿਣਤੀ ਦੱਸੋ।",
+    "question_telugu": "ఒక ODI వరల్డ్ కప్పు ఎడిషన్‌లో అత్యధిక క్యాచులు (వికెట్‌కీపర్ క్యాచులతో సహా) తీసుకున్నది ఎవరు? ఆటగాడి పేరు, సీజన్ మరియు క్యాచుల సంఖ్యను పేర్కొనండి.",
+    "column_names": [
+      "Player Name",
+      "Season",
+      "Catches"
+    ]
+  },
+  {
+    "db_id": "wc_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/20283/aus-vs-eng-2nd-semi-final-2-v-3-icc-cricket-world-cup-2019",
     "question": "What were Aaron Finch's scores against England in ODI World Cups?",
     "query": "SELECT M.season, SUM(D.runs_scored) AS runs, SUM(CASE WHEN D.wides = 0 THEN 1 ELSE 0 END) AS balls_faced FROM Deliveries D JOIN Matches M ON D.match_id = M.match_id JOIN Players P ON D.striker_id = P.player_id WHERE P.player_name = 'AJ Finch' AND D.bowling_team = 'England' AND D.inning <= 2 GROUP BY D.match_id ORDER BY M.match_date;",
@@ -291,6 +294,28 @@
   },
   {
     "db_id": "wc_db",
+    "context_url": "https://www.cricbuzz.com/cricket-series/2697/icc-cricket-world-cup-2019",
+    "question": "Which players scored the most runs in knockout matches of the 2019 ODI World Cup?",
+    "query": "WITH r AS (SELECT D.striker_id, SUM(D.runs_scored) AS runs FROM Deliveries D JOIN Matches M ON D.match_id = M.match_id WHERE M.season = '2019' AND M.stage IN ('Semi Final', 'Final') AND D.inning <= 2 GROUP BY D.striker_id), ranked AS (SELECT *, RANK() OVER (ORDER BY runs DESC) AS rk FROM r) SELECT P.player_name, R.runs FROM ranked R JOIN Players P ON R.striker_id = P.player_id WHERE R.rk <= 5 ORDER BY R.runs DESC, P.player_name;",
+    "difficulty": "Medium",
+    "answer": [
+      "('JJ Roy', 102)",
+      "('KS Williamson', 97)",
+      "('LRPL Taylor', 89)",
+      "('SPD Smith', 85)",
+      "('BA Stokes', 84)"
+    ],
+    "question_english": "Which players scored the most runs in knockout matches of the 2019 ODI World Cup?",
+    "question_hindi": "2019 ODI विश्व कप के नॉकआउट मैचों में सबसे अधिक रन किसने बनाए?",
+    "question_punjabi": "2019 ODI ਵਿਸ਼ਵ ਕੱਪ ਦੇ ਨਾਕਆਊਟ ਮੈਚਾਂ ਵਿੱਚ ਸਭ ਤੋਂ ਵੱਧ ਰਨ ਕਿਹੜੇ ਖਿਡਾਰੀਆਂ ਨੇ ਬਣਾਏ?",
+    "question_telugu": "2019 ODI వరల్డ్ కప్పు నాకౌట్ మ్యాచులలో ఏ క్రీడాకార్లు అన్నిటికన్నా ఎక్కువ పరుగులు సంపాదించారు?",
+    "column_names": [
+      "Player Name",
+      "Knockout Runs"
+    ]
+  },
+  {
+    "db_id": "wc_db",
     "context_url": "https://www.cricbuzz.com/cricket-series/6732/icc-cricket-world-cup-2023",
     "question": "What are the highest individual scores in ODI World Cup knockout matches?",
     "query": "SELECT P.player_name, M.season, M.stage, SUM(D.runs_scored) AS runs FROM Deliveries D JOIN Matches M ON D.match_id = M.match_id JOIN Players P ON D.striker_id = P.player_id WHERE M.stage IN ('Quarter Final','Semi Final','Final') GROUP BY D.match_id, P.player_name ORDER BY runs DESC LIMIT 5;",
@@ -311,28 +336,6 @@
       "Season",
       "Stage",
       "Runs"
-    ]
-  },
-  {
-    "db_id": "wc_db",
-    "context_url": "https://www.cricbuzz.com/cricket-series/2697/icc-cricket-world-cup-2019",
-    "question": "Which bowlers bowled the most dot balls in the 2019 ODI World Cup?",
-    "query": "WITH d AS (SELECT D.bowler_id, COUNT(*) AS dot_balls FROM Deliveries D JOIN Matches M ON D.match_id = M.match_id WHERE M.season = '2019' AND D.inning <= 2 AND D.runs_scored = 0 AND D.wides = 0 AND D.noballs = 0 GROUP BY D.bowler_id), ranked AS (SELECT *, RANK() OVER (ORDER BY dot_balls DESC) AS rk FROM d) SELECT P.player_name, R.dot_balls FROM ranked R JOIN Players P ON R.bowler_id = P.player_id WHERE R.rk <= 5 ORDER BY R.dot_balls DESC, P.player_name;",
-    "difficulty": "Medium",
-    "answer": [
-      "('JC Archer', 333)",
-      "('TA Boult', 312)",
-      "('MA Starc', 289)",
-      "('PJ Cummins', 287)",
-      "('MJ Henry', 269)"
-    ],
-    "question_english": "Which bowlers bowled the most dot balls in the 2019 ODI World Cup?",
-    "question_hindi": "2019 विश्व कप में सबसे अधिक डॉट बॉल किसने डालीं?",
-    "question_punjabi": "2019 ODI ਵਿਸ਼ਵ ਕੱਪ ਵਿੱਚ ਸਭ ਤੋਂ ਵੱਧ ਡੌਟ ਬਾਲਾਂ ਕਿਹੜੇ ਗੇਂਦਬਾਜ਼ਾਂ ਨੇ ਸੁੱਟੀਆਂ?",
-    "question_telugu": "2019 ODI వరల్డ్ కప్పులో ఏ బౌలర్లు అన్నిటికన్నా ఎక్కువ డాట్ బాల్స విసిరారు?",
-    "column_names": [
-      "Player Name",
-      "Dot Balls"
     ]
   },
   {
@@ -378,6 +381,25 @@
     "column_names": [
       "Player Name",
       "50+ Scores"
+    ]
+  },
+  {
+    "db_id": "wc_db",
+    "context_url": "https://www.cricbuzz.com/cricket-series/6732/icc-cricket-world-cup-2023",
+    "question": "What is the largest lower-order recovery in a successful run chase in ODI World Cup history (runs added after the fall of the fifth wicket)?",
+    "query": "WITH chase_wins AS (SELECT match_id, match_winner FROM Matches WHERE result_type = 'wickets'), wk AS (SELECT D.match_id, D.delivery_id, ROW_NUMBER() OVER (PARTITION BY D.match_id ORDER BY D.delivery_id) AS wicket_num FROM Deliveries D JOIN chase_wins C ON D.match_id = C.match_id WHERE D.inning = 2 AND D.player_out_id IS NOT NULL AND D.wicket_type != 'retired hurt'), fifth AS (SELECT match_id, delivery_id FROM wk WHERE wicket_num = 5), score_at_5w AS (SELECT D.match_id, SUM(D.runs_scored + D.extra_runs) AS runs_at_5w FROM Deliveries D JOIN fifth F ON D.match_id = F.match_id WHERE D.inning = 2 AND D.delivery_id <= F.delivery_id GROUP BY D.match_id), final_scores AS (SELECT D.match_id, SUM(D.runs_scored + D.extra_runs) AS final_score FROM Deliveries D JOIN chase_wins C ON D.match_id = C.match_id WHERE D.inning = 2 GROUP BY D.match_id), r AS (SELECT M.season, C.match_winner, F.final_score - W.runs_at_5w AS recovery_runs FROM score_at_5w W JOIN final_scores F ON W.match_id = F.match_id JOIN chase_wins C ON C.match_id = W.match_id JOIN Matches M ON M.match_id = W.match_id) SELECT season, match_winner, recovery_runs FROM r WHERE recovery_runs = (SELECT MAX(recovery_runs) FROM r);",
+    "difficulty": "Hard",
+    "answer": [
+      "('2010/11', 'Ireland', 218)"
+    ],
+    "question_english": "What is the largest lower-order recovery in a successful run chase in ODI World Cup history (runs added after the fall of the fifth wicket)?",
+    "question_hindi": "ODI विश्व कप इतिहास में सफल रन चेज़ में सबसे बड़ी लोअर-ऑर्डर रिकवरी क्या है (पाँचवीं विकेट के बाद जोड़े गए रन)?",
+    "question_punjabi": "ODI ਵਿਸ਼ਵ ਕੱਪ ਦੇ ਇਤਿਹਾਸ ਵਿੱਚ ਸਫਲ ਰਨ ਚੇਜ਼ ਵਿੱਚ ਸਭ ਤੋਂ ਵੱਡੀ ਹੇਠਲੇ ਕ੍ਰਮ ਦੀ recovery ਕੀ ਹੈ (ਪੰਜਵੀਂ ਵਿਕਟ ਡਿੱਗਣ ਤੋਂ ਬਾਅਦ ਜੋੜੇ ਰਨ)?",
+    "question_telugu": "ODI వరల్డ్ కప్పు ఇతిహాసలో విజయవంతమైన రన్ చేసులో అన్నిటికన్నా పెద్ద లోవర్ ఆర్డర్ రికవరీ ఏమిటి? (ఐదవ వికెట్ పడిపోయిన తరువాత సంపాదించిన పరుగులు)",
+    "column_names": [
+      "Season",
+      "Team",
+      "Runs Added After 5th Wicket"
     ]
   },
   {
@@ -464,30 +486,6 @@
   },
   {
     "db_id": "wc_db",
-    "context_url": "https://www.cricbuzz.com/cricket-stats/icc-cricket-world-cup-2023/points-table",
-    "question": "Which teams have suffered the most defeats in ODI World Cup semi-finals from the 2002/03 edition onwards? Mention the team and number of defeats.",
-    "query": "WITH d AS (SELECT CASE WHEN match_winner = team1 THEN team2 ELSE team1 END AS team, COUNT(*) AS defeats FROM Matches WHERE stage LIKE 'Semi%' AND match_winner IS NOT NULL AND CAST(SUBSTR(season, 1, 4) AS INTEGER) >= 2002 GROUP BY team), ranked AS (SELECT *, RANK() OVER (ORDER BY defeats DESC) AS rk FROM d) SELECT team, defeats FROM ranked WHERE rk <= 4 ORDER BY defeats DESC, team;",
-    "difficulty": "Easy",
-    "answer": [
-      "('New Zealand', 3)",
-      "('South Africa', 3)",
-      "('India', 2)",
-      "('Australia', 1)",
-      "('Kenya', 1)",
-      "('Pakistan', 1)",
-      "('Sri Lanka', 1)"
-    ],
-    "question_english": "Which teams have suffered the most defeats in ODI World Cup semi-finals from the 2002/03 edition onwards? Mention the team and number of defeats.",
-    "question_hindi": "2002/03 संस्करण के बाद ODI विश्व कप सेमीफाइनल में सबसे अधिक हार किन टीमों ने झेली हैं? टीम का नाम और हारों की संख्या बताइए।",
-    "question_punjabi": "2002/03 ਐਡੀਸ਼ਨ ਤੋਂ ਬਾਅਦ ODI ਵਿਸ਼ਵ ਕੱਪ ਸੈਮੀਫਾਈਨਲ ਵਿੱਚ ਸਭ ਤੋਂ ਵੱਧ ਹਾਰਾਂ ਕਿਹੜੀਆਂ ਟੀਮਾਂ ਨੇ ਸਹੀ ਹਨ? ਟੀਮ ਦਾ ਨਾਮ ਅਤੇ ਹਾਰਾਂ ਦੀ ਗਿਣਤੀ ਦੱਸੋ।",
-    "question_telugu": "2002/03 ఎడిషన్ తర్వాత ODI వరల్డ్ కప్ సెమీఫైనల్స్‌లో అత్యధిక పరాజయాలు పొందిన జట్టులు ఏవి? జట్టు పేరు మరియు పరాజయాల సంఖ్యను రాయండి.",
-    "column_names": [
-      "Team",
-      "Defeats"
-    ]
-  },
-  {
-    "db_id": "wc_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/75647/rsa-vs-aus-2nd-semi-final-2nd-v-3rd-icc-cricket-world-cup-2023",
     "question": "Which teams have most wins in a single World Cup edition?",
     "query": "WITH team_wins AS (SELECT match_winner AS team, season, COUNT(*) AS wins FROM Matches WHERE match_winner IS NOT NULL GROUP BY match_winner, season) SELECT team, season, wins FROM team_wins ORDER BY wins DESC, team LIMIT 6;",
@@ -508,6 +506,26 @@
       "Team Name",
       "Season",
       "Wins"
+    ]
+  },
+  {
+    "db_id": "wc_db",
+    "context_url": "https://www.cricbuzz.com/live-cricket-scores/75647/rsa-vs-aus-2nd-semi-final-2nd-v-3rd-icc-cricket-world-cup-2023",
+    "question": "Give stats of AUS vs SA in ODI World Cup matches since 2016?",
+    "query": "SELECT COUNT(*) AS total_matches, SUM(CASE WHEN match_winner = 'South Africa' THEN 1 ELSE 0 END) AS sa_wins, SUM(CASE WHEN match_winner = 'Australia' THEN 1 ELSE 0 END) AS aus_wins, SUM(CASE WHEN match_winner IS NULL THEN 1 ELSE 0 END) AS no_results FROM Matches WHERE ((team1 = 'Australia' AND team2 = 'South Africa') OR (team1 = 'South Africa' AND team2 = 'Australia')) AND CAST(SUBSTR(season,1,4) AS INTEGER) >= 2016;",
+    "difficulty": "Easy",
+    "answer": [
+      "(3, 2, 1, 0)"
+    ],
+    "question_english": "Give stats of AUS vs SA in ODI World Cup matches since 2016?",
+    "question_hindi": "2016 से अब तक वनडे विश्व कप मैचों में ऑस्ट्रेलिया बनाम दक्षिण अफ्रीका के आंकड़े बताइए।",
+    "question_punjabi": "2016 ਤੋਂ ਬਾਅਦ ODI ਵਿਸ਼ਵ ਕੱਪ ਮੈਚਾਂ ਵਿੱਚ Australia vs South Africa ਦੇ ਅੰਕੜੇ ਦੱਸੋ।",
+    "question_telugu": "2016 నుంచి ODI ప్రపంచకప్ మ్యాచుల లో ఆస్ట్రేలియా సౌత్ ఆఫ్రికా కి వ్యతిరేకంగా ఆడిన మ్యాచుల గణాంకాలు ఏమిటి?",
+    "column_names": [
+      "Total Matches",
+      "Won by SA",
+      "Won by AUS",
+      "NR"
     ]
   },
   {
@@ -765,6 +783,27 @@
   },
   {
     "db_id": "wc_db",
+    "context_url": "https://en.wikipedia.org/wiki/Cricket_World_Cup#Teams'_performances",
+    "question": "Before the 2023 ODI Cricket World Cup, which teams had won the most World Cup semi-final and final matches combined? Return the top 3 teams along with number of matches won.",
+    "query": "WITH k AS (SELECT match_winner AS team, COUNT(*) AS knockout_wins FROM Matches WHERE stage IN ('Semi Final', 'Final') AND season < 2023 AND match_winner IS NOT NULL GROUP BY match_winner), ranked AS (SELECT *, RANK() OVER (ORDER BY knockout_wins DESC) AS rk FROM k) SELECT team, knockout_wins FROM ranked WHERE rk <= 3 ORDER BY knockout_wins DESC, team;",
+    "difficulty": "Medium",
+    "answer": [
+      "('Australia', 6)",
+      "('India', 3)",
+      "('New Zealand', 2)",
+      "('Sri Lanka', 2)"
+    ],
+    "question_english": "Before the 2023 ODI Cricket World Cup, which teams had won the most World Cup semi-final and final matches combined? Return the top 3 teams along with number of matches won.",
+    "question_hindi": "2023 ODI क्रिकेट विश्व कप से पहले, विश्व कप के सेमीफाइनल और फाइनल मैचों को मिलाकर सबसे अधिक जीत किस टीम ने हासिल की थी? शीर्ष 3 टीमें बताइए, जीते गए मैचों की संख्या के साथ।",
+    "question_punjabi": "2023 ODI ਕ੍ਰਿਕਟ ਵਿਸ਼ਵ ਕੱਪ ਤੋਂ ਪਹਿਲਾਂ, ਵਿਸ਼ਵ ਕੱਪ ਸੈਮੀਫਾਈਨਲ ਅਤੇ ਫਾਈਨਲ ਮੈਚਾਂ ਨੂੰ ਮਿਲਾ ਕੇ ਸਭ ਤੋਂ ਵੱਧ ਜਿੱਤਾਂ ਕਿਸ ਟੀਮ ਨੇ ਹਾਸਲ ਕੀਤੀਆਂ ਸਨ? ਜਿੱਤੇ ਮੈਚਾਂ ਦੀ ਗਿਣਤੀ ਸਮੇਤ ਟਾਪ 3 ਟੀਮਾਂ ਦੱਸੋ।",
+    "question_telugu": "2023 ODI క్రికెట్ ప్రపంచకప్‌కి ముందు, ప్రపంచకప్ సెమీఫైనల్ మరియు ఫైనల్ మ్యాచ్‌లను కలిపి అత్యధికంగా గెలిచిన జట్లు ఏవి? గెలిచిన మ్యాచ్‌ల సంఖ్యతో పాటు టాప్ 3 జట్లను తెలియజేయండి.",
+    "column_names": [
+      "Team",
+      "Knockout Wins"
+    ]
+  },
+  {
+    "db_id": "wc_db",
     "context_url": "https://www.cricbuzz.com/cricket-series/2697/icc-cricket-world-cup-2019/stats?statsType=lowestEcon&seasonSeriesId=2697&matchFormat=2",
     "question": "What are the best economies for bowlers in the 2019 ODI World Cup (minimum 50 overs bowled)? Show top 5 along with number of matches and wickets.",
     "query": "SELECT P.player_name AS player, COUNT(DISTINCT D.match_id) AS matches, SUM(CASE WHEN D.player_out_id IS NOT NULL AND D.wicket_type NOT IN ('run out', 'retired hurt', 'obstructing the field') THEN 1 ELSE 0 END) AS wickets, ROUND(SUM(D.runs_scored + D.wides + D.noballs) * 6.0 / NULLIF(SUM(CASE WHEN D.wides = 0 AND D.noballs = 0 THEN 1 ELSE 0 END), 0), 2) AS economy FROM Deliveries D JOIN Matches M ON D.match_id = M.match_id JOIN Players P ON D.bowler_id = P.player_id WHERE M.season = '2019' AND D.inning <= 2 GROUP BY D.bowler_id, P.player_name HAVING SUM(CASE WHEN D.wides = 0 AND D.noballs = 0 THEN 1 ELSE 0 END) >= 300 ORDER BY economy ASC LIMIT 5;",
@@ -902,31 +941,6 @@
   },
   {
     "db_id": "wc_db",
-    "context_url": "https://www.cricinfo.com/records/trophy/bowling-best-figures-innings/world-cup-12",
-    "question": "What are the best bowling figures in a single innings in ODI World Cup history? Show the top 5 including player, season, wickets and runs conceded.",
-    "query": "WITH bowling AS (SELECT D.bowler_id, D.match_id, M.season, SUM(CASE WHEN D.player_out_id IS NOT NULL AND D.wicket_type NOT IN ('run out','retired hurt','obstructing the field') THEN 1 ELSE 0 END) AS wkts, SUM(D.runs_scored + D.wides + D.noballs) AS runs_conceded FROM Deliveries D JOIN Matches M ON D.match_id = M.match_id GROUP BY D.bowler_id, D.match_id), ranked AS (SELECT *, RANK() OVER (ORDER BY wkts DESC, runs_conceded ASC) AS rk FROM bowling) SELECT P.player_name AS player, R.season, R.wkts, R.runs_conceded FROM ranked R JOIN Players P ON R.bowler_id = P.player_id WHERE R.rk <= 5 ORDER BY R.wkts DESC, R.runs_conceded ASC;",
-    "difficulty": "Hard",
-    "answer": [
-      "('GD McGrath', '2002/03', 7, 15)",
-      "('AJ Bichel', '2002/03', 7, 20)",
-      "('TG Southee', '2014/15', 7, 33)",
-      "('Mohammed Shami', '2023/24', 7, 57)",
-      "('SE Bond', '2002/03', 6, 23)",
-      "('A Nehra', '2002/03', 6, 23)"
-    ],
-    "question_english": "What are the best bowling figures in a single innings in ODI World Cup history? Show the top 5 including player, season, wickets and runs conceded.",
-    "question_hindi": "ODI विश्व कप इतिहास में किसी एक पारी के बेस्ट बॉलिंग फिगर्स कौन से हैं? शीर्ष 5 दिखाइए (प्लेयर्स, सीजन, विकेट्स और रन्स)।",
-    "question_punjabi": "ODI ਵਿਸ਼ਵ ਕੱਪ ਦੇ ਇਤਿਹਾਸ ਵਿੱਚ ਇੱਕ ਪਾਰੀ ਵਿੱਚ ਸਭ ਤੋਂ ਵਧੀਆ ਗੇਂਦਬਾਜ਼ੀ ਅੰਕੜੇ ਕੀ ਹਨ? ਖਿਡਾਰੀ, ਸੀਜ਼ਨ, ਵਿਕਟਾਂ ਅਤੇ ਦਿੱਤੀਆਂ ਦੌੜਾਂ ਸਮੇਤ ਟਾਪ 5 ਦਿਖਾਓ।",
-    "question_telugu": "ODI ప్రపంచకప్ చరిత్రలో ఒకే ఇన్నింగ్స్‌లో అత్యుత్తమ బౌలింగ్ గణాంకాలు ఏవి? ఆటగాడు, సీజన్, వికెట్లు మరియు ఇచ్చిన పరుగులతో సహా టాప్ 5 చూపించండి.",
-    "column_names": [
-      "Player",
-      "Season",
-      "Wickets",
-      "Runs Conceded"
-    ]
-  },
-  {
-    "db_id": "wc_db",
     "context_url": "https://www.cricbuzz.com/cricket-news/128575/the-most-run-filled-world-cup-ever-ft-just-one-last-over-finish",
     "question": "Does winning the toss and choosing to bat vs field affect a team's win rate in ODI World Cup matches?",
     "query": "SELECT toss_decision, COUNT(*) AS matches, SUM(CASE WHEN toss_winner = match_winner THEN 1 ELSE 0 END) AS toss_winner_won, ROUND(SUM(CASE WHEN toss_winner = match_winner THEN 1 ELSE 0 END)*100.0/COUNT(*),2) AS win_pct FROM Matches WHERE match_winner IS NOT NULL GROUP BY toss_decision;",
@@ -967,46 +981,6 @@
       "Team",
       "Season",
       "Total Runs"
-    ]
-  },
-  {
-    "db_id": "wc_db",
-    "context_url": "https://www.cricinfo.com/records/trophy/batting-most-ducks-career/world-cup-12",
-    "question": "Which batters have been dismissed for a duck the most times across all ODI World Cup editions? Show the top 5.",
-    "query": "WITH innings AS (SELECT D.striker_id, D.match_id, D.inning, SUM(D.runs_scored) AS runs, MAX(CASE WHEN D.player_out_id = D.striker_id AND D.wicket_type NOT IN ('retired hurt') THEN 1 ELSE 0 END) AS dismissed FROM Deliveries D GROUP BY D.striker_id, D.match_id, D.inning), c AS (SELECT striker_id, COUNT(*) AS ducks FROM innings WHERE runs = 0 AND dismissed = 1 GROUP BY striker_id), ranked AS (SELECT *, RANK() OVER (ORDER BY ducks DESC) AS rk FROM c) SELECT P.player_name AS player, R.ducks FROM ranked R JOIN Players P ON R.striker_id = P.player_id WHERE R.rk <= 5 ORDER BY R.ducks DESC, P.player_name;",
-    "difficulty": "Medium",
-    "answer": [
-      "('AB de Villiers', 4)",
-      "('EJG Morgan', 4)",
-      "('WK McCallan', 4)",
-      "('AC Botha', 3)",
-      "('AD Russell', 3)",
-      "('Abdur Razzak', 3)",
-      "('DM Bravo', 3)",
-      "('DPMD Jayawardene', 3)",
-      "('G Snyman', 3)",
-      "('Imran Tahir', 3)",
-      "('JM Anderson', 3)",
-      "('JM Bairstow', 3)",
-      "('JM Davison', 3)",
-      "('Krishna Chandran', 3)",
-      "('MA Starc', 3)",
-      "('MR Marsh', 3)",
-      "('NA de Groot', 3)",
-      "('NJ Astle', 3)",
-      "('SO Ngoche', 3)",
-      "('Shafiul Islam', 3)",
-      "('Tamim Iqbal', 3)",
-      "('WTS Porterfield', 3)",
-      "('Younis Khan', 3)"
-    ],
-    "question_english": "Which batters have been dismissed for a duck the most times across all ODI World Cup editions? Show the top 5.",
-    "question_hindi": "ODI विश्व कप इतिहास में सबसे अधिक बार शून्य (डक) पर आउट होने वाले बल्लेबाज कौन हैं? शीर्ष 5 दिखाइए।",
-    "question_punjabi": "ਸਾਰੇ ODI ਵਿਸ਼ਵ ਕੱਪ ਐਡੀਸ਼ਨਾਂ ਵਿੱਚ ਸਭ ਤੋਂ ਵੱਧ ਵਾਰ ਡੱਕ (ਸਿਫ਼ਰ) 'ਤੇ ਆਊਟ ਹੋਣ ਵਾਲੇ ਬੱਲੇਬਾਜ਼ ਕੌਣ ਹਨ? ਟਾਪ 5 ਦਿਖਾਓ।",
-    "question_telugu": "అన్ని ODI ప్రపంచకప్ ఎడిషన్లలో అత్యధిక సార్లు డక్ (సున్నా) కు అవుటైన బ్యాట్స్‌మెన్ ఎవరు? టాప్ 5 చూపించండి.",
-    "column_names": [
-      "Player",
-      "Ducks"
     ]
   },
   {

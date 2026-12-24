@@ -41,7 +41,7 @@ A question can fall under more than one problem, so the rows add up to more than
 
 ## Effect on the results
 
-[`gold_dataset_test_audit_corrected.json`](gold_dataset_test_audit_corrected.json) applies this audit (each entry has an `audit` field with its status and problems): the 74 questions with a clear fix are corrected, the 35 that are unanswerable, tied or ambiguous are marked excluded, and the other 60 are unchanged. That leaves 134 questions, or 536 instances. The scores on them are in [`results/final_test_summary.md`](../../results/final_test_summary.md).
+[`gold_dataset_test_audit_corrected.json`](gold_dataset_test_audit_corrected.json) applies this audit (each entry has an `audit` field with its status and problems): the 74 questions with a clear fix are corrected, the 35 that are unanswerable, tied or ambiguous are marked excluded, and the other 60 are unchanged. Q8 and Q13 are corrected but also excluded: their corrected query returns no rows, and DMA would score any empty answer to them as correct. That leaves 132 questions, or 528 instances. The scores on them are in [`results/final_test_summary.md`](../../results/final_test_summary.md).
 
 Models score far lower on flagged questions than on clean ones. With the original gold, and counting only answers with exactly the gold's columns, DMA averaged over 16 runs (7 models and the GPT-6 Luna agent, each with and without domain knowledge) is 7.1% on the 109 flagged questions and 38.7% on the 60 clean ones. So gold errors, not only model mistakes, lower the Test scores on the original gold.
 
