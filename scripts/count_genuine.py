@@ -43,7 +43,6 @@ def main():
         choices=["bird", "ipl", "odi", "t20i", "test", *BENCHMARK_ALIASES],
         default="ipl",
     )
-    parser.add_argument("--stratified", action="store_true")
     parser.add_argument("--dk", action="store_true")
     parser.add_argument("--expected", action="store_true",
                         help="print the number of instances in the gold file instead (cricket formats)")
@@ -55,12 +54,12 @@ def main():
         if args.benchmark not in CRIC_FORMATS:
             parser.error("--expected needs a cricket format")
         logging.getLogger("cric_loader").setLevel(logging.WARNING)
-        key = CRIC_FORMATS[args.benchmark]["stratified_gold_key" if args.stratified else "gold_key"]
+        key = CRIC_FORMATS[args.benchmark]["gold_key"]
         print(len(load_cricbench(load_config(args.config)["paths"][key], "")))
         return
 
     # same file naming as run_eval.py
-    suffix = ("_stratified" if args.stratified else "") + ("_dk" if args.dk else "")
+    suffix = "_dk" if args.dk else ""
     checkpoint = args.checkpoint
     if checkpoint is None:
         checkpoint = f"outputs/raw/{output_stem(args.model, args.benchmark, suffix)}.jsonl"
