@@ -29,6 +29,8 @@ different column order are accepted.
 - **ODI** for GPT-6.2 Sol, GPT-6 Luna (single call and agentic) and Claude Sonnet 5.5: the saved SQL was scored again with
   `scripts/dma_eval.py`. The original single-call files needed exactly the gold's columns in the gold's order, so their
   scores were 6 to 13 points lower. The schema-only single-call runs did not record token counts or generation limits.
+  These runs were made by [prishasinghal1](https://github.com/prishasinghal1); the original files are in pull requests
+  [#7](https://github.com/ParthAgarwalGit/CricBench/pull/7), [#8](https://github.com/ParthAgarwalGit/CricBench/pull/8), [#9](https://github.com/ParthAgarwalGit/CricBench/pull/9) and [#10](https://github.com/ParthAgarwalGit/CricBench/pull/10).
 - **T20I** final runs used the database version without `Matches.series_name` and `Matches.gender`. The hosted
   `t20_I.db` now has both columns, so a new run shows the model a slightly different schema.
 - **IPL:** some saved queries are cut at 500 characters and could not be executed. Their `source` is `stored` or
