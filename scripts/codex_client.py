@@ -1,6 +1,12 @@
+"""
+Client for the OpenAI Responses API: OpenAI itself, or OpenRouter for any model it serves
+(OPENAI_BASE_URL). Used by `--client codex`.
+"""
+
 import json
 import logging
 import os
+import re
 import time
 import urllib.error
 import urllib.request
@@ -17,9 +23,6 @@ class _AuthError(Exception):
 
 class _RetryableError(Exception):
     pass
-
-def get_openai_auth_env():
-    return os.environ.copy()
 
 
 def _base_url() -> str:
@@ -48,8 +51,6 @@ def _retry_after_seconds(headers, message: str = "") -> Optional[float]:
     low = (message or "").lower()
     for token in ("retry after", "try again in", "wait"):
         if token in low:
-            import re
-
             m = re.search(r"(?:retry after|try again in|wait)\s+(\d+(?:\.\d+)?)\s*s?",
                            low)
             if m:
@@ -199,7 +200,7 @@ def check_cli_auth(
             system_prompt="Reply with ok.",
             model_slug=model_slug,
             timeout_sec=timeout_sec,
-            max_output_tokens=4,
+            max_output_tokens=256,
             reasoning_effort="low",
         )
     except _AuthError as e:
@@ -211,8 +212,8 @@ def check_cli_auth(
     except Exception as e:
         return f"probe failed: {type(e).__name__}: {e}"
 
-    text = _extract_response_text(response)
-    if not text:
+    # A reasoning model can spend the whole probe budget on reasoning; it still answered.
+    if not _extract_response_text(response) and not _response_meta(response)["truncated"]:
         return f"empty response (model={model_slug})"
     return None
 

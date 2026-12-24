@@ -1,6 +1,6 @@
 import json
 import logging
-from typing import List, Dict, Any, Set
+from typing import List, Dict, Any
 import numpy as np
 
 logger = logging.getLogger(__name__)
@@ -36,10 +36,7 @@ def stratified_sample_bird(
     """
     Stratified random sample from BIRD questions.
 
-    Per section 3.4:
-    - N=400, seed=42, stratified by db_id
-    - Save manifest (question_ids) to JSON
-    - Returns same subset for all models (BIRD consistency)
+    With the defaults (N=400, seed 42, stratified by db_id) every model gets the same subset.
 
     Args:
         questions: List of BIRD questions
@@ -67,7 +64,7 @@ def stratified_sample_bird(
 
     # Proportional allocation: sample from each stratum proportionally
     sampled_indices = []
-    for key, indices in groups.items():
+    for indices in groups.values():
         # Proportion for this stratum
         stratum_n = len(indices)
         proportion = stratum_n / len(questions)
@@ -126,10 +123,10 @@ def prepare_bird_instances(
     for q in questions:
         question_id = q.get("question_id")
         question_text = q.get("question")
-        gold_sql = q.get("SQL")  # BIRD uses "SQL" key per spec 3.4
+        gold_sql = q.get("SQL")
         db_id = q.get("db_id")
 
-        if not all([question_id, question_text, gold_sql, db_id]):
+        if question_id is None or not all([question_text, gold_sql, db_id]):  # id 0 is valid
             logger.warning(f"Skipping question with missing fields: {q.get('question_id')}")
             continue
 

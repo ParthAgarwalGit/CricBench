@@ -4,12 +4,9 @@ Bootstrap CIs (95%, 10k resamples, seed 42), gap analysis, CSV + LaTeX output.
 """
 
 import csv
-import json
 import logging
-from typing import List, Dict, Any
 from pathlib import Path
 
-# Import canonical bootstrap utilities
 from bootstrap_ci import (
     bootstrap_metric,
     bootstrap_gap,
@@ -93,7 +90,7 @@ def generate_report(
 
     # Write CSV results
     csv_path = output_dir_path / "results.csv"
-    with open(csv_path, "w", newline="") as f:
+    with open(csv_path, "w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(
             f,
             fieldnames=[
@@ -111,7 +108,7 @@ def generate_report(
         writer.writeheader()
 
         for bench, ci_result in [("CricBench", cric_ci), ("BIRD", bird_ci)]:
-            for metric in ["dma_correct"]:  # Only DMA per spec
+            for metric in ["dma_correct"]:
                 writer.writerow(
                     {
                         "Model": model_name,
@@ -130,7 +127,7 @@ def generate_report(
 
     # Write gap CSV
     gap_csv_path = output_dir_path / "gaps.csv"
-    with open(gap_csv_path, "w", newline="") as f:
+    with open(gap_csv_path, "w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(
             f,
             fieldnames=[
@@ -158,7 +155,7 @@ def generate_report(
 
     # Write LaTeX tables
     tex_path = output_dir_path / "results.tex"
-    with open(tex_path, "w") as f:
+    with open(tex_path, "w", encoding="utf-8") as f:
         f.write(_latex_results_table(model_name, cric_ci, bird_ci, gap_ci))
 
     logger.info(f"LaTeX table written to {tex_path}")

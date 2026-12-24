@@ -1,6 +1,5 @@
 model:
   slug: "claude-haiku-4-5"
-  temperature: 1
 
 paths:
   # Databases: "hf://..." downloads from the Hugging Face dataset on first use
@@ -32,7 +31,7 @@ paths:
   test_gold_stratified: "../data/stratified_datasets/test.json"
 
 bird:
-  subset_size: 400        # N=400 per spec
+  subset_size: 400
   seed: 42                # Stratified by db_id, seed 42
   stratify_by: "db_id"    # Stratification column
 
@@ -40,18 +39,9 @@ timeouts:
   claude_subprocess_sec: 120     # Per call timeout
   sql_execution_sec: 20          # SQLite interrupt timeout
 
-# CricBench languages
-# Each base question gets evaluated in 4 languages
-cric_languages:
-  - english
-  - hindi
-  - telugu
-  - punjabi
-
 # Generation settings for --client codex (OpenAI Responses API; also OpenRouter),
 # used by run_eval.py and agentic_eval.py. max_output_tokens includes the model's
-# hidden reasoning tokens. It was 512 (hard-coded), which cut off gpt-6-luna's SQL
-# mid-query; GPT-5.4-mini never reached it, so raising it does not change its results.
+# hidden reasoning tokens, so a low cap can cut a reasoning model off mid-query.
 # Responses that still hit the limit are recorded with "truncated": true.
 codex:
   max_output_tokens: 4096

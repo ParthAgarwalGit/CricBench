@@ -37,39 +37,13 @@ A question can fall under more than one problem, so the rows add up to more than
 - **Q95** has no `wicket_type` filter.
 - **Bowler-wicket filter:** the gold version excludes only run out, retired hurt and obstructing the field. It still counts the 3 rows of "retired not out" and "handled the ball".
 
-**Strict DMA and extra columns.** DMA requires exactly the gold's columns, and most questions don't say which columns to return. On the Test set, a model answer that contains the gold's rows but adds a column (for example `player_id`) is marked wrong. Allowing extra columns raises the frontier runs' matches from 1,287 to 1,804 of 5,408 answers. This is a metric issue, not a gold error.
+**Columns.** Most questions don't say which columns to return, so DMA accepts extra columns and a different column order (see `scripts/dma_eval.py`). A missing column is still wrong.
 
-## Effect on the frontier-model results
+## Effect on the results
 
-[`gold_dataset_test_audit_corrected.json`](gold_dataset_test_audit_corrected.json) applies this audit (each entry has an `audit` field with its status and problems): the 74 questions with a clear fix are corrected, the 35 that are unanswerable, tied or ambiguous are marked excluded, and the other 60 are unchanged. Scored against it with the published scoring settings, on the 536 instances that remain:
+[`gold_dataset_test_audit_corrected.json`](gold_dataset_test_audit_corrected.json) applies this audit (each entry has an `audit` field with its status and problems): the 74 questions with a clear fix are corrected, the 35 that are unanswerable, tied or ambiguous are marked excluded, and the other 60 are unchanged. That leaves 134 questions, or 536 instances. The scores on them are in [`results/final_test_summary.md`](../../results/final_test_summary.md).
 
-| Run | DMA, released gold (676 instances) | DMA, corrected gold (536 instances) |
-|---|---:|---:|
-| GPT-6.2 Sol, SO | 21.4 | 45.0 |
-| GPT-6.2 Sol, DK | 29.3 | 59.5 |
-| GPT-6 Luna, SO | 15.1 | 31.2 |
-| GPT-6 Luna, DK | 27.1 | 55.0 |
-| Claude Sonnet 5.5, SO | 19.8 | 36.8 |
-| Claude Sonnet 5.5, DK | 27.8 | 53.9 |
-| GPT-6 Luna agentic, SO | 24.7 | 49.8 |
-| GPT-6 Luna agentic, DK | 29.4 | 60.6 |
-
-The full tables are in [`results/final_test_summary.md`](../../results/final_test_summary.md).
-
-Predicted queries that timed out under the scoring load (8 queries in parallel) were executed again with 4 in parallel; two GPT-6.2 Sol answers then finished in time, which moved Sol DK from 59.3 to 59.5.
-
-The paper's earlier models were scored on the same 536 instances. Claude Haiku 4.5, GPT-5.4 Mini and DeepSeek V4-Pro had to be rerun, because their stored Test SQL is cut off at 500 characters; Qwen3-235B keeps its original answers. Corrected-gold DMA, SO / DK: Haiku 4.5 8.2 / 35.8, GPT-5.4 Mini 8.8 / 32.1, DeepSeek V4-Pro 34.3 / 52.4 (all reruns, so not comparable with their published released-gold scores), Qwen3-235B 11.6 / 19.2 (released gold: 4.1 / 7.7).
-
-Every model, including Haiku 4.5, GPT-5.4 Mini, DeepSeek V4-Pro and Qwen3-235B from the paper, scores far lower on flagged questions than on clean ones. Averaged over all 16 runs, DMA is 7.1% on the flagged questions and 38.7% on the 60 clean ones. Test scores on the released gold are therefore depressed by gold errors, not only by model mistakes.
-
-## Effect on the 50%-sample vs other-half gap
-
-The frontier models were first run on a random 50% sample of the questions (not the subset in `data/stratified_datasets/`), then on the rest. The gold errors do not explain why the first half scored higher than the second half:
-
-- **Spread evenly.** The 109 flagged questions are split 54 in the 50% sample and 55 in the other half.
-- **Clean questions only.** On the 60 clean questions, every run's half gap (16 runs, including the paper's earlier models) is still within what random half-splits produce: 9% to 100% of splits have a gap at least as large.
-- **Corrected gold.** Rescored against corrected gold, the frontier runs' gaps run from -3.2 to +9.4 points. That is also within random-split range (21% to 87%).
-- **The agentic pilot looked easy partly because of the gold.** 8 of its 15 questions have sound gold, compared with 52 of the other 154. Its clean questions are also easier than average (49% vs 37% DMA across all runs).
+Models score far lower on flagged questions than on clean ones. With the original gold, and counting only answers with exactly the gold's columns, DMA averaged over 16 runs (7 models and the GPT-6 Luna agent, each with and without domain knowledge) is 7.1% on the 109 flagged questions and 38.7% on the 60 clean ones. So gold errors, not only model mistakes, lower the Test scores on the original gold.
 
 ## Flagged questions
 

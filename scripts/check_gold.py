@@ -9,8 +9,9 @@ so a question can be scored on one computer and skipped on another. This script 
 each query with a much longer limit and prints its time, so slow queries can be found
 and rewritten.
 
-"answer" match uses the paper's DMA rule (scorer.score_instance): the answer strings are
-parsed as Python tuples and compared with the gold rows. It needs every row of the
+"answer" match uses the DMA rule (dma_eval.dma_match) in both directions, so neither side
+may have an extra column: the answer strings are parsed as Python tuples and compared with
+the gold rows. It needs every row of the
 answer to be written out; questions whose answer is not parsable are listed as such.
 
 Usage (from scripts/):
@@ -27,8 +28,8 @@ import time
 from pathlib import Path
 
 from db_exec import execute_sql
+from dma_eval import dma_match
 from run_eval import BENCHMARK_ALIASES, CRIC_FORMATS, load_config, resolve_db_path
-from scorer import score_instance
 
 
 def parse_answer(answer):
@@ -74,7 +75,7 @@ def main():
             if rows is not None:
                 if answer is None:
                     issues.append("answer not parsable")
-                elif not score_instance(answer, rows)["dma_correct"]:
+                elif not (dma_match(rows, answer) and dma_match(answer, rows)):
                     issues.append(f"answer differs from gold result ({len(answer)} vs {len(rows)} rows)")
             if issues or args.only:
                 problems += bool(issues)

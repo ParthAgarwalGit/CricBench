@@ -13,35 +13,26 @@ STEM="${MODEL##*/}"
 STEM="${STEM//:/-}"
 LOG="outputs/dk_local_run_${MODEL//[:\/]/_}.log"
 
-# benchmark:target_instances
-JOBS=(
-  "ipl:922"
-  "odi:256"
-  "t20i:779"
-  "test:676"
-)
+BENCHMARKS=(ipl odi t20i test)
 
+mkdir -p outputs
 echo "=== RUN start: model=$MODEL $(date '+%F %T') ===" | tee -a "$LOG"
 
-# --- Step 0: confirm the local server is reachable before spending any time ---
-python run_eval.py --benchmark ipl --dry-run --resume --limit 1 \
-  --dk --client local --model-slug "$MODEL" >> "$LOG" 2>&1
-if [ $? -ne 0 ]; then
-  echo "FAIL: dry-run wiring check failed. See $LOG" | tee -a "$LOG"
-  exit 1
-fi
-echo "OK: dry-run wiring check passed for all formats (schema/prompts load fine)." | tee -a "$LOG"
-
-# --- Step 1: wipe the dry-run's stub records so --resume doesn't skip real work ---
-for job in "${JOBS[@]}"; do
-  IFS=':' read -r benchmark target <<< "$job"
-  rm -f "outputs/raw/${STEM}_${benchmark}_dk.jsonl" "outputs/records/${STEM}_${benchmark}_dk.json"
+# --- Step 1: check the wiring (gold, database, prompts) of every format with a stub
+# model. Dry runs write to outputs/dry_run/, so existing results are not touched. ---
+for benchmark in "${BENCHMARKS[@]}"; do
+  if ! python run_eval.py --benchmark "$benchmark" --dry-run --limit 1 \
+      --dk --client local --model-slug "$MODEL" >> "$LOG" 2>&1; then
+    echo "FAIL: dry-run wiring check failed for $benchmark. See $LOG" | tee -a "$LOG"
+    exit 1
+  fi
 done
-echo "Cleaned dry-run artifacts for model=$MODEL" | tee -a "$LOG"
+echo "OK: dry-run wiring check passed for all formats." | tee -a "$LOG"
 
-# --- Step 2: real runs, one format at a time, looped until complete ---
-for job in "${JOBS[@]}"; do
-  IFS=':' read -r benchmark target <<< "$job"
+# --- Step 2: real runs, one format at a time, repeated until every instance is answered.
+# --resume keeps answers from an earlier run of this script. ---
+for benchmark in "${BENCHMARKS[@]}"; do
+  target=$(python count_genuine.py --benchmark "$benchmark" --expected) || exit 1
   echo "=== JOB start: benchmark=$benchmark target=$target $(date '+%F %T') ===" >> "$LOG"
   for pass in $(seq 1 40); do
     echo "--- pass $pass start $(date '+%F %T') ---" >> "$LOG"

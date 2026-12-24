@@ -1,6 +1,6 @@
 """
-Builds data/stratified_datasets/ from data/full_datasets/: a ~50% subset of each
-format, stratified on the SQL feature categories of Table 2.
+Builds data/stratified_datasets/ from data/full_datasets/: half of each
+format's questions, stratified on the SQL feature categories of Table 2.
 
 - Stratum = the combination of features a gold query has, from
   classify_sql_features.py (Aggregation, Top-N, Subquery / CTE, HAVING, Window).
@@ -25,7 +25,7 @@ from bird_loader import stratified_sample_bird
 from classify_sql_features import CONJUNCTIVE_FEATURES, FEATURE_PATTERNS, has_feature
 from cric_loader import load_cricbench
 
-SIZES = {"test": 85, "odi": 50, "t20i": 81, "ipl": 100}
+FORMATS = ("test", "odi", "t20i", "ipl")
 SEED = 42
 
 
@@ -39,9 +39,10 @@ def main(full_dir: str = "data/full_datasets", out_dir: str = "data/stratified_d
     manifest = {"seed": SEED, "sampler": "bird_loader.stratified_sample_bird",
                 "stratify_by": "SQL feature combination (classify_sql_features.py)", "formats": {}}
 
-    for fmt, n in SIZES.items():
+    for fmt in FORMATS:
         src = Path(full_dir) / f"{fmt}.json"
         records = json.loads(src.read_text(encoding="utf-8"))
+        n = (len(records) + 1) // 2
         tagged = [{"question_id": i, "features": features(r.get("query") or r.get("sql") or "")}
                   for i, r in enumerate(records)]
         _, kept = stratified_sample_bird(tagged, n_samples=n, stratify_by="features", seed=SEED)
@@ -51,7 +52,7 @@ def main(full_dir: str = "data/full_datasets", out_dir: str = "data/stratified_d
 
         dst = out / f"{fmt}.json"
         dst.write_text(json.dumps([records[i] for i in kept], indent=2, ensure_ascii=False) + "\n",
-                       encoding="utf-8")
+                       encoding="utf-8", newline="\n")
 
         pct = lambda ids: [round(100 * sum(tagged[i]["features"][k] for i in ids) / len(ids), 1)
                            for k in range(len(FEATURE_PATTERNS))]
@@ -69,7 +70,8 @@ def main(full_dir: str = "data/full_datasets", out_dir: str = "data/stratified_d
         print(f"{fmt:5s} {n:4d}/{len(records):<4d} base, {m['stratified_instances']:4d}/{m['full_instances']:<4d} "
               f"instances, max feature gap {max(abs(f - s) for f, s in zip(full_pct, sub_pct)):.1f} pts")
 
-    (out / "manifest_stratified_seed42.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    (out / "manifest_stratified_seed42.json").write_text(json.dumps(manifest, indent=2) + "\n",
+                                                         encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":

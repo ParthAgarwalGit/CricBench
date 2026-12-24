@@ -20,7 +20,7 @@ def execute_sql(
     Execute SQL query against SQLite database with timeout.
 
     - Read-only connection
-    - Timeout: interrupt via watchdog thread
+    - Timeout: a progress handler interrupts the statement at the deadline
     - Any error or timeout -> return None (execution failure)
 
     Args:
@@ -44,10 +44,10 @@ def execute_sql(
                 # Without this, a timed-out query kept running in its thread and slowed
                 # every query after it.
                 conn.set_progress_handler(lambda: time.monotonic() > deadline, 10_000)
-                cursor = conn.cursor()
-                cursor.execute(sql_query)
-                result[0] = cursor.fetchall()
-                conn.close()
+                try:
+                    result[0] = conn.execute(sql_query).fetchall()
+                finally:
+                    conn.close()
             except Exception as e:
                 error[0] = e
 

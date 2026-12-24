@@ -1,15 +1,11 @@
 """
 Scoring.
-Metrics: EX (execution correctness) and DMA (result set match).
+Metrics: EX (execution correctness) and DMA (the answer contains the gold result).
 """
 
 from typing import List, Tuple, Optional
-import logging
 
-# Import canonical scorer (section 3.7, section 4, rule 1)
 from dma_eval import dma_match
-
-logger = logging.getLogger(__name__)
 
 
 def score_instance(

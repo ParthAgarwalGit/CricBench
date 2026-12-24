@@ -26,11 +26,9 @@ file (corrected after the run), or when the question was removed.
 
 --used must be the stratified gold file the run was made on. Records do not store the
 question text, so with the wrong file questions would be matched wrongly or changed gold
-SQL would go unnoticed. For runs made before the dataset update of 20 Dec 2026 (commit
-5f28bc2), get the old file from git, from the repo root:
-    git show 440bfa5:data/stratified_datasets/odi.json > scripts/odi_stratified_used.json
-For IPL the old and new stratified files differ only in the unused "answer" field, so
-the current file is fine for IPL runs from either date.
+SQL would go unnoticed. If data/stratified_datasets/ has changed since the run, take the
+version the run used from git, from the repo root:
+    git show <commit>:data/stratified_datasets/odi.json > scripts/odi_stratified_used.json
 
 Usage (from scripts/):
     python stratified_to_full.py --benchmark ipl --model openai/gpt-6.2-sol --used ../data/stratified_datasets/ipl.json
@@ -70,7 +68,7 @@ def main():
     ap.add_argument("--agentic-schema", action="store_true",
                     help="with --agentic: the run made with --agentic-schema (folder ending _schema)")
     ap.add_argument("--used", required=True,
-                    help="the stratified gold file the run was made on (see above for older runs)")
+                    help="the stratified gold file the run was made on (see above)")
     ap.add_argument("--config", default="config.yaml")
     args = ap.parse_args()
     logging.getLogger("cric_loader").setLevel(logging.WARNING)

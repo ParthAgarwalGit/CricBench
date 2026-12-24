@@ -123,7 +123,8 @@ def check_cli_auth(
     except Exception as e:
         return f"probe failed: {type(e).__name__}: {e}"
 
-    if not _extract_text(response):
+    # A reasoning model can spend the whole probe budget on reasoning; it still answered.
+    if not _extract_text(response) and not _response_meta(response)["truncated"]:
         return f"empty response from model={model_slug}"
     return None
 

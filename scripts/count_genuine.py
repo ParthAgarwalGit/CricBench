@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""Count unique scored instances in a checkpoint JSONL file."""
+"""Count unique scored instances in a checkpoint JSONL file, or with --expected the
+number of instances a complete run has."""
 
 import argparse
 import json
-from pathlib import Path
+import logging
 
-from run_eval import BENCHMARK_ALIASES, output_stem
+from cric_loader import load_cricbench
+from run_eval import BENCHMARK_ALIASES, CRIC_FORMATS, load_config, output_stem
 
 
 def _record_key(record: dict, benchmark: str):
@@ -43,8 +45,19 @@ def main():
     )
     parser.add_argument("--stratified", action="store_true")
     parser.add_argument("--dk", action="store_true")
+    parser.add_argument("--expected", action="store_true",
+                        help="print the number of instances in the gold file instead (cricket formats)")
+    parser.add_argument("--config", default="config.yaml")
     args = parser.parse_args()
     args.benchmark = BENCHMARK_ALIASES.get(args.benchmark, args.benchmark)
+
+    if args.expected:
+        if args.benchmark not in CRIC_FORMATS:
+            parser.error("--expected needs a cricket format")
+        logging.getLogger("cric_loader").setLevel(logging.WARNING)
+        key = CRIC_FORMATS[args.benchmark]["stratified_gold_key" if args.stratified else "gold_key"]
+        print(len(load_cricbench(load_config(args.config)["paths"][key], "")))
+        return
 
     # same file naming as run_eval.py
     suffix = ("_stratified" if args.stratified else "") + ("_dk" if args.dk else "")
