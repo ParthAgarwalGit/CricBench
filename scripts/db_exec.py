@@ -10,6 +10,22 @@ import threading
 import time
 from typing import Optional, List, Tuple, Any
 
+# The same answer can pass on one SQLite version and fail on another. Before 3.51.0, many
+# queries with an EXISTS subquery on Deliveries run into the time limit; 3.51.0 and 3.51.1
+# can return wrong results for nested EXISTS; and versions before 3.53.0 reject a few saved
+# queries ("no such column") that later ones run.
+MIN_SQLITE = (3, 53, 0)
+
+
+def require_sqlite() -> None:
+    """Stop if Python's SQLite is too old to give the published scores."""
+    if sqlite3.sqlite_version_info < MIN_SQLITE:
+        raise SystemExit(
+            f"Scoring needs SQLite {'.'.join(map(str, MIN_SQLITE))} or newer; this Python uses "
+            f"{sqlite3.sqlite_version}. Older versions reject or time out on queries that newer "
+            f"ones run in seconds. See \"SQLite version\" in README.md."
+        )
+
 
 def execute_sql(
     db_path: str,

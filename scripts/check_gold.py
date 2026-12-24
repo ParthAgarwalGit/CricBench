@@ -27,7 +27,7 @@ import logging
 import time
 from pathlib import Path
 
-from db_exec import execute_sql
+from db_exec import execute_sql, require_sqlite
 from dma_eval import dma_match
 from run_eval import BENCHMARK_ALIASES, CRIC_FORMATS, load_config, resolve_db_path
 
@@ -47,6 +47,7 @@ def main():
     ap.add_argument("--max-seconds", type=float, default=300, help="per-query limit for this check")
     ap.add_argument("--config", default="config.yaml")
     args = ap.parse_args()
+    require_sqlite()
     logging.getLogger("huggingface_hub").setLevel(logging.ERROR)
 
     cfg = load_config(args.config)

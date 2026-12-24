@@ -39,7 +39,7 @@ from text2sql import TextSQL
 
 from bootstrap_ci import bootstrap_metric, load_results
 from cric_loader import load_cricbench
-from db_exec import execute_sql
+from db_exec import execute_sql, require_sqlite
 from prompt_builder import build_prompts, get_schema_ddl
 from run_eval import (BENCHMARK_ALIASES, CRIC_FORMATS, MAX_REPEATED_ERRORS, _fmt_duration, get_gold_rows,
                       load_config, output_stem, resolve_db_path)
@@ -75,6 +75,7 @@ def main():
     ap.add_argument("--out", help="output folder (default outputs/agentic/<model>_<format>[_dk][_schema])")
     ap.add_argument("--fresh", action="store_true", help="discard earlier agentic results in --out")
     args = ap.parse_args()
+    require_sqlite()
 
     logging.getLogger("httpx2").setLevel(logging.WARNING)  # one INFO line per API call otherwise
     logging.getLogger("httpx").setLevel(logging.WARNING)
