@@ -17,7 +17,7 @@ schema, no formulas or few-shot examples) and **schema+domain-knowledge (DK)** p
 
 > **Key finding.** Frontier models almost always write SQL that runs (at least 94% of queries in every run), but even the best run returns the right data for
 > only 71.8% of instances (GPT-6 Luna, agentic with domain knowledge on Test). No single model is best on every format. A compact domain-knowledge prompt raised accuracy in
-> all 20 model-format pairs we ran both ways, but a large domain-reasoning gap remains.
+> all 20 model-format pairs with final results for both, but a large domain-reasoning gap remains.
 
 ---
 
@@ -134,6 +134,8 @@ DK = schema + domain knowledge, – = no final run.
 - Test is scored on the corrected gold (536 instances). Confidence intervals and execution accuracy are in
   [`results/final_test_summary.md`](results/final_test_summary.md).
 - GPT-5.4 Mini's IPL score is a minimum, because many of its saved queries are cut off and cannot be executed.
+- The GPT-6 Luna agent also has raw IPL runs. Scored with the same rule on the current gold, they reach 38.5 (SO) and
+  36.6 (DK), so there the domain-knowledge prompt did not help.
 - Run settings differ between formats, so compare models within a column rather than across formats; see
   [`results/README.md`](results/README.md).
 
