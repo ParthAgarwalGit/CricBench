@@ -2,8 +2,8 @@
 Computes the SQL feature statistics reported in Table 2 of the CricBench
 paper.
 
-For each of the 669 base questions, the query is classified (non-exclusively)
-into five feature buckets by regex over the raw SQL text:
+For each base question, the gold query is classified (non-exclusively) into
+five feature buckets by regex over the raw SQL text:
 
     - Aggregation      : contains GROUP BY
     - Top-N            : contains both ORDER BY and LIMIT

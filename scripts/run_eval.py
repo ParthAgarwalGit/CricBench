@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
 Main evaluation orchestrator.
-- --dry-run: stub claude_client calls, no real subprocess
-- --resume: skip completed items via JSONL checkpoint
-- Runs both CricBench and BIRD, logs every detail
+- --dry-run: stub the model calls; writes to outputs/dry_run/, never to real results
+- --resume: skip completed items via JSONL checkpoint; without it, an existing checkpoint is set aside
+- Runs both CricBench and BIRD
 """
 
 import argparse
@@ -13,7 +13,7 @@ import logging
 import re
 import sys
 from pathlib import Path
-from typing import List, Dict, Any, Optional, Callable, Type
+from typing import List, Optional
 import time
 
 # Local imports
@@ -38,7 +38,6 @@ from local_client import (
 )
 from sql_extractor import clean_sql
 from db_exec import execute_sql
-from dma_eval import dma_match
 from scorer import score_instance, aggregate_scores
 from report import generate_report
 
@@ -113,11 +112,6 @@ def _record_key(record: dict):
     return (record.get("base_question_id"), record.get("language"), record.get("variant_num"))
 
 
-def load_checkpoint(checkpoint_path: str) -> set:
-    """Load completed item keys from JSONL checkpoint."""
-    return {_record_key(r) for r in load_checkpoint_records(checkpoint_path)}
-
-
 def load_checkpoint_records(checkpoint_path: str) -> List[dict]:
     """Load all records from a JSONL checkpoint, deduped by key (first occurrence wins)."""
     records = []
@@ -135,6 +129,17 @@ def load_checkpoint_records(checkpoint_path: str) -> List[dict]:
                     except Exception:
                         pass
     return records
+
+
+def set_aside_checkpoint(checkpoint_path: Path) -> Optional[Path]:
+    """Rename an existing checkpoint so a fresh run starts empty. Appending to it would
+    leave two answers per instance, and --resume keeps the first, i.e. the old one."""
+    if not checkpoint_path.exists():
+        return None
+    stamp = datetime.datetime.now().strftime("%Y%m%d-%H%M%S")
+    backup = checkpoint_path.with_name(f"{checkpoint_path.stem}.{stamp}.bak.jsonl")
+    checkpoint_path.rename(backup)
+    return backup
 
 
 def append_checkpoint(checkpoint_path: str, record: dict) -> None:
@@ -166,6 +171,7 @@ def output_stem(model_slug: str, benchmark: str, suffix: str = "") -> str:
     is used ("openai/gpt-6-luna" gives "gpt-6-luna_ipl"), and ":" becomes "-" since
     Windows does not allow it in file names ("llama3.1:8b" gives "llama3.1-8b_ipl")."""
     return f"{model_slug.rsplit('/', 1)[-1].replace(':', '-')}_{benchmark}{suffix}"
+
 
 CLIENT_IMPLS = {
     "claude": {
@@ -245,7 +251,7 @@ def evaluate_benchmark(
     Args:
         benchmark: "ipl", "odi", "t20i", "test" or "bird" ("cricbench" = "ipl")
         config: Loaded config dict
-        dry_run: If True, stub claude_client calls
+        dry_run: If True, stub the model calls and write under outputs/dry_run/
         resume: If True, skip completed items from checkpoint
         limit: If set, stop after processing this many NEW instances this run
             (already-completed instances skipped via --resume don't count toward it)
@@ -261,7 +267,7 @@ def evaluate_benchmark(
     client_impl = _get_client_impl(client)
     call_model = client_impl["call"]
     # codex and local return (text, meta) with token usage and a truncation flag; their
-    # generation settings come from config.yaml (the old hard-coded values when absent)
+    # generation settings come from config.yaml (defaults when absent)
     call_kwargs = {}
     if client == "codex":
         codex_cfg = config.get("codex", {})
@@ -291,6 +297,8 @@ def evaluate_benchmark(
 
     # Setup paths
     outputs_dir = Path(config["paths"]["outputs"])
+    if dry_run:  # stub answers must not reach a real checkpoint or records file
+        outputs_dir = outputs_dir / "dry_run"
     outputs_dir.mkdir(parents=True, exist_ok=True)
 
     # Stratified runs get their own checkpoint/records: base_question_id is the
@@ -388,16 +396,18 @@ def evaluate_benchmark(
                     )
                 raise RuntimeError(f"`{client}` is not usable: {auth_err}. {hint}")
 
-    # Load checkpoint if resume enabled. Seed `records` with the already-completed
-    # entries so the final records_file write doesn't drop them (previously, resumed
-    # runs only wrote newly-processed instances, silently discarding prior progress).
+    # Start from the completed records when resuming, so the final records file holds
+    # them as well as the new ones.
+    records = load_checkpoint_records(str(raw_checkpoint)) if resume else []
+    completed_keys = {_record_key(r) for r in records}
     if resume:
-        records = load_checkpoint_records(str(raw_checkpoint))
-        completed_keys = {_record_key(r) for r in records}
+        logger.info(f"Resuming: {len(completed_keys)} already completed")
+    elif dry_run:
+        raw_checkpoint.unlink(missing_ok=True)  # stub answers only
     else:
-        records = []
-        completed_keys = set()
-    logger.info(f"Resuming: {len(completed_keys)} already completed")
+        backup = set_aside_checkpoint(raw_checkpoint)
+        if backup:
+            logger.warning(f"Starting over without --resume; the previous checkpoint is kept as {backup}")
 
     # Evaluation loop
     errors = 0
@@ -422,7 +432,7 @@ def evaluate_benchmark(
         logger.info(f"[{attempted}/{n_todo}] {label:<18} {outcome:<14} "
                     f"{time.monotonic() - started:5.1f}s{running} | ETA {_fmt_duration(eta)}")
 
-    for idx, instance in enumerate(instances):
+    for instance in instances:
         if limit is not None and new_processed >= limit:
             logger.info(f"Reached --limit {limit} new instances, stopping")
             break
@@ -462,7 +472,7 @@ def evaluate_benchmark(
                 gold_failed.add(label.split()[0] if benchmark in CRIC_FORMATS else label)
                 raise RuntimeError(f"{label}: gold SQL failed or timed out; skipped, not scored "
                                    f"(check it with check_gold.py)")
-              
+
             meta = {}
             if dry_run:
                 raw_response = "SELECT 1"
@@ -573,13 +583,12 @@ def evaluate_benchmark(
     if fatal:
         raise RuntimeError(fatal)
 
-    # Auto-report only for the schema-only baseline condition. The DK condition
-    # writes *_dk records; those are compared against the baseline separately
-    # (compare_dk.py) rather than regenerating the baseline BIRD-vs-CricBench report.
-    # Stratified runs are skipped too: the report compares against full-set BIRD/CricBench records.
+    # The BIRD-vs-CricBench report compares full-set, schema-only runs, so it is skipped
+    # for --dk, --stratified and --dry-run.
     if (
         not domain_knowledge
         and not stratified
+        and not dry_run
         and benchmark == "ipl"
         and client == "claude"
         and model_slug == config["model"]["slug"]
@@ -605,12 +614,12 @@ def main():
     parser.add_argument(
         "--dry-run",
         action="store_true",
-        help="Stub model client calls (test only)",
+        help="Stub model client calls (test only); writes to outputs/dry_run/",
     )
     parser.add_argument(
         "--resume",
         action="store_true",
-        help="Skip completed items from checkpoint",
+        help="Skip completed items from checkpoint (without it, an existing checkpoint is set aside)",
     )
     parser.add_argument(
         "--config",

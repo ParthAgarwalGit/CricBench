@@ -18,13 +18,13 @@ def get_schema_ddl(db_path: str) -> str:
         Schema DDL block (one CREATE TABLE per line)
     """
     try:
-        conn = sqlite3.connect(db_path)
-        cursor = conn.cursor()
-        cursor.execute(
-            "SELECT sql FROM sqlite_master WHERE type='table' AND sql IS NOT NULL"
-        )
-        rows = cursor.fetchall()
-        conn.close()
+        conn = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
+        try:
+            rows = conn.execute(
+                "SELECT sql FROM sqlite_master WHERE type='table' AND sql IS NOT NULL"
+            ).fetchall()
+        finally:
+            conn.close()
 
         if not rows:
             raise ValueError(f"No tables found in {db_path}")
@@ -32,7 +32,7 @@ def get_schema_ddl(db_path: str) -> str:
         ddl_lines = [row[0] for row in rows if row[0]]
         return "\n\n".join(ddl_lines)
     except sqlite3.Error as e:
-        raise RuntimeError(f"Failed to extract schema from {db_path}: {e}")
+        raise RuntimeError(f"Failed to extract schema from {db_path}: {e}") from e
 
 
 def build_prompts(
@@ -51,7 +51,7 @@ def build_prompts(
         dk_prompt_path: If set, the system prompt is loaded from this
             domain-knowledge template file and its "{schema_ddl}" placeholder
             is replaced with the live schema. When None, the built-in
-            schema-only prompt for `benchmark` is used (unchanged baseline).
+            schema-only prompt for `benchmark` is used.
 
     Returns:
         (system_prompt, user_prompt) as strings

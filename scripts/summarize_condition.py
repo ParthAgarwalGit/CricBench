@@ -6,7 +6,7 @@ settings from config.yaml), as reported in the paper.
 
 Run from scripts/:
     python summarize_condition.py --model openai/gpt-6-luna --benchmark ipl --stratified
-    python summarize_condition.py --records ../results/gpt6luna/gpt-6-luna_ipl_stratified.json
+    python summarize_condition.py --records outputs/records/gpt-6-luna_ipl_stratified.json
 
 Prints a table and writes outputs/results/<model>_<format>[_stratified][_dk]_results.csv.
 """

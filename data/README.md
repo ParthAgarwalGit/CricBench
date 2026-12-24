@@ -3,23 +3,30 @@
 The CricBench gold datasets — natural-language questions (English + native-script,
 code-mixed Hindi/Punjabi/Telugu) paired with hand-authored, validated gold SQL.
 
-The data comes in two versions, each with one file per format:
-
 | Folder | Contents |
 |--------|----------|
-| [`full_datasets/`](full_datasets) | The complete benchmark: all 630 base questions |
-| [`stratified_datasets/`](stratified_datasets) | A stratified ~50% subset of each format, used for the frontier-model runs |
+| [`full_datasets/`](full_datasets) | The complete benchmark: all 573 base questions, one file per format |
+| [`stratified_datasets/`](stratified_datasets) | Half of each format's questions, for cheaper runs |
+| [`test_gold_audit/`](test_gold_audit) | Audit of the Test gold SQL, and the corrected gold that the Test results use |
 
 | File | Format | Base questions (full) | Base questions (stratified) | Instances (full) | Instances (stratified) | `db_id` |
 |------|--------|:---------------------:|:---------------------------:|:----------------:|:----------------------:|---------|
 | `test.json` | Test cricket | 169 | 85 | 676 | 340 | `tests` |
-| `odi.json`  | ODI          | 98 | 48 | 392 | 192 | `wc_db` |
-| `t20i.json` | T20 International | 161 | 81 | 644 | 324 | `t20i.db` |
-| `ipl.json`  | Indian Premier League | 200 | 100 | 922 | 467 | `ipl_db` |
-| **Total**   | | **628** | **314** | **2,634** | **1,323** | |
+| `odi.json`  | ODI          | 100 | 50 | 400 | 200 | `wc_db` |
+| `t20i.json` | T20 International | 104 | 52 | 416 | 208 | `t20i.db` |
+| `ipl.json`  | Indian Premier League | 200 | 100 | 922 | 463 | `ipl_db` |
+| **Total**   | | **573** | **287** | **2,414** | **1,211** | |
 
 An instance is one question in one language; IPL has extra code-mixed Hindi and
 Telugu variants, so it has more than four instances per base question.
+
+## Test gold audit
+
+[`test_gold_audit/gold_audit_test.md`](test_gold_audit/gold_audit_test.md) lists every Test question whose gold SQL has a
+problem. `gold_dataset_test_audit_corrected.json` has all 169 questions in the order of `full_datasets/test.json`: 74 with
+corrected SQL, 60 unchanged, and 35 marked `"excluded": true` because they are unanswerable, tied or ambiguous. The Test
+results are scored on the 134 questions that are not excluded. The harness does not read the `excluded` field, so leave
+those entries out if you point `test_gold` in `scripts/config.yaml` to a copy of this file.
 
 ## Stratified subsets
 
@@ -27,22 +34,16 @@ Each file in `stratified_datasets/` is a subset of the file with the same name i
 `full_datasets/`. Records are copied unchanged: same fields, gold SQL, answers and
 language variants.
 
-Each format is sampled to about half on its own, stratified on the SQL feature
+Each format is sampled to half on its own, stratified on the SQL feature
 categories computed by
 [`scripts/classify_sql_features.py`](../scripts/classify_sql_features.py)
 (Aggregation, Top-N, Subquery / CTE, HAVING filter, Window function; Table 2 of the
 paper). Each stratum is one combination of these features, and questions are drawn
 from it in proportion to its size, using the same sampler as the BIRD subset
 (`bird_loader.stratified_sample_bird`, seed 42). Every feature's share in a subset is
-within 3.5 percentage points of its share in the full format (the manifest lists each).
+within 2 percentage points of its share in the full format (the manifest lists each).
 
-The subsets were drawn from an earlier version of `full_datasets/`. When questions
-there were later corrected or removed, the subsets were updated in place: a corrected
-question was replaced by its new version and a removed one was dropped (two in ODI),
-with the rest left unchanged. So rerunning the script below on the current full files
-draws a different sample; the committed subsets and the manifest are the reference.
-
-To draw fresh subsets from the current full files, run from the repo root:
+To rebuild the subsets after a change to the full files, run from the repo root:
 
 ```
 python scripts/stratify_datasets.py

@@ -1,41 +1,59 @@
 # results/
 
-**Raw model outputs**, kept for transparency and to illustrate the format the
-evaluation harness consumes. One folder per model.
+One folder per model, named after the model id (`agentic_gpt-6-luna/` holds the GPT-6 Luna agent's runs). Files whose name starts with `final_` are the final results; the others are raw run outputs.
 
-## File names
-
-Every file is named
+## Final results
 
 ```
-<model>_<format>[_stratified][_dk].json
+final_<format>_<model>[_agentic][_dk].json
 ```
 
 | Part | Values |
 |------|--------|
+| `<format>` | `ipl`, `odi`, `t20i` or `test` |
 | `<model>` | The model id, without any provider prefix (`gpt-6-luna`, not `openai/gpt-6-luna`) |
-| `<format>` | `ipl`, `odi`, `t20i`, `test`, or `bird` |
-| `_stratified` | Run on the stratified ~50% subset in `data/stratified_datasets/` |
-| `_dk` | Schema + domain-knowledge prompt; without it, schema-only |
+| `_agentic` | Run with the text2sql-framework agent |
+| `_dk` | Schema + domain-knowledge prompt; without it, schema only |
 
-For example, `gpt-6-luna_ipl_stratified.json` is GPT-6 Luna on the stratified IPL
-subset with the schema-only prompt. `scripts/run_eval.py` writes its records under
-`scripts/outputs/records/` with exactly these names, so a finished run is copied into
-`results/<model>/` unchanged. `scripts/outputs/` itself is not tracked.
+Each file has the run settings, a `summary` (EX and DMA overall and per language) and one entry per instance in
+`records`, with the gold and generated SQL and both scores. All of them use the same DMA rule
+([`scripts/dma_eval.py`](../scripts/dma_eval.py)): the answer has to contain the gold result, and extra columns or a
+different column order are accepted.
 
-`llama3.1/llama-3.1-8b-instruct_test.json.zip` is zipped because the JSON inside
-(79 MB) exceeds GitHub's recommended file size.
+- **Test** is scored on the corrected gold in [`data/test_gold_audit/`](../data/test_gold_audit): 134 questions, 536
+  instances. [`final_test_summary.md`](final_test_summary.md) has the tables with confidence intervals and the settings
+  of each run.
+- **ODI, T20I and IPL** are scored on `data/full_datasets/`: 400, 416 and 922 instances.
+- **IPL:** some saved queries are cut at 500 characters and could not be executed. Their `source` is `stored` or
+  `unscorable`, and the file's `metric` field explains how they count. This matters for GPT-5.4 Mini (637 of 922), whose
+  IPL DMA is therefore a minimum. Qwen3-235B has 895 of the 922 IPL instances.
+- **Settings differ between formats.** For example, the Test runs allow 16,000 output tokens and the T20I runs 4,096. The
+  schema-only agent gets the schema in its prompt on Test, but has to look it up with its SQL tool on T20I. Compare
+  formats with this in mind.
 
-## Record formats
+## Raw run outputs
 
-The output formats differ because runs were made at different stages, through
-different interfaces (CLI clients, API keys, notebooks). Three record shapes occur:
+```
+<model>[_agentic]_<format>[_dk].json
+```
+
+`scripts/run_eval.py` writes its records under `scripts/outputs/records/` with these names (plus `_stratified` for runs on
+`data/stratified_datasets/`), so a finished run can be copied into `results/<model>/` unchanged. `scripts/outputs/` itself
+is not tracked.
+
+**Do not compare scores stored in these files with the final results.** They need exactly the gold's columns in the gold's
+order, and the cricket files were scored on other versions of the gold SQL. In many of them the saved SQL is cut at 500
+characters.
+
+Three record shapes occur:
 
 | Shape | Identifying fields | Scored? |
 |-------|--------------------|---------|
 | Harness (`run_eval.py`) | `base_question_id`, `language`, `variant_num`, `extracted_sql`, `ex_correct`, `dma_correct` | Yes |
-| Notebook | `id`, `language` (e.g. `Hindi 1`), `generated_sql`, `generated_answer`, `mode` | No: re-score `generated_sql` |
-| Pipeline | `format`, `base_id`, `lang_base`, `uid`, `generated_sql` | No: re-score `generated_sql` |
+| Notebook | `id`, `language` (e.g. `Hindi 1`), `generated_sql`, `generated_answer`, `mode` | No |
+| Pipeline | `format`, `base_id`, `lang_base`, `uid`, `generated_sql` | No |
 
-BIRD files follow the BIRD dev schema (`question_id`, `db_id`, ...) plus the model's
-`generated_sql` or per-item scores.
+BIRD files (`<model>_bird.json`) follow the BIRD dev schema (`question_id`, `db_id`, ...) plus the model's `generated_sql`
+or per-item scores. The agent's IPL runs (`gpt-6-luna_agentic_ipl.jsonl`, `_ipl_dk.jsonl`) have one record per line.
+`llama-3.1-8b-instruct_test.json.zip` is zipped because the JSON inside (79 MB) exceeds GitHub's recommended file
+size.

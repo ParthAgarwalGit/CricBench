@@ -1,5 +1,5 @@
 """
-Claude Haiku 4.5 client via `claude -p` subprocess.
+Claude client via `claude -p` subprocess (default model: Claude Haiku 4.5).
 Handles authentication via local credentials or API key.
 """
 
@@ -7,9 +7,7 @@ import subprocess
 import json
 import time
 import logging
-import platform
 import os
-from pathlib import Path
 from typing import Optional
 
 logger = logging.getLogger(__name__)
@@ -32,8 +30,8 @@ def check_cli_auth(
         result = subprocess.run(
             ["claude", "-p", "ok", "--model", model_slug,
              "--output-format", "json", "--max-turns", "1"],
-            capture_output=True, text=True, timeout=timeout_sec,
-            check=False, env=get_claude_auth_env(),
+            capture_output=True, text=True, encoding="utf-8", errors="replace",
+            timeout=timeout_sec, check=False, env=get_claude_auth_env(),
         )
     except Exception as e:
         return f"probe failed: {type(e).__name__}: {e}"
@@ -84,6 +82,8 @@ def call_claude(
                 cmd_list,
                 capture_output=True,
                 text=True,
+                encoding="utf-8",  # the CLI writes UTF-8; Windows would decode it as cp1252
+                errors="replace",
                 timeout=timeout_sec,
                 check=False,
                 env=auth_env,
@@ -99,7 +99,7 @@ def call_claude(
 
             try:
                 envelope = json.loads(result.stdout)
-                
+
                 if envelope.get("is_error"):
                     err = str(envelope.get("error") or envelope.get("result")
                               or "unknown error").strip()
@@ -107,7 +107,7 @@ def call_claude(
                     if "not logged in" in low or "/login" in low:
                         logger.error(
                             "Claude CLI not authenticated: %r. Run `claude` then "
-                            "/login (or set ANTHROPIC_API_KEY) and re-run.", err
+                            "/login (or set ANTHROPIC_API_KEY), then start the run again.", err
                         )
                         return None  # auth will not recover across retries
                     if "session limit" in low or "usage limit" in low:

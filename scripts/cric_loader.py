@@ -15,12 +15,12 @@ def load_cricbench(gold_path: str, db_path: str) -> List[Dict[str, Any]]:
     Load CricBench gold queries and expand to language variants.
 
     - Each base question has 4 language fields (english, hindi, telugu, punjabi)
-    - Expand to one instance per language (even if multiple variants exist per language)
+    - Expand to one instance per language variant (IPL has up to three for Hindi and Telugu)
     - cluster_id = base_question_id (list index in gold file)
     - Log any skipped/empty entries
 
     Args:
-        gold_path: Path to queries.json
+        gold_path: Path to a gold file, e.g. data/full_datasets/ipl.json
         db_path: Path to database (for schema extraction later)
 
     Returns:
@@ -44,7 +44,7 @@ def load_cricbench(gold_path: str, db_path: str) -> List[Dict[str, Any]]:
     languages_to_check = ["english", "hindi", "telugu", "punjabi"]
 
     for base_idx, entry in enumerate(gold_data):
-        # Gold SQL is under "query" or "sql_query" key per spec
+        # Gold SQL is under "query" or "sql_query"
         gold_sql = entry.get("query") or entry.get("sql_query")
         if not gold_sql:
             logger.warning(
