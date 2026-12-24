@@ -6,9 +6,9 @@ scripts/ next to it.
 
 The agentic side is text2sql-framework's own loop and tracer.
 
-Defaults mirror run_eval.py: the database and gold file come from config.yaml
-(--stratified picks the stratified gold file), and the non-agentic records are read
-from outputs/records/<model>_<format>[_stratified][_dk].json, the file run_eval writes.
+Defaults mirror run_eval.py: the database and gold file come from config.yaml,
+and the non-agentic records are read from outputs/records/<model>_<format>[_dk].json,
+the file run_eval writes.
 
 What the agent is told, on top of the framework's own system prompt:
   schema-only     the schema prompt's IMPORTANT hints; the schema itself only with
@@ -20,8 +20,8 @@ Run from scripts/, after run_eval.py has produced the non-agentic records:
   pip install "text2sql-framework[openai] @ git+https://github.com/Text2SqlAgent/text2sql-framework" pandas tabulate numpy pyyaml huggingface_hub
   export OPENAI_BASE_URL=https://openrouter.ai/api/v1   # OpenRouter key; omit for an OpenAI key
   export OPENAI_API_KEY=sk-or-...
-  python agentic_eval.py --model openai/gpt-6-luna --stratified
-  python agentic_eval.py --model openai/gpt-6-luna --stratified --dk
+  python agentic_eval.py --model openai/gpt-6-luna
+  python agentic_eval.py --model openai/gpt-6-luna --dk
 """
 
 from __future__ import annotations
@@ -55,8 +55,6 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--benchmark", default="ipl", choices=[*CRIC_FORMATS, *BENCHMARK_ALIASES],
                     help="as in run_eval.py (cricbench = ipl)")
-    ap.add_argument("--stratified", action="store_true",
-                    help="use the stratified gold file and *_stratified non-agentic records, as in run_eval.py")
     ap.add_argument("--model", default="openai/gpt-6-luna",
                     help="same slug as run_eval.py's --model-slug (OpenRouter: openai/gpt-6-luna)")
     ap.add_argument("--limit", type=int, default=15, help="first N base questions; 0 = all")
@@ -73,7 +71,7 @@ def main():
     ap.add_argument("--max-rows-shown", type=int, default=100,
                     help="rows of each execute_sql result the agent sees (scoring always uses all rows); "
                          "0 = no cap")
-    ap.add_argument("--out", help="output folder (default outputs/agentic/<model>_<format>[_stratified])")
+    ap.add_argument("--out", help="output folder (default outputs/agentic/<model>_<format>[_dk][_schema])")
     ap.add_argument("--fresh", action="store_true", help="discard earlier agentic results in --out")
     args = ap.parse_args()
 
@@ -88,18 +86,18 @@ def main():
     fmt = CRIC_FORMATS[args.benchmark]
     if args.dk and args.agentic_schema:
         raise SystemExit("--agentic-schema has no effect with --dk: the DK prompt already contains the schema.")
-    suffix = ("_stratified" if args.stratified else "") + ("_dk" if args.dk else "")
+    suffix = "_dk" if args.dk else ""
     outputs = Path(cfg["paths"]["outputs"])
-    args.queries = args.queries or cfg["paths"][fmt["stratified_gold_key" if args.stratified else "gold_key"]]
+    args.queries = args.queries or cfg["paths"][fmt["gold_key"]]
     args.non_agentic_results = (args.non_agentic_results
                                 or outputs / "records" / f"{output_stem(args.model, args.benchmark, suffix)}.json")
     if not Path(args.non_agentic_results).is_file():  # check before spending any API calls
         raise SystemExit(f"Non-agentic records not found: {args.non_agentic_results}\n"
                          f"Run run_eval.py --benchmark {args.benchmark} --model-slug {args.model}"
-                         f"{' --stratified' if args.stratified else ''}{' --dk' if args.dk else ''} first, or pass --non-agentic-results.")
+                         f"{' --dk' if args.dk else ''} first, or pass --non-agentic-results.")
     limit = args.limit or float("inf")
 
-    # agentic folder: <model>_<format>[_stratified][_dk][_schema]; _schema = --agentic-schema
+    # agentic folder: <model>_<format>[_dk][_schema]; _schema = --agentic-schema
     out = Path(args.out) if args.out else (outputs / "agentic" / (
         output_stem(args.model, args.benchmark, suffix) + ("_schema" if args.agentic_schema else "")))
     out.mkdir(parents=True, exist_ok=True)

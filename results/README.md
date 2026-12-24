@@ -37,9 +37,8 @@ different column order are accepted.
 <model>[_agentic]_<format>[_dk].json
 ```
 
-`scripts/run_eval.py` writes its records under `scripts/outputs/records/` with these names (plus `_stratified` for runs on
-`data/stratified_datasets/`), so a finished run can be copied into `results/<model>/` unchanged. `scripts/outputs/` itself
-is not tracked.
+`scripts/run_eval.py` writes its records under `scripts/outputs/records/` with these names, so a finished run
+can be copied into `results/<model>/` unchanged. `scripts/outputs/` itself is not tracked.
 
 Test raw runs scored on the old, pre-audit Test gold (all 169 questions, 676 instances) are kept apart in
 [`test_old_version/`](test_old_version), one folder per model: DeepSeek V4 Flash, and the Gemma 2 9B and Llama 3.1 8B

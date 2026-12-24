@@ -31,12 +31,6 @@ CricBench/
 │   │   ├── odi.json             #  100 base questions
 │   │   ├── t20i.json            #  104 base questions
 │   │   └── ipl.json             #  200 base questions (+ extra code-mixed HI/TE variants)
-│   ├── stratified_datasets/     #  half of each format's questions, for cheaper runs
-│   │   ├── test.json            #  67 base questions, drawn from the 134 scored Test questions
-│   │   ├── odi.json             #  50 base questions
-│   │   ├── t20i.json            #  52 base questions
-│   │   ├── ipl.json             #  100 base questions (+ extra code-mixed HI/TE variants)
-│   │   └── manifest_stratified_seed42.json  # maps each question to its position in full_datasets/
 │   └── test_gold_audit/         #  audit of the Test gold SQL, and the old (pre-audit) Test gold
 ├── schemas/                     # SQLite DDL, one file per database
 │   ├── schema_ipl.sql
@@ -50,8 +44,6 @@ CricBench/
 │   ├── summarize_condition.py   #  EX / DMA with 95% CIs, overall and per language, for one run
 │   ├── agentic_eval.py          #  agentic run (text2sql-framework tool loop), compared with a run_eval run
 │   ├── check_gold.py            #  runs every gold query and reports failures, slow queries and answer mismatches
-│   ├── stratify_datasets.py     #  builds data/stratified_datasets/ from data/full_datasets/
-│   ├── stratified_to_full.py    #  reuses a finished stratified run as the start of a full run
 │   ├── run_dk_local.sh          #  drives a full DK evaluation (all 4 formats) against a local model server
 │   ├── prompt_builder.py        #  builds schema-only / schema+DK system prompts (schema extracted live from the DB)
 │   ├── cric_loader.py           #  loads CricBench gold queries, expands to language variants
@@ -74,13 +66,13 @@ CricBench/
 
 ## Dataset
 
-| Format | Base Q | Instances | Stratified base Q | Stratified instances |
-|:------:|:------:|:---------:|:-----------------:|:--------------------:|
-| Test   | 169    | 676       | 67                | 268                  |
-| ODI    | 100    | 400       | 50                | 200                  |
-| T20I   | 104    | 416       | 52                | 208                  |
-| IPL    | 200    | 922       | 100               | 463                  |
-| **Total** | **573** | **2,414** | **269**       | **1,139**            |
+| Format | Base Q | Instances |
+|:------:|:------:|:---------:|
+| Test   | 169    | 676       |
+| ODI    | 100    | 400       |
+| T20I   | 104    | 416       |
+| IPL    | 200    | 922       |
+| **Total** | **573** | **2,414** |
 
 Accounting: 573 base × 4 languages = 2,292 variants, **+122** additional IPL
 code-mixed Hindi/Telugu variants = 2,414.
@@ -89,13 +81,8 @@ code-mixed Hindi/Telugu variants = 2,414.
 [`data/test_gold_audit/`](data/test_gold_audit/gold_audit_test.md) found an error, and marks 35 questions
 `"excluded": true` as unanswerable, tied or ambiguous. The harness skips the excluded questions, so the Test
 results use 134 of the 169 questions (536 instances), with the same `base_question_id`s as the published results.
-The stratified Test subset is half of these 134. The old, pre-audit Test gold is kept as
+The old, pre-audit Test gold is kept as
 [`data/test_gold_audit/test_old_version.json`](data/test_gold_audit/test_old_version.json).
-
-The stratified subsets are drawn per format, stratified on the gold queries' SQL
-feature categories (paper Table 2), with seed 42; see [`data/README.md`](data/README.md).
-A question has a different position, and so a different `base_question_id`, in a
-stratified file than in the full one; the manifest maps between them.
 
 ### JSON format
 
@@ -169,19 +156,19 @@ Pick a client with `--client` and set its credentials:
 # schema-only, full IPL set
 python run_eval.py --benchmark ipl --client codex --model-slug openai/gpt-6-luna
 
-# schema+domain knowledge, stratified subset
-python run_eval.py --benchmark ipl --client codex --model-slug openai/gpt-6-luna --stratified --dk
+# schema+domain knowledge
+python run_eval.py --benchmark ipl --client codex --model-slug openai/gpt-6-luna --dk
 
 # EX / DMA with 95% CIs for that run
-python summarize_condition.py --model openai/gpt-6-luna --benchmark ipl --stratified --dk
+python summarize_condition.py --model openai/gpt-6-luna --benchmark ipl --dk
 ```
 
 - `--benchmark`: `ipl`, `odi`, `t20i`, `test` or `bird` (`cricbench` is accepted as the older name for `ipl`).
-- `--stratified` runs on `data/stratified_datasets/`; `--dk` uses the DK prompt from `evaluation_prompts/`.
+- `--dk` uses the DK prompt from `evaluation_prompts/`.
 - `--resume` continues an interrupted run. Without it a run starts over, and an existing checkpoint is kept under a
   `.bak.jsonl` name.
 - `--limit N` stops after N new instances; `--dry-run` stubs the model and writes to `scripts/outputs/dry_run/`.
-- Each run writes `scripts/outputs/raw/<model>_<format>[_stratified][_dk].jsonl` (one line per
+- Each run writes `scripts/outputs/raw/<model>_<format>[_dk].jsonl` (one line per
   instance, written as it goes) and `scripts/outputs/records/…json` (at the end). `scripts/outputs/`
   is not tracked; copy finished records into `results/<model>/`. File names are listed in [`results/README.md`](results/README.md).
 - `config.yaml` sets the generation settings: `codex` (`max_output_tokens`, which includes
@@ -192,7 +179,7 @@ To compare an agentic pipeline with a finished `run_eval.py` run on the same ins
 
 ```bash
 pip install "text2sql-framework[openai] @ git+https://github.com/Text2SqlAgent/text2sql-framework" pandas tabulate
-python agentic_eval.py --model openai/gpt-6-luna --stratified
+python agentic_eval.py --model openai/gpt-6-luna
 ```
 
 ## Evaluation

@@ -5,10 +5,10 @@ with 95% cluster-bootstrap CIs over base questions (bootstrap_ci.bootstrap_metri
 settings from config.yaml), as reported in the paper.
 
 Run from scripts/:
-    python summarize_condition.py --model openai/gpt-6-luna --benchmark ipl --stratified
-    python summarize_condition.py --records outputs/records/gpt-6-luna_ipl_stratified.json
+    python summarize_condition.py --model openai/gpt-6-luna --benchmark ipl
+    python summarize_condition.py --records outputs/records/gpt-6-luna_ipl.json
 
-Prints a table and writes outputs/results/<model>_<format>[_stratified][_dk]_results.csv.
+Prints a table and writes outputs/results/<model>_<format>[_dk]_results.csv.
 """
 
 import argparse
@@ -39,7 +39,6 @@ def main():
     ap.add_argument("--records", help="records file (default: outputs/records/<model>_<format>... from the flags)")
     ap.add_argument("--model", help="model slug as passed to run_eval.py --model-slug")
     ap.add_argument("--benchmark", default="ipl", choices=["bird", *CRIC_FORMATS, *BENCHMARK_ALIASES])
-    ap.add_argument("--stratified", action="store_true")
     ap.add_argument("--dk", action="store_true")
     ap.add_argument("--config", default="config.yaml")
     args = ap.parse_args()
@@ -49,7 +48,7 @@ def main():
     cfg = load_config(args.config)
     boot = {k: cfg["bootstrap"][k] for k in ("n_resamples", "seed", "alpha")}
     benchmark = BENCHMARK_ALIASES.get(args.benchmark, args.benchmark)
-    suffix = ("_stratified" if args.stratified else "") + ("_dk" if args.dk else "")
+    suffix = "_dk" if args.dk else ""
     outputs = Path(cfg["paths"]["outputs"])
     records_path = Path(args.records) if args.records else \
         outputs / "records" / f"{output_stem(args.model, benchmark, suffix)}.json"
@@ -69,7 +68,7 @@ def main():
 
     print(f"{records_path}  ({len(records)} instances)")
     if benchmark in CRIC_FORMATS and not args.records:
-        gold_key = CRIC_FORMATS[benchmark]["stratified_gold_key" if args.stratified else "gold_key"]
+        gold_key = CRIC_FORMATS[benchmark]["gold_key"]
         expected = len(load_cricbench(cfg["paths"][gold_key], ""))
         if len(records) != expected:
             print(f"WARNING: {len(records)} of {expected} instances scored; the run is incomplete "
