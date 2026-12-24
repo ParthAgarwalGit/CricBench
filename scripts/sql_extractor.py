@@ -12,6 +12,8 @@ _FENCE = re.compile(
     r"\s*(.*?)\s*(?:```|\Z)",
     re.DOTALL | re.IGNORECASE,
 )
+# Start of a query: SELECT, or a WITH clause ("WITH name AS (" / "WITH RECURSIVE name(cols) AS (")
+_SQL_START = re.compile(r"select\b|with\s+(?:recursive\s+)?\w+\s*(?:\([^)]*\)\s*)?as\s*\(", re.IGNORECASE)
 
 
 def clean_sql(response: str) -> str:
@@ -28,6 +30,11 @@ def clean_sql(response: str) -> str:
         return ""
 
     response = response.strip()
+
+    # Raw SQL followed by a stray closing fence ("SELECT ...;```"): keep the SQL
+    # before it, not whatever follows the fence.
+    if _SQL_START.match(response) and "```" in response:
+        return response.split("```", 1)[0].strip()
 
     # Take the first fenced code block. The fence may carry any language label
     # (```sql, ```sqlite, ```postgresql, ...), and a reply cut off by the output cap
