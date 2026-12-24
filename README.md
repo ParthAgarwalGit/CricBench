@@ -16,8 +16,8 @@ schema, no formulas or few-shot examples) and **schema+domain-knowledge (DK)** p
 - Every gold query is hand-authored, cross-checked against [ESPNcricinfo](https://www.espncricinfo.com) / [Cricbuzz](https://www.cricbuzz.com), and signed off by a competitive-cricket domain expert
 
 > **Key finding.** Frontier models almost always write SQL that runs (at least 94% of queries in every run), but even the best run returns the right data for
-> only 71.8% of instances (GPT-6 Luna, agentic with domain knowledge on Test). No single model is best on every format. A compact domain-knowledge prompt raised accuracy in
-> all 20 model-format pairs with final results for both, but a large domain-reasoning gap remains.
+> only 72.9% of instances (GPT-6 Luna, agentic with domain knowledge on Test). No single model is best on every format. A compact domain-knowledge prompt raised accuracy in
+> all 23 model-format pairs with final results for both, but a large domain-reasoning gap remains.
 
 ---
 
