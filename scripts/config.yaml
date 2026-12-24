@@ -21,7 +21,8 @@ paths:
   dk_prompt_t20i: "../evaluation_prompts/dk_prompt_t20i.sql"
 
   test_db: "hf://navya-1927/cricbench_databases/tests.db"
-  test_gold: "../data/full_datasets/test.json"
+  # Corrected Test gold: cric_loader skips its 35 "excluded" questions (134 remain)
+  test_gold: "../data/test_gold_audit/gold_dataset_test_audit_corrected.json"
   dk_prompt_test: "../evaluation_prompts/dk_prompt_test.sql"
 
   # Stratified ~50% subsets (run_eval.py --stratified), built by stratify_datasets.py

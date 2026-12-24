@@ -32,7 +32,7 @@ CricBench/
 │   │   ├── t20i.json            #  104 base questions
 │   │   └── ipl.json             #  200 base questions (+ extra code-mixed HI/TE variants)
 │   ├── stratified_datasets/     #  half of each format's questions, for cheaper runs
-│   │   ├── test.json            #  85 base questions
+│   │   ├── test.json            #  67 base questions, drawn from the corrected Test gold
 │   │   ├── odi.json             #  50 base questions
 │   │   ├── t20i.json            #  52 base questions
 │   │   ├── ipl.json             #  100 base questions (+ extra code-mixed HI/TE variants)
@@ -76,18 +76,20 @@ CricBench/
 
 | Format | Base Q | Instances | Stratified base Q | Stratified instances |
 |:------:|:------:|:---------:|:-----------------:|:--------------------:|
-| Test   | 169    | 676       | 85                | 340                  |
+| Test   | 169    | 676       | 67                | 268                  |
 | ODI    | 100    | 400       | 50                | 200                  |
 | T20I   | 104    | 416       | 52                | 208                  |
 | IPL    | 200    | 922       | 100               | 463                  |
-| **Total** | **573** | **2,414** | **287**       | **1,211**            |
+| **Total** | **573** | **2,414** | **269**       | **1,139**            |
 
 Accounting: 573 base × 4 languages = 2,292 variants, **+122** additional IPL
 code-mixed Hindi/Telugu variants = 2,414.
 
 The Test results use 134 of the 169 Test questions (536 instances), with corrected gold SQL where
 the audit in [`data/test_gold_audit/`](data/test_gold_audit/gold_audit_test.md) found an error; the other
-35 are left out as unanswerable, tied or ambiguous. `scripts/config.yaml` points to the full `test.json`.
+35 are left out as unanswerable, tied or ambiguous. `scripts/config.yaml` points `test_gold` to the corrected gold,
+and the harness skips its excluded questions, so a Test run scores those 134 questions with the same
+`base_question_id`s as the published results. The stratified Test subset is half of these 134.
 
 The stratified subsets are drawn per format, stratified on the gold queries' SQL
 feature categories (paper Table 2), with seed 42; see [`data/README.md`](data/README.md).

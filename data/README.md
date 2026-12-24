@@ -11,11 +11,11 @@ code-mixed Hindi/Punjabi/Telugu) paired with hand-authored, validated gold SQL.
 
 | File | Format | Base questions (full) | Base questions (stratified) | Instances (full) | Instances (stratified) | `db_id` |
 |------|--------|:---------------------:|:---------------------------:|:----------------:|:----------------------:|---------|
-| `test.json` | Test cricket | 169 | 85 | 676 | 340 | `tests` |
+| `test.json` | Test cricket | 169 | 67 | 676 | 268 | `tests` |
 | `odi.json`  | ODI          | 100 | 50 | 400 | 200 | `wc_db` |
 | `t20i.json` | T20 International | 104 | 52 | 416 | 208 | `t20i.db` |
 | `ipl.json`  | Indian Premier League | 200 | 100 | 922 | 463 | `ipl_db` |
-| **Total**   | | **573** | **287** | **2,414** | **1,211** | |
+| **Total**   | | **573** | **269** | **2,414** | **1,139** | |
 
 An instance is one question in one language; IPL has extra code-mixed Hindi and
 Telugu variants, so it has more than four instances per base question.
@@ -25,13 +25,15 @@ Telugu variants, so it has more than four instances per base question.
 [`test_gold_audit/gold_audit_test.md`](test_gold_audit/gold_audit_test.md) lists every Test question whose gold SQL has a
 problem. `gold_dataset_test_audit_corrected.json` has all 169 questions in the order of `full_datasets/test.json`: 74 with
 corrected SQL, 60 unchanged, and 35 marked `"excluded": true` because they are unanswerable, tied or ambiguous. The Test
-results are scored on the 134 questions that are not excluded. The harness does not read the `excluded` field, so leave
-those entries out if you point `test_gold` in `scripts/config.yaml` to a copy of this file.
+results are scored on the 134 questions that are not excluded. `test_gold` in `scripts/config.yaml` points to this file,
+and `scripts/cric_loader.py` skips the excluded entries, so the others keep their position in the file as
+`base_question_id` (the same ids as in the published Test results).
 
 ## Stratified subsets
 
 Each file in `stratified_datasets/` is a subset of the file with the same name in
-`full_datasets/`. Records are copied unchanged: same fields, gold SQL, answers and
+`full_datasets/`, except Test, which is drawn from the 134 questions of the corrected gold that are not
+excluded (`test_gold_audit/gold_dataset_test_audit_corrected.json`). Records are copied unchanged: same fields, gold SQL, answers and
 language variants.
 
 Each format is sampled to half on its own, stratified on the SQL feature
@@ -41,7 +43,8 @@ categories computed by
 paper). Each stratum is one combination of these features, and questions are drawn
 from it in proportion to its size, using the same sampler as the BIRD subset
 (`bird_loader.stratified_sample_bird`, seed 42). Every feature's share in a subset is
-within 2 percentage points of its share in the full format (the manifest lists each).
+within 2 percentage points of its share in the full format, except Aggregation in Test (73.1% against 70.9%);
+the manifest lists each, with the file each format was drawn from.
 
 To rebuild the subsets after a change to the full files, run from the repo root:
 
