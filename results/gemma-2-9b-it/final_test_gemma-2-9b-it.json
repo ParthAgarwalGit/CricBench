@@ -5,7 +5,7 @@
  "benchmark": "CricBench Test, corrected gold: 132 questions x 4 languages = 528 instances (72 gold queries corrected, 37 of 169 questions excluded)",
  "gold": "corrected Test gold (gold_dataset_test_audit_corrected.json, audit in gold_audit_test.md); each record carries its gold_sql and whether the audit changed it (gold_audit)",
  "database": "tests.db (sha256 f261ce77...)",
- "setting": "original answers of the published run (results/gemma-2-9b-it/gemma-2-9b-it_test.json, complete SQL; same questions and DK prompt as now), re-executed and scored against the corrected gold; SQL time limit 20 s, as for T20I, ODI and IPL; DMA = tolerant DMA: the gold rows must be reproduced exactly (row order ignored, floats rounded to 2 dp), extra columns and a different column order are allowed. Not rerun: the questions and prompts are unchanged.",
+ "setting": "original answers of the published run (results/test_old_version/gemma-2-9b-it/gemma-2-9b-it_test.json, complete SQL; same questions and DK prompt as now), re-executed and scored against the corrected gold; SQL time limit 20 s, as for T20I, ODI and IPL; DMA = tolerant DMA: the gold rows must be reproduced exactly (row order ignored, floats rounded to 2 dp), extra columns and a different column order are allowed. Not rerun: the questions and prompts are unchanged.",
  "summary": {
   "n": 528,
   "EX": 83.52,
