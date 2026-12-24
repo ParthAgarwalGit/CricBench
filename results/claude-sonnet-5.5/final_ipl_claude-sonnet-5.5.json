@@ -6,7 +6,7 @@
  "metric": "EX = the query executes within the time limit. DMA = the answer contains the gold result: same rows in any order, every gold column present, extra columns and a different column order accepted, floats rounded to 2 decimals (scripts/dma_eval.py). SQL time limit 20 s. Each record's source says how it was scored: executed = its SQL was executed against the gold; stored = its saved SQL is cut at 500 characters, so it keeps the flags set at run time, which need exactly the gold's columns (a lower bound); unscorable = its saved SQL is cut and it has no usable flags, counted as not correct. reextracted = the response began with prose and the SQL was taken from its first SELECT/WITH line",
  "summary": {
   "n": 922,
-  "EX": 94.14,
+  "EX": 94.25,
   "DMA": 43.17,
   "by_language": {
    "english": {
@@ -16,7 +16,7 @@
    },
    "hindi": {
     "n": 302,
-    "EX": 93.71,
+    "EX": 94.04,
     "DMA": 41.72
    },
    "telugu": {
@@ -9024,7 +9024,7 @@
    "language": "hindi",
    "variant": 1,
    "sql": "SELECT m.match_id, m.match_date, m.city, SUBSTR(m.match_date,1,4) AS year, pp.pp_runs, pp.pp_wickets\nFROM (\n  SELECT d.match_id,\n         SUM(d.runs_scored + d.extra_runs) AS pp_runs,\n         SUM(CASE WHEN d.wicket_type IS NOT NULL AND d.player_out_id IS NOT NULL THEN 1 ELSE 0 END) AS pp_wickets\n  FROM Deliveries d\n  WHERE d.batting_team = 'Sunrisers Hyderabad'\n    AND d.over_number < 6\n  GROUP BY d.match_id, d.inning\n) pp\nJOIN Matches m ON m.match_id = pp.match_id\nWHERE (\n  SELECT MAX(d2.over_number)\n  FROM Deliveries d2\n  WHERE d2.match_id = pp.match_id AND d2.batting_team = 'Sunrisers Hyderabad'\n) = 19\nAND (\n  SELECT COUNT(*) FROM Deliveries d3\n  WHERE d3.match_id = pp.match_id AND d3.batting_team = 'Sunrisers Hyderabad'\n    AND d3.wides = 0 AND d3.noballs = 0\n) >= 120\nORDER BY pp.pp_runs ASC\nLIMIT 5;",
-   "ex": 0,
+   "ex": 1,
    "dma": 0,
    "source": "executed",
    "reextracted": 0

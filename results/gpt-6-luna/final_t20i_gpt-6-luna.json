@@ -9,16 +9,16 @@
  "setting": "reasoning effort medium; max output tokens 4096; OpenRouter direct requests; SQL time limit 20 s",
  "summary": {
   "n": 416,
-  "EX": 95.91,
-  "DMA": 55.29,
+  "EX": 96.39,
+  "DMA": 55.77,
   "by_language": {
    "english": {
     "EX": 98.08,
     "DMA": 63.46
    },
    "hindi": {
-    "EX": 94.23,
-    "DMA": 51.92
+    "EX": 96.15,
+    "DMA": 53.85
    },
    "telugu": {
     "EX": 94.23,
@@ -336,8 +336,8 @@
    "question": "ठीक 3 डक वाले सभी खिलाड़ियों में सबसे अधिक स्ट्राइक रेट (SR) किस खिलाड़ी का है, और वह SR क्या है?",
    "gold_sql": "WITH PlayerInnings AS (SELECT match_id, striker_id, SUM(runs_scored) AS runs, MAX(CASE WHEN player_out_id = striker_id THEN 1 ELSE 0 END) AS is_out, SUM(runs_scored) AS total_runs, SUM(CASE WHEN wides = 0 THEN 1 ELSE 0 END) AS balls_faced FROM Deliveries GROUP BY match_id, striker_id), PlayerStats AS (SELECT striker_id, SUM(CASE WHEN runs = 0 AND is_out = 1 THEN 1 ELSE 0 END) AS duck_count, SUM(total_runs) AS career_runs, SUM(balls_faced) AS career_balls FROM PlayerInnings GROUP BY striker_id) SELECT p.player_name, (ps.career_runs * 100.0 / ps.career_balls) AS strike_rate FROM PlayerStats ps JOIN Players p ON ps.striker_id = p.player_id WHERE ps.duck_count = 3 AND ps.career_balls > 0 ORDER BY strike_rate DESC LIMIT 1;",
    "generated_sql": "WITH batting_innings AS (\n    SELECT\n        match_id,\n        inning,\n        striker_id AS player_id,\n        SUM(runs_scored) AS runs,\n        SUM(CASE WHEN wides = 0 AND noballs = 0 THEN 1 ELSE 0 END) AS balls_faced\n    FROM Deliveries\n    GROUP BY match_id, inning, striker_id\n),\nduck_counts AS (\n    SELECT\n        bi.player_id,\n        COUNT(*) AS ducks\n    FROM batting_innings AS bi\n    WHERE bi.runs = 0\n      AND EXISTS (\n          SELECT 1\n          FROM Deliveries AS d\n          WHERE d.match_id = bi.match_id\n            AND d.inning = bi.inning\n            AND d.player_out_id = bi.player_id\n      )\n    GROUP BY bi.player_id\n)\nSELECT\n    p.player_name,\n    100.0 * SUM(bi.runs) / SUM(bi.balls_faced) AS SR\nFROM batting_innings AS bi\nJOIN duck_counts AS dc ON dc.player_id = bi.player_id\nJOIN Players AS p ON p.player_id = bi.player_id\nWHERE dc.ducks = 3\nGROUP BY bi.player_id, p.player_name\nHAVING SUM(bi.balls_faced) > 0\nORDER BY SR DESC\nLIMIT 1;",
-   "ex_correct": 0,
-   "dma": 0,
+   "ex_correct": 1,
+   "dma": 1,
    "truncated": false,
    "input_tokens": 625,
    "output_tokens": 1539,
@@ -3248,8 +3248,8 @@
    "question": "जिन T20I ओवरों में विकेट गिरा, उनमें से उस ओवर में बने सबसे ज़्यादा रन (सभी अतिरिक्त रन सहित; बराबरी वाले शामिल) वाले 5 ओवरों की सूची बनाइए। रन, गेंदबाज़, मैच ('Team1 vs Team2' के रूप में), मैदान और तारीख बताइए।",
    "gold_sql": "WITH o AS (\n  SELECT d.match_id, d.inning, d.over_number, MAX(d.bowler_id) AS bowler_id,\n         SUM(d.runs_scored + d.extra_runs) AS runs, SUM(CASE WHEN d.player_out_id IS NOT NULL THEN 1 ELSE 0 END) AS w\n  FROM Deliveries d GROUP BY d.match_id, d.inning, d.over_number),\nr AS (SELECT *, RANK() OVER (ORDER BY runs DESC) AS rk FROM o WHERE w > 0)\nSELECT r.runs, p.player_name AS bowler, m.team1 || ' vs ' || m.team2 AS match, m.venue, m.match_date\nFROM r JOIN Players p ON p.player_id = r.bowler_id JOIN Matches m ON m.match_id = r.match_id\nWHERE r.rk <= 5 ORDER BY r.runs DESC, m.match_date;",
    "generated_sql": "WITH over_runs AS (\n    SELECT\n        d.match_id,\n        d.inning,\n        d.over_number,\n        SUM(d.runs_scored + d.extra_runs) AS runs,\n        GROUP_CONCAT(DISTINCT p.player_name) AS bowler,\n        m.team1 || ' vs ' || m.team2 AS match,\n        m.venue AS ground,\n        m.match_date AS date\n    FROM Deliveries AS d\n    JOIN Matches AS m ON m.match_id = d.match_id\n    JOIN Players AS p ON p.player_id = d.bowler_id\n    WHERE EXISTS (\n        SELECT 1\n        FROM Deliveries AS w\n        WHERE w.match_id = d.match_id\n          AND w.inning = d.inning\n          AND w.over_number = d.over_number\n          AND w.wicket_type IS NOT NULL\n    )\n    GROUP BY d.match_id, d.inning, d.over_number\n),\nranked_overs AS (\n    SELECT\n        *,\n        RANK() OVER (ORDER BY runs DESC) AS run_rank\n    FROM over_runs\n)\nSELECT runs, bowler, match, ground, date\nFROM ranked_overs\nWHERE run_rank <= 5\nORDER BY runs DESC, date, match;",
-   "ex_correct": 0,
-   "dma": 0,
+   "ex_correct": 1,
+   "dma": 1,
    "truncated": false,
    "input_tokens": 670,
    "output_tokens": 1129,

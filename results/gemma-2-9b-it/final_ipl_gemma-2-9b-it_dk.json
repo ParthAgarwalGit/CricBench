@@ -6,12 +6,12 @@
  "metric": "EX = the query executes within the time limit. DMA = the answer contains the gold result: same rows in any order, every gold column present, extra columns and a different column order accepted, floats rounded to 2 decimals (scripts/dma_eval.py). SQL time limit 20 s. Each record's source says how it was scored: executed = its SQL was executed against the gold; stored = its saved SQL is cut at 500 characters, so it keeps the flags set at run time, which need exactly the gold's columns (a lower bound); unscorable = its saved SQL is cut and it has no usable flags, counted as not correct. reextracted = the response began with prose and the SQL was taken from its first SELECT/WITH line",
  "summary": {
   "n": 922,
-  "EX": 55.75,
+  "EX": 56.18,
   "DMA": 2.06,
   "by_language": {
    "english": {
     "n": 200,
-    "EX": 52.5,
+    "EX": 53.0,
     "DMA": 2.0
    },
    "hindi": {
@@ -21,12 +21,12 @@
    },
    "telugu": {
     "n": 220,
-    "EX": 54.55,
+    "EX": 55.0,
     "DMA": 2.73
    },
    "punjabi": {
     "n": 200,
-    "EX": 61.5,
+    "EX": 62.5,
     "DMA": 2.5
    }
   },
@@ -4654,7 +4654,7 @@
    "language": "telugu",
    "variant": 1,
    "sql": "SELECT batting_team,\n       SUM(CASE WHEN inns_runs BETWEEN 50 AND 99 THEN 1 ELSE 0 END) AS fifty_partnerships\nFROM (\n    SELECT \n        PlayerInMatch.team_name AS batting_team,\n        striker_id,\n        SUM(runs_scored) AS inns_runs\n    FROM Deliveries\n    JOIN PlayerInMatch ON Deliveries.striker_id = PlayerInMatch.player_id\n    WHERE inning = 1\n    GROUP BY PlayerInMatch.team_name, striker_id\n) AS batting_partnerships\nGROUP BY batting_team\nORDER BY fifty_partnerships DESC\nLIMIT 1;",
-   "ex": 0,
+   "ex": 1,
    "dma": 0,
    "source": "executed",
    "reextracted": 0
@@ -4774,7 +4774,7 @@
    "language": "punjabi",
    "variant": 1,
    "sql": "SELECT \n  batting_team,\n  AVG(CASE WHEN row_number = 1 THEN runs_scored ELSE 0 END) AS opening_partnership_avg\nFROM (\n  SELECT \n    d.batting_team,\n    d.striker_id,\n    ROW_NUMBER() OVER (PARTITION BY d.match_id, d.batting_team ORDER BY d.delivery_id) AS row_number,\n    SUM(d.runs_scored) AS runs_scored\n  FROM Deliveries d\n  JOIN PlayerInMatch p ON d.striker_id = p.player_id\n  WHERE d.inning <= 2 AND p.team_name = batting_team\n  GROUP BY d.match_id, d.batting_team, d.striker_id\n) AS subquery\nGROUP BY batting_team;",
-   "ex": 0,
+   "ex": 1,
    "dma": 0,
    "source": "executed",
    "reextracted": 0
@@ -5864,7 +5864,7 @@
    "language": "punjabi",
    "variant": 1,
    "sql": "SELECT \n    p.player_name,\n    SUM(d.runs_scored) AS runs,\n    COUNT(CASE WHEN d.wides = 0 THEN 1 END) AS balls_faced,\n    m.team1,\n    m.team2,\n    m.season\nFROM \n    Deliveries d\nJOIN \n    Players p ON d.striker_id = p.player_id\nJOIN \n    PlayerInMatch pim ON d.match_id = pim.match_id AND p.player_id = pim.player_id\nJOIN \n    Matches m ON d.match_id = m.match_id\nWHERE \n    pim.team_name = (\n        SELECT \n            team_name\n        FROM \n            PlayerInMatch\n        WHERE \n            match_id = m.match_id\n        ORDER BY \n            delivery_id\n        LIMIT 1\n    )\n    AND d.inning = 1\nGROUP BY \n    p.player_name, m.team1, m.team2, m.season\nORDER BY \n    (SUM(d.runs_scored) * 100.0 / COUNT(CASE WHEN d.wides = 0 THEN 1 END)) DESC\nLIMIT 5;",
-   "ex": 0,
+   "ex": 1,
    "dma": 0,
    "source": "executed",
    "reextracted": 0
@@ -6964,7 +6964,7 @@
    "language": "english",
    "variant": 1,
    "sql": "SELECT d.striker_id, SUM(d.runs_scored) AS total_runs\nFROM Deliveries d\nJOIN PlayerInMatch p ON d.striker_id = p.player_id\nGROUP BY d.striker_id\nORDER BY total_runs DESC\nLIMIT 1;",
-   "ex": 0,
+   "ex": 1,
    "dma": 0,
    "source": "executed",
    "reextracted": 0

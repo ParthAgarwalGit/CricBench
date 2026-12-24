@@ -9,7 +9,7 @@
  "setting": "OpenRouter sync API; the paper's prompts as system and user messages; provider-default reasoning and sampling; max output tokens 16000; SQL time limit 60 s plus one 300 s retry",
  "summary": {
   "n": 528,
-  "EX": 98.48,
+  "EX": 98.67,
   "DMA": 38.83,
   "by_language": {
    "english": {
@@ -17,7 +17,7 @@
     "DMA": 39.39
    },
    "hindi": {
-    "EX": 97.73,
+    "EX": 98.48,
     "DMA": 40.91
    },
    "punjabi": {
@@ -2171,7 +2171,7 @@
    "gold_audit": "corrected",
    "gold_sql": "SELECT m.venue, SUM(d.runs_scored) total_runs FROM Matches m JOIN Deliveries d ON m.match_id = d.match_id WHERE m.match_id NOT IN (SELECT match_id FROM Deliveries GROUP BY match_id, inning, striker_id HAVING SUM(runs_scored) >= 100) GROUP BY m.venue ORDER BY total_runs DESC LIMIT 1",
    "generated_sql": "WITH test_matches AS (\n    SELECT m.match_id, m.venue\n    FROM Matches m\n    WHERE m.team_type = 'international'\n      AND EXISTS (\n          SELECT 1\n          FROM Deliveries d\n          WHERE d.match_id = m.match_id\n            AND d.inning >= 3\n      )\n),\ncentury_venues AS (\n    SELECT tm.venue\n    FROM test_matches tm\n    JOIN Deliveries d ON d.match_id = tm.match_id\n    GROUP BY tm.venue, d.match_id, d.inning, d.striker_id\n    HAVING SUM(d.runs_scored) >= 100\n)\nSELECT tm.venue\nFROM test_matches tm\nJOIN Deliveries d ON d.match_id = tm.match_id\nWHERE tm.venue NOT IN (SELECT venue FROM century_venues)\nGROUP BY tm.venue\nORDER BY SUM(d.runs_scored + d.extra_runs) DESC\nLIMIT 1;",
-   "ex_correct": 0,
+   "ex_correct": 1,
    "dma": 0,
    "truncated": false,
    "input_tokens": 968,

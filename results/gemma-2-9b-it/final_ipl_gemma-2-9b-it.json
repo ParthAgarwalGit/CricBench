@@ -6,7 +6,7 @@
  "metric": "EX = the query executes within the time limit. DMA = the answer contains the gold result: same rows in any order, every gold column present, extra columns and a different column order accepted, floats rounded to 2 decimals (scripts/dma_eval.py). SQL time limit 20 s. Each record's source says how it was scored: executed = its SQL was executed against the gold; stored = its saved SQL is cut at 500 characters, so it keeps the flags set at run time, which need exactly the gold's columns (a lower bound); unscorable = its saved SQL is cut and it has no usable flags, counted as not correct. reextracted = the response began with prose and the SQL was taken from its first SELECT/WITH line",
  "summary": {
   "n": 922,
-  "EX": 77.98,
+  "EX": 78.09,
   "DMA": 0.33,
   "by_language": {
    "english": {
@@ -26,7 +26,7 @@
    },
    "punjabi": {
     "n": 200,
-    "EX": 79.5,
+    "EX": 80.0,
     "DMA": 0.5
    }
   },
@@ -3884,7 +3884,7 @@
    "language": "punjabi",
    "variant": 1,
    "sql": "SELECT \n    striker_id,\n    ROUND(SUM(runs_scored) / (SUM(CASE WHEN wides = 0 AND noballs = 0 THEN 1 ELSE 0 END)), 2) AS strike_rate\nFROM Deliveries\nJOIN PlayerInMatch ON Deliveries.striker_id = PlayerInMatch.player_id\nWHERE \n    PlayerInMatch.team_name IN (SELECT team1 FROM Matches WHERE season = '2025') \n    OR PlayerInMatch.team_name IN (SELECT team2 FROM Matches WHERE season = '2025')\n    AND over_number BETWEEN 6 AND 18\n    AND inning = 1\n    AND wides = 0\n    AND noballs = 0\nGROUP BY striker_id\nHAVING SUM(CASE WHEN wides = 0 AND noballs = 0 THEN 1 ELSE 0 END) >= 75\nORDER BY strike_rate DESC\nLIMIT 5;",
-   "ex": 0,
+   "ex": 1,
    "dma": 0,
    "source": "executed",
    "reextracted": 0

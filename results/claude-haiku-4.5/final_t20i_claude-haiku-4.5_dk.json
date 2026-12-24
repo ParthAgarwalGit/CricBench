@@ -9,7 +9,7 @@
  "setting": "temperature 1, no thinking; max output tokens 4096; OpenRouter Batch API; SQL time limit 20 s",
  "summary": {
   "n": 416,
-  "EX": 81.25,
+  "EX": 81.73,
   "DMA": 23.8,
   "by_language": {
    "english": {
@@ -21,11 +21,11 @@
     "DMA": 23.08
    },
    "telugu": {
-    "EX": 83.65,
+    "EX": 84.62,
     "DMA": 22.12
    },
    "punjabi": {
-    "EX": 80.77,
+    "EX": 81.73,
     "DMA": 22.12
    }
   },
@@ -3262,7 +3262,7 @@
    "question": "వికెట్ పడిన అన్ని T20I ఓవర్లలో, ఆ ఓవర్‌లో అత్యధిక పరుగులు (అన్ని ఎక్స్‌ట్రాలతో సహా; సమానమైనవాటితో సహా) వచ్చిన 5 ఓవర్లను జాబితా చేయండి. పరుగులు, బౌలర్, మ్యాచ్ ('Team1 vs Team2' రూపంలో), వేదిక మరియు తేదీ ఇవ్వండి.",
    "gold_sql": "WITH o AS (\n  SELECT d.match_id, d.inning, d.over_number, MAX(d.bowler_id) AS bowler_id,\n         SUM(d.runs_scored + d.extra_runs) AS runs, SUM(CASE WHEN d.player_out_id IS NOT NULL THEN 1 ELSE 0 END) AS w\n  FROM Deliveries d GROUP BY d.match_id, d.inning, d.over_number),\nr AS (SELECT *, RANK() OVER (ORDER BY runs DESC) AS rk FROM o WHERE w > 0)\nSELECT r.runs, p.player_name AS bowler, m.team1 || ' vs ' || m.team2 AS match, m.venue, m.match_date\nFROM r JOIN Players p ON p.player_id = r.bowler_id JOIN Matches m ON m.match_id = r.match_id\nWHERE r.rk <= 5 ORDER BY r.runs DESC, m.match_date;",
    "generated_sql": "SELECT \n  d.over_number,\n  SUM(d.runs_scored + d.extra_runs) AS runs_in_over,\n  p.player_name AS bowler,\n  m.team1 || ' vs ' || m.team2 AS match,\n  m.stage,\n  m.match_date\nFROM Deliveries d\nJOIN Matches m ON d.match_id = m.match_id\nJOIN Players p ON d.bowler_id = p.player_id\nWHERE d.inning IN (1, 2)\n  AND EXISTS (\n    SELECT 1 FROM Deliveries x \n    WHERE x.match_id = d.match_id \n      AND x.inning = d.inning \n      AND x.over_number = d.over_number \n      AND x.player_out_id IS NOT NULL\n  )\nGROUP BY d.match_id, d.inning, d.over_number, d.bowler_id, m.team1, m.team2, m.stage, m.match_date\nORDER BY runs_in_over DESC\nLIMIT 5;",
-   "ex_correct": 0,
+   "ex_correct": 1,
    "dma": 0,
    "truncated": false,
    "input_tokens": 3868,
@@ -3276,7 +3276,7 @@
    "question": "ਜਿਨ੍ਹਾਂ T20I ਓਵਰਾਂ ਵਿੱਚ ਵਿਕਟ ਡਿੱਗੀ, ਉਨ੍ਹਾਂ ਵਿੱਚੋਂ ਓਵਰ ਵਿੱਚ ਬਣੇ ਸਭ ਤੋਂ ਵੱਧ ਰਨਾਂ (ਸਾਰੇ ਵਾਧੂ ਰਨਾਂ ਸਮੇਤ; ਬਰਾਬਰੀ ਵਾਲੇ ਸ਼ਾਮਲ) ਵਾਲੇ 5 ਓਵਰਾਂ ਦੀ ਸੂਚੀ ਬਣਾਓ। ਰਨ, ਗੇਂਦਬਾਜ਼, ਮੈਚ ('Team1 vs Team2' ਰੂਪ ਵਿੱਚ), ਮੈਦਾਨ ਅਤੇ ਤਾਰੀਖ ਦੱਸੋ।",
    "gold_sql": "WITH o AS (\n  SELECT d.match_id, d.inning, d.over_number, MAX(d.bowler_id) AS bowler_id,\n         SUM(d.runs_scored + d.extra_runs) AS runs, SUM(CASE WHEN d.player_out_id IS NOT NULL THEN 1 ELSE 0 END) AS w\n  FROM Deliveries d GROUP BY d.match_id, d.inning, d.over_number),\nr AS (SELECT *, RANK() OVER (ORDER BY runs DESC) AS rk FROM o WHERE w > 0)\nSELECT r.runs, p.player_name AS bowler, m.team1 || ' vs ' || m.team2 AS match, m.venue, m.match_date\nFROM r JOIN Players p ON p.player_id = r.bowler_id JOIN Matches m ON m.match_id = r.match_id\nWHERE r.rk <= 5 ORDER BY r.runs DESC, m.match_date;",
    "generated_sql": "SELECT \n  over_data.total_runs,\n  p.player_name AS bowler,\n  m.team1 || ' vs ' || m.team2 AS match,\n  m.venue,\n  m.match_date\nFROM (\n  SELECT \n    d.match_id,\n    d.over_number,\n    d.bowler_id,\n    SUM(d.runs_scored + d.extra_runs) AS total_runs\n  FROM Deliveries d\n  WHERE EXISTS (\n    SELECT 1 FROM Deliveries x \n    WHERE x.match_id = d.match_id \n    AND x.over_number = d.over_number \n    AND x.player_out_id IS NOT NULL\n  )\n  GROUP BY d.match_id, d.over_number, d.bowler_id\n  ORDER BY total_runs DESC\n  LIMIT 5\n) over_data\nJOIN Deliveries d ON d.match_id = over_data.match_id \n  AND d.over_number = over_data.over_number \n  AND d.bowler_id = over_data.bowler_id\nJOIN Players p ON over_data.bowler_id = p.player_id\nJOIN Matches m ON over_data.match_id = m.match_id\nGROUP BY over_data.match_id, over_data.over_number, over_data.bowler_id\nORDER BY over_data.total_runs DESC;",
-   "ex_correct": 0,
+   "ex_correct": 1,
    "dma": 0,
    "truncated": false,
    "input_tokens": 4071,

@@ -6,27 +6,27 @@
  "metric": "EX = the query executes within the time limit. DMA = the answer contains the gold result: same rows in any order, every gold column present, extra columns and a different column order accepted, floats rounded to 2 decimals (scripts/dma_eval.py). SQL time limit 20 s. Each record's source says how it was scored: executed = its SQL was executed against the gold; stored = its saved SQL is cut at 500 characters, so it keeps the flags set at run time, which need exactly the gold's columns (a lower bound); unscorable = its saved SQL is cut and it has no usable flags, counted as not correct. reextracted = the response began with prose and the SQL was taken from its first SELECT/WITH line",
  "summary": {
   "n": 922,
-  "EX": 68.76,
+  "EX": 69.41,
   "DMA": 1.84,
   "by_language": {
    "english": {
     "n": 200,
-    "EX": 69.5,
+    "EX": 70.0,
     "DMA": 3.0
    },
    "hindi": {
     "n": 302,
-    "EX": 67.88,
+    "EX": 68.54,
     "DMA": 2.32
    },
    "telugu": {
     "n": 220,
-    "EX": 65.91,
+    "EX": 66.82,
     "DMA": 0.91
    },
    "punjabi": {
     "n": 200,
-    "EX": 72.5,
+    "EX": 73.0,
     "DMA": 1.0
    }
   },
@@ -804,7 +804,7 @@
    "language": "telugu",
    "variant": 2,
    "sql": "SELECT DISTINCT p.player_name \nFROM Deliveries d JOIN Players p ON d.bowler_id = p.player_id \nJOIN PlayerInMatch pm ON p.player_id = pm.player_id \nGROUP BY p.player_id, p.player_name \nHAVING COUNT(DISTINCT pm.match_id) > 50 AND \n       COUNT(CASE WHEN d.wicket_type IN ('bowled','caught','caught and bowled','lbw','stumped','hit wicket') THEN 1 END) > 1",
-   "ex": 0,
+   "ex": 1,
    "dma": 0,
    "source": "executed",
    "reextracted": 0
@@ -964,7 +964,7 @@
    "language": "hindi",
    "variant": 3,
    "sql": "SELECT p.player_name\nFROM Deliveries d\nJOIN Players p ON d.striker_id = p.player_id\nWHERE d.inning <= 2\nGROUP BY p.player_id, p.player_name\nHAVING SUM(d.runs_scored) * 1.0\n  / NULLIF((SELECT COUNT(*) FROM Deliveries x WHERE x.player_out_id = p.player_id\n            AND x.wicket_type <> 'retired hurt' AND x.inning <= 2),0) > 750;",
-   "ex": 0,
+   "ex": 1,
    "dma": 0,
    "source": "executed",
    "reextracted": 0
@@ -2364,7 +2364,7 @@
    "language": "english",
    "variant": 1,
    "sql": "SELECT p.player_name,\n       SUM(CASE WHEN d.wides = 0 THEN 1 END) * 100.0 /\n       NULLIF(SUM(d.runs_scored) * 1.0 /\n             NULLIF((SELECT COUNT(*) FROM Deliveries x WHERE x.player_out_id = p.player_id\n                     AND x.wicket_type <> 'retired hurt' AND x.inning <= 2),0),0) AS strike_rate\nFROM Deliveries d JOIN Players p ON d.striker_id = p.player_id\nWHERE d.inning <= 2\nGROUP BY p.player_id, p.player_name\nHAVING SUM(d.runs_scored) * 1.0 /\n       NULLIF((SELECT COUNT(*) FROM Deliveries x WHERE x.player_out_id = p.player_id\n               AND x.wicket_type <> 'retired hurt' AND x.inning <= 2),0) >= 400\nORDER BY strike_rate DESC\nLIMIT 5;",
-   "ex": 0,
+   "ex": 1,
    "dma": 0,
    "source": "executed",
    "reextracted": 0
@@ -3474,7 +3474,7 @@
    "language": "hindi",
    "variant": 1,
    "sql": "SELECT \n  p.player_name,\n  SUM(d.runs_scored) AS total_runs,\n  SUM(d.runs_scored) * 100.0 / NULLIF(COUNT(CASE WHEN d.wides = 0 THEN 1 END),0) AS strike_rate,\n  SUM(d.runs_scored) * 1.0 / NULLIF((SELECT COUNT(*) FROM Deliveries x WHERE x.player_out_id = p.player_id AND x.wicket_type <> 'retired hurt' AND x.inning <= 2 AND x.batting_team != p.player_id),0) AS batting_average\nFROM \n  Deliveries d JOIN Players p ON d.striker_id = p.player_id\nGROUP BY \n  p.player_id, p.player_name\nHAVING \n  SUM(d.runs_scored) * 1.0 / NULLIF((SELECT COUNT(*) FROM Deliveries x WHERE x.player_out_id = p.player_id AND x.wicket_type <> 'retired hurt' AND x.inning <= 2 AND x.batting_team != p.player_id),0) > 0\n  AND SUM(d.runs_scored) >= 500\nORDER BY \n  SUM(d.runs_scored) * 1.0 / NULLIF((SELECT COUNT(*) FROM Deliveries x WHERE x.player_out_id = p.player_id AND x.wicket_type <> 'retired hurt' AND x.inning <= 2 AND x.batting_team != p.player_id),0) DESC\nLIMIT 1;",
-   "ex": 0,
+   "ex": 1,
    "dma": 0,
    "source": "executed",
    "reextracted": 0
@@ -4004,7 +4004,7 @@
    "language": "telugu",
    "variant": 1,
    "sql": "SELECT p.player_name\nFROM Deliveries d\nJOIN Players p ON d.striker_id = p.player_id\nWHERE d.inning <= 2\nGROUP BY p.player_id, p.player_name\nHAVING SUM(CASE WHEN d.runs_scored BETWEEN 50 AND 99 THEN 1 END) > \n       (SELECT COUNT(*) FROM Deliveries x WHERE x.match_id = d.match_id AND x.inning = d.inning AND x.ball_number < 20)",
-   "ex": 0,
+   "ex": 1,
    "dma": 0,
    "source": "executed",
    "reextracted": 0
@@ -6684,7 +6684,7 @@
    "language": "punjabi",
    "variant": 1,
    "sql": "SELECT p.player_name, d.match_id, d.inning, d.striker_id, d.runs_scored\nFROM Deliveries d\nJOIN Players p ON d.striker_id = p.player_id\nJOIN PlayerInMatch pm ON d.match_id = pm.match_id AND d.striker_id = pm.player_id\nWHERE d.runs_scored >= 4\nAND d.match_id IN (\n  SELECT match_id\n  FROM Deliveries\n  GROUP BY match_id\n  HAVING SUM(CASE WHEN runs_scored = 4 THEN 1 ELSE 0 END) + SUM(CASE WHEN runs_scored = 6 THEN 1 ELSE 0 END) > 50\n)\nAND pm.team_name IN (\n  SELECT team_name\n  FROM PlayerInMatch\n  GROUP BY team_name\n  HAVING COUNT(DISTINCT player_id) = 1\n)\nAND p.player_name IN (\n  SELECT player_name\n  FROM PlayerInMatch\n  GROUP BY player_name\n  HAVING COUNT(DISTINCT match_id) = 1\n)\nAND d.match_id IN (\n  SELECT match_id\n  FROM Matches\n  WHERE team1 IN (\n    SELECT team_name\n    FROM PlayerInMatch\n    GROUP BY team_name\n    HAVING COUNT(DISTINCT player_id) = 1\n  )\n  OR team2 IN (\n    SELECT team_name\n    FROM PlayerInMatch\n    GROUP BY team_name\n    HAVING COUNT(DISTINCT player_id) = 1\n  )\n)",
-   "ex": 0,
+   "ex": 1,
    "dma": 0,
    "source": "executed",
    "reextracted": 0

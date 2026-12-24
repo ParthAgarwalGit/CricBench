@@ -9,12 +9,12 @@
  "setting": "provider-default reasoning effort (medium); max output tokens 16000; OpenRouter Batch API (2 answers through the sync endpoint with the same request); SQL time limit 60 s plus one 300 s retry",
  "summary": {
   "n": 528,
-  "EX": 98.48,
-  "DMA": 63.83,
+  "EX": 98.67,
+  "DMA": 64.02,
   "by_language": {
    "english": {
-    "EX": 96.97,
-    "DMA": 63.64
+    "EX": 97.73,
+    "DMA": 64.39
    },
    "hindi": {
     "EX": 99.24,
@@ -7915,8 +7915,8 @@
    "gold_audit": "corrected",
    "gold_sql": "SELECT p.player_name, COUNT(*) ducks FROM Deliveries d JOIN Matches m ON m.match_id = d.match_id JOIN Players p ON p.player_id = d.player_out_id LEFT JOIN (SELECT match_id, inning, striker_id, SUM(runs_scored) r FROM Deliveries GROUP BY 1,2,3) i ON i.match_id = d.match_id AND i.inning = d.inning AND i.striker_id = d.player_out_id WHERE m.start_date >= '2016-01-01' AND COALESCE(i.r, 0) = 0 GROUP BY p.player_id ORDER BY ducks DESC LIMIT 5",
    "generated_sql": "WITH appearances AS (\n    SELECT match_id, inning, striker_id AS player_id\n    FROM Deliveries\n    UNION\n    SELECT match_id, inning, non_striker_id AS player_id\n    FROM Deliveries\n),\ninnings_runs AS (\n    SELECT match_id, inning, striker_id AS player_id, SUM(runs_scored) AS runs\n    FROM Deliveries\n    GROUP BY match_id, inning, striker_id\n),\nducks AS (\n    SELECT a.player_id\n    FROM appearances a\n    JOIN Matches m ON m.match_id = a.match_id\n    LEFT JOIN innings_runs r\n        ON r.match_id = a.match_id\n       AND r.inning = a.inning\n       AND r.player_id = a.player_id\n    WHERE strftime('%Y', m.start_date) > '2015'\n      AND COALESCE(r.runs, 0) = 0\n      AND EXISTS (\n          SELECT 1\n          FROM Deliveries d\n          WHERE d.match_id = a.match_id\n            AND d.inning = a.inning\n            AND d.player_out_id = a.player_id\n      )\n)\nSELECT p.player_name, COUNT(*) AS ducks\nFROM ducks d\nJOIN Players p ON p.player_id = d.player_id\nGROUP BY p.player_id, p.player_name\nORDER BY ducks DESC, p.player_name\nLIMIT 5;",
-   "ex_correct": 0,
-   "dma": 0,
+   "ex_correct": 1,
+   "dma": 1,
    "truncated": false,
    "input_tokens": 3255,
    "output_tokens": 937,

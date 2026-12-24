@@ -9,11 +9,11 @@
  "setting": "reasoning effort low; max output tokens 4096; OpenRouter Batch API; SQL time limit 20 s",
  "summary": {
   "n": 416,
-  "EX": 95.91,
+  "EX": 96.39,
   "DMA": 33.89,
   "by_language": {
    "english": {
-    "EX": 94.23,
+    "EX": 95.19,
     "DMA": 38.46
    },
    "hindi": {
@@ -21,7 +21,7 @@
     "DMA": 33.65
    },
    "telugu": {
-    "EX": 95.19,
+    "EX": 96.15,
     "DMA": 27.88
    },
    "punjabi": {
@@ -350,7 +350,7 @@
    "question": "సరిగ్గా 3 డక్కులు ఉన్ను క్రీడాకార్లలో అన్నిటికన్నా మంచి స్ట్రైక్ రేట్ ఎవరిది? ఆ స్ట్రైక్ రేట్ ఏమిటి?",
    "gold_sql": "WITH PlayerInnings AS (SELECT match_id, striker_id, SUM(runs_scored) AS runs, MAX(CASE WHEN player_out_id = striker_id THEN 1 ELSE 0 END) AS is_out, SUM(runs_scored) AS total_runs, SUM(CASE WHEN wides = 0 THEN 1 ELSE 0 END) AS balls_faced FROM Deliveries GROUP BY match_id, striker_id), PlayerStats AS (SELECT striker_id, SUM(CASE WHEN runs = 0 AND is_out = 1 THEN 1 ELSE 0 END) AS duck_count, SUM(total_runs) AS career_runs, SUM(balls_faced) AS career_balls FROM PlayerInnings GROUP BY striker_id) SELECT p.player_name, (ps.career_runs * 100.0 / ps.career_balls) AS strike_rate FROM PlayerStats ps JOIN Players p ON ps.striker_id = p.player_id WHERE ps.duck_count = 3 AND ps.career_balls > 0 ORDER BY strike_rate DESC LIMIT 1;",
    "generated_sql": "WITH batting AS (\n    SELECT\n        d.striker_id AS player_id,\n        d.match_id,\n        d.inning,\n        SUM(d.runs_scored) AS runs,\n        SUM(CASE WHEN d.wides = 0 AND d.noballs = 0 THEN 1 ELSE 0 END) AS balls_faced\n    FROM Deliveries d\n    GROUP BY d.striker_id, d.match_id, d.inning\n),\nducks AS (\n    SELECT\n        b.player_id,\n        COUNT(*) AS duck_count\n    FROM batting b\n    JOIN Deliveries d\n        ON d.striker_id = b.player_id\n       AND d.match_id = b.match_id\n       AND d.inning = b.inning\n    WHERE b.runs = 0\n      AND EXISTS (\n          SELECT 1\n          FROM Deliveries d2\n          WHERE d2.striker_id = b.player_id\n            AND d2.match_id = b.match_id\n            AND d2.inning = b.inning\n            AND d2.player_out_id = b.player_id\n            AND d2.wicket_type NOT IN ('run out', 'retired hurt', 'obstructing the field')\n      )\n    GROUP BY b.player_id\n),\nplayer_sr AS (\n    SELECT\n        b.player_id,\n        SUM(b.runs) AS total_runs,\n        SUM(b.balls_faced) AS total_balls,\n        ROUND(100.0 * SUM(b.runs) / NULLIF(SUM(b.balls_faced), 0), 2) AS strike_rate\n    FROM batting b\n    GROUP BY b.player_id\n),\neligible AS (\n    SELECT\n        p.player_id,\n        p.player_name,\n        ps.strike_rate\n    FROM ducks d\n    JOIN player_sr ps ON ps.player_id = d.player_id\n    JOIN Players p ON p.player_id = d.player_id\n    WHERE d.duck_count = 3\n)\nSELECT\n    player_name,\n    strike_rate\nFROM eligible\nORDER BY strike_rate DESC, player_name\nLIMIT 1;",
-   "ex_correct": 0,
+   "ex_correct": 1,
    "dma": 0,
    "truncated": false,
    "input_tokens": 641,
@@ -2506,7 +2506,7 @@
    "question": "Compare GJ Maxwell and RG Sharma in T20Is. For each, give innings batted, batting average, strike rate, sixes and ducks.",
    "gold_sql": "WITH BatterMatch AS (SELECT d.striker_id AS player_id, d.match_id, SUM(d.runs_scored) AS runs_scored, SUM(CASE WHEN d.wides = 0 THEN 1 ELSE 0 END) AS balls_faced, SUM(CASE WHEN d.runs_scored = 6 THEN 1 ELSE 0 END) AS sixes FROM Deliveries d GROUP BY d.striker_id, d.match_id), Dismissals AS (SELECT player_out_id AS player_id, match_id, 1 AS is_out FROM Deliveries WHERE player_out_id IS NOT NULL AND COALESCE(wicket_type,'') NOT IN ('retired hurt','retired not out')) SELECT p.player_name, COUNT(bm.match_id) AS innings_played, (SUM(bm.runs_scored) * 1.0 / NULLIF(COUNT(dm.is_out), 0)) AS average, (SUM(bm.runs_scored) * 100.0 / NULLIF(SUM(bm.balls_faced), 0)) AS sr, SUM(bm.sixes) AS sixes, SUM(CASE WHEN bm.runs_scored = 0 AND dm.is_out = 1 THEN 1 ELSE 0 END) AS ducks FROM BatterMatch bm JOIN Players p ON bm.player_id = p.player_id LEFT JOIN Dismissals dm ON bm.player_id = dm.player_id AND bm.match_id = dm.match_id WHERE p.player_name IN ('GJ Maxwell', 'RG Sharma') GROUP BY bm.player_id, p.player_name;",
    "generated_sql": "WITH player_stats AS (\n    SELECT\n        p.player_name,\n        COUNT(DISTINCT d.match_id) AS innings_batted,\n        SUM(d.runs_scored) AS runs_scored,\n        SUM(CASE WHEN d.wides = 0 AND d.noballs = 0 THEN 1 ELSE 0 END) AS legal_balls_faced,\n        SUM(CASE WHEN d.wides = 0 AND d.noballs = 0 AND d.runs_scored = 6 THEN 1 ELSE 0 END) AS sixes\n    FROM Deliveries d\n    JOIN Players p\n        ON p.player_id = d.striker_id\n    WHERE p.player_name IN ('GJ Maxwell', 'RG Sharma')\n    GROUP BY p.player_id, p.player_name\n),\ndismissals AS (\n    SELECT\n        p.player_name,\n        COUNT(DISTINCT CASE\n            WHEN d.player_out_id = p.player_id\n             AND d.wicket_type IS NOT NULL\n             AND d.wicket_type NOT IN ('run out', 'retired hurt', 'obstructing the field')\n            THEN d.match_id || '-' || d.inning\n        END) AS outs,\n        COUNT(DISTINCT CASE\n            WHEN d.player_out_id = p.player_id\n             AND d.wicket_type IS NOT NULL\n             AND d.wicket_type NOT IN ('run out', 'retired hurt', 'obstructing the field')\n             AND EXISTS (\n                 SELECT 1\n                 FROM Deliveries d2\n                 WHERE d2.match_id = d.match_id\n                   AND d2.inning = d.inning\n                   AND d2.striker_id = p.player_id\n                   AND d2.wides = 0\n                   AND d2.noballs = 0\n                 GROUP BY d2.match_id, d2.inning\n                 HAVING SUM(d2.runs_scored) = 0\n             )\n            THEN d.match_id || '-' || d.inning\n        END) AS ducks\n    FROM Deliveries d\n    JOIN Players p\n        ON p.player_id = d.player_out_id\n    WHERE p.player_name IN ('GJ Maxwell', 'RG Sharma')\n    GROUP BY p.player_id, p.player_name\n)\nSELECT\n    ps.player_name,\n    ps.innings_batted,\n    ROUND(CAST(ps.runs_scored AS REAL) / NULLIF(ds.outs, 0), 2) AS batting_average,\n    ROUND(100.0 * CAST(ps.runs_scored AS REAL) / NULLIF(ps.legal_balls_faced, 0), 2) AS strike_rate,\n    ps.sixes,\n    COALESCE(ds.ducks, 0) AS ducks\nFROM player_stats ps\nLEFT JOIN dismissals ds\n    ON ds.player_name = ps.player_name\nORDER BY CASE ps.player_name\n    WHEN 'GJ Maxwell' THEN 1\n    WHEN 'RG Sharma' THEN 2\n    ELSE 3\nEND;",
-   "ex_correct": 0,
+   "ex_correct": 1,
    "dma": 0,
    "truncated": false,
    "input_tokens": 627,
