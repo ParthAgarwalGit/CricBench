@@ -1,8 +1,8 @@
 # Audit of the Test gold queries
 
-Covers all 169 queries in [`data/full_datasets/test.json`](../full_datasets/test.json), checked against `tests.db`. Each query was read against its English question. Every suspected error was then run next to a corrected query to see whether the answer actually changes. The same list, with the gold SQL and the corrected SQL for each flagged question, is in `gold_audit_test.csv` (one row per question and category, so a question with two problems has two rows).
+Covers all 169 queries of the original Test gold, now kept as [`test_old_version.json`](test_old_version.json), checked against `tests.db`. Each query was read against its English question. Every suspected error was then run next to a corrected query to see whether the answer actually changes. The same list, with the gold SQL and the corrected SQL for each flagged question, is in `gold_audit_test.csv` (one row per question and category, so a question with two problems has two rows).
 
-**Status:** the corrections come from a single audit pass and have not been reviewed by a second person yet. `data/full_datasets/test.json` is unchanged.
+**Status:** the corrections come from a single audit pass and have not been reviewed by a second person yet. The corrected gold is now the main Test file, [`data/full_datasets/test.json`](../full_datasets/test.json); the old version is [`test_old_version.json`](test_old_version.json).
 
 ## Summary
 
@@ -41,7 +41,7 @@ A question can fall under more than one problem, so the rows add up to more than
 
 ## Effect on the results
 
-[`gold_dataset_test_audit_corrected.json`](gold_dataset_test_audit_corrected.json) applies this audit (each entry has an `audit` field with its status and problems): the 74 questions with a clear fix are corrected, the 35 that are unanswerable, tied or ambiguous are marked excluded, and the other 60 are unchanged. That leaves 134 questions, or 536 instances. The scores on them are in [`results/final_test_summary.md`](../../results/final_test_summary.md).
+[`data/full_datasets/test.json`](../full_datasets/test.json) (formerly `gold_dataset_test_audit_corrected.json`) applies this audit (each entry has an `audit` field with its status and problems): the 74 questions with a clear fix are corrected, the 35 that are unanswerable, tied or ambiguous are marked excluded, and the other 60 are unchanged. That leaves 134 questions, or 536 instances. The scores on them are in [`results/final_test_summary.md`](../../results/final_test_summary.md).
 
 Models score far lower on flagged questions than on clean ones. With the original gold, and counting only answers with exactly the gold's columns, DMA averaged over 16 runs (7 models and the GPT-6 Luna agent, each with and without domain knowledge) is 7.1% on the 109 flagged questions and 38.7% on the 60 clean ones. So gold errors, not only model mistakes, lower the Test scores on the original gold.
 

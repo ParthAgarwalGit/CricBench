@@ -1,8 +1,8 @@
 """
 Builds data/stratified_datasets/ from data/full_datasets/: half of each
 format's questions, stratified on the SQL feature categories of Table 2.
-Test is drawn from the corrected gold in data/test_gold_audit/, without the
-questions it marks "excluded" (134 of 169).
+Questions marked "excluded" are left out (the 35 of the 169 Test questions that
+the gold audit excludes, so Test is drawn from 134).
 
 - Stratum = the combination of features a gold query has, from
   classify_sql_features.py (Aggregation, Top-N, Subquery / CTE, HAVING, Window).
@@ -29,8 +29,6 @@ from cric_loader import load_cricbench
 
 FORMATS = ("test", "odi", "t20i", "ipl")
 SEED = 42
-# Formats whose source is not <full_dir>/<format>.json
-SOURCES = {"test": "data/test_gold_audit/gold_dataset_test_audit_corrected.json"}
 
 
 def features(query: str) -> tuple:
@@ -44,7 +42,7 @@ def main(full_dir: str = "data/full_datasets", out_dir: str = "data/stratified_d
                 "stratify_by": "SQL feature combination (classify_sql_features.py)", "formats": {}}
 
     for fmt in FORMATS:
-        src = Path(SOURCES.get(fmt, Path(full_dir) / f"{fmt}.json"))
+        src = Path(full_dir) / f"{fmt}.json"
         records = json.loads(src.read_text(encoding="utf-8"))
         # Positions in the source file of the questions that are scored
         usable = [i for i, r in enumerate(records) if not r.get("excluded")]
