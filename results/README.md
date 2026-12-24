@@ -38,6 +38,10 @@ different column order are accepted.
   schema-only agent gets the schema in its prompt on Test, but has to look it up with its SQL tool on T20I. Compare
   formats with this in mind.
 
+- **Claude Sonnet 5.5, schema only:** four answers (Test 89, 114 and 168, ODI 53, all English) ended in a stray closing
+  code fence that the extractor used at the time left in the SQL, so they failed to run. They are scored on the SQL
+  without the fence, as `scripts/sql_extractor.py` now extracts it.
+
 ## Raw run outputs
 
 ```
