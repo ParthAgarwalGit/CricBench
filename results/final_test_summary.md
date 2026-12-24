@@ -55,7 +55,7 @@ All numbers are on the **corrected Test gold**: 134 base questions x 4 languages
 
 ## Notes
 
-- **Gold.** The released Test gold has errors in 109 of 169 questions. The corrected gold fixes 74 queries and leaves out 35 questions; every record gives the gold SQL it was scored against and whether the audit changed it (`gold_audit`: `unchanged` or `corrected`).
+- **Gold.** The released Test gold has errors in 109 of 169 questions. The corrected gold fixes 74 queries and leaves out 35 questions; every record gives the gold SQL it was scored against and whether the audit changed it (`gold_audit`: `unchanged` or `corrected`). The corrected gold and the audit are in `data/test_gold_audit/`.
 - **Reruns.** The stored Test SQL of Claude Haiku 4.5, GPT-5.4 Mini and DeepSeek V4-Pro is cut off at 500 characters, so their published answers could not be re-executed against the corrected gold. All 536 instances were answered again in both conditions with one setup per model. These reruns are not the published runs: on the same instances, their DMA differs from the published answers by 4 to 27 points, in both directions, because the published runs used other call paths (listed above).
 - **Qwen3-235B** keeps its original answers (complete SQL), rescored against the corrected gold.
 - **SQL time limit.** Each predicted query gets 60 s plus one 300 s retry. Scoring ran up to 8 queries in parallel, so a few slow queries hit the limit only because of load. Answers that timed out in this scoring were executed again with 4 in parallel, and count as executed if they then finished in time (their `dma` is scored as usual). Qwen3-235B's answers to unchanged questions keep their published scores.
