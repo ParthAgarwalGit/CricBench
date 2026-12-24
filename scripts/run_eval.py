@@ -152,21 +152,17 @@ def append_checkpoint(checkpoint_path: str, record: dict) -> None:
 # CricBench-shaped benchmarks: same loader (4-language variants, base_question_id
 # clustering), same instance-key/record shape, just different db/gold/dk-prompt paths.
 CRIC_FORMATS = {
-    "ipl": {"db_key": "cric_db", "gold_key": "cric_gold", "dk_key": "dk_prompt_cric",
-                  "stratified_gold_key": "cric_gold_stratified"},
-    "odi": {"db_key": "odi_db", "gold_key": "odi_gold", "dk_key": "dk_prompt_odi",
-            "stratified_gold_key": "odi_gold_stratified"},
-    "t20i": {"db_key": "t20i_db", "gold_key": "t20i_gold", "dk_key": "dk_prompt_t20i",
-             "stratified_gold_key": "t20i_gold_stratified"},
-    "test": {"db_key": "test_db", "gold_key": "test_gold", "dk_key": "dk_prompt_test",
-             "stratified_gold_key": "test_gold_stratified"},
+    "ipl": {"db_key": "cric_db", "gold_key": "cric_gold", "dk_key": "dk_prompt_cric"},
+    "odi": {"db_key": "odi_db", "gold_key": "odi_gold", "dk_key": "dk_prompt_odi"},
+    "t20i": {"db_key": "t20i_db", "gold_key": "t20i_gold", "dk_key": "dk_prompt_t20i"},
+    "test": {"db_key": "test_db", "gold_key": "test_gold", "dk_key": "dk_prompt_test"},
 }
 # Older name for the IPL format, still accepted on the command line.
 BENCHMARK_ALIASES = {"cricbench": "ipl"}
 
 
 def output_stem(model_slug: str, benchmark: str, suffix: str = "") -> str:
-    """File name (without extension) for a run: <model>_<format>[_stratified][_dk],
+    """File name (without extension) for a run: <model>_<format>[_dk],
     the convention used in results/. Only the model part of a provider-prefixed slug
     is used ("openai/gpt-6-luna" gives "gpt-6-luna_ipl"), and ":" becomes "-" since
     Windows does not allow it in file names ("llama3.1:8b" gives "llama3.1-8b_ipl")."""
@@ -243,7 +239,6 @@ def evaluate_benchmark(
     domain_knowledge: bool = False,
     client: str = "claude",
     model_slug: Optional[str] = None,
-    stratified: bool = False,
 ) -> None:
     """
     Evaluate one benchmark (CricBench or BIRD).
@@ -255,12 +250,8 @@ def evaluate_benchmark(
         resume: If True, skip completed items from checkpoint
         limit: If set, stop after processing this many NEW instances this run
             (already-completed instances skipped via --resume don't count toward it)
-        stratified: If True, use the stratified ~50% gold file for this format
-            (config paths.<format>_gold_stratified) and write *_stratified outputs.
     """
     benchmark = BENCHMARK_ALIASES.get(benchmark, benchmark)
-    if stratified and benchmark not in CRIC_FORMATS:
-        raise ValueError("--stratified applies to CricBench formats only (BIRD already uses its N=400 subset)")
     logger.info(f"Starting {benchmark.upper()} evaluation")
     logger.info(f"  dry_run={dry_run}, resume={resume}, client={client}")
 
@@ -301,9 +292,7 @@ def evaluate_benchmark(
         outputs_dir = outputs_dir / "dry_run"
     outputs_dir.mkdir(parents=True, exist_ok=True)
 
-    # Stratified runs get their own checkpoint/records: base_question_id is the
-    # position in the gold file, so it differs between full and stratified files.
-    suffix = ("_stratified" if stratified else "") + ("_dk" if domain_knowledge else "")
+    suffix = "_dk" if domain_knowledge else ""
     dk_prompt_path = None
     if domain_knowledge:
         dk_key = CRIC_FORMATS[benchmark]["dk_key"] if benchmark in CRIC_FORMATS else "dk_prompt_bird"
@@ -319,7 +308,7 @@ def evaluate_benchmark(
         records_file = outputs_dir / "records" / f"{output_stem(model_slug, benchmark, suffix)}.json"
         db_path = resolve_db_path(config["paths"][CRIC_FORMATS[benchmark]["db_key"]])
         logger.info(f"Database: {db_path}")
-        gold_key = CRIC_FORMATS[benchmark]["stratified_gold_key" if stratified else "gold_key"]
+        gold_key = CRIC_FORMATS[benchmark]["gold_key"]
         gold_path = config["paths"].get(gold_key)
         if not gold_path:
             raise ValueError(f"config paths.{gold_key} is not configured")
@@ -584,10 +573,9 @@ def evaluate_benchmark(
         raise RuntimeError(fatal)
 
     # The BIRD-vs-CricBench report compares full-set, schema-only runs, so it is skipped
-    # for --dk, --stratified and --dry-run.
+    # for --dk and --dry-run.
     if (
         not domain_knowledge
-        and not stratified
         and not dry_run
         and benchmark == "ipl"
         and client == "claude"
@@ -651,13 +639,6 @@ def main():
         default=None,
         help="Model slug to send to the client (defaults by client)",
     )
-    parser.add_argument(
-        "--stratified",
-        action="store_true",
-        help="Run on the stratified ~50%% subset (config paths.<format>_gold_stratified, "
-             "built by stratify_datasets.py) instead of the full gold file. Writes to "
-             "separate *_stratified checkpoint/records files.",
-    )
 
     args = parser.parse_args()
 
@@ -672,7 +653,6 @@ def main():
             domain_knowledge=args.dk,
             client=args.client,
             model_slug=args.model_slug,
-            stratified=args.stratified,
         )
         logger.info("Evaluation succeeded")
         sys.exit(0)

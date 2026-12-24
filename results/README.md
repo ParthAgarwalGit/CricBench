@@ -39,9 +39,12 @@ different column order are accepted.
 <model>[_agentic]_<format>[_dk].json
 ```
 
-`scripts/run_eval.py` writes its records under `scripts/outputs/records/` with these names (plus `_stratified` for runs on
-`data/stratified_datasets/`), so a finished run can be copied into `results/<model>/` unchanged. `scripts/outputs/` itself
-is not tracked.
+`scripts/run_eval.py` writes its records under `scripts/outputs/records/` with these names, so a finished run
+can be copied into `results/<model>/` unchanged. `scripts/outputs/` itself is not tracked.
+
+Test raw runs scored on the old, pre-audit Test gold (all 169 questions, 676 instances) are kept apart in
+[`test_old_version/`](test_old_version), one folder per model: DeepSeek V4 Flash, and the Gemma 2 9B and Llama 3.1 8B
+runs whose answers the `final_test_` files of those models re-score on the corrected gold.
 
 **Do not compare scores stored in these files with the final results.** They need exactly the gold's columns in the gold's
 order, and the cricket files were scored on other versions of the gold SQL. In many of them the saved SQL is cut at 500
@@ -57,5 +60,5 @@ Three record shapes occur:
 
 BIRD files (`<model>_bird.json`) follow the BIRD dev schema (`question_id`, `db_id`, ...) plus the model's `generated_sql`
 or per-item scores. The agent's IPL runs (`gpt-6-luna_agentic_ipl.jsonl`, `_ipl_dk.jsonl`) have one record per line.
-`llama-3.1-8b-instruct_test.json.zip` is zipped because the JSON inside (79 MB) exceeds GitHub's recommended file
+`test_old_version/llama-3.1-8b-instruct/llama-3.1-8b-instruct_test.json.zip` is zipped because the JSON inside (79 MB) exceeds GitHub's recommended file
 size.

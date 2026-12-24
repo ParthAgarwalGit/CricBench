@@ -26,12 +26,6 @@ paths:
   test_gold: "../data/full_datasets/test.json"
   dk_prompt_test: "../evaluation_prompts/dk_prompt_test.sql"
 
-  # Stratified ~50% subsets (run_eval.py --stratified), built by stratify_datasets.py
-  cric_gold_stratified: "../data/stratified_datasets/ipl.json"
-  odi_gold_stratified: "../data/stratified_datasets/odi.json"
-  t20i_gold_stratified: "../data/stratified_datasets/t20i.json"
-  test_gold_stratified: "../data/stratified_datasets/test.json"
-
 bird:
   subset_size: 400
   seed: 42                # Stratified by db_id, seed 42

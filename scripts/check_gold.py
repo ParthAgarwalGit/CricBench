@@ -18,7 +18,6 @@ answer to be written out; questions whose answer is not parsable are listed as s
 Usage (from scripts/):
     python check_gold.py                        # full datasets, all four formats
     python check_gold.py --benchmark ipl --only 176
-    python check_gold.py --stratified
 """
 
 import argparse
@@ -44,7 +43,6 @@ def parse_answer(answer):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--benchmark", choices=[*CRIC_FORMATS, *BENCHMARK_ALIASES], help="default: all four")
-    ap.add_argument("--stratified", action="store_true", help="check the stratified files instead")
     ap.add_argument("--only", type=int, nargs="*", help="positions to check (default: all)")
     ap.add_argument("--max-seconds", type=float, default=300, help="per-query limit for this check")
     ap.add_argument("--config", default="config.yaml")
@@ -57,7 +55,7 @@ def main():
     problems = 0
     for fmt in formats:
         keys = CRIC_FORMATS[fmt]
-        gold_path = cfg["paths"][keys["stratified_gold_key" if args.stratified else "gold_key"]]
+        gold_path = cfg["paths"][keys["gold_key"]]
         db = resolve_db_path(cfg["paths"][keys["db_key"]])
         records = json.loads(Path(gold_path).read_text(encoding="utf-8"))
         excluded = sum(1 for r in records if r.get("excluded"))
