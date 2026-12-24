@@ -22,7 +22,7 @@ paths:
 
   test_db: "hf://navya-1927/cricbench_databases/tests.db"
   # Corrected Test gold (audit in data/test_gold_audit/): cric_loader skips its
-  # 35 "excluded" questions (134 remain)
+  # 37 "excluded" questions (132 remain)
   test_gold: "../data/full_datasets/test.json"
   dk_prompt_test: "../evaluation_prompts/dk_prompt_test.sql"
 

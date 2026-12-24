@@ -1,8 +1,8 @@
 """
 Builds data/stratified_datasets/ from data/full_datasets/: half of each
 format's questions, stratified on the SQL feature categories of Table 2.
-Questions marked "excluded" are left out (the 35 of the 169 Test questions that
-the gold audit excludes, so Test is drawn from 134).
+Questions marked "excluded" are left out (37 of the 169 Test questions, so Test
+is drawn from 132, and ODI question 11, so ODI is drawn from 99).
 
 - Stratum = the combination of features a gold query has, from
   classify_sql_features.py (Aggregation, Top-N, Subquery / CTE, HAVING, Window).
