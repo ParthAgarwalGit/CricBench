@@ -8,7 +8,7 @@ All numbers are on the **corrected Test gold**: 132 base questions x 4 languages
 |---|---:|---:|---:|---:|---:|
 | GPT-6.2 Sol | 98.9 | 51.5 | 98.9 | 68.9 | +17.4 [+11.7, +23.3] |
 | GPT-6 Luna | 95.8 | 38.8 | 98.5 | 63.8 | +25.0 [+18.2, +32.0] |
-| Claude Sonnet 5.5 | 96.6 | 62.7 | 98.1 | 70.8 | +8.1 [+4.0, +12.7] |
+| Claude Sonnet 5.5 | 97.2 | 63.3 | 98.1 | 70.8 | +7.6 [+3.4, +11.9] |
 | Claude Haiku 4.5 | 93.4 | 16.9 | 91.1 | 44.5 | +27.7 [+20.8, +34.7] |
 | GPT-5.4 Mini | 96.2 | 10.8 | 95.1 | 35.2 | +24.4 [+18.6, +30.5] |
 | DeepSeek V4-Pro | 98.5 | 38.8 | 98.5 | 58.3 | +19.5 [+13.4, +25.8] |
@@ -33,7 +33,7 @@ All numbers are on the **corrected Test gold**: 132 base questions x 4 languages
 | GPT-6 Luna | DK | 63.6 | 64.4 | 62.1 | 65.2 |
 | GPT-6 Luna agentic | SO | 69.7 | 65.2 | 63.6 | 65.2 |
 | GPT-6 Luna agentic | DK | 74.2 | 71.2 | 75.8 | 70.5 |
-| Claude Sonnet 5.5 | SO | 67.4 | 67.4 | 49.2 | 66.7 |
+| Claude Sonnet 5.5 | SO | 69.7 | 67.4 | 49.2 | 66.7 |
 | Claude Sonnet 5.5 | DK | 75.0 | 73.5 | 62.1 | 72.7 |
 | Claude Haiku 4.5 | SO | 22.7 | 15.2 | 13.6 | 15.9 |
 | Claude Haiku 4.5 | DK | 49.2 | 48.5 | 40.2 | 40.2 |

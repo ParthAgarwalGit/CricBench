@@ -9,12 +9,12 @@
  "setting": "reasoning effort and output-token limit not recorded; SQL time limit 20 s; run 2026-12-22. Scored on 2026-12-24 with scripts/dma_eval.py from the saved SQL.",
  "summary": {
   "n": 396,
-  "EX": 99.24,
-  "DMA": 33.08,
+  "EX": 99.49,
+  "DMA": 33.33,
   "by_language": {
    "english": {
-    "EX": 97.98,
-    "DMA": 34.34
+    "EX": 98.99,
+    "DMA": 35.35
    },
    "hindi": {
     "EX": 100.0,
@@ -2745,9 +2745,9 @@
    "difficulty": "Easy",
    "question": "Which batter hit the most sixes in the 2023 ODI World Cup Semi Final between South Africa and Australia?",
    "gold_sql": "SELECT P.player_name, COUNT(*) AS sixes FROM Deliveries AS D JOIN Players AS P ON D.striker_id = P.player_id JOIN Matches AS M ON D.match_id = M.match_id WHERE M.season = '2023/24' AND M.stage = 'Semi Final' AND ((M.team1 = 'South Africa' AND M.team2 = 'Australia') OR (M.team1 = 'Australia' AND M.team2 = 'South Africa')) AND D.runs_scored = 6 GROUP BY P.player_name HAVING COUNT(*) = (SELECT MAX(c) FROM (SELECT COUNT(*) AS c FROM Deliveries D2 JOIN Matches M2 ON D2.match_id = M2.match_id WHERE M2.season = '2023/24' AND M2.stage = 'Semi Final' AND ((M2.team1 = 'South Africa' AND M2.team2 = 'Australia') OR (M2.team1 = 'Australia' AND M2.team2 = 'South Africa')) AND D2.runs_scored = 6 GROUP BY D2.striker_id));",
-   "generated_sql": "SELECT p.player_name, COUNT(*) AS sixes\nFROM Deliveries d\nJOIN Matches m ON d.match_id = m.match_id\nJOIN Players p ON d.striker_id = p.player_id\nWHERE m.season LIKE '%2023%'\n  AND m.stage LIKE '%Semi%'\n  AND ((m.team1 = 'South Africa' AND m.team2 = 'Australia') OR (m.team1 = 'Australia' AND m.team2 = 'South Africa'))\n  AND d.runs_scored = 6\n  AND d.wides = 0\nGROUP BY d.striker_id, p.player_name\nORDER BY sixes DESC\nLIMIT 1;\n```",
-   "ex_correct": 0,
-   "dma": 0,
+   "generated_sql": "SELECT p.player_name, COUNT(*) AS sixes\nFROM Deliveries d\nJOIN Matches m ON d.match_id = m.match_id\nJOIN Players p ON d.striker_id = p.player_id\nWHERE m.season LIKE '%2023%'\n  AND m.stage LIKE '%Semi%'\n  AND ((m.team1 = 'South Africa' AND m.team2 = 'Australia') OR (m.team1 = 'Australia' AND m.team2 = 'South Africa'))\n  AND d.runs_scored = 6\n  AND d.wides = 0\nGROUP BY d.striker_id, p.player_name\nORDER BY sixes DESC\nLIMIT 1;",
+   "ex_correct": 1,
+   "dma": 1,
    "truncated": null,
    "input_tokens": null,
    "output_tokens": null
