@@ -20,7 +20,8 @@ Each file has the run settings, a `summary` (EX and DMA overall and per language
 ([`scripts/dma_eval.py`](../scripts/dma_eval.py)): the answer has to contain the gold result, and extra columns or a
 different column order are accepted.
 
-- **Test** is scored on the corrected gold in [`data/test_gold_audit/`](../data/test_gold_audit): 132 questions, 528
+- **Test** is scored on the corrected gold, [`data/full_datasets/test.json`](../data/full_datasets/test.json) (audit in
+  [`data/test_gold_audit/`](../data/test_gold_audit)): 132 questions, 528
   instances. [`final_test_summary.md`](final_test_summary.md) has the tables with confidence intervals and the settings
   of each run.
 - **ODI, T20I and IPL** are scored on `data/full_datasets/`: 396, 416 and 922 instances (ODI question 11 is excluded as a
