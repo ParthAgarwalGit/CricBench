@@ -10,7 +10,7 @@ All numbers are on the **corrected Test gold**: 134 base questions x 4 languages
 | GPT-6 Luna | 95.9 | 31.2 | 98.5 | 55.0 | +23.9 [+17.4, +30.4] | new run |
 | Claude Sonnet 5.5 | 96.6 | 36.8 | 98.1 | 53.9 | +17.2 [+11.6, +23.1] | new run |
 | Claude Haiku 4.5 | 93.5 | 8.2 | 91.2 | 35.8 | +27.6 [+20.9, +34.3] | rerun |
-| GPT-5.4 Mini | 96.3 | 8.8 | 95.2 | 32.1 | +23.3 [+17.5, +29.3] | rerun |
+| GPT-5.4 Mini | 96.3 | 8.8 | 95.1 | 32.1 | +23.3 [+17.5, +29.3] | rerun |
 | DeepSeek V4-Pro | 98.5 | 34.3 | 98.5 | 52.4 | +18.1 [+11.9, +24.4] | rerun |
 | Qwen3-235B | 95.0 | 11.6 | 90.1 | 19.2 | +7.6 [+3.5, +12.1] | published run |
 
@@ -25,20 +25,20 @@ All numbers are on the **corrected Test gold**: 134 base questions x 4 languages
 
 | Model | Cond. | English | Hindi | Punjabi | Telugu |
 |---|---|---:|---:|---:|---:|
-| GPT-6.2 Sol | SO | 48.5 | 43.3 | 39.5 | 48.5 |
-| GPT-6.2 Sol | DK | 60.5 | 59.7 | 56.7 | 61.2 |
+| GPT-6.2 Sol | SO | 48.5 | 43.3 | 39.6 | 48.5 |
+| GPT-6.2 Sol | DK | 60.4 | 59.7 | 56.7 | 61.2 |
 | GPT-6 Luna | SO | 32.1 | 28.4 | 30.6 | 33.6 |
 | GPT-6 Luna | DK | 54.5 | 56.0 | 53.0 | 56.7 |
-| GPT-6 Luna agentic | SO | 53.7 | 46.3 | 49.2 | 50.0 |
-| GPT-6 Luna agentic | DK | 61.2 | 60.5 | 62.7 | 58.2 |
-| Claude Sonnet 5.5 | SO | 39.5 | 39.5 | 29.1 | 38.8 |
+| GPT-6 Luna agentic | SO | 53.7 | 46.3 | 49.3 | 50.0 |
+| GPT-6 Luna agentic | DK | 61.2 | 60.4 | 62.7 | 58.2 |
+| Claude Sonnet 5.5 | SO | 39.6 | 39.6 | 29.1 | 38.8 |
 | Claude Sonnet 5.5 | DK | 61.2 | 57.5 | 44.0 | 53.0 |
 | Claude Haiku 4.5 | SO | 10.4 | 8.2 | 6.0 | 8.2 |
 | Claude Haiku 4.5 | DK | 38.8 | 38.1 | 31.3 | 35.1 |
 | GPT-5.4 Mini | SO | 9.7 | 10.4 | 7.5 | 7.5 |
 | GPT-5.4 Mini | DK | 36.6 | 31.3 | 29.1 | 31.3 |
 | DeepSeek V4-Pro | SO | 35.1 | 35.1 | 32.8 | 34.3 |
-| DeepSeek V4-Pro | DK | 50.8 | 56.0 | 53.7 | 49.2 |
+| DeepSeek V4-Pro | DK | 50.7 | 56.0 | 53.7 | 49.3 |
 | Qwen3-235B | SO | 19.4 | 10.4 | 7.5 | 9.0 |
 | Qwen3-235B | DK | 24.6 | 20.1 | 10.4 | 21.6 |
 
