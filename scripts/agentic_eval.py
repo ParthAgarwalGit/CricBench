@@ -40,7 +40,7 @@ from text2sql import TextSQL
 from bootstrap_ci import bootstrap_metric, load_results
 from cric_loader import load_cricbench
 from db_exec import execute_sql, require_sqlite
-from prompt_builder import build_prompts, get_schema_ddl
+from prompt_builder import RAW_SQL_DK, RAW_SQL_USER, build_prompts, drop_raw_sql_rule, get_schema_ddl
 from run_eval import (BENCHMARK_ALIASES, CRIC_FORMATS, MAX_REPEATED_ERRORS, _fmt_duration, get_gold_rows,
                       load_config, output_stem, resolve_db_path)
 from scorer import aggregate_scores, score_instance
@@ -117,10 +117,7 @@ def main():
         if not dk_path or not Path(dk_path).is_file():
             raise SystemExit(f"DK prompt not found: {dk_path} (config.yaml paths.{fmt['dk_key']})")
         dk_prompt, _ = build_prompts("", args.db, dk_prompt_path=dk_path)
-        raw_only = "Output ONLY raw SQL -- no markdown, no explanation, no commentary."
-        if dk_prompt.count(raw_only) != 1:
-            raise SystemExit(f"{dk_path}: expected one '{raw_only}' sentence")
-        hints = dk_prompt.replace(raw_only, "").rstrip()
+        hints = drop_raw_sql_rule(dk_prompt, RAW_SQL_DK).rstrip()
         logger.info(f"Domain-knowledge mode ON -> prompt: {dk_path}")
     else:
         schema_only_prompt, _ = build_prompts("", args.db)
@@ -139,7 +136,7 @@ def main():
     # Same per-call settings as run_eval's codex client (config.yaml "codex" section).
     # Calls that stop at the output cap (finish_reason "length") are counted per question.
     codex_cfg = cfg.get("codex", {})
-    max_out, effort = codex_cfg.get("max_output_tokens", 512), codex_cfg.get("reasoning_effort", "low")
+    max_out, effort = codex_cfg.get("max_output_tokens", 4096), codex_cfg.get("reasoning_effort", "low")
     logger.info(f"max_output_tokens={max_out}, reasoning_effort={effort} per model call")
     completions = backend._client.chat.completions
     _create = completions.create
@@ -201,7 +198,7 @@ def main():
         # run_eval's user message ends with "Output ONLY raw SQL."; the framework's own
         # prompt asks for the final query in a ```sql block, so leave that sentence out
         _, user_prompt = build_prompts(inst["question"], inst["db_path"])
-        user_prompt = user_prompt.replace("\nOutput ONLY raw SQL.", "")
+        user_prompt = drop_raw_sql_rule(user_prompt, RAW_SQL_USER)
         if bid not in gold_cache:
             gold_cache[bid] = get_gold_rows(inst["db_path"], inst["gold_sql"], timeout_sec=sql_timeout)
         if gold_cache[bid] is None:  # as run_eval: never score against a failed gold query

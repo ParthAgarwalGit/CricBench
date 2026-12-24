@@ -29,7 +29,9 @@ def count_genuine(checkpoint_path: str, benchmark: str) -> int:
     keys = {
         _record_key(row, benchmark)
         for row in rows
-        if row.get("raw_response") and not row.get("error")
+        # a response cut off before any text (all output tokens spent on reasoning) is
+        # scored and never retried, so it counts as answered
+        if (row.get("raw_response") or row.get("truncated")) and not row.get("error")
     }
     return len(keys)
 

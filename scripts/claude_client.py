@@ -69,7 +69,9 @@ def call_claude(
             cmd_list = [
                 "claude", "-p", prompt,
                 "--model", model_slug,
-                "--append-system-prompt", system_prompt,
+                # replace Claude Code's own system prompt, as the other clients send only ours;
+                # appended to it, "Output ONLY raw SQL" competes with its formatting rules
+                "--system-prompt", system_prompt,
                 "--output-format", "json", "--max-turns", "1",
                 "--disallowedTools", disallowed_tools,
             ]
