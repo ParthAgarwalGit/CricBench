@@ -59,7 +59,8 @@ def main():
                     help="use the stratified gold file and *_stratified non-agentic records, as in run_eval.py")
     ap.add_argument("--model", default="openai/gpt-6-luna",
                     help="same slug as run_eval.py's --model-slug (OpenRouter: openai/gpt-6-luna)")
-    ap.add_argument("--limit", type=int, default=15, help="first N base questions; 0 = all")
+    ap.add_argument("--limit", type=int, default=0,
+                    help="only base questions numbered below N, for a trial run; 0 (default) = all")
     ap.add_argument("--config", default="config.yaml")
     ap.add_argument("--db", help="override config.yaml's database (local path or hf://...)")
     ap.add_argument("--queries", help="override config.yaml's gold file")
