@@ -33,8 +33,10 @@ databases, and [`tools/update_tables.py`](../tools/update_tables.py) compares th
   (`unscorable`). `reextracted` marks answers that began with prose, where the SQL starts at the first `SELECT` or `WITH`
   line. This applies to IPL only; the other formats run such an answer as it is, and it fails. It matters for Claude
   Sonnet 5.5, where 135 answers are marked: its IPL score is 43.3 with this step and 37.3 without it.
-- **Gemma 2 9B and Llama 3.1 8B** ran with a limit of 512 output tokens on ODI, T20I and IPL DK. Answers that reached it
-  are scored like any other; `truncated` marks them in the ODI and T20I files.
+- **Gemma 2 9B and Llama 3.1 8B** ran with a limit of 512 output tokens on ODI, T20I and IPL DK. The answers that
+  reached it were rerun with 4096; each file's `setting` (`condition_meaning` in IPL) says how many. On ODI and T20I,
+  `truncated` marks the 15 that still reach 4096. The IPL files have no token counts, so how many still reach it there
+  is not recorded. All of them are scored like any other answer.
 - **DeepSeek V4-Pro** (snapshot 0813) on ODI, T20I and IPL, and **DeepSeek V4.1-Flash** (snapshot 1214), ran with temperature 0,
   reasoning off and a limit of 4,096 output tokens. The V4-Pro Test runs used provider defaults (reasoning on) and 16,000 tokens.
   The IPL files of both have no `source` or `reextracted` field: every answer was run as returned, and all of them start with SQL.
