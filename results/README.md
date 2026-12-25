@@ -29,7 +29,7 @@ column order are accepted.
   or, for SQL that was saved in shortened form, from the score set at run time (`stored`) or counts as wrong
   (`unscorable`). `reextracted` marks answers that began with prose, where the SQL starts at the first `SELECT` or `WITH`
   line. This applies to IPL only; the other formats run such an answer as it is, and it fails. It matters for Claude
-  Sonnet 5.5, where 135 answers are marked: its IPL score is 43.2 with this step and 37.2 without it.
+  Sonnet 5.5, where 135 answers are marked: its IPL score is 43.3 with this step and 37.3 without it.
 - **Gemma 2 9B and Llama 3.1 8B** ran with a limit of 512 output tokens on ODI, T20I and IPL DK. Answers that reached it
   are scored like any other; `truncated` marks them in the ODI and T20I files.
 - **GPT-5.4 Mini on IPL** has 637 answers that are `stored` or `unscorable`, so its score is a minimum.

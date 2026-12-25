@@ -9,7 +9,7 @@
  "setting": "local vLLM on SLURM, temperature 0, max output tokens 512; SQL time limit 20 s",
  "summary": {
   "n": 396,
-  "EX": 69.44,
+  "EX": 69.7,
   "DMA": 1.77,
   "by_language": {
    "english": {
@@ -25,7 +25,7 @@
     "DMA": 1.01
    },
    "punjabi": {
-    "EX": 66.67,
+    "EX": 67.68,
     "DMA": 1.01
    }
   },
@@ -308,7 +308,7 @@
    "question": "ਨੰਬਰ 5 ਜਾਂ ਇਸ ਤੋਂ ਹੇਠਾਂ ਬੱਲੇਬਾਜ਼ੀ ਕਰਦਿਆਂ ਵਿਸ਼ਵ ਕੱਪ ਵਿੱਚ ਸਭ ਤੋਂ ਵੱਧ 50+ ਸਕੋਰ ਕਿਹੜੇ ਖਿਡਾਰੀਆਂ ਦੇ ਹਨ? ਸਕੋਰਾਂ ਦੀ ਗਿਣਤੀ, ਖਿਡਾਰੀ ਦਾ ਨਾਮ ਅਤੇ ਸੀਜ਼ਨ ਦੱਸੋ।",
    "gold_sql": "WITH batter_innings AS (SELECT D.match_id, D.batting_team, D.striker_id, MIN(D.delivery_id) AS first_ball, SUM(D.runs_scored) AS runs FROM Deliveries D GROUP BY D.match_id, D.batting_team, D.striker_id), positions AS (SELECT match_id, batting_team, striker_id, runs, ROW_NUMBER() OVER (PARTITION BY match_id, batting_team ORDER BY first_ball) AS batting_pos FROM batter_innings) SELECT P.player_name, M.season, COUNT(*) AS fifties FROM positions POS JOIN Matches M ON POS.match_id = M.match_id JOIN Players P ON POS.striker_id = P.player_id WHERE POS.runs >= 50 AND POS.batting_pos >= 5 GROUP BY P.player_name, M.season ORDER BY fifties DESC LIMIT 3;",
    "generated_sql": "SELECT COUNT(*) AS score_count, p.player_name, m.season\nFROM Deliveries d\nJOIN PlayerInMatch pim ON pim.match_id = d.match_id AND pim.player_id = d.striker_id\nJOIN Players p ON p.player_id = pim.player_id\nJOIN Matches m ON m.match_id = d.match_id\nWHERE d.inning = 1\nGROUP BY p.player_id, p.player_name, m.season\nHAVING SUM(CASE WHEN d.runs_scored BETWEEN 50 AND 99 THEN 1 ELSE 0 END) + \n       SUM(CASE WHEN d.runs_scored >= 100 THEN 1 ELSE 0 END) = \n       (SELECT COUNT(*) \n        FROM Deliveries d2\n        JOIN PlayerInMatch pim2 ON pim2.match_id = d2.match_id AND pim2.player_id = d2.striker_id\n        JOIN Players p2 ON p2.player_id = pim2.player_id\n        JOIN Matches m2 ON m2.match_id = d2.match_id\n        WHERE d2.inning = 1 AND p2.player_id = p.player_id AND m2.season = m.season)\nORDER BY SUM(CASE WHEN d.runs_scored BETWEEN 50 AND 99 THEN 1 ELSE 0 END) + \n         SUM(CASE WHEN d.runs_scored >= 100 THEN 1 ELSE 0 END) DESC;",
-   "ex_correct": 0,
+   "ex_correct": 1,
    "dma": 0,
    "truncated": false,
    "input_tokens": 3885,

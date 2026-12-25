@@ -8,7 +8,7 @@
  "setting": "generation settings not recorded; SQL time limit 20 s",
  "summary": {
   "n": 528,
-  "EX": 78.98,
+  "EX": 79.17,
   "DMA": 1.52,
   "by_language": {
    "english": {
@@ -24,7 +24,7 @@
     "DMA": 0.76
    },
    "telugu": {
-    "EX": 76.52,
+    "EX": 77.27,
     "DMA": 0.76
    }
   },
@@ -2758,7 +2758,7 @@
    "question": "టెస్ట్ మ్యాచ్ యొక్క రెండవ ఇన్నింగ్స్లో అన్నిటికన్నా ఎక్కువ రన్ రేట్ ఏ టీముది? (కనీసం 10 మ్యాచులు)",
    "gold_sql": "SELECT batting_team, AVG(rr) avg_rr FROM (SELECT match_id, batting_team, SUM(runs_scored + extra_runs) * 6.0 / NULLIF(COUNT(CASE WHEN wides = 0 AND noballs = 0 THEN 1 END), 0) rr FROM Deliveries WHERE inning = 2 GROUP BY match_id, batting_team) GROUP BY batting_team HAVING COUNT(*) >= 10 ORDER BY avg_rr DESC LIMIT 1",
    "generated_sql": "SELECT \n    T1.batting_team AS Batting_Team,\n    AVG(T1.runs_scored / T1.ball_number) AS Avg_Rr\nFROM \n    Deliveries T1\nWHERE \n    T1.match_id IN (SELECT match_id FROM Matches WHERE match_type_number = 3 AND inning = 2)\nGROUP BY \n    T1.batting_team\nHAVING \n    COUNT(T1.match_id) >= 10",
-   "ex_correct": 0,
+   "ex_correct": 1,
    "dma": 0,
    "truncated": false
   },

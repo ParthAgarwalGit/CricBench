@@ -9,7 +9,7 @@
  "setting": "OpenRouter sync API; the benchmark's prompts as system and user messages; provider-default reasoning and sampling; max output tokens 16000; SQL time limit 60 s plus one 300 s retry",
  "summary": {
   "n": 528,
-  "EX": 91.29,
+  "EX": 91.67,
   "DMA": 44.51,
   "by_language": {
    "english": {
@@ -17,11 +17,11 @@
     "DMA": 49.24
    },
    "hindi": {
-    "EX": 93.94,
+    "EX": 94.7,
     "DMA": 48.48
    },
    "punjabi": {
-    "EX": 90.91,
+    "EX": 91.67,
     "DMA": 40.15
    },
    "telugu": {
@@ -297,7 +297,7 @@
    "question": "वह मैच पहचानें जिसमें किसी खिलाड़ी ने दोनों पारियों में शतक लगाया।",
    "gold_sql": "SELECT m.match_id, p.player_name FROM Matches m JOIN (SELECT match_id, striker_id FROM Deliveries WHERE inning IN (1,2) GROUP BY match_id, striker_id HAVING SUM(runs_scored) >= 100 INTERSECT SELECT match_id, striker_id FROM Deliveries WHERE inning IN (3,4) GROUP BY match_id, striker_id HAVING SUM(runs_scored) >= 100) twin ON m.match_id = twin.match_id JOIN Players p ON twin.striker_id = p.player_id",
    "generated_sql": "SELECT DISTINCT m.match_id, m.start_date, m.venue, m.team1, m.team2\nFROM Matches m\nWHERE EXISTS (\n  SELECT 1\n  FROM Deliveries d1\n  WHERE d1.match_id = m.match_id\n    AND d1.inning = 1\n  GROUP BY d1.striker_id\n  HAVING SUM(d1.runs_scored) >= 100\n)\nAND EXISTS (\n  SELECT 1\n  FROM Deliveries d2\n  WHERE d2.match_id = m.match_id\n    AND d2.inning = 2\n  GROUP BY d2.striker_id\n  HAVING SUM(d2.runs_scored) >= 100\n)\nAND EXISTS (\n  SELECT 1\n  FROM Deliveries d1\n  WHERE d1.match_id = m.match_id\n    AND d1.inning = 1\n  GROUP BY d1.striker_id\n  HAVING SUM(d1.runs_scored) >= 100\n  INTERSECT\n  SELECT 1\n  FROM Deliveries d2\n  WHERE d2.match_id = m.match_id\n    AND d2.inning = 2\n  GROUP BY d2.striker_id\n  HAVING SUM(d2.runs_scored) >= 100\n)",
-   "ex_correct": 0,
+   "ex_correct": 1,
    "dma": 0,
    "truncated": false,
    "input_tokens": 3906,
@@ -312,7 +312,7 @@
    "question": "ਉਸ ਮੈਚ ਦੀ ਪਛਾਣ ਕਰੋ ਜਿੱਥੇ ਕਿਸੇ ਖਿਡਾਰੀ ਨੇ ਦੋਵੇਂ ਪਾਰੀਆਂ ਵਿੱਚ ਸੈਂਕੜਾ ਲਗਾਇਆ।",
    "gold_sql": "SELECT m.match_id, p.player_name FROM Matches m JOIN (SELECT match_id, striker_id FROM Deliveries WHERE inning IN (1,2) GROUP BY match_id, striker_id HAVING SUM(runs_scored) >= 100 INTERSECT SELECT match_id, striker_id FROM Deliveries WHERE inning IN (3,4) GROUP BY match_id, striker_id HAVING SUM(runs_scored) >= 100) twin ON m.match_id = twin.match_id JOIN Players p ON twin.striker_id = p.player_id",
    "generated_sql": "SELECT DISTINCT m.match_id, m.start_date, m.venue, m.team1, m.team2\nFROM Matches m\nWHERE EXISTS (\n  SELECT 1\n  FROM Deliveries d1\n  WHERE d1.match_id = m.match_id\n    AND d1.inning = 1\n  GROUP BY d1.striker_id\n  HAVING SUM(d1.runs_scored) >= 100\n)\nAND EXISTS (\n  SELECT 1\n  FROM Deliveries d2\n  WHERE d2.match_id = m.match_id\n    AND d2.inning = 2\n  GROUP BY d2.striker_id\n  HAVING SUM(d2.runs_scored) >= 100\n)\nAND EXISTS (\n  SELECT 1\n  FROM (\n    SELECT d1.striker_id\n    FROM Deliveries d1\n    WHERE d1.match_id = m.match_id AND d1.inning = 1\n    GROUP BY d1.striker_id\n    HAVING SUM(d1.runs_scored) >= 100\n  ) inning1\n  JOIN (\n    SELECT d2.striker_id\n    FROM Deliveries d2\n    WHERE d2.match_id = m.match_id AND d2.inning = 2\n    GROUP BY d2.striker_id\n    HAVING SUM(d2.runs_scored) >= 100\n  ) inning2\n  ON inning1.striker_id = inning2.striker_id\n);",
-   "ex_correct": 0,
+   "ex_correct": 1,
    "dma": 0,
    "truncated": false,
    "input_tokens": 4004,

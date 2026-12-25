@@ -9,7 +9,7 @@
  "setting": "Instruct-2507 (non-thinking), temperature 0; max output tokens 4096; OpenRouter direct requests (OpenRouter has no batch endpoint for this model); SQL time limit 20 s",
  "summary": {
   "n": 416,
-  "EX": 80.53,
+  "EX": 80.77,
   "DMA": 13.46,
   "by_language": {
    "english": {
@@ -21,7 +21,7 @@
     "DMA": 12.5
    },
    "telugu": {
-    "EX": 78.85,
+    "EX": 79.81,
     "DMA": 7.69
    },
    "punjabi": {
@@ -4886,7 +4886,7 @@
    "question": "T20Is లో 1000+ రన్లు చేసి 50+ వికెట్లు తీసిన ఆటగాళ్ళు ఎవరు?",
    "gold_sql": "WITH cb AS (SELECT striker_id, SUM(runs_scored) AS career_runs FROM Deliveries GROUP BY striker_id), cw AS (SELECT bowler_id, COUNT(CASE WHEN player_out_id IS NOT NULL AND wicket_type NOT IN ('run out', 'retired hurt', 'retired out', 'obstructing the field') THEN 1 END) AS career_wickets FROM Deliveries GROUP BY bowler_id) SELECT p.player_name, cb.career_runs, cw.career_wickets FROM cb JOIN cw ON cb.striker_id = cw.bowler_id JOIN Players p ON cb.striker_id = p.player_id WHERE cb.career_runs >= 1000 AND cw.career_wickets >= 50 ORDER BY cb.career_runs DESC;",
    "generated_sql": "SELECT p.player_name\nFROM Players p\nJOIN Deliveries d ON p.player_id = d.striker_id\nGROUP BY p.player_id, p.player_name\nHAVING SUM(d.runs_scored) >= 1000\n   AND (\n       SELECT COUNT(*)\n       FROM Deliveries d2\n       WHERE d2.bowler_id = p.player_id\n         AND d2.player_out_id IS NOT NULL\n         AND d2.wicket_type IN ('bowled', 'caught', 'caught and bowled', 'lbw', 'stumped', 'hit wicket')\n   ) >= 50;",
-   "ex_correct": 0,
+   "ex_correct": 1,
    "dma": 0,
    "truncated": false,
    "input_tokens": 3184,

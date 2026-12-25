@@ -104,13 +104,13 @@ model's SQL and its score for each question. SO = schema only, DK = schema + dom
 
 | Model | Test SO | Test DK | ODI SO | ODI DK | T20I SO | T20I DK | IPL SO | IPL DK |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| GPT-6.2 Sol | 51.5 | 68.9 | 24.2 | 35.9 | 59.4 | 68.5 | 44.0 | – |
+| GPT-6.2 Sol | 51.9 | 69.1 | 24.2 | 35.9 | 59.4 | 68.5 | 44.4 | – |
 | GPT-6 Luna | 39.8 | 64.0 | 20.5 | 30.1 | 55.8 | 69.0 | 27.8 | – |
 | GPT-6 Luna, agentic | 65.9 | 72.9 | 37.1 | 35.4 | 64.4 | 68.8 | 38.5 | – |
-| Claude Sonnet 5.5 | 63.4 | 70.8 | 33.3 | 36.9 | 67.8 | 71.6 | 43.2 | – |
-| DeepSeek V4-Pro | 38.8 | 58.3 | – | – | – | – | – | – |
-| Claude Haiku 4.5 | 16.9 | 44.5 | 7.1 | 20.7 | 7.2 | 23.8 | 7.9 | – |
-| GPT-5.4 Mini | 10.8 | 35.2 | 3.0 | 18.4 | 33.9 | 48.3 | ≥13.2 | – |
+| Claude Sonnet 5.5 | 63.6 | 70.8 | 33.3 | 36.9 | 67.8 | 71.6 | 43.3 | – |
+| DeepSeek V4-Pro | 39.4 | 58.7 | – | – | – | – | – | – |
+| Claude Haiku 4.5 | 16.9 | 44.5 | 7.1 | 20.7 | 7.2 | 23.8 | 8.0 | – |
+| GPT-5.4 Mini | 10.8 | 35.4 | 3.0 | 18.4 | 33.9 | 48.3 | ≥13.3 | – |
 | GPT-5.4 Mini, high reasoning | 36.4 | 61.6 | 18.7 | 29.8 | – | – | – | – |
 | Qwen3-235B | 11.7 | 20.3 | 4.3 | 7.3 | 9.9 | 13.5 | 6.1 | – |
 | Gemma 2 9B | 2.5 | 4.4 | 0.3 | 3.8 | 0.2 | 1.4 | 0.3 | 2.1 |
@@ -119,7 +119,7 @@ model's SQL and its score for each question. SO = schema only, DK = schema + dom
 - Confidence intervals and execution accuracy for Test are in [`results/final_test_summary.md`](results/final_test_summary.md).
 - GPT-5.4 Mini's IPL score is a minimum, because many of its saved queries are cut off and cannot be executed.
 - Claude Sonnet 5.5's IPL score includes 135 answers whose SQL was taken from after an explanation; run as returned, as in
-  the other formats, it would be 37.2.
+  the other formats, it would be 37.3.
 - Run settings differ between formats, so compare models within a column rather than across formats; see
   [`results/README.md`](results/README.md).
 

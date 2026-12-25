@@ -9,7 +9,7 @@
  "setting": "generation settings not recorded; SQL time limit 60 s plus one 300 s retry",
  "summary": {
   "n": 528,
-  "EX": 89.96,
+  "EX": 90.15,
   "DMA": 20.27,
   "by_language": {
    "english": {
@@ -21,7 +21,7 @@
     "DMA": 20.45
    },
    "punjabi": {
-    "EX": 89.39,
+    "EX": 90.15,
     "DMA": 12.12
    },
    "telugu": {
@@ -5080,7 +5080,7 @@
    "question": "2015 ਤੋਂ ਬਾਅਦ ਦੂਰ ਮੈਚਾਂ ਵਿੱਚ ਸਭ ਤੋਂ ਵੱਧ ਰਨ ਬਣਾਉਣ ਵਾਲੇ 10 ਖਿਡਾਰੀਆਂ ਦੀ ਸੂਚੀ ਬਣਾਓ।",
    "gold_sql": "WITH city_country(city, country) AS (VALUES ('Abu Dhabi', 'UAE'), ('Adelaide', 'Australia'), ('Ahmedabad', 'India'), ('Antigua', 'West Indies'), ('Auckland', 'New Zealand'), ('Bangalore', 'India'), ('Barbados', 'West Indies'), ('Belfast', 'Ireland'), ('Bengaluru', 'India'), ('Birmingham', 'England'), ('Bloemfontein', 'South Africa'), ('Bogra', 'Bangladesh'), ('Bowral', 'Australia'), ('Bridgetown', 'West Indies'), ('Brisbane', 'Australia'), ('Bristol', 'England'), ('Bulawayo', 'Zimbabwe'), ('Canberra', 'Australia'), ('Canterbury', 'England'), ('Cape Town', 'South Africa'), ('Cardiff', 'England'), ('Carrara', 'Australia'), ('Centurion', 'South Africa'), ('Chandigarh', 'India'), ('Chattogram', 'Bangladesh'), ('Chennai', 'India'), ('Chester-le-Street', 'England'), ('Chittagong', 'Bangladesh'), ('Christchurch', 'New Zealand'), ('Colombo', 'Sri Lanka'), ('Darwin', 'Australia'), ('Delhi', 'India'), ('Dhaka', 'Bangladesh'), ('Dharamsala', 'India'), ('Dominica', 'West Indies'), ('Dublin', 'Ireland'), ('Dunedin', 'New Zealand'), ('Durban', 'South Africa'), ('Faisalabad', 'Pakistan'), ('Fatullah', 'Bangladesh'), ('Galle', 'Sri Lanka'), ('Gqeberha', 'South Africa'), ('Grenada', 'West Indies'), ('Gros Islet', 'West Indies'), ('Guwahati', 'India'), ('Guyana', 'West Indies'), ('Hamilton', 'New Zealand'), ('Harare', 'Zimbabwe'), ('Hobart', 'Australia'), ('Hyderabad', 'India'), ('Indore', 'India'), ('Jamaica', 'West Indies'), ('Johannesburg', 'South Africa'), ('Kandy', 'Sri Lanka'), ('Kanpur', 'India'), ('Karachi', 'Pakistan'), ('Khulna', 'Bangladesh'), ('Kingston', 'West Indies'), ('Kolkata', 'India'), ('Lahore', 'Pakistan'), ('Leeds', 'England'), ('Leicester', 'England'), ('London', 'England'), ('Manchester', 'England'), ('Melbourne', 'Australia'), ('Mirpur', 'Bangladesh'), ('Mount Maunganui', 'New Zealand'), ('Multan', 'Pakistan'), ('Mumbai', 'India'), ('Nagpur', 'India'), ('Napier', 'New Zealand'), ('Navi Mumbai', 'India'), ('North Sound', 'West Indies'), ('Nottingham', 'England'), ('Pallekele', 'Sri Lanka'), ('Perth', 'Australia'), ('Port Elizabeth', 'South Africa'), ('Port of Spain', 'West Indies'), ('Potchefstroom', 'South Africa'), ('Providence', 'West Indies'), ('Pune', 'India'), ('Rajkot', 'India'), ('Ranchi', 'India'), ('Rawalpindi', 'Pakistan'), ('Roseau', 'West Indies'), ('Southampton', 'England'), ('St George''s', 'West Indies'), ('St John''s', 'West Indies'), ('St Kitts', 'West Indies'), ('St Lucia', 'West Indies'), ('St Vincent', 'West Indies'), ('Sydney', 'Australia'), ('Sylhet', 'Bangladesh'), ('Taunton', 'England'), ('Trinidad', 'West Indies'), ('Visakhapatnam', 'India'), ('Wellington', 'New Zealand'), ('Worcester', 'England'), ('Wormsley', 'England')), venue_country(venue, country) AS (VALUES ('Adelaide Oval', 'Australia'), ('Chittagong Divisional Stadium', 'Bangladesh'), ('Dubai International Cricket Stadium', 'UAE'), ('Galle International Stadium', 'Sri Lanka'), ('Harare Sports Club', 'Zimbabwe'), ('Melbourne Cricket Ground', 'Australia'), ('Multan Cricket Stadium', 'Pakistan'), ('Pallekele International Cricket Stadium', 'Sri Lanka'), ('Perth Stadium', 'Australia'), ('Sharjah Cricket Stadium', 'UAE'), ('Sydney Cricket Ground', 'Australia'), ('Sylhet International Cricket Stadium', 'Bangladesh')), match_country AS (SELECT m.match_id, COALESCE(cc.country, vc.country) AS country, CASE WHEN COALESCE(cc.country, vc.country) IN (m.team1, m.team2) THEN COALESCE(cc.country, vc.country) END AS home FROM Matches m LEFT JOIN city_country cc ON cc.city = m.city LEFT JOIN venue_country vc ON m.city IS NULL AND vc.venue = m.venue) SELECT p.player_name, SUM(d.runs_scored) runs FROM Deliveries d JOIN Players p ON d.striker_id = p.player_id JOIN Matches m ON d.match_id = m.match_id JOIN match_country mc USING (match_id) WHERE m.start_date >= '2016-01-01' AND mc.home IS NOT NULL AND d.batting_team != mc.home GROUP BY p.player_id ORDER BY runs DESC LIMIT 10",
    "generated_sql": "SELECT p.player_name, SUM(d.runs_scored) AS total_runs\nFROM Deliveries d\nJOIN Players p ON d.striker_id = p.player_id\nJOIN Matches m ON d.match_id = m.match_id\nWHERE m.start_date >= '2015-01-01'\n  AND m.venue NOT IN (\n    SELECT venue FROM Matches\n    WHERE team1 = m.team1 OR team1 = m.team2 OR team2 = m.team1 OR team2 = m.team2\n    GROUP BY venue\n    HAVING COUNT(*) > 1\n  )\nGROUP BY p.player_id, p.player_name\nORDER BY total_runs DESC\nLIMIT 10;",
-   "ex_correct": 0,
+   "ex_correct": 1,
    "dma": 0,
    "truncated": false
   },

@@ -8,8 +8,8 @@
  "metric": "EX = the query executes within the time limit. DMA = the answer contains the gold result: same rows in any order, every gold column present, extra columns and a different column order accepted, floats rounded to 2 decimals (scripts/dma_eval.py). SQL time limit 20 s. Each record's source says how it was scored: executed = its SQL was executed against the gold; stored = its saved SQL is cut at 500 characters, so it keeps the flags set at run time, which need exactly the gold's columns (a lower bound); unscorable = its saved SQL is cut and it has no usable flags, counted as not correct. reextracted = the response began with prose and the SQL was taken from its first SELECT/WITH line",
  "summary": {
   "n": 922,
-  "EX": 91.32,
-  "DMA": 7.92,
+  "EX": 91.65,
+  "DMA": 8.03,
   "by_language": {
    "english": {
     "n": 200,
@@ -18,12 +18,12 @@
    },
    "hindi": {
     "n": 302,
-    "EX": 89.74,
-    "DMA": 8.94
+    "EX": 90.4,
+    "DMA": 9.27
    },
    "telugu": {
     "n": 220,
-    "EX": 93.64,
+    "EX": 94.09,
     "DMA": 4.09
    },
    "punjabi": {
@@ -504,7 +504,7 @@
    "question": "हर IPL सीज़न में 200+ स्कोर की संख्या बताएं।",
    "gold_sql": "SELECT T2.season, count(T1.match_id) FROM (SELECT match_id, inning FROM Deliveries GROUP BY match_id, inning HAVING sum(runs_scored + extra_runs) >= 200) AS T1 INNER JOIN Matches AS T2 ON T1.match_id = T2.match_id GROUP BY T2.season ORDER BY count(T1.match_id) DESC",
    "generated_sql": "SELECT \n    m.season,\n    COUNT(DISTINCT m.match_id) as scores_above_200\nFROM Matches m\nWHERE EXISTS (\n    SELECT 1\n    FROM Deliveries d\n    WHERE d.match_id = m.match_id\n    GROUP BY d.match_id, d.inning, d.batting_team\n    HAVING SUM(d.runs_scored + d.extra_runs) >= 200\n)\nGROUP BY m.season\nORDER BY m.season;",
-   "ex_correct": 0,
+   "ex_correct": 1,
    "dma": 0,
    "source": "executed",
    "reextracted": 0
@@ -920,8 +920,8 @@
    "question": "वे मैच बताएं जिनमें Bumrah ने कोई विकेट नहीं लिया।",
    "gold_sql": "SELECT m.venue, m.match_date FROM Matches m WHERE m.match_id IN (SELECT d.match_id FROM Deliveries d JOIN Players p ON p.player_id=d.bowler_id WHERE p.player_name='JJ Bumrah' AND d.inning <= 2 GROUP BY d.match_id HAVING SUM(CASE WHEN d.wicket_type IS NOT NULL AND d.wicket_type NOT IN ('run out','retired hurt','retired out','obstructing the field') THEN 1 ELSE 0 END) = 0) ORDER BY m.match_date DESC",
    "generated_sql": "SELECT DISTINCT m.match_id, m.match_date, m.venue, m.team1, m.team2\nFROM Matches m\nWHERE EXISTS (\n    SELECT 1\n    FROM Deliveries d\n    WHERE d.match_id = m.match_id\n    AND d.bowler_id = (SELECT player_id FROM Players WHERE player_name LIKE '%Bumrah%')\n)\nAND NOT EXISTS (\n    SELECT 1\n    FROM Deliveries d\n    WHERE d.match_id = m.match_id\n    AND d.bowler_id = (SELECT player_id FROM Players WHERE player_name LIKE '%Bumrah%')\n    AND d.wicket_type IS NOT NULL\n    AND d.wicket_type NOT IN ('run out', 'retired hurt', 'obstructing the field')\n)\nORDER BY m.match_date;",
-   "ex_correct": 0,
-   "dma": 0,
+   "ex_correct": 1,
+   "dma": 1,
    "source": "executed",
    "reextracted": 0
   },
@@ -959,7 +959,7 @@
    "question": "ఏ మ్యాచూలులో Bumrah కి ఒక వికెట్ కూడా రాలేదు?",
    "gold_sql": "SELECT m.venue, m.match_date FROM Matches m WHERE m.match_id IN (SELECT d.match_id FROM Deliveries d JOIN Players p ON p.player_id=d.bowler_id WHERE p.player_name='JJ Bumrah' AND d.inning <= 2 GROUP BY d.match_id HAVING SUM(CASE WHEN d.wicket_type IS NOT NULL AND d.wicket_type NOT IN ('run out','retired hurt','retired out','obstructing the field') THEN 1 ELSE 0 END) = 0) ORDER BY m.match_date DESC",
    "generated_sql": "SELECT DISTINCT m.match_id, m.season, m.match_date, m.venue, m.team1, m.team2\nFROM Matches m\nWHERE EXISTS (\n    SELECT 1 FROM Deliveries d\n    WHERE d.match_id = m.match_id\n    AND d.bowler_id = (SELECT player_id FROM Players WHERE player_name = 'Bumrah')\n)\nAND NOT EXISTS (\n    SELECT 1 FROM Deliveries d\n    WHERE d.match_id = m.match_id\n    AND d.bowler_id = (SELECT player_id FROM Players WHERE player_name = 'Bumrah')\n    AND d.wicket_type IS NOT NULL\n    AND d.wicket_type NOT IN ('run out', 'retired hurt', 'obstructing the field')\n)\nORDER BY m.match_date;",
-   "ex_correct": 0,
+   "ex_correct": 1,
    "dma": 0,
    "source": "executed",
    "reextracted": 0

@@ -8,7 +8,7 @@
  "metric": "EX = the query executes within the time limit. DMA = the answer contains the gold result: same rows in any order, every gold column present, extra columns and a different column order accepted, floats rounded to 2 decimals (scripts/dma_eval.py). SQL time limit 20 s. Each record's source says how it was scored: executed = its SQL was executed against the gold; stored = its saved SQL is cut at 500 characters, so it keeps the flags set at run time, which need exactly the gold's columns (a lower bound); unscorable = its saved SQL is cut and it has no usable flags, counted as not correct. reextracted = the response began with prose and the SQL was taken from its first SELECT/WITH line",
  "summary": {
   "n": 922,
-  "EX": 78.09,
+  "EX": 78.2,
   "DMA": 0.33,
   "by_language": {
    "english": {
@@ -18,7 +18,7 @@
    },
    "hindi": {
     "n": 302,
-    "EX": 78.15,
+    "EX": 78.48,
     "DMA": 0.0
    },
    "telugu": {
@@ -9773,7 +9773,7 @@
    "question": "उन सभी मैचों की सूची दें, जिनमें किसी एक पारी में 4 या ज़्यादा बल्लेबाज़ों ने 40+ रन बनाए हों। मैच की टीमों और साल का भी ज़िक्र करें।",
    "gold_sql": "WITH BatterScores AS ( SELECT \"match_id\", \"inning\", \"striker_id\" FROM \"Deliveries\" GROUP BY \"match_id\", \"inning\", \"striker_id\" HAVING SUM(\"runs_scored\") >= 40 ), InningsWith40Plus AS ( SELECT \"match_id\", \"inning\" FROM BatterScores GROUP BY \"match_id\", \"inning\" HAVING COUNT(\"striker_id\") >= 4 ) SELECT T2.\"season\", CASE WHEN T2.\"team1\" IN ('Delhi Daredevils', 'Delhi Capitals') THEN 'Delhi Capitals' WHEN T2.\"team1\" IN ('Kings XI Punjab', 'Punjab Kings') THEN 'Punjab Kings' WHEN T2.\"team1\" IN ('Sunrisers Hyderabad') THEN 'Sunrisers Hyderabad' WHEN T2.\"team1\" IN ('Rising Pune Supergiant', 'Rising Pune Supergiants') THEN 'Rising Pune Supergiant' WHEN T2.\"team1\" IN ('Royal Challengers Bangalore', 'Royal Challengers Bengaluru') THEN 'Royal Challengers Bengaluru' ELSE T2.\"team1\" END, CASE WHEN T2.\"team2\" IN ('Delhi Daredevils', 'Delhi Capitals') THEN 'Delhi Capitals' WHEN T2.\"team2\" IN ('Kings XI Punjab', 'Punjab Kings') THEN 'Punjab Kings' WHEN T2.\"team2\" IN ('Sunrisers Hyderabad') THEN 'Sunrisers Hyderabad' WHEN T2.\"team2\" IN ('Rising Pune Supergiant', 'Rising Pune Supergiants') THEN 'Rising Pune Supergiant' WHEN T2.\"team2\" IN ('Royal Challengers Bangalore', 'Royal Challengers Bengaluru') THEN 'Royal Challengers Bengaluru' ELSE T2.\"team2\" END FROM InningsWith40Plus AS T1 INNER JOIN \"Matches\" AS T2 ON T1.\"match_id\" = T2.\"match_id\"",
    "generated_sql": "SELECT \n    m.team1,\n    m.team2,\n    m.season\nFROM Matches m\nJOIN PlayerInMatch pim ON m.match_id = pim.match_id\nJOIN Deliveries d ON pim.player_id = d.striker_id\nWHERE d.inning = 1\nGROUP BY m.match_id\nHAVING COUNT(DISTINCT pim.player_id) >= 4\nAND (\n    SELECT COUNT(*)\n    FROM Deliveries\n    WHERE inning = 1\n      AND striker_id = pim.player_id\n      AND runs_scored >= 40\n) >= 4;",
-   "ex_correct": 0,
+   "ex_correct": 1,
    "dma": 0,
    "source": "executed",
    "reextracted": 0

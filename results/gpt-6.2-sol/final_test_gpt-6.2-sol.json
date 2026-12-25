@@ -9,19 +9,19 @@
  "setting": "provider-default reasoning effort; max output tokens 16000; OpenRouter Batch API (2 answers through the sync endpoint with the same request); SQL time limit 60 s plus one 300 s retry",
  "summary": {
   "n": 528,
-  "EX": 99.05,
-  "DMA": 51.52,
+  "EX": 99.62,
+  "DMA": 51.89,
   "by_language": {
    "english": {
-    "EX": 98.48,
-    "DMA": 54.55
+    "EX": 100.0,
+    "DMA": 56.06
    },
    "hindi": {
     "EX": 99.24,
     "DMA": 51.52
    },
    "punjabi": {
-    "EX": 98.48,
+    "EX": 99.24,
     "DMA": 48.48
    },
    "telugu": {
@@ -1002,8 +1002,8 @@
    "question": "Which player has the most Test ducks against Australia?",
    "gold_sql": "SELECT p.player_name, COUNT(*) ducks FROM Deliveries d JOIN Players p ON p.player_id = d.player_out_id LEFT JOIN (SELECT match_id, inning, striker_id, SUM(runs_scored) r FROM Deliveries GROUP BY 1,2,3) i ON i.match_id = d.match_id AND i.inning = d.inning AND i.striker_id = d.player_out_id WHERE d.bowling_team = 'Australia' AND COALESCE(i.r, 0) = 0 GROUP BY p.player_id ORDER BY ducks DESC LIMIT 1",
    "generated_sql": "WITH ducks AS (\n    SELECT DISTINCT\n        d.match_id,\n        d.inning,\n        d.player_out_id AS player_id\n    FROM Deliveries AS d\n    WHERE d.bowling_team = 'Australia'\n      AND d.player_out_id IS NOT NULL\n      AND d.wicket_type NOT IN ('retired hurt', 'retired not out', 'absent hurt')\n      AND NOT EXISTS (\n          SELECT 1\n          FROM Deliveries AS b\n          WHERE b.match_id = d.match_id\n            AND b.inning = d.inning\n            AND b.striker_id = d.player_out_id\n            AND b.runs_scored > 0\n      )\n),\nduck_counts AS (\n    SELECT player_id, COUNT(*) AS duck_count\n    FROM ducks\n    GROUP BY player_id\n)\nSELECT p.player_name, dc.duck_count\nFROM duck_counts AS dc\nJOIN Players AS p ON p.player_id = dc.player_id\nWHERE dc.duck_count = (SELECT MAX(duck_count) FROM duck_counts)\nORDER BY p.player_name, p.player_id;",
-   "ex_correct": 0,
-   "dma": 0,
+   "ex_correct": 1,
+   "dma": 1,
    "truncated": false,
    "input_tokens": 847,
    "output_tokens": 318,
@@ -2202,8 +2202,8 @@
    "question": "Which team has the highest successful run chase at the Eden Gardens, Kolkata?",
    "gold_sql": "SELECT batting_team, SUM(runs_scored + extra_runs) as chase FROM Deliveries d JOIN Matches m ON d.match_id = m.match_id WHERE m.venue LIKE '%Eden Gardens%' AND d.inning = 4 AND m.match_winner = d.batting_team GROUP BY m.match_id, batting_team ORDER BY chase DESC LIMIT 1",
    "generated_sql": "WITH successful_chases AS (\n    SELECT\n        m.match_id,\n        d.batting_team AS team,\n        SUM(d.runs_scored + d.extra_runs) AS chase_runs\n    FROM Matches AS m\n    JOIN Deliveries AS d ON d.match_id = m.match_id\n    WHERE (m.venue = 'Eden Gardens, Kolkata'\n           OR (m.venue = 'Eden Gardens' AND (m.city = 'Kolkata' OR m.city IS NULL)))\n      AND m.result_type = 'wickets'\n      AND d.batting_team = m.match_winner\n      AND d.inning IN (2, 4)\n      AND d.inning = (\n          SELECT MAX(d2.inning)\n          FROM Deliveries AS d2\n          WHERE d2.match_id = m.match_id\n      )\n    GROUP BY m.match_id, d.batting_team\n)\nSELECT DISTINCT team, chase_runs\nFROM successful_chases\nWHERE chase_runs = (SELECT MAX(chase_runs) FROM successful_chases)\nORDER BY team;",
-   "ex_correct": 0,
-   "dma": 0,
+   "ex_correct": 1,
+   "dma": 1,
    "truncated": false,
    "input_tokens": 852,
    "output_tokens": 320,
@@ -2232,7 +2232,7 @@
    "question": "ਈਡਨ ਗਾਰਡਨ, ਕੋਲਕਾਤਾ ਵਿਖੇ ਕਿਹੜੀ ਟੀਮ ਨੇ ਸਭ ਤੋਂ ਵੱਧ ਰਨ ਦਾ ਪਿੱਛਾ ਕੀਤਾ?",
    "gold_sql": "SELECT batting_team, SUM(runs_scored + extra_runs) as chase FROM Deliveries d JOIN Matches m ON d.match_id = m.match_id WHERE m.venue LIKE '%Eden Gardens%' AND d.inning = 4 AND m.match_winner = d.batting_team GROUP BY m.match_id, batting_team ORDER BY chase DESC LIMIT 1",
    "generated_sql": "SELECT d.batting_team AS team\nFROM Matches AS m\nJOIN Deliveries AS d ON d.match_id = m.match_id\nWHERE m.venue IN ('Eden Gardens', 'Eden Gardens, Kolkata')\n  AND m.result_type = 'wickets'\n  AND d.batting_team = m.match_winner\n  AND d.inning = (\n      SELECT MAX(last_d.inning)\n      FROM Deliveries AS last_d\n      WHERE last_d.match_id = m.match_id\n  )\nGROUP BY d.match_id, d.inning, d.batting_team\nORDER BY SUM(d.runs_scored + d.extra_runs) DESC, d.match_id\nLIMIT 1;",
-   "ex_correct": 0,
+   "ex_correct": 1,
    "dma": 0,
    "truncated": false,
    "input_tokens": 876,
