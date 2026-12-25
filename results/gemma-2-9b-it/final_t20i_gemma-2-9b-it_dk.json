@@ -9,7 +9,7 @@
  "setting": "local vLLM on SLURM, temperature 0, max output tokens 4096: the 1 answers that reached 512 tokens in the first run were rerun at 4096 on 2026-12-25; the others ended under 512, so at temperature 0 the higher limit leaves them as they were; SQL time limit 20 s",
  "summary": {
   "n": 416,
-  "EX": 53.61,
+  "EX": 53.85,
   "DMA": 1.44,
   "by_language": {
    "english": {
@@ -17,7 +17,7 @@
     "DMA": 2.88
    },
    "hindi": {
-    "EX": 53.85,
+    "EX": 54.81,
     "DMA": 0.0
    },
    "telugu": {
@@ -2800,7 +2800,7 @@
    "question": "उन सभी खिलाड़ियों की सूची दीजिए जिन्होंने दूसरी पारी में बल्लेबाज़ी करते हुए डेब्यू पर 70 या उससे अधिक रन बनाए। नाम, टीम और स्कोर बताइए।",
    "gold_sql": "WITH PlayerDebut AS (SELECT player_id, MIN(match_date) as debut_date FROM PlayerInMatch pim JOIN Matches m ON pim.match_id = m.match_id GROUP BY player_id), DebutMatches AS (SELECT pim.player_id, pim.match_id, pim.team_name FROM PlayerInMatch pim JOIN Matches m ON pim.match_id = m.match_id JOIN PlayerDebut pd ON pim.player_id = pd.player_id AND m.match_date = pd.debut_date) SELECT p.player_name, dm.team_name, SUM(d.runs_scored) AS score FROM Deliveries d JOIN DebutMatches dm ON d.striker_id = dm.player_id AND d.match_id = dm.match_id JOIN Players p ON dm.player_id = p.player_id WHERE d.inning = 2 GROUP BY d.match_id, d.striker_id, p.player_name, dm.team_name HAVING SUM(d.runs_scored) >= 70 LIMIT 5;",
    "generated_sql": "SELECT p.player_name, pm.team_name, SUM(d.runs_scored) AS score\nFROM Players p\nJOIN PlayerInMatch pm ON p.player_id = pm.player_id\nJOIN Deliveries d ON p.player_id = d.striker_id\nWHERE pm.match_id IN (SELECT match_id FROM Matches WHERE inning = 2)\nAND d.inning = 2\nGROUP BY p.player_id, p.player_name, pm.team_name\nHAVING SUM(d.runs_scored) >= 70;",
-   "ex_correct": 0,
+   "ex_correct": 1,
    "dma": 0,
    "truncated": false,
    "input_tokens": 3463,

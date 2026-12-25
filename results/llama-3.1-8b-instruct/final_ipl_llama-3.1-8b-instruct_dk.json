@@ -8,22 +8,22 @@
  "metric": "EX = the query executes within the time limit. DMA = the answer contains the gold result: same rows in any order, every gold column present, extra columns and a different column order accepted, floats rounded to 2 decimals (scripts/dma_eval.py). SQL time limit 20 s. Each record's source says how it was scored: executed = its SQL was executed against the gold; stored = its saved SQL is cut at 500 characters, so it keeps the flags set at run time, which need exactly the gold's columns (a lower bound); unscorable = its saved SQL is cut and it has no usable flags, counted as not correct. reextracted = the response began with prose and the SQL was taken from its first SELECT/WITH line",
  "summary": {
   "n": 922,
-  "EX": 70.28,
+  "EX": 70.72,
   "DMA": 1.84,
   "by_language": {
    "english": {
     "n": 200,
-    "EX": 72.0,
+    "EX": 72.5,
     "DMA": 3.0
    },
    "hindi": {
     "n": 302,
-    "EX": 68.87,
+    "EX": 69.54,
     "DMA": 2.32
    },
    "telugu": {
     "n": 220,
-    "EX": 68.18,
+    "EX": 68.64,
     "DMA": 0.91
    },
    "punjabi": {
@@ -3104,7 +3104,7 @@
    "question": "\"आईपीएल के किसी सीज़न में कम से कम 400 रन बनाने वाले, सर्वोच्च स्ट्राइक रेट वाले टॉप 5 खिलाड़ी कौन हैं?\"",
    "gold_sql": "SELECT p.player_name, m.season, SUM(d.runs_scored) AS total_runs, SUM(d.runs_scored) * 100.0 / NULLIF(COUNT(CASE WHEN d.wides = 0 THEN 1 END), 0) AS strike_rate\nFROM Deliveries d JOIN Matches m ON d.match_id = m.match_id JOIN Players p ON d.striker_id = p.player_id\nWHERE d.inning <= 2\nGROUP BY d.striker_id, m.season HAVING SUM(d.runs_scored) >= 400\nORDER BY strike_rate DESC LIMIT 5",
    "generated_sql": "SELECT p.player_name, \n       SUM(CASE WHEN d.wides = 0 THEN 1 END) * 1.0 / \n       NULLIF(SUM(d.runs_scored) * 1.0 / \n              NULLIF((SELECT COUNT(*) \n                      FROM Deliveries x \n                      JOIN PlayerInMatch pm ON x.match_id = pm.match_id \n                      WHERE x.striker_id = p.player_id \n                        AND x.inning <= 2 \n                        AND pm.team_name = x.batting_team), 0), 0) AS strike_rate\nFROM Deliveries d \nJOIN Players p ON d.striker_id = p.player_id \nJOIN PlayerInMatch pm ON d.match_id = pm.match_id \nWHERE d.inning <= 2 \nGROUP BY p.player_id, p.player_name \nHAVING SUM(d.runs_scored) * 1.0 / \n       NULLIF((SELECT COUNT(*) \n               FROM Deliveries x \n               JOIN PlayerInMatch pm ON x.match_id = pm.match_id \n               WHERE x.striker_id = p.player_id \n                 AND x.inning <= 2 \n                 AND pm.team_name = x.batting_team), 0) >= 400 \nORDER BY strike_rate DESC \nLIMIT 5;",
-   "ex_correct": 0,
+   "ex_correct": 1,
    "dma": 0,
    "source": "executed",
    "reextracted": 0
@@ -3988,7 +3988,7 @@
    "question": "highest average for a batsman in powerplay with minimum 20 innnings.",
    "gold_sql": "WITH pp AS ( SELECT * FROM Deliveries WHERE over_number <= 5 AND inning <= 2 ), bat AS ( SELECT striker_id AS player_id, SUM(runs_scored) AS runs, COUNT(DISTINCT match_id) AS innings FROM pp GROUP BY striker_id ), outs AS ( SELECT player_out_id AS player_id, COUNT(*) AS dismissals FROM pp WHERE player_out_id IS NOT NULL AND wicket_type NOT IN ('retired hurt', 'obstructing the field') GROUP BY player_out_id ) SELECT p.player_name, bat.runs * 1.0 / outs.dismissals AS average FROM bat JOIN outs ON outs.player_id = bat.player_id JOIN Players p ON p.player_id = bat.player_id WHERE bat.innings >= 20 ORDER BY average DESC LIMIT 1",
    "generated_sql": "SELECT p.player_name, \n       SUM(d.runs_scored) * 1.0 / \n       NULLIF((SELECT COUNT(*) \n               FROM Deliveries x \n               JOIN PlayerInMatch pm ON x.match_id = pm.match_id \n               WHERE x.striker_id = p.player_id \n               AND x.inning = 1 \n               AND x.over_number BETWEEN 0 AND 5 \n               AND x.wicket_type <> 'retired hurt'), 0) AS batting_average\nFROM Deliveries d \nJOIN Players p ON d.striker_id = p.player_id \nJOIN PlayerInMatch pm ON d.match_id = pm.match_id \nGROUP BY p.player_id, p.player_name \nHAVING SUM(CASE WHEN d.wicket_type <> 'retired hurt' THEN 1 ELSE 0 END) >= 20",
-   "ex_correct": 0,
+   "ex_correct": 1,
    "dma": 0,
    "source": "executed",
    "reextracted": 0
@@ -6679,7 +6679,7 @@
    "question": "IPL ఇన్నింగ్స్లో మొదటి ఓవర్లో ఒక జట్టు 20 లేకపోతే దానికన్నా ఎక్కువ పరుగులు చేసిన ఉదాహరణాలు ఏమిటి? సంవత్సరం, టీం మరియు పరుగులు రాయండి.",
    "gold_sql": "WITH Deliveries AS (SELECT * FROM main.Deliveries WHERE inning <= 2)\nSELECT T2.season, T1.batting_team, SUM(T1.runs_scored + T1.extra_runs) FROM Deliveries AS T1 INNER JOIN Matches AS T2 ON T1.match_id = T2.match_id WHERE T1.over_number = 0 GROUP BY T1.match_id, T1.inning HAVING SUM(T1.runs_scored + T1.extra_runs) >= 20 ORDER BY SUM(T1.runs_scored + T1.extra_runs) DESC",
    "generated_sql": "SELECT DISTINCT m.season, p1.team_name, SUM(d.runs_scored) AS runs\nFROM Matches m\nJOIN PlayerInMatch p1 ON m.match_id = p1.match_id AND p1.team_name = m.team1\nJOIN Deliveries d ON m.match_id = d.match_id AND d.inning = 1 AND d.over_number = 0\nWHERE d.runs_scored + d.extra_runs > (SELECT SUM(d2.runs_scored + d2.extra_runs)\n                                      FROM Deliveries d2\n                                      JOIN PlayerInMatch p2 ON d2.match_id = p2.match_id\n                                      WHERE d2.inning = 1 AND d2.over_number = 0 AND p2.team_name = m.team2)\nGROUP BY m.season, p1.team_name",
-   "ex_correct": 0,
+   "ex_correct": 1,
    "dma": 0,
    "source": "executed",
    "reextracted": 0
@@ -9058,7 +9058,7 @@
    "question": "IPL में किसी एक टीम के खिलाफ़ सबसे ज़्यादा रन बनाने वाला खिलाड़ी",
    "gold_sql": "SELECT T2.player_name, T1.bowling_team, SUM(T1.runs_scored) FROM Deliveries AS T1 INNER JOIN Players AS T2 ON T1.striker_id = T2.player_id GROUP BY T2.player_name, T1.bowling_team ORDER BY SUM(T1.runs_scored) DESC LIMIT 1",
    "generated_sql": "SELECT p.player_name, SUM(d.runs_scored) AS total_runs\nFROM Deliveries d\nJOIN Players p ON d.striker_id = p.player_id\nJOIN PlayerInMatch pm ON p.player_id = pm.player_id\nWHERE pm.team_name IN (\n  SELECT team1 FROM Matches\n  UNION\n  SELECT team2 FROM Matches\n)\nGROUP BY p.player_id, p.player_name\nORDER BY total_runs DESC\nLIMIT 1;",
-   "ex_correct": 0,
+   "ex_correct": 1,
    "dma": 0,
    "source": "executed",
    "reextracted": 0

@@ -9,7 +9,7 @@
  "setting": "local vLLM on SLURM, temperature 0, max output tokens 4096: the 5 answers that reached 512 tokens in the first run were rerun at 4096 on 2026-12-25; the others ended under 512, so at temperature 0 the higher limit leaves them as they were; SQL time limit 20 s",
  "summary": {
   "n": 416,
-  "EX": 75.0,
+  "EX": 75.24,
   "DMA": 0.24,
   "by_language": {
    "english": {
@@ -25,7 +25,7 @@
     "DMA": 0.0
    },
    "punjabi": {
-    "EX": 75.96,
+    "EX": 76.92,
     "DMA": 0.0
    }
   },
@@ -3500,7 +3500,7 @@
    "question": "ਸਭ ਤੋਂ ਵੱਧ T20I ਮੈਚ ਕਿਸਨੇ ਖੇਡੇ ਹਨ? ਖਿਡਾਰੀ, ਮੈਚਾਂ ਦੀ ਗਿਣਤੀ, ਰਨ, ਵਿਕਟਾਂ ਅਤੇ ਕਰੀਅਰ ਸਮਾਂ (ਪਹਿਲੇ ਅਤੇ ਆਖਰੀ ਮੈਚ ਦੀ ਤਾਰੀਖ, 'YYYY-MM-DD to YYYY-MM-DD' ਰੂਪ ਵਿੱਚ) ਦੱਸੋ।",
    "gold_sql": "WITH MatchStats AS (SELECT pim.player_id, COUNT(DISTINCT pim.match_id) AS matches, MIN(m.match_date) || ' to ' || MAX(m.match_date) AS span FROM PlayerInMatch pim JOIN Matches m ON pim.match_id = m.match_id GROUP BY pim.player_id), RunStats AS (SELECT striker_id AS player_id, SUM(runs_scored) AS runs FROM Deliveries GROUP BY striker_id), WicketStats AS (SELECT bowler_id AS player_id, COUNT(player_out_id) AS wickets FROM Deliveries WHERE player_out_id IS NOT NULL AND wicket_type NOT IN ('run out', 'retired hurt', 'retired not out', 'obstructing the field') GROUP BY bowler_id) SELECT p.player_name, ms.matches, COALESCE(rs.runs, 0) AS runs, COALESCE(ws.wickets, 0) AS wickets, ms.span FROM MatchStats ms JOIN Players p ON ms.player_id = p.player_id LEFT JOIN RunStats rs ON ms.player_id = rs.player_id LEFT JOIN WicketStats ws ON ms.player_id = ws.player_id ORDER BY ms.matches DESC LIMIT 1;",
    "generated_sql": "SELECT \n    p.player_name,\n    COUNT(DISTINCT m.match_id) AS matches_played,\n    SUM(d.runs_scored) AS runs_scored,\n    SUM(CASE WHEN d.wicket_type != 'run out' AND d.wicket_type != 'retired hurt' AND d.wicket_type != 'obstructing the field' THEN 1 ELSE 0 END) AS wickets_taken,\n    MIN(m.match_date) AS first_match_date,\n    MAX(m.match_date) AS last_match_date\nFROM \n    Players p\nJOIN \n    PlayerInMatch pim ON p.player_id = pim.player_id\nJOIN \n    Matches m ON pim.match_id = m.match_id\nJOIN \n    Deliveries d ON m.match_id = d.match_id\nWHERE \n    m.stage = 'Group'\nGROUP BY \n    p.player_name\nORDER BY \n    matches_played DESC\nLIMIT 1;",
-   "ex_correct": 0,
+   "ex_correct": 1,
    "dma": 0,
    "truncated": false,
    "input_tokens": 813,
