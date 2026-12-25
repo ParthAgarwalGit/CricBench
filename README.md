@@ -75,7 +75,7 @@ CricBench/
 | **Total** | **535**     | **2,262** |
 
 Each base question has one instance per language (535 × 4 = 2,140), and IPL has 122 additional code-mixed Hindi and
-Telugu variants. A question's `base_question_id` is its position in the file.
+Telugu variants.
 
 ### JSON format
 
@@ -83,6 +83,7 @@ Each record in a `data/full_datasets/*.json` file contains:
 
 | Field | Description |
 |-------|-------------|
+| `base_question_id` | Fixed id of the question within its format, used in the result files; ids can have gaps |
 | `db_id` | Target database (`tests`, `wc_db` for ODI, `t20i.db`, `ipl_db`) |
 | `question` | Canonical (English) question |
 | `question_english`, `question_hindi`, `question_punjabi`, `question_telugu` | Language variants (native script, code-mixed) |
@@ -90,7 +91,6 @@ Each record in a `data/full_datasets/*.json` file contains:
 | `answer` | Gold result rows |
 | `column_names` | Output column labels |
 | `difficulty` | Easy, Medium or Hard; not used in evaluation |
-| `excluded` | `true` on entries that are not part of the benchmark; the harness skips them |
 
 > In IPL, the Hindi and Telugu variants are numbered (`question_hindi_1` … `question_hindi_3`,
 > `question_telugu_1` … `question_telugu_3`); every question has `_1`, and some have up to

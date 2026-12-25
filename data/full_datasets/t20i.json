@@ -1,5 +1,6 @@
 [
   {
+    "base_question_id": 0,
     "db_id": "t20i.db",
     "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
     "question": "Which Batsmen has the highest batting average against Australia in T20 history? (Min. 50 runs scored)",
@@ -20,6 +21,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 1,
     "db_id": "t20i.db",
     "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
     "question": "In T20I ,who has the best average among bowlers with 10+ wickets, and what is their economy and strike rate?",
@@ -40,6 +42,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 2,
     "db_id": "t20i.db",
     "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
     "question": "Which fielder has the most dismissals in knockout stage matches, and give dismissals per innings as well?",
@@ -59,6 +62,7 @@
     "difficulty": "Hard"
   },
   {
+    "base_question_id": 3,
     "db_id": "t20i.db",
     "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
     "question": "In T20 history list the top two teams in terms of percentage of matches won ,also give the percentages.",
@@ -78,6 +82,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 4,
     "db_id": "t20i.db",
     "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
     "question": "For SO Hetmyer, Sahibzada Farhan and Ishan Kishan, what percentage of their runs came from boundaries in calendar year 2026 (matches played in 2026)? Give the player and the boundary percentage.",
@@ -98,6 +103,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 5,
     "db_id": "t20i.db",
     "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
     "question": "Which player has the highest strike rate (SR) among all those with exactly 3 ducks, and what is that SR?",
@@ -116,6 +122,7 @@
     "difficulty": "Hard"
   },
   {
+    "base_question_id": 6,
     "db_id": "t20i.db",
     "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
     "question": "Name the team that conceded the most extras, state the ground, opposition, and how many were wides.",
@@ -136,6 +143,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 7,
     "db_id": "t20i.db",
     "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
     "question": "Among all entries with exactly 19 extras, which team had the highest run rate, and what was their score?",
@@ -155,6 +163,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 8,
     "db_id": "t20i.db",
     "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
     "question": "In the ICC Men's T20 World Cup , which team gave away 19 extras while bowling out the opposition for just 68 runs, and who was the opposition?",
@@ -173,6 +182,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 9,
     "db_id": "t20i.db",
     "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
     "question": "List all players with exactly 14 T20I catches, ranked by catches per match played from best to worst. Give the player, country, catches and catches per match.",
@@ -271,6 +281,7 @@
     "difficulty": "Hard"
   },
   {
+    "base_question_id": 10,
     "db_id": "t20i.db",
     "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
     "question": "In T20 history name all the teams which won a match with a margin of 1 run , give the opposing team as well as the target score. ",
@@ -333,6 +344,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 11,
     "db_id": "t20i.db",
     "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
     "question": "List every T20I hundred scored against Bangladesh, fastest first. Give the batter and the balls taken to reach 100.",
@@ -357,6 +369,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 12,
     "db_id": "t20i.db",
     "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
     "question": "Which match holds the record for the highest run rate, and what is that run rate?",
@@ -376,6 +389,7 @@
     "difficulty": "Easy"
   },
   {
+    "base_question_id": 13,
     "db_id": "t20i.db",
     "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
     "question": "What is the average number of balls bowled across the 15 shortest matches (by the balls bowled) ?",
@@ -393,6 +407,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 14,
     "db_id": "t20i.db",
     "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
     "question": "Which team has the highest aggregate losses in the shortest matches (by the balls bowled) without ever winning?",
@@ -411,6 +426,7 @@
     "difficulty": "Hard"
   },
   {
+    "base_question_id": 15,
     "db_id": "t20i.db",
     "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
     "question": "In a single T20I, which bowling team conceded the most no-ball runs (ties broken by fewest wide runs)? Give the bowling team, the opposing team and the ratio of no-ball runs to wide runs.",
@@ -430,6 +446,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 16,
     "db_id": "t20i.db",
     "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
     "question": "Which team recorded the most leg byes in an innings, how many , against whom, at what venue, and what were their total extras and score?",
@@ -452,6 +469,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 17,
     "db_id": "t20i.db",
     "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
     "question": "Which team recorded 10 leg byes while scoring just 92 runs in 20 overs against Oman — name the team, venue, and their run rate?",
@@ -471,6 +489,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 18,
     "db_id": "t20i.db",
     "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
     "question": "In T20I career batting history, which Indian batter has the highest strike rate among all Indian players with 3000+ runs. Report the Strike rate, average, and total sixes?",
@@ -491,6 +510,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 19,
     "db_id": "t20i.db",
     "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
     "question": "In T20I history, which player has the most sixes among all players with 30+ fifty-plus scores , average, and ducks?",
@@ -511,6 +531,7 @@
     "difficulty": "Hard"
   },
   {
+    "base_question_id": 20,
     "db_id": "t20i.db",
     "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
     "question": "Which bowler took consecutive four wicket hauls where both spells came in the first innings against the same opposition on consecutive days .Report his country, ratio of wickets to runs conceded, and opponents?",
@@ -532,6 +553,7 @@
     "difficulty": "Hard"
   },
   {
+    "base_question_id": 21,
     "db_id": "t20i.db",
     "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
     "question": "In T20I career bowling history, which spinner has bowled the most balls despite never taking a five-wicket haul, name his country, wickets, economy?",
@@ -552,6 +574,7 @@
     "difficulty": "Hard"
   },
   {
+    "base_question_id": 22,
     "db_id": "t20i.db",
     "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
     "question": "In T20I history, which team chased the highest ever target on the last ball.Give their name their target, opponents, margin of victory, and date?",
@@ -573,6 +596,7 @@
     "difficulty": "Hard"
   },
   {
+    "base_question_id": 23,
     "db_id": "t20i.db",
     "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
     "question": "Which team holds the highest ever batting average per wicket in T20I history, name their score, opposition, date and batting average?",
@@ -594,6 +618,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 24,
     "db_id": "t20i.db",
     "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
     "question": "Canada appears twice in highest batting average records. Name both opponents, averages and scores?",
@@ -614,6 +639,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 25,
     "db_id": "t20i.db",
     "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
     "question": "Which team scored 200 for the loss of only one wicket in exactly 14.1 overs (85 legal balls)? Give the team, opposition and score.",
@@ -633,6 +659,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 26,
     "db_id": "t20i.db",
     "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
     "question": "Which team achieved the highest average per wicket in fewer than 9 overs in T20I history. Give the name of the team, average, overs, opposition, and date?",
@@ -654,6 +681,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 27,
     "db_id": "t20i.db",
     "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
     "question": "Which Associate nations have scored 224 for the loss of only one wicket in a T20I innings? Give the team, opposition, score and date.",
@@ -675,6 +703,7 @@
     "difficulty": "Hard"
   },
   {
+    "base_question_id": 28,
     "db_id": "t20i.db",
     "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
     "question": "Which team holds the highest ever run rate in a completed T20I innings, name their score, opposition and wickets lost",
@@ -696,6 +725,7 @@
     "difficulty": "Easy"
   },
   {
+    "base_question_id": 29,
     "db_id": "t20i.db",
     "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
     "question": "Three teams scored 258 runs in 20 overs with identical run rates of 12.90 — name both teams, their wickets lost, opponents",
@@ -717,6 +747,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 30,
     "db_id": "t20i.db",
     "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
     "question": "In T20I history, which team achieved a run rate of 15.70 scoring 314 runs — name their opposition, wickets lost, and date?",
@@ -737,6 +768,7 @@
     "difficulty": "Easy"
   },
   {
+    "base_question_id": 31,
     "db_id": "t20i.db",
     "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
     "question": "Which team holds the lowest ever innings total in T20I history, name their score, opposition, overs faced (legal balls divided by 6), and run rate?",
@@ -759,6 +791,7 @@
     "difficulty": "Easy"
   },
   {
+    "base_question_id": 32,
     "db_id": "t20i.db",
     "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
     "question": "Two teams have been dismissed for exactly 10 runs in T20I history — name both teams, their opponents, overs faced (legal balls divided by 6), and innings numbers?",
@@ -780,6 +813,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 33,
     "db_id": "t20i.db",
     "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
     "question": "Which teams have been bowled out for exactly 12 runs in T20Is? Give the team, opposition and overs faced (legal balls divided by 6).",
@@ -800,6 +834,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 34,
     "db_id": "t20i.db",
     "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
     "question": "China were bowled out cheaply on consecutive days at the same venue against different opponents. Give each of the two scores with its opponent, venue and date (one row per match).",
@@ -821,6 +856,7 @@
     "difficulty": "Hard"
   },
   {
+    "base_question_id": 35,
     "db_id": "t20i.db",
     "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
     "question": "Among all players with 14 POTM awards, which has the best award-to-match ratio — name all four players, their matches played, and calculate ratio for each?",
@@ -841,6 +877,7 @@
     "difficulty": "Hard"
   },
   {
+    "base_question_id": 36,
     "db_id": "t20i.db",
     "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
     "question": "Among players with exactly 8 Player of the Match awards, who has played the fewest T20I matches? Give the player, country, span (first and last match dates, as 'YYYY-MM-DD to YYYY-MM-DD') and awards per match.",
@@ -861,6 +898,7 @@
     "difficulty": "Hard"
   },
   {
+    "base_question_id": 37,
     "db_id": "t20i.db",
     "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
     "question": "Which T20I match holds the record for the most batters dismissed lbw, name both teams, total lbw count, total wickets in the match, winner, and date?",
@@ -883,6 +921,7 @@
     "difficulty": "Hard"
   },
   {
+    "base_question_id": 38,
     "db_id": "t20i.db",
     "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
     "question": "The only T20I match with 7 lbw dismissals that ended in a tie — name both teams, total wickets, venue, and date?",
@@ -904,6 +943,7 @@
     "difficulty": "Hard"
   },
   {
+    "base_question_id": 39,
     "db_id": "t20i.db",
     "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
     "question": "In T20I lbw records, which match had 5 lbw dismissals but only 12 total wickets — name both teams, winner, and date",
@@ -925,6 +965,7 @@
     "difficulty": "Hard"
   },
   {
+    "base_question_id": 40,
     "db_id": "t20i.db",
     "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
     "question": "In T20I history, which match involving India and Pakistan produced 5 lbw dismissals — name the venue, total wickets, winner, and date?",
@@ -945,6 +986,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 41,
     "db_id": "t20i.db",
     "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
     "question": "Which bowler reached 50 T20I wickets in the fewest matches . Report the name of his country, number of matches that took him to achieve it, the date he achieved it, and calculate exactly how many days it took him?",
@@ -966,6 +1008,7 @@
     "difficulty": "Hard"
   },
   {
+    "base_question_id": 42,
     "db_id": "t20i.db",
     "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
     "question": "Name the top three Pakistani Bowlers who have fastest-to-50 wickets. Rank them by days taken fastest to slowest?",
@@ -986,6 +1029,7 @@
     "difficulty": "Hard"
   },
   {
+    "base_question_id": 43,
     "db_id": "t20i.db",
     "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
     "question": "YM Nkanya took 50 wickets in the shortest calendar time. Calculate the exact days, name his country, matches, and achievement date?",
@@ -1006,6 +1050,7 @@
     "difficulty": "Hard"
   },
   {
+    "base_question_id": 44,
     "db_id": "t20i.db",
     "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
     "question": "Compare GJ Maxwell and RG Sharma in T20Is. For each, give innings batted, batting average, strike rate, sixes and ducks.",
@@ -1029,6 +1074,7 @@
     "difficulty": "Hard"
   },
   {
+    "base_question_id": 45,
     "db_id": "t20i.db",
     "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
     "question": "Abhishek Sharma has the highest career strike rate among players with 2 T20I hundreds. Give his name, strike rate, number of hundreds, batting average, and his total balls faced divided by his number of hundreds.",
@@ -1050,6 +1096,7 @@
     "difficulty": "Hard"
   },
   {
+    "base_question_id": 46,
     "db_id": "t20i.db",
     "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
     "question": "Two teams suffered 4 stumpings in a single innings in T20I history — name both teams, their scores and opposition",
@@ -1076,6 +1123,7 @@
     "difficulty": "Hard"
   },
   {
+    "base_question_id": 47,
     "db_id": "t20i.db",
     "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
     "question": "Australia scored 197/7 with 3 stumpings and still won . Name the opposition, venue, date, and calculate what percentage of their wickets were stumpings?",
@@ -1096,6 +1144,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 48,
     "db_id": "t20i.db",
     "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
     "question": "Which team suffered 1 stumping scoring 116 yet still won. Name the opposition, venue, date ?",
@@ -1118,6 +1167,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 49,
     "db_id": "t20i.db",
     "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
     "question": "List all players who batted in Innings 2 and scored 70+ runs on debut. Give names, teams, and scores.",
@@ -1141,6 +1191,7 @@
     "difficulty": "Hard"
   },
   {
+    "base_question_id": 50,
     "db_id": "t20i.db",
     "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
     "question": "Spain have won two T20I matches by 1 wicket in their history. Name both matches with targets, opposition, grounds, and dates.",
@@ -1162,6 +1213,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 51,
     "db_id": "t20i.db",
     "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
     "question": "Which match had the highest number of no-balls ever recorded in a T20I? Name the teams, ground, date, and calculate what percentage of total extras in that match were no-balls alone.",
@@ -1184,6 +1236,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 52,
     "db_id": "t20i.db",
     "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
     "question": "New Zealand vs West Indies at Auckland ended in 31.2 overs with 359 combined team runs . Calculate the runs scored from non-extras and also calculate extras as a percentage of total team runs",
@@ -1202,6 +1255,7 @@
     "difficulty": "Hard"
   },
   {
+    "base_question_id": 53,
     "db_id": "t20i.db",
     "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
     "question": "List the top 3 T20I matches with the highest no-balls per over ratio. Name both the teams and give the corresponding ratio as well. ",
@@ -1223,6 +1277,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 54,
     "db_id": "t20i.db",
     "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
     "question": "For the top 5 run-scorers in T20I history, give the player, strike rate, average runs per innings (counting only innings in which the player faced at least one ball) and batting average, ranked by batting average.",
@@ -1247,6 +1302,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 55,
     "db_id": "t20i.db",
     "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
     "question": "Babar Azam leads all T20I run-scorers with 4596 runs. Give his runs per match ratio and what percentage of his runs came in boundaries",
@@ -1265,6 +1321,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 56,
     "db_id": "t20i.db",
     "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
     "question": "Among players with at least 20 T20I matches, list the top 5 by catches per match played (ties included). Give the player and catches per match.",
@@ -1287,6 +1344,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 57,
     "db_id": "t20i.db",
     "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
     "question": "Of all T20I overs in which a wicket fell, list the 5 with the most runs off the over (including all extras; ties included). Give the runs, bowler, match (as 'Team1 vs Team2'), venue and date.",
@@ -1313,6 +1371,7 @@
     "difficulty": "Hard"
   },
   {
+    "base_question_id": 58,
     "db_id": "t20i.db",
     "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
     "question": "What is the shortest completed innings in T20I history by balls? Give the team, score, balls, run rate, opposition.",
@@ -1334,6 +1393,7 @@
     "difficulty": "Easy"
   },
   {
+    "base_question_id": 59,
     "db_id": "t20i.db",
     "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
     "question": "List all T20I matches in the most wides records where wides exceeded 40 in a single match.",
@@ -1447,6 +1507,7 @@
     "difficulty": "Easy"
   },
   {
+    "base_question_id": 60,
     "db_id": "t20i.db",
     "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
     "question": "For each player who carried the bat through a completed T20I innings, calculate their runs as a percentage of the team total.",
@@ -1475,6 +1536,7 @@
     "difficulty": "Hard"
   },
   {
+    "base_question_id": 61,
     "db_id": "t20i.db",
     "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
     "question": "Who has played the most T20I matches? Give the player, number of matches, runs, wickets, and span (first and last match dates, as 'YYYY-MM-DD to YYYY-MM-DD').",
@@ -1496,6 +1558,7 @@
     "difficulty": "Easy"
   },
   {
+    "base_question_id": 62,
     "db_id": "t20i.db",
     "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
     "question": "Among players with 100 or more T20I matches, who has the highest career batting average? Give the player, matches, runs, average and span (first and last match dates, as 'YYYY-MM-DD to YYYY-MM-DD').",
@@ -1517,6 +1580,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 63,
     "db_id": "t20i.db",
     "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
     "question": "Which player has carried the bat through a completed T20I innings with the highest individual score? Give runs, team total, opposition, and date.",
@@ -1538,6 +1602,7 @@
     "difficulty": "Hard"
   },
   {
+    "base_question_id": 64,
     "db_id": "t20i.db",
     "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
     "question": "Among players who batted in exactly two innings for losing teams in their T20I career, who scored the most runs across those two innings? Give the player, that two-innings total, the highest single innings by any batter on a losing side, and the difference between them.",
@@ -1558,6 +1623,7 @@
     "difficulty": "Hard"
   },
   {
+    "base_question_id": 65,
     "db_id": "t20i.db",
     "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
     "question": "How many players have exactly 110 career runs in innings for losing teams, and how many of them batted in exactly two such innings?",
@@ -1576,6 +1642,7 @@
     "difficulty": "Hard"
   },
   {
+    "base_question_id": 66,
     "db_id": "t20i.db",
     "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
     "question": "In T20Is, which team posted the highest score despite having 4 or more batsmen run out in a single innings and still lost the match? Return the team, score, opposition.",
@@ -1595,6 +1662,7 @@
     "difficulty": "Hard"
   },
   {
+    "base_question_id": 67,
     "db_id": "t20i.db",
     "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
     "question": "In T20Is, which match holds the record for the highest match aggregate, and what was the run rate of that match?",
@@ -1616,6 +1684,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 68,
     "db_id": "t20i.db",
     "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
     "question": " In T20Is, which bowler-batter combination has the most dismissals, and what is the batter's average against that bowler?",
@@ -1636,6 +1705,7 @@
     "difficulty": "Hard"
   },
   {
+    "base_question_id": 69,
     "db_id": "t20i.db",
     "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
     "question": "List every bowler who has dismissed at least two different batters 5 or more times each, with one row per bowler and batter. Give the bowler, batter and number of dismissals.",
@@ -1668,6 +1738,7 @@
     "difficulty": "Hard"
   },
   {
+    "base_question_id": 70,
     "db_id": "t20i.db",
     "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
     "question": "In T20Is, what is the highest partnership recorded for Japan, and which wicket was it for?",
@@ -1686,6 +1757,7 @@
     "difficulty": "Easy"
   },
   {
+    "base_question_id": 71,
     "db_id": "t20i.db",
     "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
     "question": "In T20Is, among players with zero ducks in their career and 30+ innings, who has the highest strike rate? Return the player, team, strike rate, and innings.",
@@ -1706,6 +1778,7 @@
     "difficulty": "Hard"
   },
   {
+    "base_question_id": 72,
     "db_id": "t20i.db",
     "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
     "question": "In T20Is, how many times has a team scored 220+ when the opposition used only five bowlers and still lost the match? Return the teams, scores, and oppositions.",
@@ -1726,6 +1799,7 @@
     "difficulty": "Hard"
   },
   {
+    "base_question_id": 73,
     "db_id": "t20i.db",
     "context_url": "https://www.espncricinfo.com/records/format/twenty20-internationals-3",
     "question": "In T20Is, SR Watson scored the highest individual runs on the losing side. What was his score, which team did he represent, and who was the opposition?",
@@ -1745,6 +1819,7 @@
     "difficulty": "Easy"
   },
   {
+    "base_question_id": 74,
     "db_id": "t20i.db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/139461/wi-vs-ind-52nd-match-super-8-group-1-x1-v-x3-icc-mens-t20-world-cup-2026",
     "question": "What are the most T20I wins by a team against an opposition at a single venue without suffering a defeat?",
@@ -1765,6 +1840,7 @@
     "difficulty": "Hard"
   },
   {
+    "base_question_id": 75,
     "db_id": "t20i.db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/139461/wi-vs-ind-52nd-match-super-8-group-1-x1-v-x3-icc-mens-t20-world-cup-2026",
     "question": "What is the T20I head-to-head record of Sanju Samson batting against Jason Holder? Give the batter, bowler, balls faced, runs, dismissals, batting average and strike rate.",
@@ -1788,6 +1864,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 76,
     "db_id": "t20i.db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/139461/wi-vs-ind-52nd-match-super-8-group-1-x1-v-x3-icc-mens-t20-world-cup-2026",
     "question": "What is the T20I head-to-head record of Shimron Hetmyer batting against Jasprit Bumrah? Give the batter, bowler, balls faced, runs, dismissals, batting average and strike rate.",
@@ -1811,6 +1888,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 77,
     "db_id": "t20i.db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/139450/zim-vs-rsa-51st-match-super-8-group-1-x2-v-x4-icc-mens-t20-world-cup-2026",
     "question": "When and where did Zimbabwe record their only T20I win against Sri Lanka in calendar year 2026 (matches played in 2026)? Give the date, venue and city.",
@@ -1830,6 +1908,7 @@
     "difficulty": "Easy"
   },
   {
+    "base_question_id": 78,
     "db_id": "t20i.db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/139448/pak-vs-sl-50th-match-super-8-group-2-y3-v-y4-icc-mens-t20-world-cup-2026",
     "question": "Which players scored the most 50-plus scores in T20Is in calendar year 2026 (matches played in 2026)? Give each player and their number of 50-plus scores (ties included).",
@@ -1849,6 +1928,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 79,
     "db_id": "t20i.db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/139448/pak-vs-sl-50th-match-super-8-group-2-y3-v-y4-icc-mens-t20-world-cup-2026",
     "question": "What were the 10 highest T20I partnerships for any wicket in calendar year 2026 (matches played in 2026) (ties included)? Give the runs, wicket, batting team, opponent and venue.",
@@ -1879,6 +1959,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 80,
     "db_id": "t20i.db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/139448/pak-vs-sl-50th-match-super-8-group-2-y3-v-y4-icc-mens-t20-world-cup-2026",
     "question": "Which players scored the most T20I hundreds in calendar year 2026 (matches played in 2026)? Give each player and their number of hundreds (ties included).",
@@ -1898,6 +1979,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 81,
     "db_id": "t20i.db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/139448/pak-vs-sl-50th-match-super-8-group-2-y3-v-y4-icc-mens-t20-world-cup-2026",
     "question": "What are Pakistan's 10 highest team totals in T20Is? Give the opponent, total, wickets lost, venue and season.",
@@ -1928,6 +2010,7 @@
     "difficulty": "Easy"
   },
   {
+    "base_question_id": 82,
     "db_id": "t20i.db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/139448/pak-vs-sl-50th-match-super-8-group-2-y3-v-y4-icc-mens-t20-world-cup-2026",
     "question": "Which Pakistan bowler reached 50 T20I wickets in the fewest matches played, and in how many matches?",
@@ -1946,6 +2029,7 @@
     "difficulty": "Hard"
   },
   {
+    "base_question_id": 83,
     "db_id": "t20i.db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/139437/nz-vs-eng-49th-match-super-8-group-2-y1-v-y2-icc-mens-t20-world-cup-2026",
     "question": "What is the T20I head-to-head record of Rachin Ravindra batting against Sam Curran? Give the batter, bowler, innings, balls faced, runs and dismissals.",
@@ -1968,6 +2052,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 84,
     "db_id": "t20i.db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/139437/nz-vs-eng-49th-match-super-8-group-2-y1-v-y2-icc-mens-t20-world-cup-2026",
     "question": "What is the T20I head-to-head record of Tim Seifert batting against Adil Rashid? Give the batter, bowler, innings, runs, balls faced, dismissals, strike rate, fours and sixes.",
@@ -1993,6 +2078,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 85,
     "db_id": "t20i.db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/139426/ind-vs-zim-48th-match-super-8-group-1-x1-v-x2-icc-mens-t20-world-cup-2026",
     "question": "Which T20I matches in calendar year 2026 (matches played in 2026) had the most sixes? Give the top three (ties included) with the two teams, venue and number of sixes.",
@@ -2015,6 +2101,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 86,
     "db_id": "t20i.db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/139426/ind-vs-zim-48th-match-super-8-group-1-x1-v-x2-icc-mens-t20-world-cup-2026",
     "question": "Which players have scored 1000+ runs and taken 50+ wickets in T20Is?",
@@ -2080,6 +2167,7 @@
     "difficulty": "Hard"
   },
   {
+    "base_question_id": 87,
     "db_id": "t20i.db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/139426/ind-vs-zim-48th-match-super-8-group-1-x1-v-x2-icc-mens-t20-world-cup-2026",
     "question": "Which team was the first to concede 250+ runs in successive T20I innings?",
@@ -2097,6 +2185,7 @@
     "difficulty": "Hard"
   },
   {
+    "base_question_id": 88,
     "db_id": "t20i.db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/139426/ind-vs-zim-48th-match-super-8-group-1-x1-v-x2-icc-mens-t20-world-cup-2026",
     "question": "In calendar year 2026 (matches played in 2026), in which T20I innings did India first have three or more batters each score 20+ runs at a strike rate of 150+? Give the batting team, number of such batters, venue, date and opponent.",
@@ -2118,6 +2207,7 @@
     "difficulty": "Hard"
   },
   {
+    "base_question_id": 89,
     "db_id": "t20i.db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/139426/ind-vs-zim-48th-match-super-8-group-1-x1-v-x2-icc-mens-t20-world-cup-2026",
     "question": "Which bowlers conceded the most runs in their first over bowled in calendar year 2026 (matches played in 2026)? Give the bowler and the runs conceded in that over, excluding byes and leg-byes (ties included).",
@@ -2137,6 +2227,7 @@
     "difficulty": "Hard"
   },
   {
+    "base_question_id": 90,
     "db_id": "t20i.db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/139426/ind-vs-zim-48th-match-super-8-group-1-x1-v-x2-icc-mens-t20-world-cup-2026",
     "question": "What is Sanju Samson's T20I batting record at Chepauk (Chennai)? Give the player, innings, runs, batting average, strike rate and highest score.",
@@ -2159,6 +2250,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 91,
     "db_id": "t20i.db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/139426/ind-vs-zim-48th-match-super-8-group-1-x1-v-x2-icc-mens-t20-world-cup-2026",
     "question": "Who is the leading run-scorer in T20Is since the start of 2024?",
@@ -2177,6 +2269,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 92,
     "db_id": "t20i.db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/139426/ind-vs-zim-48th-match-super-8-group-1-x1-v-x2-icc-mens-t20-world-cup-2026",
     "question": "How has Sikandar Raza batted against India in T20Is? Give the player, innings, batting average and highest score.",
@@ -2197,6 +2290,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 93,
     "db_id": "t20i.db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/139472/rsa-vs-nz-1st-semi-final-icc-mens-t20-world-cup-2026",
     "question": "What is David Miller's T20I batting record at Eden Gardens (Kolkata)? Give the player, matches, runs, batting average and strike rate.",
@@ -2218,6 +2312,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 94,
     "db_id": "t20i.db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/139472/rsa-vs-nz-1st-semi-final-icc-mens-t20-world-cup-2026",
     "question": "How has Finn Allen batted against Lungi Ngidi in T20Is? Give the batter, bowler, runs, balls faced and strike rate.",
@@ -2239,6 +2334,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 95,
     "db_id": "t20i.db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/139472/rsa-vs-nz-1st-semi-final-icc-mens-t20-world-cup-2026",
     "question": "List all T20I partnerships of 50 or more runs for the 6th wicket or lower in calendar year 2026 (matches played in 2026), highest first. Give the runs, wicket, batting team and opponent.",
@@ -2279,6 +2375,7 @@
     "difficulty": "Hard"
   },
   {
+    "base_question_id": 96,
     "db_id": "t20i.db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/139472/rsa-vs-nz-1st-semi-final-icc-mens-t20-world-cup-2026",
     "question": "Which batting pairs recorded two or more 50-plus partnerships in T20Is in calendar year 2026 (matches played in 2026)? Give the two players (in alphabetical order) and the number of 50-plus stands.",
@@ -2334,6 +2431,7 @@
     "difficulty": "Hard"
   },
   {
+    "base_question_id": 97,
     "db_id": "t20i.db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/139472/rsa-vs-nz-1st-semi-final-icc-mens-t20-world-cup-2026",
     "question": "Who hit the most sixes in a single T20I innings in calendar year 2026 (matches played in 2026)? Give the player and the number of sixes.",
@@ -2353,6 +2451,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 98,
     "db_id": "t20i.db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/139472/rsa-vs-nz-1st-semi-final-icc-mens-t20-world-cup-2026",
     "question": "What was the highest number of boundaries (fours plus sixes) hit in a T20I team innings in calendar year 2026 (matches played in 2026)? Give the batting team, fours, sixes, total boundaries and opponent.",
@@ -2374,6 +2473,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 99,
     "db_id": "t20i.db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/139478/ind-vs-eng-2nd-semi-final-icc-mens-t20-world-cup-2026",
     "question": "Which five T20I matches in calendar year 2026 (matches played in 2026) had the most sixes (ties included)? Give the two teams and the number of sixes.",
@@ -2397,6 +2497,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 100,
     "db_id": "t20i.db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/139478/ind-vs-eng-2nd-semi-final-icc-mens-t20-world-cup-2026",
     "question": "What were the five most expensive bowling figures in a T20I innings in calendar year 2026 (matches played in 2026) (most runs conceded, excluding byes and leg-byes; ties included)? Give the bowler, wickets, runs conceded and the two teams.",
@@ -2423,6 +2524,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 101,
     "db_id": "t20i.db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/139478/ind-vs-eng-2nd-semi-final-icc-mens-t20-world-cup-2026",
     "question": "What were the five highest boundary counts (fours plus sixes) in a T20I team innings in calendar year 2026 (matches played in 2026) (ties included)? Give the batting team, number of boundaries and opponent.",
@@ -2447,6 +2549,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 102,
     "db_id": "t20i.db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/139478/ind-vs-eng-2nd-semi-final-icc-mens-t20-world-cup-2026",
     "question": "What were the five highest numbers of sixes in a T20I team innings in calendar year 2026 (matches played in 2026) (ties included)? Give the batting team, sixes and opponent.",
@@ -2470,6 +2573,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 103,
     "db_id": "t20i.db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/139478/ind-vs-eng-2nd-semi-final-icc-mens-t20-world-cup-2026",
     "question": "What were the five highest T20I team totals in calendar year 2026 (matches played in 2026) (ties included)? Give the batting team, total, wickets lost and opponent.",

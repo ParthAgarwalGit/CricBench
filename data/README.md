@@ -14,7 +14,6 @@ native-script, code-mixed Hindi, Punjabi and Telugu) paired with gold SQL, one f
 An instance is one question in one language. IPL has extra code-mixed Hindi and Telugu variants, so it has more than
 four instances per base question.
 
-A question's position in the file is its `base_question_id`. Entries marked `"excluded": true` are not part of the
-benchmark and are not counted above; the harness skips them.
+Each question has a fixed `base_question_id`, which the result files use. The ids can have gaps.
 
 See the top-level [README](../README.md#json-format) for the record fields and the [databases](../README.md#databases).
