@@ -142,6 +142,9 @@ The SQLite databases are built from publicly available ball-by-ball data from
 Hugging Face at [`navya-1927/cricbench_databases`](https://huggingface.co/datasets/navya-1927/cricbench_databases)
 (`ipl.db`, `odi.db`, `t20_I.db`, `tests.db`). The harness downloads a database on first
 use when its path in `scripts/config.yaml` is an `hf://` path, and reuses the cached copy afterwards.
+`t20_I.db` is pinned to its July 2026 version. If you download it yourself, take it from
+[that revision](https://huggingface.co/datasets/navya-1927/cricbench_databases/tree/f4162eca480e4f6ebec5c81ada8f8d2301e32fa4),
+because the current file has two extra columns in `Matches` (`series_name` and `gender`) that the benchmark does not use.
 
 ## Running the evaluation
 
