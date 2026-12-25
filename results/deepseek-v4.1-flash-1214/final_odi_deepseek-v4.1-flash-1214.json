@@ -1,38 +1,38 @@
 {
- "model": "deepseek/deepseek-v4.1-flash-1214",
+ "model": "deepseek-v4.1-flash-1214",
  "condition": "SO",
  "condition_meaning": "schema only, no domain knowledge",
- "benchmark": "CricBench ODI, final set: 100 questions x 4 languages = 400 instances",
+ "benchmark": "CricBench ODI, final set: 99 questions x 4 languages = 396 instances",
  "gold": "data/full_datasets/odi.json",
  "database": "odi.db (sha256 1e389b42...)",
  "metric": "EX = the query executes within the time limit. DMA = the answer contains the gold result: same rows in any order, every gold column present, extra columns and a different column order accepted, floats rounded to 2 decimals (scripts/dma_eval.py)",
- "setting": "OpenRouter, served by DeepSeek (BYOK), temperature 0, reasoning off, max output tokens 4096; SQL time limit 20 s; run on 2026-12-24",
+ "setting": "OpenRouter model deepseek/deepseek-v4.1-flash-1214, served by DeepSeek (BYOK); temperature 0; reasoning off; max output tokens 4096; SQL time limit 20 s; run 2026-12-24. Not directly comparable with the DeepSeek V4-Pro Test run, which used provider-default reasoning and sampling and max output tokens 16000",
  "summary": {
-  "n": 400,
-  "EX": 97.5,
-  "DMA": 8.75,
+  "n": 396,
+  "EX": 97.73,
+  "DMA": 8.84,
   "by_language": {
    "english": {
-    "EX": 95.0,
-    "DMA": 12.0
+    "EX": 95.96,
+    "DMA": 12.12
    },
    "hindi": {
-    "EX": 98.0,
-    "DMA": 7.0
+    "EX": 97.98,
+    "DMA": 7.07
    },
    "telugu": {
     "EX": 100.0,
-    "DMA": 11.0
+    "DMA": 11.11
    },
    "punjabi": {
-    "EX": 97.0,
-    "DMA": 5.0
+    "EX": 96.97,
+    "DMA": 5.05
    }
   },
   "truncated": 1,
-  "prompt_tokens": 291949,
-  "output_tokens": 69240,
-  "upstream_cost_usd": 0.1087
+  "prompt_tokens": 289110,
+  "output_tokens": 68751,
+  "upstream_cost_usd": 0.1079
  },
  "records": [
   {
@@ -649,62 +649,6 @@
    "truncated": false,
    "input_tokens": 755,
    "output_tokens": 158,
-   "reasoning_tokens": 0
-  },
-  {
-   "base_question_id": 11,
-   "language": "english",
-   "difficulty": "Medium",
-   "question": "Which players took the most wickets in Powerplay 1 in the 2019 World Cup?",
-   "gold_sql": "WITH w AS (SELECT D.bowler_id, COUNT(*) AS wickets FROM Deliveries D JOIN Matches M ON D.match_id = M.match_id WHERE M.season = '2019' AND D.inning <= 2 AND D.over_number < 10 AND D.player_out_id IS NOT NULL AND D.wicket_type NOT IN ('run out','retired hurt','obstructing the field') GROUP BY D.bowler_id), ranked AS (SELECT *, RANK() OVER (ORDER BY wickets DESC) AS rk FROM w) SELECT P.player_name, R.wickets FROM ranked R JOIN Players P ON R.bowler_id = P.player_id WHERE R.rk <= 4 ORDER BY R.wickets DESC, P.player_name;",
-   "generated_sql": "SELECT p.player_name, COUNT(*) AS wickets\nFROM Deliveries d\nJOIN Matches m ON d.match_id = m.match_id\nJOIN Players p ON d.bowler_id = p.player_id\nWHERE m.season = '2019'\n  AND d.inning = 1\n  AND d.over_number < 6\n  AND d.wicket_type IS NOT NULL\n  AND d.wicket_type NOT IN ('run out', 'retired hurt', 'obstructing the field')\nGROUP BY d.bowler_id, p.player_name\nORDER BY wickets DESC;",
-   "ex_correct": 1,
-   "dma": 0,
-   "truncated": false,
-   "input_tokens": 682,
-   "output_tokens": 121,
-   "reasoning_tokens": 0
-  },
-  {
-   "base_question_id": 11,
-   "language": "hindi",
-   "difficulty": "Medium",
-   "question": "2019 विश्व कप में पावरप्ले 1 में सबसे अधिक विकेट किसने लिए?",
-   "gold_sql": "WITH w AS (SELECT D.bowler_id, COUNT(*) AS wickets FROM Deliveries D JOIN Matches M ON D.match_id = M.match_id WHERE M.season = '2019' AND D.inning <= 2 AND D.over_number < 10 AND D.player_out_id IS NOT NULL AND D.wicket_type NOT IN ('run out','retired hurt','obstructing the field') GROUP BY D.bowler_id), ranked AS (SELECT *, RANK() OVER (ORDER BY wickets DESC) AS rk FROM w) SELECT P.player_name, R.wickets FROM ranked R JOIN Players P ON R.bowler_id = P.player_id WHERE R.rk <= 4 ORDER BY R.wickets DESC, P.player_name;",
-   "generated_sql": "SELECT p.player_name, COUNT(*) AS wickets\nFROM Deliveries d\nJOIN Matches m ON d.match_id = m.match_id\nJOIN Players p ON d.bowler_id = p.player_id\nWHERE m.season = '2019'\n  AND d.inning = 1\n  AND d.over_number < 6\n  AND d.wicket_type IS NOT NULL\n  AND d.wicket_type NOT IN ('run out', 'retired hurt', 'obstructing the field')\nGROUP BY d.bowler_id, p.player_name\nORDER BY wickets DESC\nLIMIT 1;",
-   "ex_correct": 1,
-   "dma": 0,
-   "truncated": false,
-   "input_tokens": 697,
-   "output_tokens": 126,
-   "reasoning_tokens": 0
-  },
-  {
-   "base_question_id": 11,
-   "language": "telugu",
-   "difficulty": "Medium",
-   "question": "2019 వరల్డ్ కప్పులో పవర్ప్లే 1 లో ఏ క్రీడాకార్లు అన్నిటికన్నా ఎక్కువ వికెట్లు తీసుకున్నారు?",
-   "gold_sql": "WITH w AS (SELECT D.bowler_id, COUNT(*) AS wickets FROM Deliveries D JOIN Matches M ON D.match_id = M.match_id WHERE M.season = '2019' AND D.inning <= 2 AND D.over_number < 10 AND D.player_out_id IS NOT NULL AND D.wicket_type NOT IN ('run out','retired hurt','obstructing the field') GROUP BY D.bowler_id), ranked AS (SELECT *, RANK() OVER (ORDER BY wickets DESC) AS rk FROM w) SELECT P.player_name, R.wickets FROM ranked R JOIN Players P ON R.bowler_id = P.player_id WHERE R.rk <= 4 ORDER BY R.wickets DESC, P.player_name;",
-   "generated_sql": "SELECT p.player_name, COUNT(*) AS wickets\nFROM Deliveries d\nJOIN Matches m ON d.match_id = m.match_id\nJOIN Players p ON d.bowler_id = p.player_id\nWHERE m.season = '2019'\n  AND d.inning = 1\n  AND d.over_number < 6\n  AND d.wicket_type IS NOT NULL\n  AND d.wicket_type NOT IN ('run out', 'retired hurt', 'obstructing the field')\nGROUP BY d.bowler_id, p.player_name\nORDER BY wickets DESC;",
-   "ex_correct": 1,
-   "dma": 0,
-   "truncated": false,
-   "input_tokens": 728,
-   "output_tokens": 121,
-   "reasoning_tokens": 0
-  },
-  {
-   "base_question_id": 11,
-   "language": "punjabi",
-   "difficulty": "Medium",
-   "question": "2019 ਵਿਸ਼ਵ ਕੱਪ ਵਿੱਚ ਪਾਵਰਪਲੇ 1 ਵਿੱਚ ਸਭ ਤੋਂ ਵੱਧ ਵਿਕਟਾਂ ਕਿਹੜੇ ਖਿਡਾਰੀਆਂ ਨੇ ਲਈਆਂ?",
-   "gold_sql": "WITH w AS (SELECT D.bowler_id, COUNT(*) AS wickets FROM Deliveries D JOIN Matches M ON D.match_id = M.match_id WHERE M.season = '2019' AND D.inning <= 2 AND D.over_number < 10 AND D.player_out_id IS NOT NULL AND D.wicket_type NOT IN ('run out','retired hurt','obstructing the field') GROUP BY D.bowler_id), ranked AS (SELECT *, RANK() OVER (ORDER BY wickets DESC) AS rk FROM w) SELECT P.player_name, R.wickets FROM ranked R JOIN Players P ON R.bowler_id = P.player_id WHERE R.rk <= 4 ORDER BY R.wickets DESC, P.player_name;",
-   "generated_sql": "SELECT p.player_name, COUNT(*) AS wickets\nFROM Deliveries d\nJOIN Matches m ON d.match_id = m.match_id\nJOIN Players p ON d.bowler_id = p.player_id\nWHERE m.season = '2019'\n  AND d.inning = 1\n  AND d.over_number < 6\n  AND d.wicket_type IS NOT NULL\n  AND d.wicket_type NOT IN ('run out', 'retired hurt', 'obstructing the field')\nGROUP BY d.bowler_id, p.player_name\nORDER BY wickets DESC;",
-   "ex_correct": 1,
-   "dma": 0,
-   "truncated": false,
-   "input_tokens": 732,
-   "output_tokens": 121,
    "reasoning_tokens": 0
   },
   {
@@ -4802,7 +4746,7 @@
    "question": "Which batters have been dismissed for a duck the most times across all ODI World Cup editions? Show the top 5.",
    "gold_sql": "WITH innings AS (SELECT D.striker_id, D.match_id, D.inning, SUM(D.runs_scored) AS runs, MAX(CASE WHEN D.player_out_id = D.striker_id AND D.wicket_type NOT IN ('retired hurt') THEN 1 ELSE 0 END) AS dismissed FROM Deliveries D GROUP BY D.striker_id, D.match_id, D.inning), c AS (SELECT striker_id, COUNT(*) AS ducks FROM innings WHERE runs = 0 AND dismissed = 1 GROUP BY striker_id), ranked AS (SELECT *, RANK() OVER (ORDER BY ducks DESC) AS rk FROM c) SELECT P.player_name AS player, R.ducks FROM ranked R JOIN Players P ON R.striker_id = P.player_id WHERE R.rk <= 5 ORDER BY R.ducks DESC, P.player_name;",
    "generated_sql": "SELECT p.player_name, COUNT(*) AS duck_count\nFROM Deliveries d\nJOIN Matches m ON d.match_id = m.match_id\nJOIN Players p ON d.player_out_id = p.player_id\nWHERE m.stage IS NOT NULL\n  AND d.wicket_type IS NOT NULL\n  AND d.wicket_type NOT IN ('retired hurt', 'obstructing the field')\n  AND d.player_out_id IS NOT NULL\n  AND NOT EXISTS (\n      SELECT 1\n      FROM Deliveries d2\n      WHERE d2.match_id = d.match_id\n        AND d2.inning = d.inning\n        AND d2.striker_id = d.player_out_id\n        AND d2.runs_scored > 0\n  )\nGROUP BY d.player_out_id, p.player_name\nORDER BY duck_count DESC\nLIMIT 5;",
-   "ex_correct": 0,
+   "ex_correct": 1,
    "dma": 0,
    "truncated": false,
    "input_tokens": 688,

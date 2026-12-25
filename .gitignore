@@ -3,7 +3,6 @@
 *.db
 *.sqlite
 *.sqlite3
-data/raw/
 
 # Harness working files (checkpoints, records, logs). Finished runs are copied
 # into results/<model>/.
