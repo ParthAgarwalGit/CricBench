@@ -33,8 +33,10 @@ databases, and [`tools/update_tables.py`](../tools/update_tables.py) compares th
   (`unscorable`). `reextracted` marks answers that began with prose, where the SQL starts at the first `SELECT` or `WITH`
   line. This applies to IPL only; the other formats run such an answer as it is, and it fails. It matters for Claude
   Sonnet 5.5, where 135 answers are marked: its IPL score is 43.3 with this step and 37.3 without it.
-- **Gemma 2 9B and Llama 3.1 8B** ran with a limit of 512 output tokens on ODI, T20I and IPL DK. Answers that reached it
-  are scored like any other; `truncated` marks them in the ODI and T20I files.
+- **Gemma 2 9B and Llama 3.1 8B** ran with a limit of 512 output tokens on ODI, T20I and IPL DK. The answers that
+  reached it were rerun with 4096; each file's `setting` (`condition_meaning` in IPL) says how many. On ODI and T20I,
+  `truncated` marks the 15 that still reach 4096. The IPL files have no token counts, so how many still reach it there
+  is not recorded. All of them are scored like any other answer.
 - **GPT-5.4 Mini on IPL** has 637 answers that are `stored` or `unscorable`, so its score is a minimum.
 - **GPT-5.4 Mini** used reasoning tokens on T20I (reasoning effort low). It used none on Test, and its short ODI answers
   (about 200 output tokens) suggest none there either, so its T20I score is not comparable with the other two.
