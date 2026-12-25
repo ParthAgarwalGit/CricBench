@@ -100,7 +100,7 @@ def _request_responses(
     system_prompt: str,
     model_slug: str,
     timeout_sec: float,
-    max_output_tokens: int = 512,
+    max_output_tokens: int = 4096,
     reasoning_effort: str = "low",
 ) -> dict:
     api_key = _api_key()
@@ -225,7 +225,7 @@ def call_codex(
     timeout_sec: float = 120.0,
     max_retries: int = 3,
     backoff_factor: float = 2.0,
-    max_output_tokens: int = 512,
+    max_output_tokens: int = 4096,
     reasoning_effort: str = "low",
     return_meta: bool = False,
 ):

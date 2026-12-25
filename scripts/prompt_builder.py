@@ -5,6 +5,20 @@ Prompt construction.
 import sqlite3
 from typing import Tuple
 
+# The "raw SQL" instruction, as worded in the user message and in the DK prompts
+# (evaluation_prompts/). agentic_eval.py removes it: the agent framework's own system
+# prompt asks for the final query in a ```sql block, which contradicts it.
+RAW_SQL_USER = "\nOutput ONLY raw SQL."
+RAW_SQL_DK = " Output ONLY raw SQL -- no markdown, no explanation, no commentary."
+
+
+def drop_raw_sql_rule(prompt: str, rule: str) -> str:
+    """Remove `rule` from `prompt`. Raises if it is not there exactly once, so that a
+    reworded prompt cannot bring the contradiction back unnoticed."""
+    if prompt.count(rule) != 1:
+        raise ValueError(f"expected {rule.strip()!r} exactly once in the prompt, found {prompt.count(rule)}")
+    return prompt.replace(rule, "")
+
 
 def get_schema_ddl(db_path: str) -> str:
     """
@@ -59,7 +73,7 @@ def build_prompts(
     schema_ddl = get_schema_ddl(db_path)
 
     # User message
-    user_prompt = f"Question: {question}\nOutput ONLY raw SQL."
+    user_prompt = f"Question: {question}{RAW_SQL_USER}"
 
     # Domain-knowledge condition: system prompt = external knowledge + schema.
     if dk_prompt_path:

@@ -262,7 +262,7 @@ def evaluate_benchmark(
     call_kwargs = {}
     if client == "codex":
         codex_cfg = config.get("codex", {})
-        call_kwargs = {"max_output_tokens": codex_cfg.get("max_output_tokens", 512),
+        call_kwargs = {"max_output_tokens": codex_cfg.get("max_output_tokens", 4096),
                        "reasoning_effort": codex_cfg.get("reasoning_effort", "low"),
                        "return_meta": True}
         logger.info(f"  max_output_tokens={call_kwargs['max_output_tokens']}, "
