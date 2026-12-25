@@ -1,6 +1,6 @@
 {
  "ipl": {
-  "database": "hf://navya-1927/cricbench_databases/ipl.db",
+  "database": "hf://navya-1927/cricbench_databases@f4162eca480e4f6ebec5c81ada8f8d2301e32fa4/ipl.db",
   "ddl": [
    "CREATE TABLE Deliveries (\n    delivery_id INTEGER PRIMARY KEY AUTOINCREMENT,\n    match_id INTEGER NOT NULL,\n    inning INTEGER NOT NULL,\n    over_number INTEGER NOT NULL,\n    ball_number INTEGER NOT NULL, -- This will store the legal ball number (1-6)\n    batting_team TEXT NOT NULL,\n    bowling_team TEXT NOT NULL,\n    striker_id TEXT NOT NULL,\n    non_striker_id TEXT NOT NULL,\n    bowler_id TEXT NOT NULL,\n    runs_scored INTEGER NOT NULL, -- Runs off bat\n    extra_runs INTEGER NOT NULL, -- Total extras this ball\n    \n    -- NEW COLUMNS FOR DETAILED EXTRAS --\n    wides INTEGER DEFAULT 0,\n    noballs INTEGER DEFAULT 0,\n    byes INTEGER DEFAULT 0,\n    legbyes INTEGER DEFAULT 0,\n    -- END NEW COLUMNS --\n    \n    wicket_type TEXT,\n    player_out_id TEXT,\n    FOREIGN KEY (match_id) REFERENCES Matches (match_id),\n    FOREIGN KEY (striker_id) REFERENCES Players (player_id),\n    FOREIGN KEY (non_striker_id) REFERENCES Players (player_id),\n    FOREIGN KEY (bowler_id) REFERENCES Players (player_id),\n    FOREIGN KEY (player_out_id) REFERENCES Players (player_id)\n)",
    "CREATE TABLE FielderDismissals (\n    fielder_dismissal_id INTEGER PRIMARY KEY AUTOINCREMENT,\n    delivery_id INTEGER NOT NULL,\n    fielder_id TEXT NOT NULL,\n    FOREIGN KEY (delivery_id) REFERENCES Deliveries(delivery_id),\n    FOREIGN KEY (fielder_id) REFERENCES Players(player_id)\n)",
@@ -10,7 +10,7 @@
   ]
  },
  "odi": {
-  "database": "hf://navya-1927/cricbench_databases/odi.db",
+  "database": "hf://navya-1927/cricbench_databases@f4162eca480e4f6ebec5c81ada8f8d2301e32fa4/odi.db",
   "ddl": [
    "CREATE TABLE Deliveries (\n    delivery_id INTEGER PRIMARY KEY AUTOINCREMENT,\n    match_id INTEGER NOT NULL,\n    inning INTEGER NOT NULL,\n    over_number INTEGER NOT NULL,\n    ball_number INTEGER NOT NULL, -- This will store the legal ball number (1-6)\n    batting_team TEXT NOT NULL,\n    bowling_team TEXT NOT NULL,\n    striker_id TEXT NOT NULL,\n    non_striker_id TEXT NOT NULL,\n    bowler_id TEXT NOT NULL,\n    runs_scored INTEGER NOT NULL, -- Runs off bat\n    extra_runs INTEGER NOT NULL, -- Total extras this ball\n    \n    -- NEW COLUMNS FOR DETAILED EXTRAS --\n    wides INTEGER DEFAULT 0,\n    noballs INTEGER DEFAULT 0,\n    byes INTEGER DEFAULT 0,\n    legbyes INTEGER DEFAULT 0,\n    -- END NEW COLUMNS --\n    \n    wicket_type TEXT,\n    player_out_id TEXT,\n    FOREIGN KEY (match_id) REFERENCES Matches (match_id),\n    FOREIGN KEY (striker_id) REFERENCES Players (player_id),\n    FOREIGN KEY (non_striker_id) REFERENCES Players (player_id),\n    FOREIGN KEY (bowler_id) REFERENCES Players (player_id),\n    FOREIGN KEY (player_out_id) REFERENCES Players (player_id)\n)",
    "CREATE TABLE FielderDismissals (\n    fielder_dismissal_id INTEGER PRIMARY KEY AUTOINCREMENT,\n    delivery_id INTEGER NOT NULL,\n    fielder_id TEXT NOT NULL,\n    FOREIGN KEY (delivery_id) REFERENCES Deliveries(delivery_id),\n    FOREIGN KEY (fielder_id) REFERENCES Players(player_id)\n)",
@@ -30,7 +30,7 @@
   ]
  },
  "test": {
-  "database": "hf://navya-1927/cricbench_databases/tests.db",
+  "database": "hf://navya-1927/cricbench_databases@f4162eca480e4f6ebec5c81ada8f8d2301e32fa4/tests.db",
   "ddl": [
    "CREATE TABLE Deliveries (\n    delivery_id     INTEGER PRIMARY KEY AUTOINCREMENT,\n    match_id        INTEGER NOT NULL,\n    inning          INTEGER NOT NULL,   -- 1, 2, 3, or 4\n    over_number     INTEGER NOT NULL,\n    ball_number     INTEGER NOT NULL,   -- legal ball number (1-6)\n    batting_team    TEXT    NOT NULL,\n    bowling_team    TEXT    NOT NULL,\n    striker_id      TEXT    NOT NULL,\n    non_striker_id  TEXT    NOT NULL,\n    bowler_id       TEXT    NOT NULL,\n    runs_scored     INTEGER NOT NULL,   -- runs off bat\n    extra_runs      INTEGER NOT NULL,   -- total extras this ball\n    wides           INTEGER DEFAULT 0,\n    noballs         INTEGER DEFAULT 0,\n    byes            INTEGER DEFAULT 0,\n    legbyes         INTEGER DEFAULT 0,\n    wicket_type     TEXT,\n    player_out_id   TEXT,\n    FOREIGN KEY (match_id)        REFERENCES Matches   (match_id),\n    FOREIGN KEY (striker_id)      REFERENCES Players   (player_id),\n    FOREIGN KEY (non_striker_id)  REFERENCES Players   (player_id),\n    FOREIGN KEY (bowler_id)       REFERENCES Players   (player_id),\n    FOREIGN KEY (player_out_id)   REFERENCES Players   (player_id)\n)",
    "CREATE TABLE FielderDismissals (\n    fielder_dismissal_id  INTEGER PRIMARY KEY AUTOINCREMENT,\n    delivery_id           INTEGER NOT NULL,\n    fielder_id            TEXT    NOT NULL,\n    FOREIGN KEY (delivery_id) REFERENCES Deliveries (delivery_id),\n    FOREIGN KEY (fielder_id)  REFERENCES Players    (player_id)\n)",

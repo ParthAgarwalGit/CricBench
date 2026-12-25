@@ -31,9 +31,11 @@ class DatabasePath(unittest.TestCase):
         self.assertEqual(requested("hf://owner/data@abc123/t20_I.db"),
                          {"repo_id": "owner/data", "filename": "t20_I.db", "repo_type": "dataset", "revision": "abc123"})
 
-    def test_t20i_is_pinned(self):
+    def test_databases_are_pinned(self):
         paths = yaml.safe_load((SCRIPTS / "config.yaml").read_text(encoding="utf-8"))["paths"]
-        self.assertRegex(requested(paths["t20i_db"])["revision"] or "", r"^[0-9a-f]{40}$")
+        for key in ("cric_db", "odi_db", "t20i_db", "test_db"):
+            with self.subTest(database=key):
+                self.assertRegex(requested(paths[key])["revision"] or "", r"^[0-9a-f]{40}$")
 
 
 if __name__ == "__main__":
