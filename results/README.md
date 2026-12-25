@@ -35,6 +35,9 @@ databases, and [`tools/update_tables.py`](../tools/update_tables.py) compares th
   Sonnet 5.5, where 135 answers are marked: its IPL score is 43.3 with this step and 37.3 without it.
 - **Gemma 2 9B and Llama 3.1 8B** ran with a limit of 512 output tokens on ODI, T20I and IPL DK. Answers that reached it
   are scored like any other; `truncated` marks them in the ODI and T20I files.
+- **DeepSeek V4-Pro** (snapshot 0813) on ODI, T20I and IPL, and **DeepSeek V4.1-Flash** (snapshot 1214), ran with temperature 0,
+  reasoning off and a limit of 4,096 output tokens. The V4-Pro Test runs used provider defaults (reasoning on) and 16,000 tokens.
+  The IPL files of both have no `source` or `reextracted` field: every answer was run as returned, and all of them start with SQL.
 - **GPT-5.4 Mini on IPL** has 637 answers that are `stored` or `unscorable`, so its score is a minimum.
 - **GPT-5.4 Mini** used reasoning tokens on T20I (reasoning effort low). It used none on Test, and its short ODI answers
   (about 200 output tokens) suggest none there either, so its T20I score is not comparable with the other two.
