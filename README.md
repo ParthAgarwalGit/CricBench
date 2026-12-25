@@ -14,7 +14,6 @@ schema, no formulas or few-shot examples) and **schema+domain-knowledge (DK)** p
 - **4 languages:** English, and code-mixed **Hindi, Punjabi, Telugu** in their
   native Devanagari, Gurmukhi, and Telugu scripts
 - Every gold query is hand-authored, cross-checked against [ESPNcricinfo](https://www.espncricinfo.com) / [Cricbuzz](https://www.cricbuzz.com), and signed off by a competitive-cricket domain expert
-  (72 of the Test queries are still awaiting this review)
 
 > **Key finding.** Frontier models almost always write SQL that runs (at least 94% of queries in every run), but even the best run returns the right data for
 > only 72.9% of instances (GPT-6 Luna, agentic with domain knowledge on Test). No single model is best on every format. A compact domain-knowledge prompt raised accuracy in
