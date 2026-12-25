@@ -11,6 +11,7 @@ All numbers are on 132 base questions x 4 languages (English and code-mixed Hind
 | Claude Sonnet 5.5 | 97.9 | 63.4 | 98.1 | 70.8 | +7.4 [+3.2, +11.7] |
 | Claude Haiku 4.5 | 93.4 | 16.9 | 91.3 | 44.5 | +27.7 [+20.8, +34.7] |
 | GPT-5.4 Mini | 96.4 | 10.8 | 95.1 | 35.2 | +24.4 [+18.6, +30.5] |
+| GPT-5.4 Mini, high reasoning | 99.4 | 36.4 | 99.8 | 61.6 | +25.2 [+18.4, +32.2] |
 | DeepSeek V4-Pro | 98.7 | 38.8 | 98.5 | 58.3 | +19.5 [+13.4, +25.8] |
 | Qwen3-235B | 95.1 | 11.7 | 90.0 | 20.3 | +8.5 [+4.0, +13.3] |
 | Gemma 2 9B | 83.7 | 2.5 | 78.8 | 4.4 | +1.9 [-2.1, +5.9] |
@@ -39,6 +40,8 @@ All numbers are on 132 base questions x 4 languages (English and code-mixed Hind
 | Claude Haiku 4.5 | DK | 49.2 | 48.5 | 40.2 | 40.2 |
 | GPT-5.4 Mini | SO | 13.6 | 11.4 | 9.8 | 8.3 |
 | GPT-5.4 Mini | DK | 40.9 | 33.3 | 31.8 | 34.8 |
+| GPT-5.4 Mini, high reasoning | SO | 40.2 | 34.1 | 34.8 | 36.4 |
+| GPT-5.4 Mini, high reasoning | DK | 65.2 | 56.8 | 60.6 | 63.6 |
 | DeepSeek V4-Pro | SO | 39.4 | 40.9 | 38.6 | 36.4 |
 | DeepSeek V4-Pro | DK | 57.6 | 59.1 | 59.1 | 57.6 |
 | Qwen3-235B | SO | 20.5 | 10.6 | 7.6 | 8.3 |
@@ -56,6 +59,7 @@ All numbers are on 132 base questions x 4 languages (English and code-mixed Hind
 - **Claude Sonnet 5.5** (`results/claude-sonnet-5.5/final_test_claude-sonnet-5.5.json`, `_dk.json`): provider-default adaptive thinking (effort high); max output tokens 16000; OpenRouter Batch API (2 answers through the sync endpoint with the same request); SQL time limit 60 s plus one 300 s retry.
 - **Claude Haiku 4.5** (`results/claude-haiku-4.5/final_test_claude-haiku-4.5.json`, `_dk.json`): OpenRouter sync API; the benchmark's prompts as system and user messages; provider-default reasoning and sampling; max output tokens 16000; SQL time limit 60 s plus one 300 s retry.
 - **GPT-5.4 Mini** (`results/gpt-5.4-mini/final_test_gpt-5.4-mini.json`, `_dk.json`): OpenRouter sync API; the benchmark's prompts as system and user messages; provider-default reasoning and sampling; max output tokens 16000; SQL time limit 60 s plus one 300 s retry.
+- **GPT-5.4 Mini, high reasoning** (`results/gpt-5.4-mini/final_test_gpt-5.4-mini_high.json`, `_high_dk.json`): reasoning effort high; otherwise as GPT-5.4 Mini.
 - **DeepSeek V4-Pro** (`results/deepseek-v4-pro/final_test_deepseek-v4-pro.json`, `_dk.json`): OpenRouter sync API; the benchmark's prompts as system and user messages; provider-default reasoning and sampling; max output tokens 16000; SQL time limit 60 s plus one 300 s retry.
 - **Qwen3-235B** (`results/qwen3-235b-a22b-2507/final_test_qwen3-235b-a22b-2507.json`, `_dk.json`): generation settings not recorded; SQL time limit 60 s plus one 300 s retry.
 - **Gemma 2 9B** (`results/gemma-2-9b-it/final_test_gemma-2-9b-it.json`, `_dk.json`): generation settings not recorded; SQL time limit 20 s.
