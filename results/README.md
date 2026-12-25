@@ -23,6 +23,9 @@ Each file has the run settings, a `summary` (EX and DMA overall and per language
 [`scripts/dma_eval.py`](../scripts/dma_eval.py): the answer has to contain the gold result, and extra columns or a different
 column order are accepted.
 
+To check the scores, [`tools/rescore_results.py`](../tools/rescore_results.py) reruns the saved SQL against the pinned
+databases, and [`tools/update_tables.py`](../tools/update_tables.py) compares the published tables with these files.
+
 - **Settings differ between formats**, so compare models within a format. The `setting` field lists what was recorded for
   each run.
 - **IPL files** have two more fields per record. `source` says whether the score comes from running the SQL (`executed`)
