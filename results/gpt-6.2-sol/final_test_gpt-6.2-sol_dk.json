@@ -9,24 +9,24 @@
  "setting": "provider-default reasoning effort; max output tokens 16000; OpenRouter Batch API (2 answers through the sync endpoint with the same request); SQL time limit 60 s plus one 300 s retry",
  "summary": {
   "n": 528,
-  "EX": 98.86,
-  "DMA": 68.94,
+  "EX": 99.43,
+  "DMA": 69.13,
   "by_language": {
    "english": {
     "EX": 100.0,
     "DMA": 72.73
    },
    "hindi": {
-    "EX": 96.97,
+    "EX": 97.73,
     "DMA": 68.94
    },
    "punjabi": {
-    "EX": 99.24,
+    "EX": 100.0,
     "DMA": 66.67
    },
    "telugu": {
-    "EX": 99.24,
-    "DMA": 67.42
+    "EX": 100.0,
+    "DMA": 68.18
    }
   },
   "truncated": 0,
@@ -2217,7 +2217,7 @@
    "question": "कोलकाता के ईडन गार्डन्स में सबसे सफल रन चेज़ किस टीम ने किया?",
    "gold_sql": "SELECT batting_team, SUM(runs_scored + extra_runs) as chase FROM Deliveries d JOIN Matches m ON d.match_id = m.match_id WHERE m.venue LIKE '%Eden Gardens%' AND d.inning = 4 AND m.match_winner = d.batting_team GROUP BY m.match_id, batting_team ORDER BY chase DESC LIMIT 1",
    "generated_sql": "SELECT m.match_winner AS team\nFROM Matches AS m\nJOIN Deliveries AS d ON d.match_id = m.match_id\nWHERE m.venue = 'Eden Gardens'\n  AND m.result_type = 'wickets'\n  AND d.batting_team = m.match_winner\n  AND d.inning = (\n      SELECT MAX(x.inning)\n      FROM Deliveries AS x\n      WHERE x.match_id = m.match_id\n  )\nGROUP BY m.match_id, m.match_winner\nORDER BY SUM(d.runs_scored + d.extra_runs) DESC, m.match_id\nLIMIT 1;",
-   "ex_correct": 0,
+   "ex_correct": 1,
    "dma": 0,
    "truncated": false,
    "input_tokens": 3263,
@@ -2232,7 +2232,7 @@
    "question": "ਈਡਨ ਗਾਰਡਨ, ਕੋਲਕਾਤਾ ਵਿਖੇ ਕਿਹੜੀ ਟੀਮ ਨੇ ਸਭ ਤੋਂ ਵੱਧ ਰਨ ਦਾ ਪਿੱਛਾ ਕੀਤਾ?",
    "gold_sql": "SELECT batting_team, SUM(runs_scored + extra_runs) as chase FROM Deliveries d JOIN Matches m ON d.match_id = m.match_id WHERE m.venue LIKE '%Eden Gardens%' AND d.inning = 4 AND m.match_winner = d.batting_team GROUP BY m.match_id, batting_team ORDER BY chase DESC LIMIT 1",
    "generated_sql": "SELECT d.batting_team AS team\nFROM Matches AS m\nJOIN Deliveries AS d ON d.match_id = m.match_id\nWHERE (m.venue = 'Eden Gardens, Kolkata'\n       OR (m.venue = 'Eden Gardens' AND m.city = 'Kolkata'))\n  AND m.result_type = 'wickets'\n  AND d.batting_team = m.match_winner\n  AND d.inning = (\n      SELECT MAX(x.inning)\n      FROM Deliveries AS x\n      WHERE x.match_id = m.match_id\n  )\nGROUP BY m.match_id, d.batting_team\nORDER BY SUM(d.runs_scored + d.extra_runs) DESC, m.match_id\nLIMIT 1;",
-   "ex_correct": 0,
+   "ex_correct": 1,
    "dma": 0,
    "truncated": false,
    "input_tokens": 3280,
@@ -2247,8 +2247,8 @@
    "question": "కోలకతా యొక్క ఈడేన్ గార్డెన్స్లో అన్నిటికన్నా విజయవంతమైన రన్ చెస్ ఏ టీం సాధించింది?",
    "gold_sql": "SELECT batting_team, SUM(runs_scored + extra_runs) as chase FROM Deliveries d JOIN Matches m ON d.match_id = m.match_id WHERE m.venue LIKE '%Eden Gardens%' AND d.inning = 4 AND m.match_winner = d.batting_team GROUP BY m.match_id, batting_team ORDER BY chase DESC LIMIT 1",
    "generated_sql": "SELECT d.batting_team AS team,\n       SUM(d.runs_scored + d.extra_runs) AS chase_total\nFROM Matches AS m\nJOIN Deliveries AS d ON d.match_id = m.match_id\nWHERE m.venue LIKE '%Eden Gardens%'\n  AND m.result_type = 'wickets'\n  AND d.batting_team = m.match_winner\n  AND d.inning = (\n      SELECT MAX(last_ball.inning)\n      FROM Deliveries AS last_ball\n      WHERE last_ball.match_id = m.match_id\n  )\nGROUP BY m.match_id, d.batting_team\nORDER BY chase_total DESC, m.match_id\nLIMIT 1;",
-   "ex_correct": 0,
-   "dma": 0,
+   "ex_correct": 1,
+   "dma": 1,
    "truncated": false,
    "input_tokens": 3276,
    "output_tokens": 265,

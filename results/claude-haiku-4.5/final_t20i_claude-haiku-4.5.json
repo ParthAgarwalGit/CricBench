@@ -1,5 +1,5 @@
 {
- "model": "anthropic/claude-haiku-4.5",
+ "model": "claude-haiku-4.5",
  "condition": "SO",
  "condition_meaning": "schema only, no domain knowledge",
  "benchmark": "CricBench T20I, final set: 104 questions x 4 languages = 416 instances",
@@ -9,7 +9,7 @@
  "setting": "temperature 1, no thinking; max output tokens 4096; OpenRouter Batch API; SQL time limit 20 s",
  "summary": {
   "n": 416,
-  "EX": 88.94,
+  "EX": 89.66,
   "DMA": 7.21,
   "by_language": {
    "english": {
@@ -17,15 +17,15 @@
     "DMA": 10.58
    },
    "hindi": {
-    "EX": 86.54,
+    "EX": 87.5,
     "DMA": 9.62
    },
    "telugu": {
-    "EX": 88.46,
+    "EX": 89.42,
     "DMA": 4.81
    },
    "punjabi": {
-    "EX": 91.35,
+    "EX": 92.31,
     "DMA": 3.85
    }
   },
@@ -1036,7 +1036,7 @@
    "question": "ਕਿਹੜੀ ਟੀਮ ਨੇ Oman ਦੇ ਖਿਲਾਫ਼ 20 ਓਵਰਾਂ ਵਿੱਚ ਸਿਰਫ਼ 92 ਰਨ ਬਣਾਉਂਦੇ ਹੋਏ 10 ਲੈੱਗ ਬਾਈ ਦਰਜ ਕੀਤੇ — ਉਸ ਟੀਮ ਦਾ ਨਾਮ, ਮੈਦਾਨ ਅਤੇ ਰਨ ਰੇਟ ਦੱਸੋ?",
    "gold_sql": "SELECT d.batting_team, m.venue, (SUM(d.runs_scored + d.extra_runs) * 6.0 / SUM(CASE WHEN d.wides = 0 AND d.noballs = 0 THEN 1 ELSE 0 END)) AS run_rate FROM Deliveries d JOIN Matches m ON d.match_id = m.match_id WHERE d.bowling_team = 'Oman' GROUP BY d.match_id, d.batting_team, m.venue HAVING SUM(d.legbyes) = 10 AND SUM(d.runs_scored + d.extra_runs) = 92;",
    "generated_sql": "SELECT \n    m.team1 AS batting_team,\n    m.venue,\n    ROUND(92.0 / 20, 2) AS run_rate\nFROM Matches m\nWHERE (m.team1 = 'Oman' OR m.team2 = 'Oman')\nAND EXISTS (\n    SELECT 1\n    FROM Deliveries d\n    WHERE d.match_id = m.match_id\n    AND d.inning = 1\n    AND d.legbyes = 1\n    GROUP BY d.match_id\n    HAVING SUM(d.legbyes) = 10\n)\nAND (\n    SELECT SUM(d.runs_scored + d.extra_runs)\n    FROM Deliveries d\n    WHERE d.match_id = m.match_id\n    AND d.inning = 1\n) = 92\nUNION ALL\nSELECT \n    m.team2 AS batting_team,\n    m.venue,\n    ROUND(92.0 / 20, 2) AS run_rate\nFROM Matches m\nWHERE (m.team1 = 'Oman' OR m.team2 = 'Oman')\nAND EXISTS (\n    SELECT 1\n    FROM Deliveries d\n    WHERE d.match_id = m.match_id\n    AND d.inning = 2\n    AND d.legbyes = 1\n    GROUP BY d.match_id\n    HAVING SUM(d.legbyes) = 10\n)\nAND (\n    SELECT SUM(d.runs_scored + d.extra_runs)\n    FROM Deliveries d\n    WHERE d.match_id = m.match_id\n    AND d.inning = 2\n) = 92;",
-   "ex_correct": 0,
+   "ex_correct": 1,
    "dma": 0,
    "truncated": false,
    "input_tokens": 1012,
@@ -1862,7 +1862,7 @@
    "question": "T20I ఇతిహాసలో 2 టీములు సరిగ్గా 10 పరుగులలో అల్ అవుట్ అయ్యారు. టీముల పేరులు, వ్యతిరేకమైన టీములు, ఓవర్ల సంఖ్య (చట్టబద్ధమైన బంతులను 6తో భాగించి) మరియు ఇన్నింగ్ సంఖ్య రాయండి.",
    "gold_sql": "SELECT batting_team, bowling_team AS opponents, SUM(CASE WHEN wides = 0 AND noballs = 0 THEN 1 ELSE 0 END) / 6.0 AS overs_faced, inning AS innings_number\nFROM Deliveries GROUP BY match_id, inning, batting_team, bowling_team\nHAVING SUM(runs_scored + extra_runs) = 10 AND SUM(CASE WHEN player_out_id IS NOT NULL AND COALESCE(wicket_type,'') NOT IN ('retired hurt','retired not out') THEN 1 ELSE 0 END) = 10 ORDER BY batting_team;",
    "generated_sql": "SELECT \n    m.season,\n    pim.team_name AS team_all_out,\n    CASE \n        WHEN m.team1 = pim.team_name THEN m.team2 \n        ELSE m.team1 \n    END AS opposing_team,\n    CAST(COUNT(CASE WHEN d.wides = 0 AND d.noballs = 0 THEN 1 END) / 6.0 AS INTEGER) AS overs,\n    d.inning\nFROM Deliveries d\nJOIN Matches m ON d.match_id = m.match_id\nJOIN PlayerInMatch pim ON d.match_id = pim.match_id AND d.batting_team = pim.team_name\nWHERE d.inning IN (1, 2)\nGROUP BY d.match_id, d.inning, pim.team_name\nHAVING SUM(d.runs_scored + d.extra_runs) = 10\nAND COUNT(DISTINCT CASE WHEN d.wicket_type IS NOT NULL THEN d.player_out_id END) = 10;",
-   "ex_correct": 0,
+   "ex_correct": 1,
    "dma": 0,
    "truncated": false,
    "input_tokens": 931,
@@ -5040,7 +5040,7 @@
    "question": "कैलेंडर वर्ष 2026 में (2026 में खेले गए मैच) अपने पहले गेंदबाज़ी ओवर में किन गेंदबाज़ों ने सबसे ज़्यादा रन दिए? गेंदबाज़ और उस ओवर में दिए गए रन (बाई और लेग-बाई छोड़कर) बताइए (बराबरी वाले शामिल)।",
    "gold_sql": "WITH bm AS (SELECT d.bowler_id, d.match_id, m.match_date FROM Deliveries d JOIN Matches m ON d.match_id = m.match_id WHERE m.match_date >= '2026-01-01' AND m.match_date < '2027-01-01' GROUP BY d.bowler_id, d.match_id), first_match AS (SELECT bowler_id, match_id FROM (SELECT bowler_id, match_id, ROW_NUMBER() OVER (PARTITION BY bowler_id ORDER BY match_date, match_id) AS rn FROM bm) WHERE rn = 1), fo AS (SELECT bowler_id, match_id, inning, over_number FROM (SELECT d.bowler_id, d.match_id, d.inning, d.over_number, ROW_NUMBER() OVER (PARTITION BY d.bowler_id ORDER BY d.delivery_id) AS rn FROM first_match f JOIN Deliveries d ON d.bowler_id = f.bowler_id AND d.match_id = f.match_id) WHERE rn = 1), runs AS (SELECT fo.bowler_id, SUM(d.runs_scored + d.wides + d.noballs) AS runs_conceded FROM fo JOIN Deliveries d ON d.bowler_id = fo.bowler_id AND d.match_id = fo.match_id AND d.inning = fo.inning AND d.over_number = fo.over_number GROUP BY fo.bowler_id), ranked AS (SELECT *, RANK() OVER (ORDER BY runs_conceded DESC) AS rk FROM runs) SELECT p.player_name, r.runs_conceded FROM ranked r JOIN Players p ON r.bowler_id = p.player_id WHERE r.rk = 1 ORDER BY p.player_name;",
    "generated_sql": "SELECT \n    p.player_name AS bowler_name,\n    SUM(d.runs_scored + d.extra_runs - d.byes - d.legbyes) AS runs_in_first_over\nFROM Deliveries d\nJOIN Matches m ON d.match_id = m.match_id\nJOIN Players p ON d.bowler_id = p.player_id\nWHERE strftime('%Y', m.match_date) = '2026'\n    AND d.over_number = 1\n    AND d.wides = 0\n    AND d.noballs = 0\nGROUP BY d.bowler_id, d.match_id, d.inning\nHAVING runs_in_first_over = (\n    SELECT MAX(total_runs)\n    FROM (\n        SELECT \n            SUM(d2.runs_scored + d2.extra_runs - d2.byes - d2.legbyes) AS total_runs\n        FROM Deliveries d2\n        JOIN Matches m2 ON d2.match_id = m2.match_id\n        WHERE strftime('%Y', m2.match_date) = '2026'\n            AND d2.over_number = 1\n            AND d2.wides = 0\n            AND d2.noballs = 0\n            AND d2.bowler_id = d.bowler_id\n            AND d2.match_id = d.match_id\n            AND d2.inning = d.inning\n    )\n)\nORDER BY runs_in_first_over DESC, p.player_name;",
-   "ex_correct": 0,
+   "ex_correct": 1,
    "dma": 0,
    "truncated": false,
    "input_tokens": 922,

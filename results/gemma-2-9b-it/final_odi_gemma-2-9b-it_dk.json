@@ -1,5 +1,5 @@
 {
- "model": "google/gemma-2-9b-it",
+ "model": "gemma-2-9b-it",
  "condition": "DK",
  "condition_meaning": "schema + domain-knowledge prompt (evaluation_prompts/dk_prompt_odi.sql)",
  "benchmark": "CricBench ODI, final set: 99 questions x 4 languages = 396 instances",

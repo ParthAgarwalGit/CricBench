@@ -9,19 +9,19 @@
  "setting": "OpenRouter sync API; the benchmark's prompts as system and user messages; provider-default reasoning and sampling; max output tokens 16000; SQL time limit 60 s plus one 300 s retry",
  "summary": {
   "n": 528,
-  "EX": 93.37,
+  "EX": 93.94,
   "DMA": 16.86,
   "by_language": {
    "english": {
-    "EX": 94.7,
+    "EX": 95.45,
     "DMA": 22.73
    },
    "hindi": {
-    "EX": 93.18,
+    "EX": 93.94,
     "DMA": 15.15
    },
    "punjabi": {
-    "EX": 90.91,
+    "EX": 91.67,
     "DMA": 13.64
    },
    "telugu": {
@@ -282,7 +282,7 @@
    "question": "Identify the match where a player scored a century in both innings.",
    "gold_sql": "SELECT m.match_id, p.player_name FROM Matches m JOIN (SELECT match_id, striker_id FROM Deliveries WHERE inning IN (1,2) GROUP BY match_id, striker_id HAVING SUM(runs_scored) >= 100 INTERSECT SELECT match_id, striker_id FROM Deliveries WHERE inning IN (3,4) GROUP BY match_id, striker_id HAVING SUM(runs_scored) >= 100) twin ON m.match_id = twin.match_id JOIN Players p ON twin.striker_id = p.player_id",
    "generated_sql": "SELECT DISTINCT m.match_id, m.start_date, m.venue, m.team1, m.team2\nFROM Matches m\nWHERE EXISTS (\n    SELECT 1\n    FROM (\n        SELECT striker_id, inning, SUM(runs_scored + extra_runs) as total_runs\n        FROM Deliveries\n        WHERE match_id = m.match_id\n        GROUP BY striker_id, inning\n        HAVING total_runs >= 100\n    ) inning_runs\n    GROUP BY striker_id\n    HAVING COUNT(DISTINCT inning) = 2\n)\nGROUP BY m.match_id, m.start_date, m.venue, m.team1, m.team2\nHAVING (\n    SELECT COUNT(DISTINCT striker_id)\n    FROM (\n        SELECT striker_id, inning, SUM(runs_scored + extra_runs) as total_runs\n        FROM Deliveries\n        WHERE match_id = m.match_id\n        GROUP BY striker_id, inning\n        HAVING total_runs >= 100\n    ) t1\n    WHERE (\n        SELECT COUNT(DISTINCT inning)\n        FROM (\n            SELECT striker_id, inning, SUM(runs_scored + extra_runs) as total_runs\n            FROM Deliveries\n            WHERE match_id = m.match_id\n            GROUP BY striker_id, inning\n            HAVING total_runs >= 100\n        ) t2\n        WHERE t2.striker_id = t1.striker_id\n    ) = 2\n) > 0;",
-   "ex_correct": 0,
+   "ex_correct": 1,
    "dma": 0,
    "truncated": false,
    "input_tokens": 1040,
@@ -312,7 +312,7 @@
    "question": "ਉਸ ਮੈਚ ਦੀ ਪਛਾਣ ਕਰੋ ਜਿੱਥੇ ਕਿਸੇ ਖਿਡਾਰੀ ਨੇ ਦੋਵੇਂ ਪਾਰੀਆਂ ਵਿੱਚ ਸੈਂਕੜਾ ਲਗਾਇਆ।",
    "gold_sql": "SELECT m.match_id, p.player_name FROM Matches m JOIN (SELECT match_id, striker_id FROM Deliveries WHERE inning IN (1,2) GROUP BY match_id, striker_id HAVING SUM(runs_scored) >= 100 INTERSECT SELECT match_id, striker_id FROM Deliveries WHERE inning IN (3,4) GROUP BY match_id, striker_id HAVING SUM(runs_scored) >= 100) twin ON m.match_id = twin.match_id JOIN Players p ON twin.striker_id = p.player_id",
    "generated_sql": "SELECT DISTINCT m.match_id, m.start_date, m.venue, m.team1, m.team2\nFROM Matches m\nWHERE EXISTS (\n    SELECT 1\n    FROM (\n        SELECT striker_id, inning, SUM(runs_scored + extra_runs) as total_runs\n        FROM Deliveries\n        WHERE match_id = m.match_id\n        AND wides = 0\n        AND noballs = 0\n        GROUP BY striker_id, inning\n        HAVING total_runs >= 100\n    ) inning_scores\n    GROUP BY striker_id\n    HAVING COUNT(DISTINCT inning) >= 2\n)",
-   "ex_correct": 0,
+   "ex_correct": 1,
    "dma": 0,
    "truncated": false,
    "input_tokens": 1169,
@@ -657,7 +657,7 @@
    "question": "वह मैच पहचानें जिसमें एक टीम पहली पारी में 100 से कम रन पर आउट होने के बावजूद जीती।",
    "gold_sql": "SELECT DISTINCT m.match_id, m.venue FROM Matches m JOIN (SELECT d.match_id, d.batting_team, MIN(d.inning) AS inning FROM Deliveries d GROUP BY d.match_id, d.batting_team) fi ON fi.match_id = m.match_id AND fi.batting_team = m.match_winner JOIN Deliveries d ON d.match_id = fi.match_id AND d.inning = fi.inning GROUP BY m.match_id HAVING SUM(d.runs_scored + d.extra_runs) < 100",
    "generated_sql": "SELECT DISTINCT m.match_id, m.start_date, m.venue, m.team1, m.team2, m.match_winner\nFROM Matches m\nWHERE m.match_id IN (\n    SELECT d.match_id\n    FROM Deliveries d\n    WHERE d.inning = 1\n    GROUP BY d.match_id, d.batting_team\n    HAVING SUM(d.runs_scored + d.extra_runs) < 100\n        AND d.batting_team != m.match_winner\n)\nAND m.match_winner IS NOT NULL\nAND m.result_type IN ('runs', 'wickets');",
-   "ex_correct": 0,
+   "ex_correct": 1,
    "dma": 0,
    "truncated": false,
    "input_tokens": 1078,

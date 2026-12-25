@@ -17,7 +17,7 @@ schema, no formulas or few-shot examples) and **schema+domain-knowledge (DK)** p
 
 > **Key finding.** Frontier models almost always write SQL that runs (at least 94% of queries in every run), but even the best run returns the right data for
 > only 72.9% of instances (GPT-6 Luna, agentic with domain knowledge on Test). No single model is best on every format. A compact domain-knowledge prompt raised accuracy in
-> 29 of the 30 model-format pairs with final results for both (the exception is the GPT-6 Luna agent on ODI), but a large domain-reasoning gap remains.
+> 31 of the 32 model-format pairs with final results for both (the exception is the GPT-6 Luna agent on ODI), but a large domain-reasoning gap remains.
 
 ---
 
@@ -58,6 +58,9 @@ CricBench/
 │   ├── claude_client.py         #  Claude via the Claude Code CLI (`claude -p`)
 │   ├── codex_client.py          #  OpenAI Responses API (OpenAI, or OpenRouter for any model it serves)
 │   └── local_client.py          #  OpenAI-compatible chat-completions servers (Ollama, vLLM, ...)
+├── tools/                       # Checks of the published results
+│   ├── rescore_results.py       #  reruns the saved SQL of every final result file and compares the verdicts
+│   └── update_tables.py         #  recomputes the score tables from the result files
 ├── tests/                       # Unit tests: python -m unittest discover tests
 ├── results/                     # Final results per model and format; see results/README.md
 ├── CITATION.cff
@@ -104,19 +107,22 @@ model's SQL and its score for each question. SO = schema only, DK = schema + dom
 
 | Model | Test SO | Test DK | ODI SO | ODI DK | T20I SO | T20I DK | IPL SO | IPL DK |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| GPT-6.2 Sol | 51.5 | 68.9 | 24.2 | 35.9 | 59.4 | 68.5 | 44.0 | – |
+| GPT-6.2 Sol | 51.9 | 69.1 | 24.2 | 35.9 | 59.4 | 68.5 | 44.4 | – |
 | GPT-6 Luna | 39.8 | 64.0 | 20.5 | 30.1 | 55.8 | 69.0 | 27.8 | – |
 | GPT-6 Luna, agentic | 65.9 | 72.9 | 37.1 | 35.4 | 64.4 | 68.8 | 38.5 | – |
-| Claude Sonnet 5.5 | 63.4 | 70.8 | 33.3 | 36.9 | 67.8 | 71.6 | 43.2 | – |
-| DeepSeek V4-Pro | 38.8 | 58.3 | – | – | – | – | – | – |
-| Claude Haiku 4.5 | 16.9 | 44.5 | 7.1 | 20.7 | 7.2 | 23.8 | 7.9 | – |
-| GPT-5.4 Mini | 10.8 | 35.2 | 3.0 | 18.4 | 33.9 | 48.3 | ≥13.2 | – |
+| Claude Sonnet 5.5 | 63.6 | 70.8 | 33.3 | 36.9 | 67.8 | 71.6 | 43.3 | – |
+| DeepSeek V4-Pro | 39.4 | 58.7 | – | – | – | – | – | – |
+| Claude Haiku 4.5 | 16.9 | 44.5 | 7.1 | 20.7 | 7.2 | 23.8 | 8.0 | – |
+| GPT-5.4 Mini | 10.8 | 35.4 | 3.0 | 18.4 | 33.9 | 48.3 | ≥13.3 | – |
+| GPT-5.4 Mini, high reasoning | 36.4 | 61.6 | 18.7 | 29.8 | – | – | – | – |
 | Qwen3-235B | 11.7 | 20.3 | 4.3 | 7.3 | 9.9 | 13.5 | 6.1 | – |
 | Gemma 2 9B | 2.5 | 4.4 | 0.3 | 3.8 | 0.2 | 1.4 | 0.3 | 2.1 |
 | Llama 3.1 8B | 1.5 | 5.3 | 0.0 | 1.8 | 0.0 | 1.9 | 0.5 | 1.8 |
 
 - Confidence intervals and execution accuracy for Test are in [`results/final_test_summary.md`](results/final_test_summary.md).
 - GPT-5.4 Mini's IPL score is a minimum, because many of its saved queries are cut off and cannot be executed.
+- Claude Sonnet 5.5's IPL score includes 135 answers whose SQL was taken from after an explanation; run as returned, as in
+  the other formats, it would be 37.3.
 - Run settings differ between formats, so compare models within a column rather than across formats; see
   [`results/README.md`](results/README.md).
 
@@ -202,8 +208,9 @@ python agentic_eval.py --model openai/gpt-6-luna
 
 The prompt asks for raw SQL only. Responses are scored as returned: SQL inside a code fence is
 extracted, and anything else (an explanation before the query, or a refusal) is executed as is and
-usually fails. `summarize_condition.py` reports how many responses did not start with SQL, so this
-can be reported alongside EX and DMA.
+usually fails. The IPL results are the exception; see [`results/README.md`](results/README.md).
+`summarize_condition.py` reports how many responses did not start with SQL, so this can be reported alongside
+EX and DMA.
 
 ## Data sources
 

@@ -8,27 +8,27 @@
  "metric": "EX = the query executes within the time limit. DMA = the answer contains the gold result: same rows in any order, every gold column present, extra columns and a different column order accepted, floats rounded to 2 decimals (scripts/dma_eval.py). SQL time limit 20 s. Each record's source says how it was scored: executed = its SQL was executed against the gold; stored = its saved SQL is cut at 500 characters, so it keeps the flags set at run time, which need exactly the gold's columns (a lower bound); unscorable = its saved SQL is cut and it has no usable flags, counted as not correct. reextracted = the response began with prose and the SQL was taken from its first SELECT/WITH line",
  "summary": {
   "n": 922,
-  "EX": 98.92,
-  "DMA": 44.03,
+  "EX": 99.13,
+  "DMA": 44.36,
   "by_language": {
    "english": {
     "n": 200,
     "EX": 100.0,
-    "DMA": 51.5
+    "DMA": 52.0
    },
    "hindi": {
     "n": 302,
     "EX": 98.34,
-    "DMA": 46.69
+    "DMA": 47.02
    },
    "telugu": {
     "n": 220,
-    "EX": 98.18,
-    "DMA": 37.73
+    "EX": 98.64,
+    "DMA": 38.18
    },
    "punjabi": {
     "n": 200,
-    "EX": 99.5,
+    "EX": 100.0,
     "DMA": 39.5
    }
   },
@@ -1258,7 +1258,7 @@
    "question": "ਉਹਨਾਂ ਖਿਡਾਰੀਆਂ ਦੇ ਨਾਮ ਦੱਸੋ ਜਿਨ੍ਹਾਂ ਨੇ ਇੱਕੋ IPL ਸੀਜ਼ਨ ਵਿੱਚ 750 ਤੋਂ ਵੱਧ ਰਨ ਬਣਾਏ ਹਨ।",
    "gold_sql": "SELECT\n  T3.\"player_name\",\n  T2.\"season\",\n  SUM(T1.\"runs_scored\")\nFROM Deliveries AS T1\nINNER JOIN Matches AS T2\n  ON T1.\"match_id\" = T2.\"match_id\"\nINNER JOIN Players AS T3\n  ON T1.\"striker_id\" = T3.\"player_id\"\nGROUP BY\n  T2.\"season\",\n  T3.\"player_name\"\nHAVING\n  SUM(T1.\"runs_scored\") > 750\nORDER BY\n  SUM(T1.\"runs_scored\") DESC\nLIMIT 5;",
    "generated_sql": "SELECT p.player_name\nFROM Players AS p\nWHERE EXISTS (\n    SELECT 1\n    FROM Deliveries AS d\n    JOIN Matches AS m ON m.match_id = d.match_id\n    WHERE d.striker_id = p.player_id\n      AND d.inning IN (1, 2)\n    GROUP BY m.season\n    HAVING SUM(d.runs_scored) > 750\n)\nORDER BY p.player_name;",
-   "ex_correct": 0,
+   "ex_correct": 1,
    "dma": 0,
    "source": "executed",
    "reextracted": 0
@@ -8707,7 +8707,7 @@
    "question": "IPL లో ఒక టీముకి వ్యతిరేకంగా 50 కన్నా ఎక్కువ సిక్సులు కొట్టిన అన్నీ క్రీడాకారులు రాయండి.",
    "gold_sql": "SELECT T2.\"player_name\", CASE WHEN T1.\"bowling_team\" IN ('Delhi Daredevils', 'Delhi Capitals') THEN 'Delhi Capitals' WHEN T1.\"bowling_team\" IN ('Kings XI Punjab', 'Punjab Kings') THEN 'Punjab Kings' WHEN T1.\"bowling_team\" IN ('Sunrisers Hyderabad') THEN 'Sunrisers Hyderabad' WHEN T1.\"bowling_team\" IN ('Rising Pune Supergiant', 'Rising Pune Supergiants') THEN 'Rising Pune Supergiant' WHEN T1.\"bowling_team\" IN ('Royal Challengers Bangalore', 'Royal Challengers Bengaluru') THEN 'Royal Challengers Bengaluru' ELSE T1.\"bowling_team\" END AS \"opponent_team\", COUNT(T1.\"delivery_id\") AS \"total_sixes\" FROM Deliveries AS T1 INNER JOIN Players AS T2 ON T1.\"striker_id\" = T2.\"player_id\" WHERE T1.\"runs_scored\" = 6 GROUP BY T2.\"player_name\", \"opponent_team\" HAVING COUNT(T1.\"delivery_id\") >= 50 ORDER BY \"total_sixes\" DESC",
    "generated_sql": "SELECT p.player_name\nFROM Players AS p\nWHERE EXISTS (\n    SELECT 1\n    FROM Deliveries AS d\n    WHERE d.striker_id = p.player_id\n      AND d.runs_scored = 6\n    GROUP BY d.bowling_team\n    HAVING COUNT(*) > 50\n)\nORDER BY p.player_name;",
-   "ex_correct": 0,
+   "ex_correct": 1,
    "dma": 0,
    "source": "executed",
    "reextracted": 0
@@ -10970,7 +10970,7 @@
    "gold_sql": "SELECT d.over_number, SUM(d.runs_scored + d.extra_runs) AS total_runs,\n       CAST(SUM(d.runs_scored + d.extra_runs) AS REAL) / COUNT(DISTINCT d.match_id || '-' || d.inning) AS avg_runs_per_over,\n       COUNT(CASE WHEN d.player_out_id IS NOT NULL AND d.wicket_type <> 'retired hurt' THEN 1 END) AS wickets_fallen\nFROM Deliveries d JOIN Matches m ON d.match_id = m.match_id\nWHERE m.season = '2025' AND d.inning <= 2\nGROUP BY d.over_number ORDER BY total_runs DESC LIMIT 5",
    "generated_sql": "WITH innings_overs AS (\n    SELECT\n        d.match_id,\n        d.inning,\n        d.over_number,\n        SUM(d.runs_scored + d.extra_runs) AS runs,\n        SUM(CASE\n            WHEN d.player_out_id IS NOT NULL\n             AND LOWER(COALESCE(d.wicket_type, '')) <> 'retired hurt'\n            THEN 1 ELSE 0\n        END) AS wickets\n    FROM Deliveries AS d\n    JOIN Matches AS m ON m.match_id = d.match_id\n    WHERE m.season = '2025'\n    GROUP BY d.match_id, d.inning, d.over_number\n)\nSELECT\n    over_number AS over,\n    SUM(runs) AS runs_scored,\n    ROUND(AVG(runs), 2) AS average_runs_per_over,\n    SUM(wickets) AS wickets_fallen\nFROM innings_overs\nGROUP BY over_number\nORDER BY runs_scored DESC, over_number\nLIMIT 5;",
    "ex_correct": 1,
-   "dma": 0,
+   "dma": 1,
    "source": "executed",
    "reextracted": 0
   },
@@ -10983,7 +10983,7 @@
    "gold_sql": "SELECT d.over_number, SUM(d.runs_scored + d.extra_runs) AS total_runs,\n       CAST(SUM(d.runs_scored + d.extra_runs) AS REAL) / COUNT(DISTINCT d.match_id || '-' || d.inning) AS avg_runs_per_over,\n       COUNT(CASE WHEN d.player_out_id IS NOT NULL AND d.wicket_type <> 'retired hurt' THEN 1 END) AS wickets_fallen\nFROM Deliveries d JOIN Matches m ON d.match_id = m.match_id\nWHERE m.season = '2025' AND d.inning <= 2\nGROUP BY d.over_number ORDER BY total_runs DESC LIMIT 5",
    "generated_sql": "WITH innings_overs AS (\n    SELECT\n        d.match_id,\n        d.inning,\n        d.over_number,\n        SUM(d.runs_scored + d.extra_runs) AS total_runs,\n        SUM(CASE\n            WHEN d.player_out_id IS NOT NULL\n             AND LOWER(TRIM(COALESCE(d.wicket_type, ''))) <> 'retired hurt'\n            THEN 1 ELSE 0\n        END) AS wickets\n    FROM Deliveries AS d\n    JOIN Matches AS m ON m.match_id = d.match_id\n    WHERE m.season = '2025'\n    GROUP BY d.match_id, d.inning, d.over_number\n)\nSELECT\n    over_number,\n    SUM(total_runs) AS total_runs,\n    ROUND(AVG(total_runs), 2) AS average_runs_per_over,\n    SUM(wickets) AS wickets\nFROM innings_overs\nGROUP BY over_number\nORDER BY total_runs DESC, over_number ASC\nLIMIT 5;",
    "ex_correct": 1,
-   "dma": 0,
+   "dma": 1,
    "source": "executed",
    "reextracted": 0
   },
@@ -11009,7 +11009,7 @@
    "gold_sql": "SELECT d.over_number, SUM(d.runs_scored + d.extra_runs) AS total_runs,\n       CAST(SUM(d.runs_scored + d.extra_runs) AS REAL) / COUNT(DISTINCT d.match_id || '-' || d.inning) AS avg_runs_per_over,\n       COUNT(CASE WHEN d.player_out_id IS NOT NULL AND d.wicket_type <> 'retired hurt' THEN 1 END) AS wickets_fallen\nFROM Deliveries d JOIN Matches m ON d.match_id = m.match_id\nWHERE m.season = '2025' AND d.inning <= 2\nGROUP BY d.over_number ORDER BY total_runs DESC LIMIT 5",
    "generated_sql": "WITH innings_overs AS (\n    SELECT d.match_id,\n           d.inning,\n           d.over_number,\n           SUM(d.runs_scored + d.extra_runs) AS over_runs,\n           SUM(CASE\n                   WHEN d.player_out_id IS NOT NULL\n                        AND LOWER(COALESCE(d.wicket_type, '')) <> 'retired hurt'\n                   THEN 1 ELSE 0\n               END) AS wickets\n    FROM Deliveries AS d\n    JOIN Matches AS m ON m.match_id = d.match_id\n    WHERE m.season = '2025'\n    GROUP BY d.match_id, d.inning, d.over_number\n)\nSELECT over_number AS over,\n       SUM(over_runs) AS total_runs,\n       ROUND(AVG(over_runs), 2) AS average_runs,\n       SUM(wickets) AS wickets\nFROM innings_overs\nGROUP BY over_number\nORDER BY total_runs DESC, over_number\nLIMIT 5;",
    "ex_correct": 1,
-   "dma": 0,
+   "dma": 1,
    "source": "executed",
    "reextracted": 0
   },

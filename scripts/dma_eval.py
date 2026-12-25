@@ -4,7 +4,8 @@ Data Match Accuracy (DMA): does a predicted query return the gold query's data?
 The gold rows and the predicted rows are compared as values, not as SQL text:
 
 - Rows are compared as a multiset: row order does not matter, duplicate rows do.
-- Floats are rounded to 2 decimals. 5 and 5.0 are equal, and NULL equals only NULL.
+- Floats are rounded to 2 decimals, with ties away from zero as in SQLite's ROUND.
+  5 and 5.0 are equal, and NULL equals only NULL.
 - Every gold column must be in the prediction, but extra predicted columns and a
   different column order are accepted. Column names are not compared.
 
@@ -12,13 +13,23 @@ The columns must match as whole rows: one assignment of gold columns to predicte
 columns has to reproduce all gold rows, with as many predicted rows as gold rows.
 """
 
+import math
 from collections import Counter
+from decimal import ROUND_HALF_UP, Decimal
 from typing import List, Optional
+
+
+def _round2(v: float) -> float:
+    """Round like SQLite's ROUND(v, 2). Python's round() takes 10.125 to 10.12, which
+    would reject a prediction that rounds the same value in SQL and gets 10.13."""
+    if math.isfinite(v) and (v * 8).is_integer():  # only eighths can be exact ties
+        return float(Decimal(v).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP))
+    return round(v, 2)
 
 
 def _normalize(rows) -> List[tuple]:
     return [
-        tuple(round(v, 2) if isinstance(v, float) else v
+        tuple(_round2(v) if isinstance(v, float) else v
               for v in (r if isinstance(r, (list, tuple)) else (r,)))
         for r in rows
     ]

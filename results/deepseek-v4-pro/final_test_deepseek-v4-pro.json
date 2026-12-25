@@ -9,20 +9,20 @@
  "setting": "OpenRouter sync API; the benchmark's prompts as system and user messages; provider-default reasoning and sampling; max output tokens 16000; SQL time limit 60 s plus one 300 s retry",
  "summary": {
   "n": 528,
-  "EX": 98.67,
-  "DMA": 38.83,
+  "EX": 99.24,
+  "DMA": 39.39,
   "by_language": {
    "english": {
-    "EX": 99.24,
-    "DMA": 39.39
+    "EX": 100.0,
+    "DMA": 40.15
    },
    "hindi": {
-    "EX": 98.48,
-    "DMA": 40.91
+    "EX": 99.24,
+    "DMA": 41.67
    },
    "punjabi": {
-    "EX": 98.48,
-    "DMA": 38.64
+    "EX": 99.24,
+    "DMA": 39.39
    },
    "telugu": {
     "EX": 98.48,
@@ -1002,8 +1002,8 @@
    "question": "Which player has the most Test ducks against Australia?",
    "gold_sql": "SELECT p.player_name, COUNT(*) ducks FROM Deliveries d JOIN Players p ON p.player_id = d.player_out_id LEFT JOIN (SELECT match_id, inning, striker_id, SUM(runs_scored) r FROM Deliveries GROUP BY 1,2,3) i ON i.match_id = d.match_id AND i.inning = d.inning AND i.striker_id = d.player_out_id WHERE d.bowling_team = 'Australia' AND COALESCE(i.r, 0) = 0 GROUP BY p.player_id ORDER BY ducks DESC LIMIT 1",
    "generated_sql": "WITH dismissals AS (\n    SELECT d.match_id,\n           d.inning,\n           d.player_out_id AS player_id\n    FROM Deliveries d\n    JOIN Matches m ON m.match_id = d.match_id\n    WHERE m.team_type = 'international'\n      AND d.bowling_team = 'Australia'\n      AND d.batting_team <> 'Australia'\n      AND d.player_out_id IS NOT NULL\n      AND d.wicket_type IS NOT NULL\n      AND d.wicket_type <> 'retired hurt'\n)\nSELECT p.player_name,\n       COUNT(*) AS duck_count\nFROM dismissals ds\nJOIN Players p ON p.player_id = ds.player_id\nWHERE NOT EXISTS (\n    SELECT 1\n    FROM Deliveries d2\n    WHERE d2.match_id = ds.match_id\n      AND d2.inning = ds.inning\n      AND d2.striker_id = ds.player_id\n      AND d2.runs_scored > 0\n)\nGROUP BY p.player_id, p.player_name\nORDER BY duck_count DESC, p.player_name ASC\nLIMIT 1;",
-   "ex_correct": 0,
-   "dma": 0,
+   "ex_correct": 1,
+   "dma": 1,
    "truncated": false,
    "input_tokens": 943,
    "output_tokens": 9772,
@@ -1017,8 +1017,8 @@
    "question": "ऑस्ट्रेलिया के खिलाफ सबसे ज़्यादा टेस्ट डक किस खिलाड़ी के नाम हैं?",
    "gold_sql": "SELECT p.player_name, COUNT(*) ducks FROM Deliveries d JOIN Players p ON p.player_id = d.player_out_id LEFT JOIN (SELECT match_id, inning, striker_id, SUM(runs_scored) r FROM Deliveries GROUP BY 1,2,3) i ON i.match_id = d.match_id AND i.inning = d.inning AND i.striker_id = d.player_out_id WHERE d.bowling_team = 'Australia' AND COALESCE(i.r, 0) = 0 GROUP BY p.player_id ORDER BY ducks DESC LIMIT 1",
    "generated_sql": "SELECT p.player_name, COUNT(*) AS duck_count\nFROM Deliveries d\nJOIN Matches m ON d.match_id = m.match_id\nJOIN Players p ON p.player_id = d.player_out_id\nWHERE d.player_out_id IS NOT NULL\n  AND d.bowling_team = 'Australia'\n  AND m.team_type = 'international'\n  AND COALESCE(d.wicket_type, '') <> 'retired hurt'\n  AND NOT EXISTS (\n      SELECT 1\n      FROM Deliveries d2\n      WHERE d2.match_id = d.match_id\n        AND d2.inning = d.inning\n        AND d2.striker_id = d.player_out_id\n        AND d2.runs_scored > 0\n  )\nGROUP BY p.player_id, p.player_name\nORDER BY duck_count DESC\nLIMIT 1;",
-   "ex_correct": 0,
-   "dma": 0,
+   "ex_correct": 1,
+   "dma": 1,
    "truncated": false,
    "input_tokens": 972,
    "output_tokens": 14181,
@@ -2232,8 +2232,8 @@
    "question": "ਈਡਨ ਗਾਰਡਨ, ਕੋਲਕਾਤਾ ਵਿਖੇ ਕਿਹੜੀ ਟੀਮ ਨੇ ਸਭ ਤੋਂ ਵੱਧ ਰਨ ਦਾ ਪਿੱਛਾ ਕੀਤਾ?",
    "gold_sql": "SELECT batting_team, SUM(runs_scored + extra_runs) as chase FROM Deliveries d JOIN Matches m ON d.match_id = m.match_id WHERE m.venue LIKE '%Eden Gardens%' AND d.inning = 4 AND m.match_winner = d.batting_team GROUP BY m.match_id, batting_team ORDER BY chase DESC LIMIT 1",
    "generated_sql": "SELECT d.batting_team AS team,\n       SUM(d.runs_scored + d.extra_runs) AS total_runs\nFROM Deliveries d\nJOIN Matches m ON m.match_id = d.match_id\nWHERE LOWER(m.venue) = 'eden gardens'\n  AND LOWER(m.city) = 'kolkata'\n  AND m.result_type = 'wickets'\n  AND m.match_winner = d.batting_team\n  AND d.inning = (\n      SELECT MAX(d2.inning)\n      FROM Deliveries d2\n      WHERE d2.match_id = d.match_id\n        AND d2.batting_team = m.match_winner\n  )\nGROUP BY d.match_id, d.batting_team\nORDER BY total_runs DESC\nLIMIT 1;",
-   "ex_correct": 0,
-   "dma": 0,
+   "ex_correct": 1,
+   "dma": 1,
    "truncated": false,
    "input_tokens": 992,
    "output_tokens": 5158,

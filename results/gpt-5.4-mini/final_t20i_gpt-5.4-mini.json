@@ -1,5 +1,5 @@
 {
- "model": "openai/gpt-5.4-mini",
+ "model": "gpt-5.4-mini",
  "condition": "SO",
  "condition_meaning": "schema only, no domain knowledge",
  "benchmark": "CricBench T20I, final set: 104 questions x 4 languages = 416 instances",

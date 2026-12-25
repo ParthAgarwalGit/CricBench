@@ -6,15 +6,16 @@ All numbers are on 132 base questions x 4 languages (English and code-mixed Hind
 
 | Model | EX SO | DMA SO | EX DK | DMA DK | DK − SO [95% CI] |
 |---|---:|---:|---:|---:|---:|
-| GPT-6.2 Sol | 99.1 | 51.5 | 98.9 | 68.9 | +17.4 [+11.7, +23.3] |
+| GPT-6.2 Sol | 99.6 | 51.9 | 99.4 | 69.1 | +17.2 [+11.4, +23.1] |
 | GPT-6 Luna | 100.0 | 39.8 | 98.7 | 64.0 | +24.2 [+17.4, +31.2] |
-| Claude Sonnet 5.5 | 97.9 | 63.4 | 98.1 | 70.8 | +7.4 [+3.2, +11.7] |
-| Claude Haiku 4.5 | 93.4 | 16.9 | 91.3 | 44.5 | +27.7 [+20.8, +34.7] |
-| GPT-5.4 Mini | 96.4 | 10.8 | 95.1 | 35.2 | +24.4 [+18.6, +30.5] |
-| DeepSeek V4-Pro | 98.7 | 38.8 | 98.5 | 58.3 | +19.5 [+13.4, +25.8] |
-| Qwen3-235B | 95.1 | 11.7 | 90.0 | 20.3 | +8.5 [+4.0, +13.3] |
-| Gemma 2 9B | 83.7 | 2.5 | 78.8 | 4.4 | +1.9 [-2.1, +5.9] |
-| Llama 3.1 8B | 79.0 | 1.5 | 78.6 | 5.3 | +3.8 [+1.3, +6.6] |
+| Claude Sonnet 5.5 | 98.1 | 63.6 | 98.1 | 70.8 | +7.2 [+3.0, +11.6] |
+| Claude Haiku 4.5 | 93.9 | 16.9 | 91.7 | 44.5 | +27.7 [+20.8, +34.7] |
+| GPT-5.4 Mini | 96.4 | 10.8 | 95.5 | 35.4 | +24.6 [+18.8, +30.9] |
+| GPT-5.4 Mini, high reasoning | 99.4 | 36.4 | 99.8 | 61.6 | +25.2 [+18.4, +32.2] |
+| DeepSeek V4-Pro | 99.2 | 39.4 | 98.9 | 58.7 | +19.3 [+13.3, +25.8] |
+| Qwen3-235B | 95.1 | 11.7 | 90.2 | 20.3 | +8.5 [+4.0, +13.3] |
+| Gemma 2 9B | 83.7 | 2.5 | 79.0 | 4.4 | +1.9 [-2.1, +5.9] |
+| Llama 3.1 8B | 79.2 | 1.5 | 78.8 | 5.3 | +3.8 [+1.3, +6.6] |
 
 ## Agentic (GPT-6 Luna in text2sql-framework) vs single-shot
 
@@ -27,20 +28,22 @@ All numbers are on 132 base questions x 4 languages (English and code-mixed Hind
 
 | Model | Cond. | English | Hindi | Punjabi | Telugu |
 |---|---|---:|---:|---:|---:|
-| GPT-6.2 Sol | SO | 54.5 | 51.5 | 48.5 | 51.5 |
-| GPT-6.2 Sol | DK | 72.7 | 68.9 | 66.7 | 67.4 |
+| GPT-6.2 Sol | SO | 56.1 | 51.5 | 48.5 | 51.5 |
+| GPT-6.2 Sol | DK | 72.7 | 68.9 | 66.7 | 68.2 |
 | GPT-6 Luna | SO | 43.2 | 37.9 | 40.9 | 37.1 |
 | GPT-6 Luna | DK | 64.4 | 64.4 | 62.1 | 65.2 |
 | GPT-6 Luna agentic | SO | 69.7 | 65.2 | 63.6 | 65.2 |
 | GPT-6 Luna agentic | DK | 74.2 | 71.2 | 75.8 | 70.5 |
-| Claude Sonnet 5.5 | SO | 69.7 | 67.4 | 49.2 | 67.4 |
+| Claude Sonnet 5.5 | SO | 69.7 | 68.2 | 49.2 | 67.4 |
 | Claude Sonnet 5.5 | DK | 75.0 | 73.5 | 62.1 | 72.7 |
 | Claude Haiku 4.5 | SO | 22.7 | 15.2 | 13.6 | 15.9 |
 | Claude Haiku 4.5 | DK | 49.2 | 48.5 | 40.2 | 40.2 |
 | GPT-5.4 Mini | SO | 13.6 | 11.4 | 9.8 | 8.3 |
-| GPT-5.4 Mini | DK | 40.9 | 33.3 | 31.8 | 34.8 |
-| DeepSeek V4-Pro | SO | 39.4 | 40.9 | 38.6 | 36.4 |
-| DeepSeek V4-Pro | DK | 57.6 | 59.1 | 59.1 | 57.6 |
+| GPT-5.4 Mini | DK | 40.9 | 33.3 | 31.8 | 35.6 |
+| GPT-5.4 Mini, high reasoning | SO | 40.2 | 34.1 | 34.8 | 36.4 |
+| GPT-5.4 Mini, high reasoning | DK | 65.2 | 56.8 | 60.6 | 63.6 |
+| DeepSeek V4-Pro | SO | 40.2 | 41.7 | 39.4 | 36.4 |
+| DeepSeek V4-Pro | DK | 57.6 | 59.1 | 59.8 | 58.3 |
 | Qwen3-235B | SO | 20.5 | 10.6 | 7.6 | 8.3 |
 | Qwen3-235B | DK | 26.5 | 20.5 | 12.1 | 22.0 |
 | Gemma 2 9B | SO | 2.3 | 2.3 | 1.5 | 3.8 |
@@ -56,6 +59,7 @@ All numbers are on 132 base questions x 4 languages (English and code-mixed Hind
 - **Claude Sonnet 5.5** (`results/claude-sonnet-5.5/final_test_claude-sonnet-5.5.json`, `_dk.json`): provider-default adaptive thinking (effort high); max output tokens 16000; OpenRouter Batch API (2 answers through the sync endpoint with the same request); SQL time limit 60 s plus one 300 s retry.
 - **Claude Haiku 4.5** (`results/claude-haiku-4.5/final_test_claude-haiku-4.5.json`, `_dk.json`): OpenRouter sync API; the benchmark's prompts as system and user messages; provider-default reasoning and sampling; max output tokens 16000; SQL time limit 60 s plus one 300 s retry.
 - **GPT-5.4 Mini** (`results/gpt-5.4-mini/final_test_gpt-5.4-mini.json`, `_dk.json`): OpenRouter sync API; the benchmark's prompts as system and user messages; provider-default reasoning and sampling; max output tokens 16000; SQL time limit 60 s plus one 300 s retry.
+- **GPT-5.4 Mini, high reasoning** (`results/gpt-5.4-mini/final_test_gpt-5.4-mini_high.json`, `_high_dk.json`): reasoning effort high; otherwise as GPT-5.4 Mini.
 - **DeepSeek V4-Pro** (`results/deepseek-v4-pro/final_test_deepseek-v4-pro.json`, `_dk.json`): OpenRouter sync API; the benchmark's prompts as system and user messages; provider-default reasoning and sampling; max output tokens 16000; SQL time limit 60 s plus one 300 s retry.
 - **Qwen3-235B** (`results/qwen3-235b-a22b-2507/final_test_qwen3-235b-a22b-2507.json`, `_dk.json`): generation settings not recorded; SQL time limit 60 s plus one 300 s retry.
 - **Gemma 2 9B** (`results/gemma-2-9b-it/final_test_gemma-2-9b-it.json`, `_dk.json`): generation settings not recorded; SQL time limit 20 s.

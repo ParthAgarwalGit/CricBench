@@ -8,7 +8,7 @@
  "metric": "EX = the query executes within the time limit. DMA = the answer contains the gold result: same rows in any order, every gold column present, extra columns and a different column order accepted, floats rounded to 2 decimals (scripts/dma_eval.py). SQL time limit 20 s. Each record's source says how it was scored: executed = its SQL was executed against the gold; stored = its saved SQL is cut at 500 characters, so it keeps the flags set at run time, which need exactly the gold's columns (a lower bound); unscorable = its saved SQL is cut and it has no usable flags, counted as not correct. reextracted = the response began with prose and the SQL was taken from its first SELECT/WITH line",
  "summary": {
   "n": 922,
-  "EX": 56.18,
+  "EX": 56.29,
   "DMA": 2.06,
   "by_language": {
    "english": {
@@ -18,7 +18,7 @@
    },
    "hindi": {
     "n": 302,
-    "EX": 54.97,
+    "EX": 55.3,
     "DMA": 1.32
    },
    "telugu": {
@@ -6016,7 +6016,7 @@
    "question": "एक IPL सीज़न में किसी जोड़ी द्वारा 50 से ज़्यादा रनों की सबसे ज़्यादा सलामी साझेदारियाँ।",
    "gold_sql": "WITH FirstWicket AS ( SELECT \"match_id\", \"inning\", MIN(\"delivery_id\") AS first_wicket_delivery FROM \"Deliveries\" WHERE \"player_out_id\" IS NOT NULL GROUP BY \"match_id\", \"inning\" ), OpeningPartnershipRuns AS ( SELECT T1.\"match_id\", T1.\"inning\", SUM(T1.\"runs_scored\" + T1.\"extra_runs\") AS partnership_runs FROM \"Deliveries\" AS T1 LEFT JOIN FirstWicket AS T2 ON T1.\"match_id\" = T2.\"match_id\" AND T1.\"inning\" = T2.\"inning\" WHERE T1.\"delivery_id\" < T2.first_wicket_delivery OR T2.first_wicket_delivery IS NULL GROUP BY T1.\"match_id\", T1.\"inning\" ), FirstBall AS ( SELECT \"match_id\", \"inning\", MIN(\"delivery_id\") AS fb FROM \"Deliveries\" GROUP BY \"match_id\", \"inning\" ), OpeningPairs AS ( SELECT \"match_id\", \"inning\", CASE WHEN \"striker_id\" < \"non_striker_id\" THEN \"striker_id\" ELSE \"non_striker_id\" END AS player1_id, CASE WHEN \"striker_id\" < \"non_striker_id\" THEN \"non_striker_id\" ELSE \"striker_id\" END AS player2_id FROM \"Deliveries\" WHERE \"delivery_id\" IN (SELECT fb FROM FirstBall) ) , Counts AS ( SELECT T5.\"player_name\" AS p1, T6.\"player_name\" AS p2, T4.\"season\" AS season, COUNT(T3.\"match_id\") AS num_50_plus_stands FROM OpeningPartnershipRuns AS T3 INNER JOIN \"Matches\" AS T4 ON T3.\"match_id\" = T4.\"match_id\" INNER JOIN OpeningPairs AS T7 ON T3.\"match_id\" = T7.\"match_id\" AND T3.\"inning\" = T7.\"inning\" INNER JOIN \"Players\" AS T5 ON T7.player1_id = T5.\"player_id\" INNER JOIN \"Players\" AS T6 ON T7.player2_id = T6.\"player_id\" WHERE T3.partnership_runs > 50 GROUP BY T4.\"season\", T5.\"player_name\", T6.\"player_name\" ) SELECT p1, p2, season, num_50_plus_stands FROM Counts WHERE num_50_plus_stands = (SELECT MAX(num_50_plus_stands) FROM Counts)",
    "generated_sql": "SELECT batting_team, striker_id, non_striker_id, SUM(runs_scored) AS partnership_runs\nFROM Deliveries\nJOIN PlayerInMatch ON Deliveries.striker_id = PlayerInMatch.player_id\nWHERE inning = 1\nGROUP BY batting_team, striker_id, non_striker_id\nHAVING SUM(runs_scored) >= 50\nORDER BY partnership_runs DESC;",
-   "ex_correct": 0,
+   "ex_correct": 1,
    "dma": 0,
    "source": "executed",
    "reextracted": 0
