@@ -17,7 +17,7 @@ schema, no formulas or few-shot examples) and **schema+domain-knowledge (DK)** p
 
 > **Key finding.** Frontier models almost always write SQL that runs (at least 94% of queries in every run), but even the best run returns the right data for
 > only 72.9% of instances (GPT-6 Luna, agentic with domain knowledge on Test). No single model is best on every format. A compact domain-knowledge prompt raised accuracy in
-> 29 of the 30 model-format pairs with final results for both (the exception is the GPT-6 Luna agent on ODI), but a large domain-reasoning gap remains.
+> 31 of the 32 model-format pairs with final results for both (the exception is the GPT-6 Luna agent on ODI), but a large domain-reasoning gap remains.
 
 ---
 
@@ -111,6 +111,7 @@ model's SQL and its score for each question. SO = schema only, DK = schema + dom
 | DeepSeek V4-Pro | 38.8 | 58.3 | – | – | – | – | – | – |
 | Claude Haiku 4.5 | 16.9 | 44.5 | 7.1 | 20.7 | 7.2 | 23.8 | 7.9 | – |
 | GPT-5.4 Mini | 10.8 | 35.2 | 3.0 | 18.4 | 33.9 | 48.3 | ≥13.2 | – |
+| GPT-5.4 Mini, high reasoning | 36.4 | 61.6 | 18.7 | 29.8 | – | – | – | – |
 | Qwen3-235B | 11.7 | 20.3 | 4.3 | 7.3 | 9.9 | 13.5 | 6.1 | – |
 | Gemma 2 9B | 2.5 | 4.4 | 0.3 | 3.8 | 0.2 | 1.4 | 0.3 | 2.1 |
 | Llama 3.1 8B | 1.5 | 5.3 | 0.0 | 1.8 | 0.0 | 1.9 | 0.5 | 1.8 |
