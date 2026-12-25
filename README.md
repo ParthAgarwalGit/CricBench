@@ -117,6 +117,8 @@ model's SQL and its score for each question. SO = schema only, DK = schema + dom
 
 - Confidence intervals and execution accuracy for Test are in [`results/final_test_summary.md`](results/final_test_summary.md).
 - GPT-5.4 Mini's IPL score is a minimum, because many of its saved queries are cut off and cannot be executed.
+- Claude Sonnet 5.5's IPL score includes 135 answers whose SQL was taken from after an explanation; run as returned, as in
+  the other formats, it would be 37.2.
 - Run settings differ between formats, so compare models within a column rather than across formats; see
   [`results/README.md`](results/README.md).
 
@@ -202,8 +204,9 @@ python agentic_eval.py --model openai/gpt-6-luna
 
 The prompt asks for raw SQL only. Responses are scored as returned: SQL inside a code fence is
 extracted, and anything else (an explanation before the query, or a refusal) is executed as is and
-usually fails. `summarize_condition.py` reports how many responses did not start with SQL, so this
-can be reported alongside EX and DMA.
+usually fails. The IPL results are the exception; see [`results/README.md`](results/README.md).
+`summarize_condition.py` reports how many responses did not start with SQL, so this can be reported alongside
+EX and DMA.
 
 ## Data sources
 

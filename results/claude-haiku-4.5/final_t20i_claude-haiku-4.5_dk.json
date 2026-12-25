@@ -1,5 +1,5 @@
 {
- "model": "anthropic/claude-haiku-4.5",
+ "model": "claude-haiku-4.5",
  "condition": "DK",
  "condition_meaning": "schema + domain-knowledge prompt (evaluation_prompts/dk_prompt_t20i.sql)",
  "benchmark": "CricBench T20I, final set: 104 questions x 4 languages = 416 instances",

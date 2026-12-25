@@ -1,5 +1,5 @@
 {
- "model": "openai/gpt-6-luna",
+ "model": "gpt-6-luna",
  "condition": "SO",
  "condition_meaning": "schema only, no domain knowledge",
  "benchmark": "CricBench T20I, final set: 104 questions x 4 languages = 416 instances",

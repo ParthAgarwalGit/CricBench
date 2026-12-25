@@ -34,7 +34,8 @@ def execute_sql(
 
     - Read-only connection
     - Timeout: a progress handler interrupts the statement at the deadline
-    - Any error or timeout -> return None (execution failure)
+    - Any error or timeout, or SQL without a result set (empty, only a comment) -> return None
+      (execution failure)
 
     Args:
         db_path: Path to SQLite database
@@ -58,7 +59,10 @@ def execute_sql(
                 # every query after it.
                 conn.set_progress_handler(lambda: time.monotonic() > deadline, 10_000)
                 try:
-                    result[0] = conn.execute(sql_query).fetchall()
+                    cursor = conn.execute(sql_query)
+                    if cursor.description is None:  # e.g. only a comment: SQLite runs it, but it is no query
+                        raise ValueError("the SQL returns no result set")
+                    result[0] = cursor.fetchall()
                 finally:
                     conn.close()
             except Exception as e:
