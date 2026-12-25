@@ -1,5 +1,5 @@
 {
- "model": "openai/gpt-6-luna",
+ "model": "gpt-6-luna",
  "condition": "SO",
  "condition_meaning": "schema only, no domain knowledge",
  "benchmark": "CricBench T20I, final set: 104 questions x 4 languages = 416 instances",
@@ -9,7 +9,7 @@
  "setting": "reasoning effort medium; max output tokens 4096; OpenRouter direct requests; SQL time limit 20 s",
  "summary": {
   "n": 416,
-  "EX": 96.39,
+  "EX": 96.63,
   "DMA": 55.77,
   "by_language": {
    "english": {
@@ -17,7 +17,7 @@
     "DMA": 63.46
    },
    "hindi": {
-    "EX": 96.15,
+    "EX": 97.12,
     "DMA": 53.85
    },
    "telugu": {
@@ -2464,7 +2464,7 @@
    "question": "वाईएम नकान्या ने सबसे कम कैलेंडर समय में 50 विकेट लिए। सटीक दिनों की गणना कीजिए, उसका देश, मैच, और उपलब्धि की तारीख बताइए।",
    "gold_sql": "WITH BowlerMatchStats AS (SELECT pim.player_id, pim.team_name AS country, m.match_id, m.match_date, SUM(CASE WHEN d.player_out_id IS NOT NULL AND d.wicket_type NOT IN ('run out', 'retired hurt', 'retired out', 'obstructing the field') THEN 1 ELSE 0 END) AS wickets FROM PlayerInMatch pim JOIN Matches m ON pim.match_id = m.match_id LEFT JOIN Deliveries d ON m.match_id = d.match_id AND pim.player_id = d.bowler_id JOIN Players p ON pim.player_id = p.player_id WHERE p.player_name = 'YM Nkanya' GROUP BY pim.player_id, pim.team_name, m.match_id, m.match_date), RunningStats AS (SELECT player_id, country, match_date, ROW_NUMBER() OVER(PARTITION BY player_id ORDER BY match_date, match_id) AS match_number, SUM(wickets) OVER(PARTITION BY player_id ORDER BY match_date, match_id) AS cumulative_wickets, MIN(match_date) OVER(PARTITION BY player_id) AS debut_date FROM BowlerMatchStats), Milestone AS (SELECT player_id, country, match_number, match_date, debut_date, ROW_NUMBER() OVER(PARTITION BY player_id ORDER BY match_number ASC) as rn FROM RunningStats WHERE cumulative_wickets >= 50) SELECT CAST(julianday(m.match_date) - julianday(m.debut_date) AS INTEGER) AS exact_days, m.country, m.match_number AS matches, m.match_date AS achievement_date FROM Milestone m WHERE m.rn = 1;",
    "generated_sql": "WITH bowler_wickets AS (\n    SELECT\n        d.bowler_id,\n        d.match_id,\n        m.match_date,\n        ROW_NUMBER() OVER (\n            PARTITION BY d.bowler_id\n            ORDER BY m.match_date, d.match_id, d.inning, d.over_number, d.ball_number, d.delivery_id\n        ) AS wicket_number\n    FROM Deliveries AS d\n    JOIN Matches AS m ON m.match_id = d.match_id\n    WHERE d.wides = 0\n      AND d.noballs = 0\n      AND d.wicket_type IS NOT NULL\n      AND d.wicket_type NOT IN ('run out', 'retired hurt', 'obstructing the field')\n),\nmilestone AS (\n    SELECT bowler_id, match_id, match_date\n    FROM bowler_wickets\n    WHERE wicket_number = 50\n),\nfirst_wicket AS (\n    SELECT bowler_id, match_date AS first_wicket_date\n    FROM bowler_wickets\n    WHERE wicket_number = 1\n)\nSELECT\n    p.player_name,\n    pim.team_name AS country,\n    CAST(julianday(ms.match_date) - julianday(fw.first_wicket_date) AS INTEGER) AS calendar_days,\n    (\n        SELECT COUNT(DISTINCT d.match_id)\n        FROM Deliveries AS d\n        JOIN Matches AS m ON m.match_id = d.match_id\n        WHERE d.bowler_id = ms.bowler_id\n          AND (\n              m.match_date < ms.match_date\n              OR (m.match_date = ms.match_date AND d.match_id <= ms.match_id)\n          )\n    ) AS matches,\n    ms.match_date AS achievement_date\nFROM milestone AS ms\nJOIN first_wicket AS fw ON fw.bowler_id = ms.bowler_id\nJOIN Players AS p ON p.player_id = ms.bowler_id\nJOIN PlayerInMatch AS pim\n  ON pim.player_id = ms.bowler_id\n AND pim.match_id = ms.match_id\nORDER BY calendar_days, matches, p.player_name\nLIMIT 1;",
-   "ex_correct": 0,
+   "ex_correct": 1,
    "dma": 0,
    "truncated": false,
    "input_tokens": 641,

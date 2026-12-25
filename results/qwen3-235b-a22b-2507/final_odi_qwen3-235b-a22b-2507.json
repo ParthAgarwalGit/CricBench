@@ -1,5 +1,5 @@
 {
- "model": "qwen/qwen3-235b-a22b-2507",
+ "model": "qwen3-235b-a22b-2507",
  "condition": "SO",
  "condition_meaning": "schema only, no domain knowledge",
  "benchmark": "CricBench ODI, final set: 99 questions x 4 languages = 396 instances",

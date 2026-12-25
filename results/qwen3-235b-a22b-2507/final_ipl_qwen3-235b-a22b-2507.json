@@ -8,17 +8,17 @@
  "metric": "EX = the query executes within the time limit. DMA = the answer contains the gold result: same rows in any order, every gold column present, extra columns and a different column order accepted, floats rounded to 2 decimals (scripts/dma_eval.py). SQL time limit 20 s. Each record's source says how it was scored: executed = its SQL was executed against the gold; stored = its saved SQL is cut at 500 characters, so it keeps the flags set at run time, which need exactly the gold's columns (a lower bound); unscorable = its saved SQL is cut and it has no usable flags, counted as not correct. reextracted = the response began with prose and the SQL was taken from its first SELECT/WITH line",
  "summary": {
   "n": 895,
-  "EX": 91.28,
+  "EX": 91.51,
   "DMA": 6.15,
   "by_language": {
    "english": {
     "n": 200,
-    "EX": 91.5,
+    "EX": 92.0,
     "DMA": 6.0
    },
    "hindi": {
     "n": 278,
-    "EX": 89.93,
+    "EX": 90.29,
     "DMA": 6.83
    },
    "telugu": {
@@ -3539,7 +3539,7 @@
    "question": "List the top 5 players who have missed the most matches between 2 appearances for a franchise.",
    "gold_sql": "WITH PlayerMatchDates AS (\n  SELECT\n    T1.\"player_id\",\n    T1.\"team_name\",\n    T2.\"match_date\"\n  FROM \"PlayerInMatch\" AS T1\n  INNER JOIN \"Matches\" AS T2\n    ON T1.\"match_id\" = T2.\"match_id\"\n), PlayerConsecutiveAppearances AS (\n  SELECT\n    \"player_id\",\n    \"team_name\",\n    \"match_date\",\n    LEAD(\"match_date\", 1) OVER (PARTITION BY \"player_id\", \"team_name\" ORDER BY \"match_date\") AS \"next_match_date\"\n  FROM PlayerMatchDates\n)\nSELECT\n  T3.\"player_name\",\n  T1.\"team_name\",\n  (\n    SELECT\n      COUNT(T2.\"match_id\")\n    FROM \"Matches\" AS T2\n    WHERE\n      (\n        T2.\"team1\" = T1.\"team_name\" OR T2.\"team2\" = T1.\"team_name\"\n      )\n      AND T2.\"match_date\" > T1.\"match_date\"\n      AND T2.\"match_date\" < T1.\"next_match_date\"\n  ) AS \"missed_matches\"\nFROM PlayerConsecutiveAppearances AS T1\nINNER JOIN \"Players\" AS T3\n  ON T1.\"player_id\" = T3.\"player_id\"\nWHERE\n  T1.\"next_match_date\" IS NOT NULL\nORDER BY\n  \"missed_matches\" DESC\nLIMIT 5;",
    "generated_sql": "WITH PlayerAppearances AS (\n    SELECT \n        p.player_id,\n        p.player_name,\n        pm.team_name,\n        m.match_id,\n        m.match_date,\n        ROW_NUMBER() OVER (PARTITION BY p.player_id, pm.team_name ORDER BY m.match_date) as appearance_order\n    FROM Players p\n    JOIN PlayerInMatch pm ON p.player_id = pm.player_id\n    JOIN Matches m ON pm.match_id = m.match_id\n),\nConsecutiveGaps AS (\n    SELECT \n        pa1.player_id,\n        pa1.player_name,\n        pa1.team_name,\n        pa1.match_date as first_appearance,\n        pa2.match_date as next_appearance,\n        (julianday(pa2.match_date) - julianday(pa1.match_date)) as gap_days\n    FROM PlayerAppearances pa1\n    JOIN PlayerAppearances pa2 \n        ON pa1.player_id = pa2.player_id \n        AND pa1.team_name = pa2.team_name \n        AND pa2.appearance_order = pa1.appearance_order + 1\n),\nTotalMissedMatches AS (\n    SELECT \n        cg.player_id,\n        cg.player_name,\n        cg.team_name,\n        COUNT(m.match_id) as missed_matches\n    FROM ConsecutiveGaps cg\n    JOIN Matches m \n        ON m.match_date > cg.first_appearance \n        AND m.match_date < cg.next_appearance\n        AND m.team1 = cg.team_name OR m.team2 = cg.team_name\n    GROUP BY cg.player_id, cg.player_name, cg.team_name\n),\nRankedPlayers AS (\n    SELECT \n        player_id,\n        player_name,\n        team_name,\n        missed_matches,\n        RANK() OVER (ORDER BY missed_matches DESC) as rank\n    FROM TotalMissedMatches\n)\nSELECT player_name\nFROM RankedPlayers\nWHERE rank <= 5;",
-   "ex_correct": 0,
+   "ex_correct": 1,
    "dma": 0,
    "source": "executed",
    "reextracted": 0
@@ -5749,7 +5749,7 @@
    "question": "*एक जोड़ी द्वारा 5 सबसे ज़्यादा 100+ रन की साझेदारियाँ**",
    "gold_sql": "WITH PartnershipRuns AS (\n  SELECT\n    \"match_id\",\n    CASE WHEN \"striker_id\" < \"non_striker_id\" THEN \"striker_id\" ELSE \"non_striker_id\" END AS player1_id,\n    CASE WHEN \"striker_id\" < \"non_striker_id\" THEN \"non_striker_id\" ELSE \"striker_id\" END AS player2_id,\n    SUM(\"runs_scored\" + \"extra_runs\") AS partnership_runs\n  FROM \"Deliveries\"\n  GROUP BY\n    \"match_id\",\n    player1_id,\n    player2_id\n  HAVING\n    partnership_runs >= 100\n)\nSELECT\n  p1.\"player_name\",\n  p2.\"player_name\",\n  COUNT(*) AS \"num_100_plus_partnerships\"\nFROM PartnershipRuns AS pr\nJOIN \"Players\" AS p1\n  ON pr.player1_id = p1.\"player_id\"\nJOIN \"Players\" AS p2\n  ON pr.player2_id = p2.\"player_id\"\nGROUP BY\n  p1.\"player_name\",\n  p2.\"player_name\"\nORDER BY\n  \"num_100_plus_partnerships\" DESC\nLIMIT 5;",
    "generated_sql": "SELECT \n    p1.player_name AS player1_name,\n    p2.player_name AS player2_name,\n    COUNT(*) AS partnership_count\nFROM \n    Deliveries d1\nJOIN \n    Deliveries d2 ON d1.match_id = d2.match_id AND d1.inning = d2.inning\nJOIN \n    Players p1 ON d1.striker_id = p1.player_id\nJOIN \n    Players p2 ON d2.striker_id = p2.player_id\nWHERE \n    d1.striker_id < d2.striker_id\nGROUP BY \n    d1.striker_id, d2.striker_id\nHAVING \n    SUM(d1.runs_scored + d2.runs_scored) >= 100\nORDER BY \n    partnership_count DESC\nLIMIT 5;",
-   "ex_correct": 0,
+   "ex_correct": 1,
    "dma": 0,
    "source": "executed",
    "reextracted": 0

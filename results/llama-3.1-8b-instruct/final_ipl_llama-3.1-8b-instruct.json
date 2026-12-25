@@ -8,7 +8,7 @@
  "metric": "EX = the query executes within the time limit. DMA = the answer contains the gold result: same rows in any order, every gold column present, extra columns and a different column order accepted, floats rounded to 2 decimals (scripts/dma_eval.py). SQL time limit 20 s. Each record's source says how it was scored: executed = its SQL was executed against the gold; stored = its saved SQL is cut at 500 characters, so it keeps the flags set at run time, which need exactly the gold's columns (a lower bound); unscorable = its saved SQL is cut and it has no usable flags, counted as not correct. reextracted = the response began with prose and the SQL was taken from its first SELECT/WITH line",
  "summary": {
   "n": 922,
-  "EX": 55.1,
+  "EX": 55.21,
   "DMA": 0.54,
   "by_language": {
    "english": {
@@ -28,7 +28,7 @@
    },
    "punjabi": {
     "n": 200,
-    "EX": 54.5,
+    "EX": 55.0,
     "DMA": 1.0
    }
   },
@@ -9513,7 +9513,7 @@
    "question": "ਖੇਡੀਆਂ ਗਈਆਂ ਗੇਂਦਾਂ ਦੇ ਅਧਾਰ 'ਤੇ 4000 ਰਨ ਤੱਕ ਪਹੁੰਚਣ ਵਾਲੇ 4 ਸਭ ਤੋਂ ਤੇਜ਼ ਬੱਲੇਬਾਜ਼।",
    "gold_sql": "WITH Deliveries AS (SELECT * FROM main.Deliveries WHERE inning <= 2),\nCumulativeData AS (\n  SELECT\n    T1.\"striker_id\",\n    SUM(T1.\"runs_scored\") OVER (PARTITION BY T1.\"striker_id\" ORDER BY T2.\"match_date\", T1.\"delivery_id\") AS \"cumulative_runs\",\n    SUM(CASE WHEN T1.\"wides\" = 0 THEN 1 ELSE 0 END) OVER (PARTITION BY T1.\"striker_id\" ORDER BY T2.\"match_date\", T1.\"delivery_id\") AS \"cumulative_balls\"\n  FROM Deliveries AS T1\n  INNER JOIN Matches AS T2\n    ON T1.\"match_id\" = T2.\"match_id\"\n), MilestoneReached AS (\n  SELECT\n    \"striker_id\",\n    MIN(\"cumulative_balls\") AS \"balls_to_4000\"\n  FROM CumulativeData\n  WHERE\n    \"cumulative_runs\" >= 4000\n  GROUP BY\n    \"striker_id\"\n)\nSELECT\n  T3.\"player_name\",\n  T4.\"balls_to_4000\"\nFROM MilestoneReached AS T4\nINNER JOIN Players AS T3\n  ON T4.\"striker_id\" = T3.\"player_id\"\nORDER BY\n  T4.\"balls_to_4000\"\nLIMIT 4;",
    "generated_sql": "SELECT \n    p.player_name AS \"Player Name\",\n    (SELECT COUNT(*) FROM Deliveries d WHERE d.striker_id = p.player_id AND d.runs_scored + d.extra_runs >= 4000) AS \"Balls to 4000 Runs\"\nFROM \n    Players p",
-   "ex_correct": 0,
+   "ex_correct": 1,
    "dma": 0,
    "source": "executed",
    "reextracted": 0

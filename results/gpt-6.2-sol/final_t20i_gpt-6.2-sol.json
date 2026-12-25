@@ -1,5 +1,5 @@
 {
- "model": "openai/gpt-6.2-sol",
+ "model": "gpt-6.2-sol",
  "condition": "SO",
  "condition_meaning": "schema only, no domain knowledge",
  "benchmark": "CricBench T20I, final set: 104 questions x 4 languages = 416 instances",
@@ -9,11 +9,11 @@
  "setting": "reasoning effort medium; max output tokens 4096; OpenRouter Batch API; SQL time limit 20 s",
  "summary": {
   "n": 416,
-  "EX": 99.04,
+  "EX": 98.8,
   "DMA": 59.38,
   "by_language": {
    "english": {
-    "EX": 100.0,
+    "EX": 99.04,
     "DMA": 65.38
    },
    "hindi": {
@@ -1218,7 +1218,7 @@
    "question": "In T20I career bowling history, which spinner has bowled the most balls despite never taking a five-wicket haul, name his country, wickets, economy?",
    "gold_sql": "WITH MatchWickets AS (SELECT match_id, bowler_id, bowling_team, SUM(CASE WHEN wicket_type NOT IN ('run out', 'retired hurt', 'obstructing the field', 'retired out') AND wicket_type IS NOT NULL THEN 1 ELSE 0 END) AS match_wkts, SUM(CASE WHEN wides = 0 AND noballs = 0 THEN 1 ELSE 0 END) AS match_balls, SUM(runs_scored + wides + noballs) AS match_runs FROM Deliveries GROUP BY match_id, bowler_id, bowling_team) SELECT p.player_name, MAX(mw.bowling_team) AS country, SUM(mw.match_wkts) AS wickets, (SUM(mw.match_runs) * 6.0 / NULLIF(SUM(mw.match_balls), 0)) AS economy FROM MatchWickets mw JOIN Players p ON mw.bowler_id = p.player_id GROUP BY mw.bowler_id, p.player_name HAVING MAX(mw.match_wkts) < 5 ORDER BY SUM(mw.match_balls) DESC LIMIT 1;",
    "generated_sql": "-- This schema does not identify bowling styles or distinguish T20Is from other matches, so it cannot reliably answer the question.",
-   "ex_correct": 1,
+   "ex_correct": 0,
    "dma": 0,
    "truncated": false,
    "input_tokens": 629,

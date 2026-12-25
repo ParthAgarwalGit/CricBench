@@ -8,7 +8,7 @@
  "setting": "generation settings not recorded; SQL time limit 20 s",
  "summary": {
   "n": 528,
-  "EX": 78.79,
+  "EX": 78.98,
   "DMA": 4.36,
   "by_language": {
    "english": {
@@ -16,7 +16,7 @@
     "DMA": 5.3
    },
    "hindi": {
-    "EX": 78.79,
+    "EX": 79.55,
     "DMA": 3.79
    },
    "punjabi": {
@@ -316,7 +316,7 @@
    "question": "वे मैच सूचीबद्ध करें जिनमें 'प्लेयर ऑफ द मैच' हारने वाली टीम से था।",
    "gold_sql": "SELECT m.match_id, m.venue, p.player_name FROM Matches m JOIN Players p ON m.player_of_match_id = p.player_id JOIN PlayerInMatch pim ON m.match_id = pim.match_id AND p.player_id = pim.player_id WHERE m.match_winner IS NOT NULL AND pim.team_name != m.match_winner",
    "generated_sql": "SELECT m.match_id\nFROM Matches m\nJOIN PlayerInMatch pim ON m.match_id = pim.match_id\nWHERE m.player_of_match_id IN (SELECT player_id FROM PlayerInMatch WHERE team_name = m.team2)\nAND m.result_type != 'draw'\nAND m.result_type != 'tie'\nAND m.result_type != 'no result';",
-   "ex_correct": 0,
+   "ex_correct": 1,
    "dma": 0,
    "truncated": false
   },
