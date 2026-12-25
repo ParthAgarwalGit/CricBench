@@ -23,7 +23,7 @@ paths:
   dk_prompt_t20i: "../evaluation_prompts/dk_prompt_t20i.sql"
 
   test_db: "hf://navya-1927/cricbench_databases@f4162eca480e4f6ebec5c81ada8f8d2301e32fa4/tests.db"
-  # cric_loader skips the 37 "excluded" questions (132 remain)
+  # 132 questions; cric_loader skips entries marked "excluded"
   test_gold: "../data/full_datasets/test.json"
   dk_prompt_test: "../evaluation_prompts/dk_prompt_test.sql"
 

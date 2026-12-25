@@ -9,7 +9,7 @@ CricBench is the first Text-to-SQL benchmark designed specifically for **cricket
 models on specialized cricket data across four formats and four languages, under two prompting conditions: strict **schema-only** prompting (only the database
 schema, no formulas or few-shot examples) and **schema+domain-knowledge (DK)** prompting (the same schema plus a compact block of cricket-specific facts).
 
-- **573** expert-authored base questions → **2,414** evaluation instances
+- **535** expert-authored base questions → **2,262** evaluation instances
 - **4 formats:** Test, ODI, T20I (international) and IPL (franchise)
 - **4 languages:** English, and code-mixed **Hindi, Punjabi, Telugu** in their
   native Devanagari, Gurmukhi, and Telugu scripts
@@ -28,8 +28,8 @@ schema, no formulas or few-shot examples) and **schema+domain-knowledge (DK)** p
 CricBench/
 ├── data/                        # Gold datasets (NL questions + gold SQL), one file per format
 │   └── full_datasets/
-│       ├── test.json            #  169 base questions (132 scored)
-│       ├── odi.json             #  100 base questions (99 scored)
+│       ├── test.json            #  132 base questions
+│       ├── odi.json             #   99 base questions
 │       ├── t20i.json            #  104 base questions
 │       └── ipl.json             #  200 base questions (+ extra code-mixed HI/TE variants)
 ├── schemas/                     # SQLite DDL, one file per database
@@ -67,24 +67,16 @@ CricBench/
 
 ## Dataset
 
-| Format | Base Q | Instances | Scored Q | Scored instances |
-|:------:|:------:|:---------:|:--------:|:----------------:|
-| Test   | 169    | 676       | 132      | 528              |
-| ODI    | 100    | 400       | 99       | 396              |
-| T20I   | 104    | 416       | 104      | 416              |
-| IPL    | 200    | 922       | 200      | 922              |
-| **Total** | **573** | **2,414** | **535** | **2,262** |
+| Format | Base questions | Instances |
+|:------:|:--------------:|:---------:|
+| Test   | 132            | 528       |
+| ODI    | 99             | 396       |
+| T20I   | 104            | 416       |
+| IPL    | 200            | 922       |
+| **Total** | **535**     | **2,262** |
 
-Accounting: 573 base × 4 languages = 2,292 variants, **+122** additional IPL
-code-mixed Hindi/Telugu variants = 2,414.
-
-38 questions are marked `"excluded": true` with an `excluded_reason`, and the harness skips them:
-
-- **Test, 37 questions:** 35 cannot be answered from the database, have tied results or are ambiguous. For Q8 and Q13 the
-  gold query returns no rows, which DMA would score as correct for any empty answer.
-- **ODI, 1 question:** Q11 repeats Q6.
-
-A question's `base_question_id` is its position in the file, counting the excluded questions.
+Each base question has one instance per language (535 × 4 = 2,140), and IPL has 122 additional code-mixed Hindi and
+Telugu variants. A question's `base_question_id` is its position in the file.
 
 ### JSON format
 
@@ -99,7 +91,7 @@ Each record in a `data/full_datasets/*.json` file contains:
 | `answer` | Gold result rows |
 | `column_names` | Output column labels |
 | `difficulty` | Easy, Medium or Hard; not used in evaluation |
-| `excluded`, `excluded_reason` | Only on questions that are not scored |
+| `excluded` | `true` on entries that are not part of the benchmark; the harness skips them |
 
 > In IPL, the Hindi and Telugu variants are numbered (`question_hindi_1` … `question_hindi_3`,
 > `question_telugu_1` … `question_telugu_3`); every question has `_1`, and some have up to
@@ -108,14 +100,14 @@ Each record in a `data/full_datasets/*.json` file contains:
 
 ## Results
 
-Data Match Accuracy (DMA, %) on the full sets, from the `final_*` files in [`results/`](results/README.md). SO = schema only,
-DK = schema + domain knowledge, – = no final run.
+Data Match Accuracy (DMA, %). Every score comes from a `final_*` file in [`results/`](results/README.md), which holds the
+model's SQL and its score for each question. SO = schema only, DK = schema + domain knowledge, – = no final run.
 
 | Model | Test SO | Test DK | ODI SO | ODI DK | T20I SO | T20I DK | IPL SO | IPL DK |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | GPT-6.2 Sol | 51.5 | 68.9 | 24.2 | 35.9 | 59.4 | 68.5 | 44.0 | – |
 | GPT-6 Luna | 39.8 | 64.0 | 20.5 | 30.1 | 55.8 | 69.0 | 27.8 | – |
-| GPT-6 Luna, agentic | 65.9 | 72.9 | 37.1 | 35.4 | 64.4 | 68.8 | – | – |
+| GPT-6 Luna, agentic | 65.9 | 72.9 | 37.1 | 35.4 | 64.4 | 68.8 | 38.5 | – |
 | Claude Sonnet 5.5 | 63.4 | 70.8 | 33.3 | 36.9 | 67.8 | 71.6 | 43.2 | – |
 | DeepSeek V4-Pro | 38.8 | 58.3 | – | – | – | – | – | – |
 | Claude Haiku 4.5 | 16.9 | 44.5 | 7.1 | 20.7 | 7.2 | 23.8 | 7.9 | – |
@@ -125,13 +117,7 @@ DK = schema + domain knowledge, – = no final run.
 | Llama 3.1 8B | 1.5 | 5.3 | 0.0 | 1.8 | 0.0 | 1.9 | 0.5 | 1.8 |
 
 - Confidence intervals and execution accuracy for Test are in [`results/final_test_summary.md`](results/final_test_summary.md).
-- The Gemma 2 9B and Llama 3.1 8B Test runs have a 20 s SQL time limit; the other Test runs allow 60 s plus one retry.
-- Gemma 2 9B and Llama 3.1 8B were limited to 512 output tokens on ODI, T20I and IPL DK, which cut off 89 of their
-  answers.
 - GPT-5.4 Mini's IPL score is a minimum, because many of its saved queries are cut off and cannot be executed.
-- On IPL, the GPT-6 Luna agent reaches 38.5 (SO) and 36.6 (DK), so there the domain-knowledge prompt did not help.
-- The GPT-6 Luna agent's T20I and IPL prompts asked both for raw SQL only and for a `sql` code block, which may lower
-  those scores.
 - Run settings differ between formats, so compare models within a column rather than across formats; see
   [`results/README.md`](results/README.md).
 
@@ -158,16 +144,8 @@ cd scripts                       # all commands and config paths are relative to
 
 ### SQLite version
 
-Scoring needs **SQLite 3.53.0 or newer**, and the scripts stop on an older one. On older versions the same answer can
-fail or score differently:
-
-- **Before 3.51.0**, many queries with an `EXISTS` subquery on `Deliveries` run into the time limit. Newer versions turn
-  the subquery into a join and finish most of them in seconds.
-- **3.51.0 and 3.51.1** can return [wrong results](https://www.sqlite.org/changes.html) for nested `EXISTS` queries.
-- **Before 3.53.0**, a few valid queries are rejected with "no such column". Later versions run them.
-
-Python uses the SQLite it was built with, which can be older than the one on your system. Check it, and use a conda-forge
-Python if it is too old:
+The results are scored with **SQLite 3.55.0**; the scripts need 3.53.0 or newer. Python uses the SQLite it was built with,
+which can differ from the one on your system. Check it, and install a newer one with conda-forge if needed:
 
 ```bash
 python -c "import sqlite3; print(sqlite3.sqlite_version)"

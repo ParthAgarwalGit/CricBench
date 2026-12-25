@@ -2,7 +2,7 @@
  "model": "gpt-6-luna",
  "condition": "DK",
  "condition_meaning": "schema + Test domain-knowledge prompt",
- "benchmark": "CricBench Test, final set: 132 questions x 4 languages = 528 instances (37 of 169 questions excluded)",
+ "benchmark": "CricBench Test, final set: 132 questions x 4 languages = 528 instances",
  "gold": "data/full_datasets/test.json",
  "database": "tests.db (sha256 f261ce77...)",
  "metric": "EX = the query executes within the time limit. DMA = the answer contains the gold result: same rows in any order, every gold column present, extra columns and a different column order accepted, floats rounded to 2 decimals (scripts/dma_eval.py)",

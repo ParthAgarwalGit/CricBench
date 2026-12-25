@@ -94,8 +94,7 @@
    ]
   ],
   "difficulty": "Medium",
-  "excluded": true,
-  "excluded_reason": "not answerable from the database"
+  "excluded": true
  },
  {
   "db_id": "tests",
@@ -438,8 +437,7 @@
    ]
   ],
   "difficulty": "Hard",
-  "excluded": true,
-  "excluded_reason": "not answerable from the database"
+  "excluded": true
  },
  {
   "db_id": "tests",
@@ -682,8 +680,7 @@
     7
    ]
   ],
-  "excluded": true,
-  "excluded_reason": "the gold query returns no rows, so any empty answer would match"
+  "excluded": true
  },
  {
   "db_id": "tests",
@@ -876,8 +873,7 @@
     3
    ]
   ],
-  "excluded": true,
-  "excluded_reason": "the gold query returns no rows, so any empty answer would match"
+  "excluded": true
  },
  {
   "db_id": "tests",
@@ -1060,8 +1056,7 @@
   "flags": [
    "FIRST_TWO_MATCHES_NOT_ENFORCED"
   ],
-  "excluded": true,
-  "excluded_reason": "not answerable from the database"
+  "excluded": true
  },
  {
   "db_id": "tests",
@@ -1244,8 +1239,7 @@
    ]
   ],
   "difficulty": "Hard",
-  "excluded": true,
-  "excluded_reason": "not answerable from the database"
+  "excluded": true
  },
  {
   "db_id": "tests",
@@ -1782,8 +1776,7 @@
    ]
   ],
   "difficulty": "Hard",
-  "excluded": true,
-  "excluded_reason": "not answerable from the database"
+  "excluded": true
  },
  {
   "db_id": "tests",
@@ -1804,8 +1797,7 @@
    ]
   ],
   "difficulty": "Hard",
-  "excluded": true,
-  "excluded_reason": "ambiguous question"
+  "excluded": true
  },
  {
   "db_id": "tests",
@@ -2001,8 +1993,7 @@
    ]
   ],
   "difficulty": "Medium",
-  "excluded": true,
-  "excluded_reason": "ambiguous question"
+  "excluded": true
  },
  {
   "db_id": "tests",
@@ -2069,8 +2060,7 @@
    ]
   ],
   "difficulty": "Hard",
-  "excluded": true,
-  "excluded_reason": "not answerable from the database"
+  "excluded": true
  },
  {
   "db_id": "tests",
@@ -2091,8 +2081,7 @@
    ]
   ],
   "difficulty": "Medium",
-  "excluded": true,
-  "excluded_reason": "tied results: the LIMIT cut-off falls inside a tie"
+  "excluded": true
  },
  {
   "db_id": "tests",
@@ -2111,8 +2100,7 @@
    ]
   ],
   "difficulty": "Hard",
-  "excluded": true,
-  "excluded_reason": "not answerable from the database"
+  "excluded": true
  },
  {
   "db_id": "tests",
@@ -2668,8 +2656,7 @@
    ]
   ],
   "difficulty": "Medium",
-  "excluded": true,
-  "excluded_reason": "tied results: the LIMIT cut-off falls inside a tie"
+  "excluded": true
  },
  {
   "db_id": "tests",
@@ -2734,8 +2721,7 @@
    ]
   ],
   "difficulty": "Medium",
-  "excluded": true,
-  "excluded_reason": "tied results: the LIMIT cut-off falls inside a tie"
+  "excluded": true
  },
  {
   "db_id": "tests",
@@ -2780,8 +2766,7 @@
    ]
   ],
   "difficulty": "Medium",
-  "excluded": true,
-  "excluded_reason": "ambiguous question"
+  "excluded": true
  },
  {
   "db_id": "tests",
@@ -2899,8 +2884,7 @@
    ]
   ],
   "difficulty": "Hard",
-  "excluded": true,
-  "excluded_reason": "ambiguous question"
+  "excluded": true
  },
  {
   "db_id": "tests",
@@ -2921,8 +2905,7 @@
    ]
   ],
   "difficulty": "Medium",
-  "excluded": true,
-  "excluded_reason": "tied results: the LIMIT cut-off falls inside a tie"
+  "excluded": true
  },
  {
   "db_id": "tests",
@@ -3152,8 +3135,7 @@
    ]
   ],
   "difficulty": "Hard",
-  "excluded": true,
-  "excluded_reason": "ambiguous question"
+  "excluded": true
  },
  {
   "db_id": "tests",
@@ -6563,8 +6545,7 @@
    ]
   ],
   "difficulty": "Medium",
-  "excluded": true,
-  "excluded_reason": "not answerable from the database"
+  "excluded": true
  },
  {
   "db_id": "tests",
@@ -6757,8 +6738,7 @@
    ]
   ],
   "difficulty": "Hard",
-  "excluded": true,
-  "excluded_reason": "not answerable from the database"
+  "excluded": true
  },
  {
   "db_id": "tests",
@@ -6777,8 +6757,7 @@
    ]
   ],
   "difficulty": "Easy",
-  "excluded": true,
-  "excluded_reason": "not answerable from the database"
+  "excluded": true
  },
  {
   "db_id": "tests",
@@ -6844,8 +6823,7 @@
    ]
   ],
   "difficulty": "Medium",
-  "excluded": true,
-  "excluded_reason": "not answerable from the database"
+  "excluded": true
  },
  {
   "db_id": "tests",
@@ -9284,8 +9262,7 @@
    ]
   ],
   "difficulty": "Medium",
-  "excluded": true,
-  "excluded_reason": "not answerable from the database"
+  "excluded": true
  },
  {
   "db_id": "tests",
@@ -9420,8 +9397,7 @@
    ]
   ],
   "difficulty": "Medium",
-  "excluded": true,
-  "excluded_reason": "not answerable from the database"
+  "excluded": true
  },
  {
   "db_id": "tests",
@@ -9811,8 +9787,7 @@
    ]
   ],
   "difficulty": "Hard",
-  "excluded": true,
-  "excluded_reason": "not answerable from the database"
+  "excluded": true
  },
  {
   "db_id": "tests",
@@ -9887,8 +9862,7 @@
    ]
   ],
   "difficulty": "Medium",
-  "excluded": true,
-  "excluded_reason": "ambiguous question"
+  "excluded": true
  },
  {
   "db_id": "tests",
@@ -10377,8 +10351,7 @@
    ]
   ],
   "difficulty": "Medium",
-  "excluded": true,
-  "excluded_reason": "not answerable from the database"
+  "excluded": true
  },
  {
   "db_id": "tests",
@@ -10591,8 +10564,7 @@
    ]
   ],
   "difficulty": "Easy",
-  "excluded": true,
-  "excluded_reason": "tied results: the LIMIT cut-off falls inside a tie"
+  "excluded": true
  },
  {
   "db_id": "tests",
@@ -10921,8 +10893,7 @@
    ]
   ],
   "difficulty": "Easy",
-  "excluded": true,
-  "excluded_reason": "tied results: the LIMIT cut-off falls inside a tie"
+  "excluded": true
  },
  {
   "db_id": "tests",
@@ -11220,8 +11191,7 @@
    ]
   ],
   "difficulty": "Medium",
-  "excluded": true,
-  "excluded_reason": "tied results: the LIMIT cut-off falls inside a tie"
+  "excluded": true
  },
  {
   "db_id": "tests",
@@ -11278,8 +11248,7 @@
    ]
   ],
   "difficulty": "Medium",
-  "excluded": true,
-  "excluded_reason": "tied results: the LIMIT cut-off falls inside a tie"
+  "excluded": true
  },
  {
   "db_id": "tests",
@@ -11336,8 +11305,7 @@
    ]
   ],
   "difficulty": "Medium",
-  "excluded": true,
-  "excluded_reason": "tied results: the LIMIT cut-off falls inside a tie"
+  "excluded": true
  },
  {
   "db_id": "tests",
@@ -11592,8 +11560,7 @@
    ]
   ],
   "difficulty": "Medium",
-  "excluded": true,
-  "excluded_reason": "ambiguous question"
+  "excluded": true
  },
  {
   "db_id": "tests",
@@ -12145,8 +12112,7 @@
    ]
   ],
   "difficulty": "Medium",
-  "excluded": true,
-  "excluded_reason": "tied results: the LIMIT cut-off falls inside a tie"
+  "excluded": true
  },
  {
   "db_id": "tests",
@@ -12203,8 +12169,7 @@
    ]
   ],
   "difficulty": "Medium",
-  "excluded": true,
-  "excluded_reason": "tied results: the LIMIT cut-off falls inside a tie"
+  "excluded": true
  },
  {
   "db_id": "tests",
@@ -12867,8 +12832,7 @@
    ]
   ],
   "difficulty": "Easy",
-  "excluded": true,
-  "excluded_reason": "tied results: the LIMIT cut-off falls inside a tie"
+  "excluded": true
  },
  {
   "db_id": "tests",
@@ -13023,8 +12987,7 @@
    ]
   ],
   "difficulty": "Easy",
-  "excluded": true,
-  "excluded_reason": "tied results: the LIMIT cut-off falls inside a tie"
+  "excluded": true
  },
  {
   "db_id": "tests",

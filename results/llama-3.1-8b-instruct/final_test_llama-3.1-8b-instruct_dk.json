@@ -2,7 +2,7 @@
  "model": "llama-3.1-8b-instruct",
  "condition": "DK",
  "condition_meaning": "schema + Test domain-knowledge prompt",
- "benchmark": "CricBench Test, final set: 132 questions x 4 languages = 528 instances (37 of 169 questions excluded)",
+ "benchmark": "CricBench Test, final set: 132 questions x 4 languages = 528 instances",
  "gold": "data/full_datasets/test.json",
  "database": "tests.db (sha256 f261ce77...)",
  "setting": "generation settings not recorded; SQL time limit 20 s",

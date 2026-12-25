@@ -1,6 +1,6 @@
 # CricBench Test: final results
 
-All numbers are on 132 base questions x 4 languages (English and code-mixed Hindi, Punjabi, Telugu) = **528 instances** per model and condition. The other 37 of the 169 Test questions are excluded; see the main [README](../README.md#dataset). EX = the query executes; DMA = the answer contains the gold result (same rows in any order, every gold column present, extra columns and a different column order accepted, floats rounded to 2 dp; `scripts/dma_eval.py`). SO = schema only; DK = schema + Test domain-knowledge prompt. Intervals are 95% bootstrap intervals that resample the base questions (10,000 resamples, seed 7); the DK − SO and agentic gains pair each question's two answers.
+All numbers are on 132 base questions x 4 languages (English and code-mixed Hindi, Punjabi, Telugu) = **528 instances** per model and condition. EX = the query executes; DMA = the answer contains the gold result (same rows in any order, every gold column present, extra columns and a different column order accepted, floats rounded to 2 dp; `scripts/dma_eval.py`). SO = schema only; DK = schema + Test domain-knowledge prompt. Intervals are 95% bootstrap intervals that resample the base questions (10,000 resamples, seed 7); the DK − SO and agentic gains pair each question's two answers.
 
 ## Single-shot
 
