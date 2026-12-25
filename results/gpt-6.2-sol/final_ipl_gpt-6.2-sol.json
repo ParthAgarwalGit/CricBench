@@ -6,7 +6,7 @@
  "metric": "EX = the query executes within the time limit. DMA = the answer contains the gold result: same rows in any order, every gold column present, extra columns and a different column order accepted, floats rounded to 2 decimals (scripts/dma_eval.py). SQL time limit 20 s. Each record's source says how it was scored: executed = its SQL was executed against the gold; stored = its saved SQL is cut at 500 characters, so it keeps the flags set at run time, which need exactly the gold's columns (a lower bound); unscorable = its saved SQL is cut and it has no usable flags, counted as not correct. reextracted = the response began with prose and the SQL was taken from its first SELECT/WITH line",
  "summary": {
   "n": 922,
-  "EX": 98.81,
+  "EX": 98.92,
   "DMA": 44.03,
   "by_language": {
    "english": {
@@ -26,7 +26,7 @@
    },
    "punjabi": {
     "n": 200,
-    "EX": 99.0,
+    "EX": 99.5,
     "DMA": 39.5
    }
   },
@@ -8254,7 +8254,7 @@
    "language": "punjabi",
    "variant": 1,
    "sql": "SELECT m.match_id,\n       m.match_date,\n       d.batting_team AS opponent,\n       SUM(d.runs_scored + d.extra_runs) + 1 AS target\nFROM Matches AS m\nJOIN Deliveries AS d ON d.match_id = m.match_id AND d.inning = 1\nWHERE m.match_winner IN ('Rajasthan Royals', 'RR')\n  AND EXISTS (\n      SELECT 1\n      FROM Deliveries AS chase\n      WHERE chase.match_id = m.match_id\n        AND chase.inning = 2\n        AND chase.batting_team IN ('Rajasthan Royals', 'RR')\n  )\nGROUP BY m.match_id, m.match_date, d.batting_team\nHAVING SUM(d.runs_scored + d.extra_runs) + 1 >= 200\nORDER BY target DESC, m.match_date, m.match_id;",
-   "ex": 0,
+   "ex": 1,
    "dma": 0,
    "source": "executed",
    "reextracted": 0

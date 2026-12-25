@@ -9,8 +9,8 @@
  "setting": "adaptive thinking (default); max output tokens 4096; OpenRouter Batch API; SQL time limit 20 s",
  "summary": {
   "n": 416,
-  "EX": 97.36,
-  "DMA": 67.55,
+  "EX": 97.6,
+  "DMA": 67.79,
   "by_language": {
    "english": {
     "EX": 96.15,
@@ -21,8 +21,8 @@
     "DMA": 66.35
    },
    "telugu": {
-    "EX": 98.08,
-    "DMA": 67.31
+    "EX": 99.04,
+    "DMA": 68.27
    },
    "punjabi": {
     "EX": 97.12,
@@ -350,8 +350,8 @@
    "question": "సరిగ్గా 3 డక్కులు ఉన్ను క్రీడాకార్లలో అన్నిటికన్నా మంచి స్ట్రైక్ రేట్ ఎవరిది? ఆ స్ట్రైక్ రేట్ ఏమిటి?",
    "gold_sql": "WITH PlayerInnings AS (SELECT match_id, striker_id, SUM(runs_scored) AS runs, MAX(CASE WHEN player_out_id = striker_id THEN 1 ELSE 0 END) AS is_out, SUM(runs_scored) AS total_runs, SUM(CASE WHEN wides = 0 THEN 1 ELSE 0 END) AS balls_faced FROM Deliveries GROUP BY match_id, striker_id), PlayerStats AS (SELECT striker_id, SUM(CASE WHEN runs = 0 AND is_out = 1 THEN 1 ELSE 0 END) AS duck_count, SUM(total_runs) AS career_runs, SUM(balls_faced) AS career_balls FROM PlayerInnings GROUP BY striker_id) SELECT p.player_name, (ps.career_runs * 100.0 / ps.career_balls) AS strike_rate FROM PlayerStats ps JOIN Players p ON ps.striker_id = p.player_id WHERE ps.duck_count = 3 AND ps.career_balls > 0 ORDER BY strike_rate DESC LIMIT 1;",
    "generated_sql": "WITH innings AS (\n    SELECT d.match_id, d.inning, d.striker_id AS pid,\n           SUM(d.runs_scored) AS runs,\n           SUM(CASE WHEN d.wides = 0 THEN 1 ELSE 0 END) AS balls\n    FROM Deliveries d\n    GROUP BY d.match_id, d.inning, d.striker_id\n),\nducks AS (\n    SELECT i.pid, COUNT(*) AS duck_count\n    FROM innings i\n    WHERE i.runs = 0\n      AND EXISTS (\n          SELECT 1 FROM Deliveries x\n          WHERE x.match_id = i.match_id\n            AND x.inning = i.inning\n            AND x.player_out_id = i.pid\n            AND x.wicket_type IS NOT NULL\n            AND x.wicket_type <> 'retired hurt'\n      )\n    GROUP BY i.pid\n    HAVING COUNT(*) = 3\n),\ntotals AS (\n    SELECT pid, SUM(runs) AS total_runs, SUM(balls) AS total_balls\n    FROM innings\n    GROUP BY pid\n)\nSELECT p.player_name,\n       ROUND(t.total_runs * 100.0 / t.total_balls, 2) AS strike_rate\nFROM ducks du\nJOIN totals t ON t.pid = du.pid\nJOIN Players p ON p.player_id = du.pid\nWHERE t.total_balls > 0\nORDER BY (t.total_runs * 1.0 / t.total_balls) DESC\nLIMIT 1;",
-   "ex_correct": 0,
-   "dma": 0,
+   "ex_correct": 1,
+   "dma": 1,
    "truncated": false,
    "input_tokens": 1445,
    "output_tokens": 1372,

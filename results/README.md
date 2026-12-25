@@ -41,6 +41,11 @@ different column order are accepted.
 - **Claude Sonnet 5.5, schema only:** four answers (Test 89, 114 and 168, ODI 53, all English) ended in a stray closing
   code fence that the extractor used at the time left in the SQL, so they failed to run. They are scored on the SQL
   without the fence, as `scripts/sql_extractor.py` now extracts it.
+- **SQLite version:** every saved query that can be executed was run again on SQLite 3.55.0 with its run's time limit, and 70
+  answers that had failed now run, 11 of them correctly. 46 of the 70 fail on SQLite 3.46 because of the version, and 24
+  are slow queries that finish within the limit on the machine used for the check. Eight answers saved as running (none of
+  them correct) did not finish in time there and keep their saved result. See "SQLite version" in the main
+  [`README.md`](../README.md).
 
 ## Raw run outputs
 

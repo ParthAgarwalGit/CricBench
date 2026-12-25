@@ -115,9 +115,9 @@ DK = schema + domain knowledge, – = no final run.
 | Model | Test SO | Test DK | ODI SO | ODI DK | T20I SO | T20I DK | IPL SO | IPL DK |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | GPT-6.2 Sol | 51.5 | 68.9 | 24.2 | 35.9 | 59.4 | 68.5 | 44.0 | – |
-| GPT-6 Luna | 38.8 | 63.8 | 20.5 | 30.1 | 55.3 | 69.0 | 27.7 | – |
+| GPT-6 Luna | 39.8 | 64.0 | 20.5 | 30.1 | 55.8 | 69.0 | 27.8 | – |
 | GPT-6 Luna, agentic | 65.9 | 72.9 | 37.1 | 35.4 | 64.4 | 68.8 | – | – |
-| Claude Sonnet 5.5 | 63.3 | 70.8 | 33.3 | 36.9 | 67.5 | 71.6 | 43.2 | – |
+| Claude Sonnet 5.5 | 63.4 | 70.8 | 33.3 | 36.9 | 67.8 | 71.6 | 43.2 | – |
 | DeepSeek V4-Pro | 38.8 | 58.3 | – | – | – | – | – | – |
 | Claude Haiku 4.5 | 16.9 | 44.5 | – | – | 7.2 | 23.8 | 7.9 | – |
 | GPT-5.4 Mini | 10.8 | 35.2 | – | – | 33.9 | 48.3 | ≥13.2 | – |
@@ -148,6 +148,24 @@ use when its path in `scripts/config.yaml` is an `hf://` path, and reuses the ca
 ```bash
 pip install pyyaml numpy huggingface_hub
 cd scripts                       # all commands and config paths are relative to scripts/
+```
+
+### SQLite version
+
+Scoring needs **SQLite 3.53.0 or newer**, and the scripts stop on an older one. The published scores were checked on
+SQLite 3.55.0. On older versions the same answer can fail:
+
+- **Before 3.51.0**, many queries with an `EXISTS` subquery on `Deliveries` run into the time limit. Newer versions turn
+  the subquery into a join and finish most of them in seconds.
+- **3.51.0 and 3.51.1** can return [wrong results](https://www.sqlite.org/changes.html) for nested `EXISTS` queries.
+- **Before 3.53.0**, a few saved queries are rejected with "no such column". Later versions run them.
+
+Python uses the SQLite it was built with, which can be older than the one on your system. Check it, and use a conda-forge
+Python if it is too old:
+
+```bash
+python -c "import sqlite3; print(sqlite3.sqlite_version)"
+conda create -n cricbench -c conda-forge python=3.12 "libsqlite>=3.53"
 ```
 
 Pick a client with `--client` and set its credentials:

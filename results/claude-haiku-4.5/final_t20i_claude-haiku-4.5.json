@@ -9,11 +9,11 @@
  "setting": "temperature 1, no thinking; max output tokens 4096; OpenRouter Batch API; SQL time limit 20 s",
  "summary": {
   "n": 416,
-  "EX": 88.7,
+  "EX": 88.94,
   "DMA": 7.21,
   "by_language": {
    "english": {
-    "EX": 88.46,
+    "EX": 89.42,
     "DMA": 10.58
    },
    "hindi": {
@@ -1274,7 +1274,7 @@
    "question": "In T20I history, which team chased the highest ever target on the last ball.Give their name their target, opponents, margin of victory, and date?",
    "gold_sql": "WITH InningStats AS (SELECT match_id, inning, batting_team, bowling_team, SUM(runs_scored + extra_runs) AS total_runs, SUM(CASE WHEN wides = 0 AND noballs = 0 THEN 1 ELSE 0 END) AS legal_balls FROM Deliveries GROUP BY match_id, inning, batting_team, bowling_team) SELECT i2.batting_team AS team_name, (i1.total_runs + 1) AS target, i2.bowling_team AS opponents, m.result_margin, m.match_date FROM InningStats i1 JOIN InningStats i2 ON i1.match_id = i2.match_id AND i1.inning = 1 AND i2.inning = 2 JOIN Matches m ON i1.match_id = m.match_id WHERE m.match_winner = i2.batting_team AND i2.legal_balls = 120 ORDER BY target DESC LIMIT 1;",
    "generated_sql": "SELECT \n    m.match_winner as team,\n    SUM(CASE WHEN d.batting_team = m.match_winner THEN d.runs_scored + d.extra_runs ELSE 0 END) as target_chased,\n    CASE WHEN m.team1 = m.match_winner THEN m.team2 ELSE m.team1 END as opponents,\n    m.result_margin as margin_of_victory,\n    m.match_date as date\nFROM Matches m\nLEFT JOIN Deliveries d ON m.match_id = d.match_id\nWHERE m.stage = 'Group' \n    AND m.result_type IN ('wickets', 'runs')\n    AND m.match_winner IS NOT NULL\n    AND EXISTS (\n        SELECT 1 FROM Deliveries d2 \n        WHERE d2.match_id = m.match_id \n        AND d2.inning = 2 \n        AND d2.over_number = 19 \n        AND d2.ball_number = 6\n    )\nGROUP BY m.match_id, m.match_winner, m.team1, m.team2, m.result_margin, m.match_date\nORDER BY target_chased DESC\nLIMIT 1;",
-   "ex_correct": 0,
+   "ex_correct": 1,
    "dma": 0,
    "truncated": false,
    "input_tokens": 811,

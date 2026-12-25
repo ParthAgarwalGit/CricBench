@@ -9,7 +9,7 @@
  "setting": "Instruct-2507 (non-thinking), temperature 0; max output tokens 4096; OpenRouter direct requests (OpenRouter has no batch endpoint for this model); SQL time limit 20 s",
  "summary": {
   "n": 416,
-  "EX": 80.29,
+  "EX": 80.53,
   "DMA": 13.46,
   "by_language": {
    "english": {
@@ -17,7 +17,7 @@
     "DMA": 20.19
    },
    "hindi": {
-    "EX": 80.77,
+    "EX": 81.73,
     "DMA": 12.5
    },
    "telugu": {
@@ -3248,7 +3248,7 @@
    "question": "जिन T20I ओवरों में विकेट गिरा, उनमें से उस ओवर में बने सबसे ज़्यादा रन (सभी अतिरिक्त रन सहित; बराबरी वाले शामिल) वाले 5 ओवरों की सूची बनाइए। रन, गेंदबाज़, मैच ('Team1 vs Team2' के रूप में), मैदान और तारीख बताइए।",
    "gold_sql": "WITH o AS (\n  SELECT d.match_id, d.inning, d.over_number, MAX(d.bowler_id) AS bowler_id,\n         SUM(d.runs_scored + d.extra_runs) AS runs, SUM(CASE WHEN d.player_out_id IS NOT NULL THEN 1 ELSE 0 END) AS w\n  FROM Deliveries d GROUP BY d.match_id, d.inning, d.over_number),\nr AS (SELECT *, RANK() OVER (ORDER BY runs DESC) AS rk FROM o WHERE w > 0)\nSELECT r.runs, p.player_name AS bowler, m.team1 || ' vs ' || m.team2 AS match, m.venue, m.match_date\nFROM r JOIN Players p ON p.player_id = r.bowler_id JOIN Matches m ON m.match_id = r.match_id\nWHERE r.rk <= 5 ORDER BY r.runs DESC, m.match_date;",
    "generated_sql": "SELECT \n    d.over_number + 1 AS over_number,\n    SUM(d.runs_scored + d.extra_runs) AS total_runs,\n    p.player_name AS bowler,\n    m.team1 || ' vs ' || m.team2 AS match,\n    m.venue,\n    m.match_date\nFROM Deliveries d\nJOIN Matches m ON d.match_id = m.match_id\nJOIN Players p ON d.bowler_id = p.player_id\nWHERE d.over_number < 20\n    AND d.inning IN (1, 2)\n    AND EXISTS (\n        SELECT 1 FROM Deliveries d2\n        WHERE d2.match_id = d.match_id\n          AND d2.inning = d.inning\n          AND d2.over_number = d.over_number\n          AND d2.player_out_id IS NOT NULL\n    )\nGROUP BY d.match_id, d.inning, d.over_number, d.bowler_id, m.team1, m.team2, m.venue, m.match_date, p.player_name\nORDER BY total_runs DESC\nLIMIT 5;",
-   "ex_correct": 0,
+   "ex_correct": 1,
    "dma": 0,
    "truncated": false,
    "input_tokens": 3301,

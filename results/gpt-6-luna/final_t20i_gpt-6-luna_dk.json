@@ -9,19 +9,19 @@
  "setting": "reasoning effort medium; max output tokens 4096; OpenRouter Batch API; SQL time limit 20 s",
  "summary": {
   "n": 416,
-  "EX": 95.43,
+  "EX": 96.15,
   "DMA": 68.99,
   "by_language": {
    "english": {
-    "EX": 96.15,
+    "EX": 97.12,
     "DMA": 73.08
    },
    "hindi": {
-    "EX": 95.19,
+    "EX": 96.15,
     "DMA": 70.19
    },
    "telugu": {
-    "EX": 92.31,
+    "EX": 93.27,
     "DMA": 62.5
    },
    "punjabi": {
@@ -1120,7 +1120,7 @@
    "question": "टी20I इतिहास में, 30 या उससे अधिक 50+ स्कोर वाले खिलाड़ियों में सबसे अधिक छक्के किस खिलाड़ी ने लगाए हैं, साथ ही उसका औसत और डक भी बताइए।",
    "gold_sql": "WITH bat AS (SELECT striker_id AS pid, match_id, SUM(runs_scored) AS r,\n                SUM(CASE WHEN runs_scored = 6 THEN 1 ELSE 0 END) AS s FROM Deliveries GROUP BY striker_id, match_id),\nouts AS (SELECT player_out_id AS pid, match_id, 1 AS o FROM Deliveries WHERE player_out_id IS NOT NULL AND COALESCE(wicket_type,'') NOT IN ('retired hurt','retired not out') GROUP BY player_out_id, match_id),\ninn AS (SELECT pid, match_id FROM bat UNION SELECT pid, match_id FROM outs),\npm AS (SELECT i.pid, i.match_id, COALESCE(b.r,0) AS r, COALESCE(b.s,0) AS s, COALESCE(o.o,0) AS o\n       FROM inn i LEFT JOIN bat b ON b.pid = i.pid AND b.match_id = i.match_id\n       LEFT JOIN outs o ON o.pid = i.pid AND o.match_id = i.match_id)\nSELECT p.player_name, SUM(pm.s) AS total_sixes, SUM(pm.r) * 1.0 / NULLIF(SUM(pm.o), 0) AS average,\n       SUM(CASE WHEN pm.r = 0 AND pm.o = 1 THEN 1 ELSE 0 END) AS total_ducks\nFROM pm JOIN Players p ON p.player_id = pm.pid GROUP BY pm.pid, p.player_name\nHAVING SUM(CASE WHEN pm.r >= 50 THEN 1 ELSE 0 END) >= 30 ORDER BY total_sixes DESC LIMIT 1;",
    "generated_sql": "WITH innings_scores AS (\n    SELECT match_id, inning, striker_id AS player_id,\n           SUM(runs_scored) AS innings_runs\n    FROM Deliveries\n    GROUP BY match_id, inning, striker_id\n),\nfifty_plus AS (\n    SELECT player_id, COUNT(*) AS fifty_plus_scores\n    FROM innings_scores\n    WHERE innings_runs >= 50\n    GROUP BY player_id\n),\nbatting_stats AS (\n    SELECT striker_id AS player_id,\n           SUM(runs_scored) AS runs,\n           SUM(CASE WHEN runs_scored = 6 THEN 1 ELSE 0 END) AS sixes\n    FROM Deliveries\n    GROUP BY striker_id\n),\ndismissal_stats AS (\n    SELECT player_out_id AS player_id, COUNT(*) AS dismissals\n    FROM Deliveries\n    WHERE player_out_id IS NOT NULL\n    GROUP BY player_out_id\n),\nduck_stats AS (\n    SELECT i.player_id, COUNT(*) AS ducks\n    FROM innings_scores i\n    WHERE i.innings_runs = 0\n      AND EXISTS (\n          SELECT 1\n          FROM Deliveries d\n          WHERE d.match_id = i.match_id\n            AND d.inning = i.inning\n            AND d.player_out_id = i.player_id\n      )\n    GROUP BY i.player_id\n)\nSELECT p.player_name,\n       b.sixes,\n       b.runs * 1.0 / NULLIF(COALESCE(ds.dismissals, 0), 0) AS batting_average,\n       COALESCE(du.ducks, 0) AS ducks\nFROM fifty_plus f\nJOIN Players p ON p.player_id = f.player_id\nJOIN batting_stats b ON b.player_id = f.player_id\nLEFT JOIN dismissal_stats ds ON ds.player_id = f.player_id\nLEFT JOIN duck_stats du ON du.player_id = f.player_id\nWHERE f.fifty_plus_scores >= 30\nORDER BY b.sixes DESC\nLIMIT 1;",
-   "ex_correct": 0,
+   "ex_correct": 1,
    "dma": 0,
    "truncated": false,
    "input_tokens": 3097,
@@ -1414,7 +1414,7 @@
    "question": "అన్నిటికన్నా పెద్ద బ్యాటింగ్ ఆవెరేజ్ రికార్డులో కెనడా రెండు సార్లు వస్తుంది. వ్యతిరేకమైన టీముల పేరులు, ఆవేరాజులు మరియు స్కోర్లు రాయండి.",
    "gold_sql": "SELECT d.bowling_team AS opponent, (SUM(d.runs_scored + d.extra_runs) * 1.0 / NULLIF(SUM(CASE WHEN d.wicket_type IS NOT NULL THEN 1 ELSE 0 END), 0)) AS average, SUM(d.runs_scored + d.extra_runs) AS score FROM Deliveries d WHERE d.batting_team = 'Canada' GROUP BY d.match_id, d.bowling_team ORDER BY average DESC LIMIT 2;",
    "generated_sql": "WITH batting_stats AS (\n    SELECT\n        p.player_id,\n        SUM(d.runs_scored) AS career_runs,\n        COUNT(*) AS dismissals,\n        SUM(d.runs_scored) * 1.0 / NULLIF(COUNT(*), 0) AS batting_average\n    FROM Players p\n    JOIN Deliveries d ON d.striker_id = p.player_id\n    WHERE EXISTS (\n        SELECT 1\n        FROM PlayerInMatch pim\n        WHERE pim.player_id = p.player_id\n          AND pim.team_name = 'Canada'\n    )\n    GROUP BY p.player_id\n),\ntop_average AS (\n    SELECT MAX(batting_average) AS batting_average\n    FROM batting_stats\n),\ncanada_innings AS (\n    SELECT\n        d.match_id,\n        d.inning,\n        d.striker_id,\n        SUM(d.runs_scored) AS score\n    FROM Deliveries d\n    JOIN Matches m ON m.match_id = d.match_id\n    WHERE m.team1 = 'Canada' OR m.team2 = 'Canada'\n    GROUP BY d.match_id, d.inning, d.striker_id\n)\nSELECT\n    CASE WHEN m.team1 = 'Canada' THEN m.team2 ELSE m.team1 END AS opposing_team,\n    bs.batting_average,\n    ci.score\nFROM canada_innings ci\nJOIN Matches m ON m.match_id = ci.match_id\nJOIN batting_stats bs ON bs.player_id = ci.striker_id\nJOIN top_average ta ON bs.batting_average = ta.batting_average\nORDER BY opposing_team, ci.score DESC;",
-   "ex_correct": 0,
+   "ex_correct": 1,
    "dma": 0,
    "truncated": false,
    "input_tokens": 3106,
@@ -1610,7 +1610,7 @@
    "question": "Which team holds the highest ever run rate in a completed T20I innings, name their score, opposition and wickets lost",
    "gold_sql": "SELECT d.batting_team, SUM(d.runs_scored + d.extra_runs) AS score, ROUND((SUM(d.runs_scored + d.extra_runs) * 6.0 / NULLIF(SUM(CASE WHEN d.wides = 0 AND d.noballs = 0 THEN 1 ELSE 0 END), 0)), 2) AS run_rate, d.bowling_team AS opposition, SUM(CASE WHEN d.wicket_type IS NOT NULL AND d.wicket_type NOT IN ('retired hurt', 'retired out') THEN 1 ELSE 0 END) AS wickets_lost FROM Deliveries d GROUP BY d.match_id, d.inning, d.batting_team, d.bowling_team ORDER BY run_rate DESC LIMIT 1;",
    "generated_sql": "WITH innings AS (\n    SELECT\n        d.match_id,\n        d.inning,\n        d.batting_team,\n        SUM(d.runs_scored + d.extra_runs) AS score,\n        SUM(CASE WHEN d.player_out_id IS NOT NULL THEN 1 ELSE 0 END) AS wickets_lost,\n        COUNT(CASE WHEN d.wides = 0 AND d.noballs = 0 THEN 1 END) AS legal_balls\n    FROM Deliveries d\n    WHERE d.inning IN (1, 2)\n    GROUP BY d.match_id, d.inning, d.batting_team\n)\nSELECT\n    i.batting_team AS team,\n    i.score,\n    CASE\n        WHEN i.batting_team = m.team1 THEN m.team2\n        ELSE m.team1\n    END AS opposition,\n    i.wickets_lost\nFROM innings i\nJOIN Matches m ON m.match_id = i.match_id\nWHERE m.result_type IN ('runs', 'wickets', 'tie')\n  AND EXISTS (\n      SELECT 1\n      FROM Deliveries d2\n      WHERE d2.match_id = i.match_id\n        AND d2.inning = CASE WHEN i.inning = 1 THEN 2 ELSE 1 END\n  )\nORDER BY i.score * 6.0 / NULLIF(i.legal_balls, 0) DESC\nLIMIT 1;",
-   "ex_correct": 0,
+   "ex_correct": 1,
    "dma": 0,
    "truncated": false,
    "input_tokens": 3078,

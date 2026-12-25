@@ -8,7 +8,7 @@
  "setting": "original answers of the published run (results/test_old_version/llama-3.1-8b-instruct/llama-3.1-8b-instruct_test_dk.json, complete SQL; same questions and DK prompt as now), re-executed and scored against the corrected gold; SQL time limit 20 s, as for T20I, ODI and IPL; DMA = tolerant DMA: the gold rows must be reproduced exactly (row order ignored, floats rounded to 2 dp), extra columns and a different column order are allowed. Not rerun: the questions and prompts are unchanged.",
  "summary": {
   "n": 528,
-  "EX": 78.41,
+  "EX": 78.6,
   "DMA": 5.3,
   "by_language": {
    "english": {
@@ -16,7 +16,7 @@
     "DMA": 9.09
    },
    "hindi": {
-    "EX": 76.52,
+    "EX": 77.27,
     "DMA": 5.3
    },
    "punjabi": {
@@ -3270,7 +3270,7 @@
    "gold_audit": "unchanged",
    "gold_sql": "SELECT p.player_name, SUM(d.runs_scored) as total_runs FROM Deliveries d JOIN Players p ON d.striker_id = p.player_id JOIN Matches m ON d.match_id = m.match_id WHERE m.series_name LIKE '%Ashes%' AND m.season = '2013/14' GROUP BY p.player_id ORDER BY total_runs DESC LIMIT 1",
    "generated_sql": "SELECT p.player_name \nFROM Deliveries d \nJOIN Players p ON d.striker_id = p.player_id \nJOIN Matches m ON d.match_id = m.match_id \nWHERE m.season = '2013/14' \nGROUP BY p.player_id, p.player_name \nORDER BY SUM(d.runs_scored) * 1.0 / \nNULLIF((SELECT COUNT(*) FROM Deliveries x WHERE x.player_out_id = p.player_id),0) DESC \nLIMIT 1",
-   "ex_correct": 0,
+   "ex_correct": 1,
    "dma": 0,
    "truncated": false
   },

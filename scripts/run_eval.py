@@ -37,7 +37,7 @@ from local_client import (
     SessionLimitError as LocalSessionLimitError,
 )
 from sql_extractor import clean_sql
-from db_exec import execute_sql
+from db_exec import execute_sql, require_sqlite
 from scorer import score_instance, aggregate_scores
 from report import generate_report
 
@@ -641,6 +641,7 @@ def main():
     )
 
     args = parser.parse_args()
+    require_sqlite()
 
     try:
         config = load_config(args.config)

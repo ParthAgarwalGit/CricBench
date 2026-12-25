@@ -9,11 +9,11 @@
  "setting": "OpenRouter sync API; the paper's prompts as system and user messages; provider-default reasoning and sampling; max output tokens 16000; SQL time limit 60 s plus one 300 s retry",
  "summary": {
   "n": 528,
-  "EX": 96.21,
+  "EX": 96.4,
   "DMA": 10.8,
   "by_language": {
    "english": {
-    "EX": 95.45,
+    "EX": 96.21,
     "DMA": 13.64
    },
    "hindi": {
@@ -5035,7 +5035,7 @@
    "gold_audit": "corrected",
    "gold_sql": "SELECT batting_team, AVG(rr) avg_rr FROM (SELECT match_id, batting_team, SUM(runs_scored + extra_runs) * 6.0 / NULLIF(COUNT(CASE WHEN wides = 0 AND noballs = 0 THEN 1 END), 0) rr FROM Deliveries WHERE inning = 1 GROUP BY match_id, batting_team) GROUP BY batting_team HAVING COUNT(*) >= 10 ORDER BY avg_rr DESC LIMIT 1",
    "generated_sql": "WITH first_innings AS (\n    SELECT\n        m.match_id,\n        m.team1,\n        m.team2,\n        m.team1 AS batting_team,\n        SUM(d.runs_scored + d.extra_runs) AS runs,\n        COUNT(*) AS legal_balls\n    FROM Matches m\n    JOIN Deliveries d\n        ON d.match_id = m.match_id\n    WHERE m.team_type = 'international'\n      AND m.gender = 'male'\n      AND m.match_type_number IS NOT NULL\n      AND d.inning = 1\n      AND d.wides = 0\n      AND d.noballs = 0\n    GROUP BY m.match_id, m.team1, m.team2\n    UNION ALL\n    SELECT\n        m.match_id,\n        m.team1,\n        m.team2,\n        m.team2 AS batting_team,\n        SUM(d.runs_scored + d.extra_runs) AS runs,\n        COUNT(*) AS legal_balls\n    FROM Matches m\n    JOIN Deliveries d\n        ON d.match_id = m.match_id\n    WHERE m.team_type = 'international'\n      AND m.gender = 'male'\n      AND m.match_type_number IS NOT NULL\n      AND d.inning = 1\n      AND d.wides = 0\n      AND d.noballs = 0\n      AND EXISTS (\n          SELECT 1\n          FROM Deliveries d2\n          WHERE d2.match_id = m.match_id\n            AND d2.inning = 1\n            AND d2.batting_team = m.team2\n      )\n    GROUP BY m.match_id, m.team1, m.team2\n),\nteam_rates AS (\n    SELECT\n        batting_team,\n        COUNT(DISTINCT match_id) AS matches_played,\n        SUM(runs) * 1.0 / SUM(legal_balls) * 6.0 AS run_rate\n    FROM first_innings\n    GROUP BY batting_team\n    HAVING COUNT(DISTINCT match_id) >= 10\n)\nSELECT\n    batting_team,\n    run_rate,\n    matches_played\nFROM team_rates\nORDER BY run_rate DESC, matches_played DESC, batting_team\nLIMIT 1;",
-   "ex_correct": 0,
+   "ex_correct": 1,
    "dma": 0,
    "truncated": false,
    "input_tokens": 858,

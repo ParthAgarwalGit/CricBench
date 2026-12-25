@@ -9,24 +9,24 @@
  "setting": "provider-default adaptive thinking (effort high); max output tokens 16000; OpenRouter Batch API (2 answers through the sync endpoint with the same request); SQL time limit 60 s plus one 300 s retry",
  "summary": {
   "n": 528,
-  "EX": 97.16,
-  "DMA": 63.26,
+  "EX": 97.92,
+  "DMA": 63.45,
   "by_language": {
    "english": {
     "EX": 99.24,
     "DMA": 69.7
    },
    "hindi": {
-    "EX": 96.21,
+    "EX": 97.73,
     "DMA": 67.42
    },
    "punjabi": {
-    "EX": 97.73,
+    "EX": 98.48,
     "DMA": 49.24
    },
    "telugu": {
-    "EX": 95.45,
-    "DMA": 66.67
+    "EX": 96.21,
+    "DMA": 67.42
    }
   },
   "truncated": 0,
@@ -603,8 +603,8 @@
    "gold_audit": "corrected",
    "gold_sql": "SELECT COUNT(*) FROM (SELECT d.match_id, d.inning, d.striker_id FROM Deliveries d JOIN Matches m ON d.match_id = m.match_id WHERE strftime('%Y', m.start_date) = '2023' GROUP BY 1,2,3 HAVING SUM(d.runs_scored) >= 200)",
    "generated_sql": "WITH test_matches AS (\n    SELECT m.match_id\n    FROM Matches m\n    WHERE m.start_date LIKE '2023%'\n      AND EXISTS (SELECT 1 FROM Deliveries d WHERE d.match_id = m.match_id AND d.inning >= 3)\n),\ninnings_scores AS (\n    SELECT d.match_id, d.inning, d.striker_id, SUM(d.runs_scored) AS runs\n    FROM Deliveries d\n    JOIN test_matches t ON t.match_id = d.match_id\n    GROUP BY d.match_id, d.inning, d.striker_id\n)\nSELECT COUNT(*) AS double_centuries\nFROM innings_scores\nWHERE runs >= 200;",
-   "ex_correct": 0,
-   "dma": 0,
+   "ex_correct": 1,
+   "dma": 1,
    "truncated": false,
    "input_tokens": 1697,
    "output_tokens": 616,
@@ -2427,7 +2427,7 @@
    "gold_audit": "unchanged",
    "gold_sql": "SELECT DISTINCT p.player_name FROM Deliveries d JOIN Players p ON d.bowler_id = p.player_id JOIN Matches m ON d.match_id = m.match_id WHERE m.start_date >= '2000-01-01' AND d.wicket_type IS NOT NULL AND d.wicket_type NOT IN ('run out','retired hurt','obstructing the field') AND d.wicket_type NOT IN ('run out','retired hurt','obstructing the field') AND d.wicket_type NOT IN ('run out','retired hurt','obstructing the field') AND d.wicket_type NOT IN ('run out','retired hurt','obstructing the field') GROUP BY d.match_id, d.inning, d.bowler_id HAVING COUNT(*) >= 8",
    "generated_sql": "SELECT p.player_name,\n       d.match_id,\n       m.start_date,\n       d.inning,\n       COUNT(*) AS wickets\nFROM Deliveries d\nJOIN Matches m ON m.match_id = d.match_id\nJOIN Players p ON p.player_id = d.bowler_id\nWHERE m.start_date >= '2001-01-01'\n  AND EXISTS (SELECT 1 FROM Deliveries d3 WHERE d3.match_id = d.match_id AND d3.inning >= 3)\n  AND d.wicket_type IS NOT NULL\n  AND d.wicket_type NOT IN ('run out', 'retired hurt', 'obstructing the field')\nGROUP BY d.match_id, d.inning, d.bowler_id\nHAVING COUNT(*) >= 8\nORDER BY wickets DESC, m.start_date;",
-   "ex_correct": 0,
+   "ex_correct": 1,
    "dma": 0,
    "truncated": false,
    "input_tokens": 1709,
@@ -6987,7 +6987,7 @@
    "gold_audit": "corrected",
    "gold_sql": "SELECT p.player_name, MAX(runs) as highest_score FROM (SELECT d.match_id, d.inning, d.striker_id, SUM(d.runs_scored) as runs FROM Deliveries d JOIN Matches m ON d.match_id = m.match_id WHERE m.start_date >= '2016-01-01' GROUP BY d.match_id, d.inning, d.striker_id) t JOIN Players p ON t.striker_id = p.player_id GROUP BY p.player_id ORDER BY highest_score DESC LIMIT 10",
    "generated_sql": "SELECT p.player_name, d.match_id, d.inning, SUM(d.runs_scored) AS runs\nFROM Deliveries d\nJOIN Matches m ON m.match_id = d.match_id\nJOIN Players p ON p.player_id = d.striker_id\nWHERE m.start_date >= '2015-01-01'\n  AND m.team_type = 'international'\n  AND EXISTS (SELECT 1 FROM Deliveries d2 WHERE d2.match_id = d.match_id AND d2.inning >= 3)\nGROUP BY d.match_id, d.inning, d.striker_id\nORDER BY runs DESC\nLIMIT 10;",
-   "ex_correct": 0,
+   "ex_correct": 1,
    "dma": 0,
    "truncated": false,
    "input_tokens": 1802,
@@ -7547,7 +7547,7 @@
    "gold_audit": "corrected",
    "gold_sql": "SELECT p.player_name, COUNT(*) as wickets FROM Deliveries d JOIN Players p ON d.bowler_id = p.player_id JOIN Matches m ON d.match_id = m.match_id WHERE m.start_date >= '2016-01-01' AND d.wicket_type IS NOT NULL AND d.wicket_type NOT IN ('run out','retired hurt','obstructing the field') AND d.wicket_type NOT IN ('run out','retired hurt','obstructing the field') AND d.wicket_type NOT IN ('run out','retired hurt','obstructing the field') AND d.wicket_type NOT IN ('run out','retired hurt','obstructing the field') GROUP BY p.player_id ORDER BY wickets DESC LIMIT 5",
    "generated_sql": "SELECT p.player_name, COUNT(*) AS wickets\nFROM Deliveries d\nJOIN Matches m ON m.match_id = d.match_id\nJOIN Players p ON p.player_id = d.bowler_id\nWHERE m.start_date >= '2016-01-01'\n  AND m.team_type = 'international'\n  AND EXISTS (\n        SELECT 1 FROM Deliveries d2\n        WHERE d2.match_id = m.match_id AND d2.inning >= 3\n  )\n  AND d.wicket_type IS NOT NULL\n  AND d.wicket_type NOT IN ('run out', 'retired hurt', 'obstructing the field')\nGROUP BY d.bowler_id, p.player_name\nORDER BY wickets DESC\nLIMIT 5;",
-   "ex_correct": 0,
+   "ex_correct": 1,
    "dma": 0,
    "truncated": false,
    "input_tokens": 1709,

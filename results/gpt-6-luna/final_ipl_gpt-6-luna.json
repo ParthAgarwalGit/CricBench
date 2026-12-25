@@ -6,8 +6,8 @@
  "metric": "EX = the query executes within the time limit. DMA = the answer contains the gold result: same rows in any order, every gold column present, extra columns and a different column order accepted, floats rounded to 2 decimals (scripts/dma_eval.py). SQL time limit 20 s. Each record's source says how it was scored: executed = its SQL was executed against the gold; stored = its saved SQL is cut at 500 characters, so it keeps the flags set at run time, which need exactly the gold's columns (a lower bound); unscorable = its saved SQL is cut and it has no usable flags, counted as not correct. reextracted = the response began with prose and the SQL was taken from its first SELECT/WITH line",
  "summary": {
   "n": 922,
-  "EX": 96.96,
-  "DMA": 27.66,
+  "EX": 97.4,
+  "DMA": 27.77,
   "by_language": {
    "english": {
     "n": 200,
@@ -21,12 +21,12 @@
    },
    "telugu": {
     "n": 220,
-    "EX": 96.82,
-    "DMA": 21.36
+    "EX": 97.73,
+    "DMA": 21.82
    },
    "punjabi": {
     "n": 200,
-    "EX": 97.5,
+    "EX": 98.5,
     "DMA": 26.5
    }
   },
@@ -4790,7 +4790,7 @@
    "language": "telugu",
    "variant": 1,
    "sql": "WITH first_delivery AS (\n    SELECT match_id, inning, MIN(delivery_id) AS delivery_id\n    FROM Deliveries\n    GROUP BY match_id, inning\n),\nopeners AS (\n    SELECT d.match_id, d.inning, d.striker_id, d.non_striker_id\n    FROM first_delivery f\n    JOIN Deliveries d ON d.delivery_id = f.delivery_id\n),\npartnerships AS (\n    SELECT\n        o.match_id,\n        o.inning,\n        COALESCE(\n            (SELECT MIN(d.delivery_id)\n             FROM Deliveries d\n             WHERE d.match_id = o.match_id\n               AND d.inning = o.inning\n               AND d.player_out_id IN (o.striker_id, o.non_striker_id)),\n            (SELECT MAX(d.delivery_id)\n             FROM Deliveries d\n             WHERE d.match_id = o.match_id\n               AND d.inning = o.inning)\n        ) AS end_delivery_id\n    FROM openers o\n)\nSELECT AVG((\n    SELECT SUM(d.runs_scored + d.extra_runs)\n    FROM Deliveries d\n    WHERE d.match_id = p.match_id\n      AND d.inning = p.inning\n      AND d.delivery_id <= p.end_delivery_id\n))\nFROM partnerships p\nJOIN Matches m ON m.match_id = p.match_id\nWHERE m.season = '2025';",
-   "ex": 0,
+   "ex": 1,
    "dma": 0,
    "source": "executed",
    "reextracted": 0
@@ -5490,7 +5490,7 @@
    "language": "punjabi",
    "variant": 1,
    "sql": "SELECT\n    m.season AS year,\n    m.team1,\n    m.team2,\n    SUM(d.runs_scored + d.extra_runs) + 1 AS target\nFROM Matches AS m\nJOIN Deliveries AS d\n    ON d.match_id = m.match_id\nWHERE d.inning = 1\n  AND EXISTS (\n      SELECT 1\n      FROM Deliveries AS chase\n      WHERE chase.match_id = m.match_id\n        AND chase.inning = 2\n        AND chase.batting_team = 'CSK'\n  )\nGROUP BY m.match_id, m.season, m.team1, m.team2\nHAVING SUM(d.runs_scored + d.extra_runs) + 1 >= 180\nORDER BY year, target;",
-   "ex": 0,
+   "ex": 1,
    "dma": 0,
    "source": "executed",
    "reextracted": 0
@@ -8360,8 +8360,8 @@
    "language": "telugu",
    "variant": 1,
    "sql": "WITH rr_deliveries AS (\n    SELECT\n        d.*,\n        m.season,\n        CASE\n            WHEN m.team1 = d.batting_team THEN m.team2\n            ELSE m.team1\n        END AS opposition\n    FROM Deliveries AS d\n    JOIN Matches AS m ON m.match_id = d.match_id\n    WHERE d.batting_team = 'Rajasthan Royals'\n),\nwicket_events AS (\n    SELECT\n        d.*,\n        (\n            SELECT MAX(p.delivery_id)\n            FROM rr_deliveries AS p\n            WHERE p.match_id = d.match_id\n              AND p.inning = d.inning\n              AND p.delivery_id < d.delivery_id\n              AND p.player_out_id IS NOT NULL\n        ) AS previous_wicket_id\n    FROM rr_deliveries AS d\n    WHERE d.player_out_id IS NOT NULL\n),\npartnerships AS (\n    SELECT\n        w.match_id,\n        w.inning,\n        w.season,\n        w.opposition,\n        w.delivery_id AS wicket_delivery_id,\n        (\n            SELECT COALESCE(SUM(d.runs_scored + d.extra_runs), 0)\n            FROM rr_deliveries AS d\n            WHERE d.match_id = w.match_id\n              AND d.inning = w.inning\n              AND d.delivery_id > COALESCE(w.previous_wicket_id, 0)\n              AND d.delivery_id <= w.delivery_id\n        ) AS partnership_runs,\n        (\n            SELECT p.striker_id\n            FROM rr_deliveries AS p\n            WHERE p.match_id = w.match_id\n              AND p.inning = w.inning\n              AND p.delivery_id > COALESCE(w.previous_wicket_id, 0)\n              AND p.delivery_id <= w.delivery_id\n            ORDER BY p.delivery_id\n            LIMIT 1\n        ) AS batter1_id,\n        (\n            SELECT p.non_striker_id\n            FROM rr_deliveries AS p\n            WHERE p.match_id = w.match_id\n              AND p.inning = w.inning\n              AND p.delivery_id > COALESCE(w.previous_wicket_id, 0)\n              AND p.delivery_id <= w.delivery_id\n            ORDER BY p.delivery_id\n            LIMIT 1\n        ) AS batter2_id\n    FROM wicket_events AS w\n)\nSELECT\n    p.partnership_runs,\n    p1.player_name AS player1,\n    p2.player_name AS player2,\n    p.opposition,\n    p.season AS year\nFROM partnerships AS p\nJOIN Players AS p1 ON p1.player_id = p.batter1_id\nJOIN Players AS p2 ON p2.player_id = p.batter2_id\nORDER BY p.partnership_runs DESC, p.match_id, p.inning, p.wicket_delivery_id\nLIMIT 1;",
-   "ex": 0,
-   "dma": 0,
+   "ex": 1,
+   "dma": 1,
    "source": "executed",
    "reextracted": 0
   },
@@ -8790,7 +8790,7 @@
    "language": "punjabi",
    "variant": 1,
    "sql": "SELECT\n    m.match_id,\n    m.match_date,\n    m.team1,\n    m.team2,\n    m.venue\nFROM Matches AS m\nWHERE m.season = '2025'\n  AND EXISTS (\n      SELECT 1\n      FROM Deliveries AS d\n      WHERE d.match_id = m.match_id\n        AND d.inning = 1\n        AND d.over_number BETWEEN 1 AND 6\n  )\n  AND EXISTS (\n      SELECT 1\n      FROM Deliveries AS d\n      WHERE d.match_id = m.match_id\n        AND d.inning = 2\n        AND d.over_number BETWEEN 1 AND 6\n  )\n  AND NOT EXISTS (\n      SELECT 1\n      FROM Deliveries AS d\n      WHERE d.match_id = m.match_id\n        AND d.inning IN (1, 2)\n        AND d.over_number BETWEEN 1 AND 6\n        AND d.runs_scored = 6\n  )\nORDER BY m.match_date, m.match_id;",
-   "ex": 0,
+   "ex": 1,
    "dma": 0,
    "source": "executed",
    "reextracted": 0

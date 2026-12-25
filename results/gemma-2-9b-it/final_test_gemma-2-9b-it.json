@@ -8,7 +8,7 @@
  "setting": "original answers of the published run (results/test_old_version/gemma-2-9b-it/gemma-2-9b-it_test.json, complete SQL; same questions and DK prompt as now), re-executed and scored against the corrected gold; SQL time limit 20 s, as for T20I, ODI and IPL; DMA = tolerant DMA: the gold rows must be reproduced exactly (row order ignored, floats rounded to 2 dp), extra columns and a different column order are allowed. Not rerun: the questions and prompts are unchanged.",
  "summary": {
   "n": 528,
-  "EX": 83.52,
+  "EX": 83.71,
   "DMA": 2.46,
   "by_language": {
    "english": {
@@ -20,7 +20,7 @@
     "DMA": 2.27
    },
    "punjabi": {
-    "EX": 81.06,
+    "EX": 81.82,
     "DMA": 1.52
    },
    "telugu": {
@@ -1218,7 +1218,7 @@
    "gold_audit": "unchanged",
    "gold_sql": "SELECT p_s.player_name, p_b.player_name, SUM(d.runs_scored) as total_runs FROM Deliveries d JOIN Players p_s ON d.striker_id = p_s.player_id JOIN Players p_b ON d.bowler_id = p_b.player_id GROUP BY d.striker_id, d.bowler_id ORDER BY total_runs DESC LIMIT 1",
    "generated_sql": "SELECT \n    p.player_name AS batsman_name,\n    SUM(d.runs_scored) AS total_runs\nFROM \n    Players p\nJOIN \n    PlayerInMatch pim ON p.player_id = pim.player_id\nJOIN \n    Matches m ON pim.match_id = m.match_id\nJOIN \n    Deliveries d ON m.match_id = d.match_id\nWHERE \n    m.team_type = 'international'\n    AND m.gender = 'male'\n    AND m.match_type_number > 0\nGROUP BY \n    p.player_name\nORDER BY \n    total_runs DESC\nLIMIT 1;",
-   "ex_correct": 0,
+   "ex_correct": 1,
    "dma": 0,
    "truncated": false
   },

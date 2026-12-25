@@ -9,7 +9,7 @@
  "setting": "adaptive thinking (default); max output tokens 4096; OpenRouter Batch API; SQL time limit 20 s",
  "summary": {
   "n": 416,
-  "EX": 95.91,
+  "EX": 96.15,
   "DMA": 71.63,
   "by_language": {
    "english": {
@@ -21,7 +21,7 @@
     "DMA": 69.23
    },
    "telugu": {
-    "EX": 96.15,
+    "EX": 97.12,
     "DMA": 70.19
    },
    "punjabi": {
@@ -2534,7 +2534,7 @@
    "question": "T20Iలలో GJ Maxwell మరియు RG Sharmaలను పోల్చండి. ఒక్కొక్కరికి బ్యాటింగ్ ఇన్నింగ్స్, బ్యాటింగ్ సగటు, స్ట్రైక్ రేట్, సిక్సర్లు మరియు డకౌట్లు ఇవ్వండి.",
    "gold_sql": "WITH BatterMatch AS (SELECT d.striker_id AS player_id, d.match_id, SUM(d.runs_scored) AS runs_scored, SUM(CASE WHEN d.wides = 0 THEN 1 ELSE 0 END) AS balls_faced, SUM(CASE WHEN d.runs_scored = 6 THEN 1 ELSE 0 END) AS sixes FROM Deliveries d GROUP BY d.striker_id, d.match_id), Dismissals AS (SELECT player_out_id AS player_id, match_id, 1 AS is_out FROM Deliveries WHERE player_out_id IS NOT NULL AND COALESCE(wicket_type,'') NOT IN ('retired hurt','retired not out')) SELECT p.player_name, COUNT(bm.match_id) AS innings_played, (SUM(bm.runs_scored) * 1.0 / NULLIF(COUNT(dm.is_out), 0)) AS average, (SUM(bm.runs_scored) * 100.0 / NULLIF(SUM(bm.balls_faced), 0)) AS sr, SUM(bm.sixes) AS sixes, SUM(CASE WHEN bm.runs_scored = 0 AND dm.is_out = 1 THEN 1 ELSE 0 END) AS ducks FROM BatterMatch bm JOIN Players p ON bm.player_id = p.player_id LEFT JOIN Dismissals dm ON bm.player_id = dm.player_id AND bm.match_id = dm.match_id WHERE p.player_name IN ('GJ Maxwell', 'RG Sharma') GROUP BY bm.player_id, p.player_name;",
    "generated_sql": "WITH target AS (\n    SELECT player_id, player_name FROM Players WHERE player_name IN ('GJ Maxwell','RG Sharma')\n),\nappear AS (\n    SELECT match_id, inning, striker_id AS pid FROM Deliveries\n    UNION\n    SELECT match_id, inning, non_striker_id AS pid FROM Deliveries\n),\ninns AS (\n    SELECT pid, COUNT(*) AS innings\n    FROM appear\n    WHERE pid IN (SELECT player_id FROM target)\n    GROUP BY pid\n),\nbat AS (\n    SELECT striker_id AS pid,\n           SUM(runs_scored) AS runs,\n           COUNT(CASE WHEN wides = 0 THEN 1 END) AS balls,\n           COUNT(CASE WHEN runs_scored = 6 THEN 1 END) AS sixes\n    FROM Deliveries\n    WHERE striker_id IN (SELECT player_id FROM target)\n    GROUP BY striker_id\n),\nouts AS (\n    SELECT player_out_id AS pid, COUNT(*) AS dismissals\n    FROM Deliveries\n    WHERE player_out_id IN (SELECT player_id FROM target)\n    GROUP BY player_out_id\n),\nducks AS (\n    SELECT d.player_out_id AS pid, COUNT(*) AS ducks\n    FROM Deliveries d\n    WHERE d.player_out_id IN (SELECT player_id FROM target)\n      AND (SELECT COALESCE(SUM(y.runs_scored),0)\n           FROM Deliveries y\n           WHERE y.match_id = d.match_id AND y.inning = d.inning AND y.striker_id = d.player_out_id) = 0\n    GROUP BY d.player_out_id\n)\nSELECT t.player_name,\n       COALESCE(i.innings,0) AS batting_innings,\n       b.runs AS total_runs,\n       b.runs * 1.0 / NULLIF(o.dismissals,0) AS batting_average,\n       b.runs * 100.0 / NULLIF(b.balls,0) AS strike_rate,\n       b.sixes AS sixes,\n       COALESCE(k.ducks,0) AS ducks\nFROM target t\nLEFT JOIN inns i ON i.pid = t.player_id\nLEFT JOIN bat b ON b.pid = t.player_id\nLEFT JOIN outs o ON o.pid = t.player_id\nLEFT JOIN ducks k ON k.pid = t.player_id;",
-   "ex_correct": 0,
+   "ex_correct": 1,
    "dma": 0,
    "truncated": false,
    "input_tokens": 5428,

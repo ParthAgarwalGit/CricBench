@@ -9,7 +9,7 @@
  "setting": "OpenRouter sync API; the paper's prompts as system and user messages; provider-default reasoning and sampling; max output tokens 16000; SQL time limit 60 s plus one 300 s retry",
  "summary": {
   "n": 528,
-  "EX": 91.1,
+  "EX": 91.29,
   "DMA": 44.51,
   "by_language": {
    "english": {
@@ -21,7 +21,7 @@
     "DMA": 48.48
    },
    "punjabi": {
-    "EX": 90.15,
+    "EX": 90.91,
     "DMA": 40.15
    },
    "telugu": {
@@ -1227,7 +1227,7 @@
    "gold_audit": "unchanged",
    "gold_sql": "SELECT p.player_name FROM Players p JOIN (SELECT match_id, striker_id FROM Deliveries WHERE inning IN (1,2) GROUP BY match_id, striker_id HAVING SUM(runs_scored) >= 100 INTERSECT SELECT match_id, striker_id FROM Deliveries WHERE inning IN (3,4) GROUP BY match_id, striker_id HAVING SUM(runs_scored) >= 100) twin ON p.player_id = twin.striker_id JOIN Matches m ON twin.match_id = m.match_id JOIN PlayerInMatch pim ON m.match_id = pim.match_id AND p.player_id = pim.player_id WHERE m.match_winner IS NOT NULL AND pim.team_name != m.match_winner",
    "generated_sql": "SELECT DISTINCT p.player_name\nFROM Players p\nWHERE p.player_id IN (\n  SELECT d1.striker_id\n  FROM Deliveries d1\n  JOIN Matches m ON d1.match_id = m.match_id\n  WHERE d1.inning = 1\n  GROUP BY d1.match_id, d1.striker_id\n  HAVING SUM(d1.runs_scored) >= 100\n)\nAND p.player_id IN (\n  SELECT d2.striker_id\n  FROM Deliveries d2\n  JOIN Matches m ON d2.match_id = m.match_id\n  WHERE d2.inning = 2\n  GROUP BY d2.match_id, d2.striker_id\n  HAVING SUM(d2.runs_scored) >= 100\n)\nAND EXISTS (\n  SELECT 1\n  FROM Deliveries d1_check\n  JOIN Deliveries d2_check ON d1_check.match_id = d2_check.match_id\n  JOIN Matches m_check ON d1_check.match_id = m_check.match_id\n  WHERE d1_check.striker_id = p.player_id\n  AND d2_check.striker_id = p.player_id\n  AND d1_check.inning = 1\n  AND d2_check.inning = 2\n  GROUP BY d1_check.match_id, p.player_id\n  HAVING SUM(CASE WHEN d1_check.runs_scored >= 0 THEN d1_check.runs_scored ELSE 0 END) >= 100\n  AND SUM(CASE WHEN d2_check.runs_scored >= 0 THEN d2_check.runs_scored ELSE 0 END) >= 100\n  AND (\n    SELECT m_check.match_winner\n    FROM Matches m_check\n    WHERE m_check.match_id = d1_check.match_id\n  ) NOT IN (\n    SELECT pim.team_name\n    FROM PlayerInMatch pim\n    WHERE pim.player_id = p.player_id\n    AND pim.match_id = d1_check.match_id\n  )\n)",
-   "ex_correct": 0,
+   "ex_correct": 1,
    "dma": 0,
    "truncated": false,
    "input_tokens": 4061,

@@ -9,7 +9,7 @@
  "setting": "provider-default reasoning effort; max output tokens 16000; OpenRouter Batch API (2 answers through the sync endpoint with the same request); SQL time limit 60 s plus one 300 s retry",
  "summary": {
   "n": 528,
-  "EX": 98.86,
+  "EX": 99.05,
   "DMA": 51.52,
   "by_language": {
    "english": {
@@ -17,7 +17,7 @@
     "DMA": 54.55
    },
    "hindi": {
-    "EX": 98.48,
+    "EX": 99.24,
     "DMA": 51.52
    },
    "punjabi": {
@@ -7547,7 +7547,7 @@
    "gold_audit": "corrected",
    "gold_sql": "SELECT p.player_name, COUNT(*) as wickets FROM Deliveries d JOIN Players p ON d.bowler_id = p.player_id JOIN Matches m ON d.match_id = m.match_id WHERE m.start_date >= '2016-01-01' AND d.wicket_type IS NOT NULL AND d.wicket_type NOT IN ('run out','retired hurt','obstructing the field') AND d.wicket_type NOT IN ('run out','retired hurt','obstructing the field') AND d.wicket_type NOT IN ('run out','retired hurt','obstructing the field') AND d.wicket_type NOT IN ('run out','retired hurt','obstructing the field') GROUP BY p.player_id ORDER BY wickets DESC LIMIT 5",
    "generated_sql": "WITH test_matches AS (\n    SELECT m.match_id\n    FROM Matches AS m\n    WHERE m.start_date >= '2016-01-01'\n      AND m.team_type = 'international'\n      AND EXISTS (\n          SELECT 1\n          FROM Deliveries AS d\n          WHERE d.match_id = m.match_id\n            AND d.inning IN (3, 4)\n      )\n)\nSELECT p.player_name, COUNT(*) AS wickets\nFROM test_matches AS m\nJOIN Deliveries AS d ON d.match_id = m.match_id\nJOIN Players AS p ON p.player_id = d.bowler_id\nWHERE d.player_out_id IS NOT NULL\n  AND LOWER(d.wicket_type) NOT IN ('run out', 'retired hurt', 'obstructing the field')\nGROUP BY p.player_id, p.player_name\nORDER BY wickets DESC, p.player_name, p.player_id\nLIMIT 5;",
-   "ex_correct": 0,
+   "ex_correct": 1,
    "dma": 0,
    "truncated": false,
    "input_tokens": 860,
