@@ -11,7 +11,7 @@ CREATE TABLE IF NOT EXISTS Matches (
     match_date          TEXT    NOT NULL,
     venue               TEXT    NOT NULL,
     city                TEXT,
-    stage               TEXT,
+    stage               TEXT DEFAULT 'Group',
     team1               TEXT    NOT NULL,
     team2               TEXT    NOT NULL,
     toss_winner         TEXT    NOT NULL,
