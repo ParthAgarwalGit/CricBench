@@ -1,7 +1,7 @@
 {
  "model": "llama-3.1-8b-instruct",
  "condition": "DK",
- "condition_meaning": "DK = schema + domain-knowledge prompt (evaluation_prompts/dk_prompt_ipl.sql). Local vLLM, temperature 0, max 512 output tokens; 25 of 922 answers hit the 512-token limit.",
+ "condition_meaning": "DK = schema + domain-knowledge prompt (evaluation_prompts/dk_prompt_ipl.sql). Local vLLM, temperature 0, max 512 output tokens, except the 25 answers that reached 512: those were rerun with 4096. These records have no token counts, so how many of them still reach 4096 is not recorded.",
  "benchmark": "CricBench IPL, final set: 200 questions = 922 instances (4 languages, with extra code-mixed Hindi and Telugu variants)",
  "gold": "data/full_datasets/ipl.json",
  "database": "ipl.db (sha256 1c73a286...)",
