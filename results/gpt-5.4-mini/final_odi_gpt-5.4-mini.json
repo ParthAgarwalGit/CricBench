@@ -2,11 +2,11 @@
  "model": "openai/gpt-5.4-mini",
  "condition": "SO",
  "condition_meaning": "schema only, no domain knowledge",
- "benchmark": "CricBench ODI, final set: 99 questions x 4 languages = 396 instances (question 11 excluded as a duplicate of question 6)",
+ "benchmark": "CricBench ODI, final set: 99 questions x 4 languages = 396 instances",
  "gold": "data/full_datasets/odi.json",
  "database": "odi.db (sha256 1e389b42...)",
  "metric": "EX = the query executes within the time limit. DMA = the answer contains the gold result: same rows in any order, every gold column present, extra columns and a different column order accepted, floats rounded to 2 decimals (scripts/dma_eval.py)",
- "setting": "reasoning effort and output-token limit not recorded; SQL time limit 20 s; run 2026-12-24. Scored on 2026-12-25 with scripts/dma_eval.py from the saved SQL (SQLite 3.55.0).",
+ "setting": "reasoning effort and output-token limit not recorded; SQL time limit 20 s; run 2026-12-24.",
  "summary": {
   "n": 396,
   "EX": 95.96,

@@ -1,5 +1,6 @@
 [
   {
+    "base_question_id": 0,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118928/rcb-vs-pbks-final-indian-premier-league-2025",
     "question": "What is Iyer's record against Hazlewood?",
@@ -23,6 +24,7 @@
     "difficulty": "Easy"
   },
   {
+    "base_question_id": 1,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118928/rcb-vs-pbks-final-indian-premier-league-2025",
     "question": "List Shepherd's stats in overs 19-20 while batting(runs, balls, dismissals, strike rate, fours and sixes)",
@@ -45,6 +47,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 2,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118928/rcb-vs-pbks-final-indian-premier-league-2025",
     "question": "List all batsmen with at least 1000 runs against any team in ipl.",
@@ -75,6 +78,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 3,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118928/rcb-vs-pbks-final-indian-premier-league-2025",
     "question": "how many players have taken 20+ wickets for all punjab franchises in an ipl edition, list them with number of wickets taken by them",
@@ -99,6 +103,7 @@
     "difficulty": "Hard"
   },
   {
+    "base_question_id": 4,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118928/rcb-vs-pbks-final-indian-premier-league-2025",
     "question": "which player(s) have been the part playing eleven of most ipl finals wins?(list the top 5 of ranked)",
@@ -121,6 +126,7 @@
     "difficulty": "Hard"
   },
   {
+    "base_question_id": 5,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118928/rcb-vs-pbks-final-indian-premier-league-2025",
     "question": "Which ipl season had the highest runs scored per over and how much was it?",
@@ -139,6 +145,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 6,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118928/rcb-vs-pbks-final-indian-premier-league-2025",
     "question": "which ipl saw the most sixes and fours being hit and how many were there individually?",
@@ -158,6 +165,7 @@
     "difficulty": "Easy"
   },
   {
+    "base_question_id": 7,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118928/rcb-vs-pbks-final-indian-premier-league-2025",
     "question": "list the count of 200+ totals in every ipl season",
@@ -195,6 +203,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 8,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118928/rcb-vs-pbks-final-indian-premier-league-2025",
     "question": "which team has lost the most ipl finals",
@@ -213,6 +222,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 9,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118928/rcb-vs-pbks-final-indian-premier-league-2025",
     "question": "which team has played the most ipl finals and how many has it played?",
@@ -231,6 +241,7 @@
     "difficulty": "Easy"
   },
   {
+    "base_question_id": 10,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118928/rcb-vs-pbks-final-indian-premier-league-2025",
     "question": "Which player has won the most player of the match awards in ipl finals, list the match in which they them?",
@@ -251,6 +262,7 @@
     "difficulty": "Hard"
   },
   {
+    "base_question_id": 11,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118928/rcb-vs-pbks-final-indian-premier-league-2025",
     "question": "List the narrowest wins by runs in ipl playoffs?",
@@ -276,6 +288,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 12,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118919/pbks-vs-mi-qualifier-2-indian-premier-league-2025",
     "question": "How many matches have been won by mumbai in ahmedabad?List both the teams with their scores.",
@@ -296,6 +309,7 @@
     "difficulty": "Easy"
   },
   {
+    "base_question_id": 13,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118919/pbks-vs-mi-qualifier-2-indian-premier-league-2025",
     "question": "List the most sixes hit by a punjab batter in a season.",
@@ -319,6 +333,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 14,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118919/pbks-vs-mi-qualifier-2-indian-premier-league-2025",
     "question": "List the matches in which bumrah went wicketless.",
@@ -387,6 +402,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 15,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118919/pbks-vs-mi-qualifier-2-indian-premier-league-2025",
     "question": "Out of bowlers who have played atleat 50 matches, list the bowlers who have the most instances of taking atleast one wicket in a match.",
@@ -411,6 +427,7 @@
     "difficulty": "Hard"
   },
   {
+    "base_question_id": 16,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118919/pbks-vs-mi-qualifier-2-indian-premier-league-2025",
     "question": "List all instances of a knockout match where a team scored 200+ but none of the players scored a half century.",
@@ -431,6 +448,7 @@
     "difficulty": "Hard"
   },
   {
+    "base_question_id": 17,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118919/pbks-vs-mi-qualifier-2-indian-premier-league-2025",
     "question": "Who was the leading run-getter in death overs of ipl 2025?List his runs in this phase and the balls played in the phase.",
@@ -450,6 +468,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 18,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118916/gt-vs-mi-eliminator-indian-premier-league-2025",
     "question": "List all IPL playoff matches with total runs over 400.",
@@ -476,6 +495,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 19,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118916/gt-vs-mi-eliminator-indian-premier-league-2025",
     "question": "Show players who scored more than 750 runs in a single IPL season.",
@@ -501,6 +521,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 20,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118916/gt-vs-mi-eliminator-indian-premier-league-2025",
     "question": "Show MI’s IPL playoff record when batting first and when fielding first.",
@@ -522,6 +543,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 21,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118916/gt-vs-mi-eliminator-indian-premier-league-2025",
     "question": "Count MI’s total wins in IPL playoffs since 2015.",
@@ -539,6 +561,7 @@
     "difficulty": "Easy"
   },
   {
+    "base_question_id": 22,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118916/gt-vs-mi-eliminator-indian-premier-league-2025",
     "question": "Show Bumrah’s bowling stats in overs 7 to 15 in IPL 2025.",
@@ -561,6 +584,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 23,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118916/gt-vs-mi-eliminator-indian-premier-league-2025",
     "question": "Among all bowlers with at least 3 overs in overs 7–15 in IPL 2025, find those with economy rate under 6.",
@@ -580,6 +604,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 24,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118916/gt-vs-mi-eliminator-indian-premier-league-2025",
     "question": "Show GT’s batting stats in overs 7 to 15 in IPL 2025 — total runs, run rate, wickets lost, average, and dot-ball percentage.",
@@ -601,6 +626,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 25,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118916/gt-vs-mi-eliminator-indian-premier-league-2025",
     "question": "Compare GT’s batting average and run rate in overs 7–15 with all other teams in IPL 2025.",
@@ -621,6 +647,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 26,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118916/gt-vs-mi-eliminator-indian-premier-league-2025",
     "question": "List all IPL bowlers with most first-over wickets since 2020.",
@@ -644,6 +671,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 27,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118916/gt-vs-mi-eliminator-indian-premier-league-2025",
     "question": "Show the bowler with the most first-over wickets in IPL history.",
@@ -663,6 +691,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 28,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118916/gt-vs-mi-eliminator-indian-premier-league-2025",
     "question": "Show players with the most 25-plus scores in Men’s T20 competitions.",
@@ -685,6 +714,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 29,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118916/gt-vs-mi-eliminator-indian-premier-league-2025",
     "question": "List players with 300 or more sixes in IPL.",
@@ -704,6 +734,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 30,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118916/gt-vs-mi-eliminator-indian-premier-league-2025",
     "question": "Show MI’s highest opening partnerships in IPL playoffs.",
@@ -729,6 +760,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 31,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118916/gt-vs-mi-eliminator-indian-premier-league-2025",
     "question": "List matches where MI scored 80 or more runs for the first wicket in IPL playoffs.",
@@ -751,6 +783,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 32,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118916/gt-vs-mi-eliminator-indian-premier-league-2025",
     "question": "Show Rohit Sharma’s sixes tally compared to Chris Gayle in IPL.",
@@ -770,6 +803,7 @@
     "difficulty": "Easy"
   },
   {
+    "base_question_id": 33,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118916/gt-vs-mi-eliminator-indian-premier-league-2025",
     "question": "List instances since 2022 when MI won the toss and chose to bat first.",
@@ -792,6 +826,7 @@
     "difficulty": "Easy"
   },
   {
+    "base_question_id": 34,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118916/gt-vs-mi-eliminator-indian-premier-league-2025",
     "question": "Show MI’s win–loss record in matches where they chose to bat first after winning the toss since 2022.",
@@ -811,6 +846,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 35,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118916/gt-vs-mi-eliminator-indian-premier-league-2025",
     "question": "Show the highest individual run tally by an MI batter in any IPL season.",
@@ -829,6 +865,7 @@
     "difficulty": "Easy"
   },
   {
+    "base_question_id": 36,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118916/gt-vs-mi-eliminator-indian-premier-league-2025",
     "question": "Show teams that used the same top three batters in all league matches of an IPL season.",
@@ -849,6 +886,7 @@
     "difficulty": "Hard"
   },
   {
+    "base_question_id": 37,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118916/gt-vs-mi-eliminator-indian-premier-league-2025",
     "question": "Compare GT’s batting average and strike rate in IPL 2025 with MI’s bowling average, strike rate, and economy rate.",
@@ -870,6 +908,7 @@
     "difficulty": "Hard"
   },
   {
+    "base_question_id": 38,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118907/pbks-vs-rcb-qualifier-1-indian-premier-league-2025",
     "question": "Show all the bowlers who have bowled maiden overs bowled in powerplay overs in IPL 2025.",
@@ -892,6 +931,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 39,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118907/pbks-vs-rcb-qualifier-1-indian-premier-league-2025",
     "question": "Show the lowest target successfully defended in IPL playoffs.",
@@ -910,6 +950,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 40,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118907/pbks-vs-rcb-qualifier-1-indian-premier-league-2025",
     "question": "list the 5 lowest team totals in ipl playoffs.List the scores, the team and the year.",
@@ -933,6 +974,7 @@
     "difficulty": "Easy"
   },
   {
+    "base_question_id": 41,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118907/pbks-vs-rcb-qualifier-1-indian-premier-league-2025",
     "question": "What is punjab's lowest score at the fall of 5th wicket in ipl 2025?",
@@ -950,6 +992,7 @@
     "difficulty": "Hard"
   },
   {
+    "base_question_id": 42,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118907/pbks-vs-rcb-qualifier-1-indian-premier-league-2025",
     "question": "List the top 5 bowlers with the best economy rate in overs 1–6 in IPL 2025 among those who bowled 15 or more overs.",
@@ -975,6 +1018,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 43,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118907/pbks-vs-rcb-qualifier-1-indian-premier-league-2025",
     "question": "Show the team with the lowest economy rate and highest dot-ball percentage in IPL 2025 with the corresponding numbers.",
@@ -994,6 +1038,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 44,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118907/pbks-vs-rcb-qualifier-1-indian-premier-league-2025",
     "question": "List the punjab batters who have scored 500+ runs in a single ipl season alongwith the runs",
@@ -1022,6 +1067,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 45,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118907/pbks-vs-rcb-qualifier-1-indian-premier-league-2025",
     "question": "Show Virat Kohli’s overall batting record against PBKS in IPL — matches, runs, average, strike rate, centuries, and fifties.",
@@ -1044,6 +1090,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 46,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118907/pbks-vs-rcb-qualifier-1-indian-premier-league-2025",
     "question": "Show Kohli’s batting stats while chasing in IPL 2025 — runs, innings, average, and strike rate.",
@@ -1064,6 +1111,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 47,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118907/pbks-vs-rcb-qualifier-1-indian-premier-league-2025",
     "question": "Show Iyer’s strike rate in IPL 2025 during powerplay, middle overs, and death overs",
@@ -1088,6 +1136,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 48,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118898/lsg-vs-rcb-70th-match-indian-premier-league-2025",
     "question": "List the top 5 highest scores from No.6 or lower in successful IPL run-chases",
@@ -1113,6 +1162,7 @@
     "difficulty": "Hard"
   },
   {
+    "base_question_id": 49,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118898/lsg-vs-rcb-70th-match-indian-premier-league-2025",
     "question": "what is the highest partnership for RCB for 5th wicket or lower in a run-chase.Give the batsman involved with the partnership.",
@@ -1132,6 +1182,7 @@
     "difficulty": "Hard"
   },
   {
+    "base_question_id": 50,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118898/lsg-vs-rcb-70th-match-indian-premier-league-2025",
     "question": "List the 5 most expensive bowling spells with figures, bowler and the teams and year.",
@@ -1159,6 +1210,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 51,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118898/lsg-vs-rcb-70th-match-indian-premier-league-2025",
     "question": "Find the top 5 players with the highest strike rates who scored atleast 400 runs in an ipl season.",
@@ -1185,6 +1237,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 52,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118883/srh-vs-kkr-68th-match-indian-premier-league-2025",
     "question": "List the teams that failed to have a 50 run opening stand in a season.List the teams,year and their highest opening stand for that season",
@@ -1206,6 +1259,7 @@
     "difficulty": "Hard"
   },
   {
+    "base_question_id": 53,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118880/gt-vs-csk-67th-match-indian-premier-league-2025",
     "question": "What was the lowest powerplay score in ahmedabad in ipl 2025?",
@@ -1223,6 +1277,7 @@
     "difficulty": "Easy"
   },
   {
+    "base_question_id": 54,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118880/gt-vs-csk-67th-match-indian-premier-league-2025",
     "question": "Which bowler conceded the most sixes in an ipl season. List the top 5 bowlers with the number of sixes conceded by them.",
@@ -1247,6 +1302,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 55,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118880/gt-vs-csk-67th-match-indian-premier-league-2025",
     "question": "List the top 2 most runs scored by csk in an over in ipl 2025.",
@@ -1265,6 +1321,7 @@
     "difficulty": "Easy"
   },
   {
+    "base_question_id": 56,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118874/pbks-vs-dc-66th-match-indian-premier-league-2025",
     "question": "List all instances of 200+ targets getting chased down in jaipur.",
@@ -1289,6 +1346,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 57,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118874/pbks-vs-dc-66th-match-indian-premier-league-2025",
     "question": "List the top 5 run scorers in last 5 overs since the start of 2024.",
@@ -1313,6 +1371,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 58,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118874/pbks-vs-dc-66th-match-indian-premier-league-2025",
     "question": "Highest SR in lst 5 overs Overs in IPL 2025 (min 25 balls). list the top 5 with their runs, balls played and strike rate.",
@@ -1338,6 +1397,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 59,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118874/pbks-vs-dc-66th-match-indian-premier-league-2025",
     "question": "PBKS runrate in last 5 overs in ipl 2025.",
@@ -1355,6 +1415,7 @@
     "difficulty": "Easy"
   },
   {
+    "base_question_id": 60,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118865/rcb-vs-srh-65th-match-indian-premier-league-2025",
     "question": "List the top 5 players who have missed the most matches between 2 appearances for a franchise.",
@@ -1379,6 +1440,7 @@
     "difficulty": "Hard"
   },
   {
+    "base_question_id": 61,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118865/rcb-vs-srh-65th-match-indian-premier-league-2025",
     "question": "List the top 5 players, between 2 appearances of whom a franchise played the most number of matches.",
@@ -1403,6 +1465,7 @@
     "difficulty": "Hard"
   },
   {
+    "base_question_id": 62,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118865/rcb-vs-srh-65th-match-indian-premier-league-2025",
     "question": "List the 4 highest powerplay scores in lucknow in ipl",
@@ -1426,6 +1489,7 @@
     "difficulty": "Easy"
   },
   {
+    "base_question_id": 63,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118865/rcb-vs-srh-65th-match-indian-premier-league-2025",
     "question": "List the 2 quickest team 50 in a match in lucknow.",
@@ -1445,6 +1509,7 @@
     "difficulty": "Hard"
   },
   {
+    "base_question_id": 64,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118865/rcb-vs-srh-65th-match-indian-premier-league-2025",
     "question": "Most 200+ totals conceded by a team since 2022.",
@@ -1473,6 +1538,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 65,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118862/gt-vs-lsg-64th-match-indian-premier-league-2025",
     "question": "top 4 Highest partnership average in ipl with minimum 1000 runs.",
@@ -1495,6 +1561,7 @@
     "difficulty": "Hard"
   },
   {
+    "base_question_id": 66,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118862/gt-vs-lsg-64th-match-indian-premier-league-2025",
     "question": "highest average for a batsman in powerplay with minimum 20 innnings.",
@@ -1515,6 +1582,7 @@
     "difficulty": "Hard"
   },
   {
+    "base_question_id": 67,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118862/gt-vs-lsg-64th-match-indian-premier-league-2025",
     "question": "most sixes by lsg in an ipl innings.",
@@ -1534,6 +1602,7 @@
     "difficulty": "Easy"
   },
   {
+    "base_question_id": 68,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118862/gt-vs-lsg-64th-match-indian-premier-league-2025",
     "question": "highest partnership for lsg for 2nd wicket or lower.",
@@ -1553,6 +1622,7 @@
     "difficulty": "Hard"
   },
   {
+    "base_question_id": 69,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118862/gt-vs-lsg-64th-match-indian-premier-league-2025",
     "question": "the 3 batsmen to Reach 50 in 25 or fewer balls most times in a season",
@@ -1575,6 +1645,7 @@
     "difficulty": "Hard"
   },
   {
+    "base_question_id": 70,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118862/gt-vs-lsg-64th-match-indian-premier-league-2025",
     "question": "most players to score 500+ runs in a single season",
@@ -1594,6 +1665,7 @@
     "difficulty": "Hard"
   },
   {
+    "base_question_id": 71,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118853/mi-vs-dc-63rd-match-indian-premier-league-2025",
     "question": "top 5 most wins against a team tally",
@@ -1619,6 +1691,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 72,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118853/mi-vs-dc-63rd-match-indian-premier-league-2025",
     "question": "list the instances of a team that has failed to qualify for playoffs after winning each of their first four games.",
@@ -1638,6 +1711,7 @@
     "difficulty": "Hard"
   },
   {
+    "base_question_id": 73,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118853/mi-vs-dc-63rd-match-indian-premier-league-2025",
     "question": "list the top 5 instances of most runs scored by mi in last 2 overs.list the opponent and the venue alongwith runs scored.",
@@ -1661,6 +1735,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 74,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118853/mi-vs-dc-63rd-match-indian-premier-league-2025",
     "question": "highest average by a player against any opponent with atleat 500 runs against them. list the runs strike rate and average.",
@@ -1683,6 +1758,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 75,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118853/mi-vs-dc-63rd-match-indian-premier-league-2025",
     "question": "kl rahul record against mumbai.list his total runs strike rate and average.",
@@ -1703,6 +1779,7 @@
     "difficulty": "Easy"
   },
   {
+    "base_question_id": 76,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118847/csk-vs-rr-62nd-match-indian-premier-league-2025",
     "question": "Most defeats for csk in an ipl season.",
@@ -1722,6 +1799,7 @@
     "difficulty": "Easy"
   },
   {
+    "base_question_id": 77,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118847/csk-vs-rr-62nd-match-indian-premier-league-2025",
     "question": "CSK record while defending in ipl 2025.",
@@ -1741,6 +1819,7 @@
     "difficulty": "Easy"
   },
   {
+    "base_question_id": 78,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118847/csk-vs-rr-62nd-match-indian-premier-league-2025",
     "question": "Top 4 Highest SR for a batter in an IPL season (min. 100 balls faced)",
@@ -1763,6 +1842,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 79,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118847/csk-vs-rr-62nd-match-indian-premier-league-2025",
     "question": "top 5 teams with most sixes in powerplay in ipl 2025.",
@@ -1785,6 +1865,7 @@
     "difficulty": "Easy"
   },
   {
+    "base_question_id": 80,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118847/csk-vs-rr-62nd-match-indian-premier-league-2025",
     "question": "list every team's runrate and boundary percentage in powerplay in ipl 2025..",
@@ -1813,6 +1894,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 81,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118847/csk-vs-rr-62nd-match-indian-premier-league-2025",
     "question": "most sixes by a player in powerplay of ipl 2025 with the balls faced by them in powerplay this season.list the top 5",
@@ -1836,6 +1918,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 82,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118847/csk-vs-rr-62nd-match-indian-premier-league-2025",
     "question": "list the scores made by opponent team when rr was bowling first in ipl 2025",
@@ -1864,6 +1947,7 @@
     "difficulty": "Easy"
   },
   {
+    "base_question_id": 83,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118847/csk-vs-rr-62nd-match-indian-premier-league-2025",
     "question": "Best SR in middle Overs in IPL 2025 (min. 75 balls faced). list the top 5.",
@@ -1886,6 +1970,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 84,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118838/lsg-vs-srh-61st-match-indian-premier-league-2025",
     "question": "list the number of times each team has chased a total of 200 or more.",
@@ -1914,6 +1999,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 85,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118838/lsg-vs-srh-61st-match-indian-premier-league-2025",
     "question": "player Reaching 50 in fewer than 20 balls most times in IPL.list the top 4",
@@ -1939,6 +2025,7 @@
     "difficulty": "Hard"
   },
   {
+    "base_question_id": 86,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118838/lsg-vs-srh-61st-match-indian-premier-league-2025",
     "question": "top 4 highest powerplay scores in lucknow in ipl.give the teams involved and the year",
@@ -1963,6 +2050,7 @@
     "difficulty": "Easy"
   },
   {
+    "base_question_id": 87,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118838/lsg-vs-srh-61st-match-indian-premier-league-2025",
     "question": "how many balls did tm head take to get to his fifty in the match of rr and srh in 2025",
@@ -1982,6 +2070,7 @@
     "difficulty": "Hard"
   },
   {
+    "base_question_id": 88,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118838/lsg-vs-srh-61st-match-indian-premier-league-2025",
     "question": "fewest balls to take 150 wickets in ipl.list the 5 fastest bowlers.",
@@ -2005,6 +2094,7 @@
     "difficulty": "Hard"
   },
   {
+    "base_question_id": 89,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118838/lsg-vs-srh-61st-match-indian-premier-league-2025",
     "question": "list all instances of 100+ opening stands for lsg.the total runs and the batters involved",
@@ -2026,6 +2116,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 90,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118829/dc-vs-gt-60th-match-indian-premier-league-2025",
     "question": "list all 10 wicket defeats for dc",
@@ -2048,6 +2139,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 91,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118829/dc-vs-gt-60th-match-indian-premier-league-2025",
     "question": "highest partnership to get a 10-wicket win in ipl",
@@ -2066,6 +2158,7 @@
     "difficulty": "Hard"
   },
   {
+    "base_question_id": 92,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118829/dc-vs-gt-60th-match-indian-premier-league-2025",
     "question": "list the 4 highest run chases vs delhi",
@@ -2088,6 +2181,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 93,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118829/dc-vs-gt-60th-match-indian-premier-league-2025",
     "question": "list the 4 highest run chases for gt",
@@ -2110,6 +2204,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 94,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118829/dc-vs-gt-60th-match-indian-premier-league-2025",
     "question": "list all 200+ opening stands in ipl",
@@ -2134,6 +2229,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 95,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118829/dc-vs-gt-60th-match-indian-premier-league-2025",
     "question": "list all ipl hundreds made by gt players",
@@ -2157,6 +2253,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 96,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118829/dc-vs-gt-60th-match-indian-premier-league-2025",
     "question": "the 2 highest opening stands against dc",
@@ -2176,6 +2273,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 97,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118829/dc-vs-gt-60th-match-indian-premier-league-2025",
     "question": "the 5 most 100+ partnerships for a pair",
@@ -2202,6 +2300,7 @@
     "difficulty": "Hard"
   },
   {
+    "base_question_id": 98,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118829/dc-vs-gt-60th-match-indian-premier-league-2025",
     "question": "Most opening stands of more than 50 by a pair in an IPL season",
@@ -2227,6 +2326,7 @@
     "difficulty": "Hard"
   },
   {
+    "base_question_id": 99,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118829/dc-vs-gt-60th-match-indian-premier-league-2025",
     "question": "show kl rahul's innings progression afteer every 20 balls in dc vs gt in which he made a century in ipl 2025",
@@ -2248,6 +2348,7 @@
     "difficulty": "Hard"
   },
   {
+    "base_question_id": 100,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118829/dc-vs-gt-60th-match-indian-premier-league-2025",
     "question": "most balls faced by a batter in ipl 2025 and his score in that inning",
@@ -2267,6 +2368,7 @@
     "difficulty": "Easy"
   },
   {
+    "base_question_id": 101,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118829/dc-vs-gt-60th-match-indian-premier-league-2025",
     "question": "list the opening batting partnership average of all teams in ipl 2025",
@@ -2295,6 +2397,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 102,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118820/rr-vs-pbks-59th-match-indian-premier-league-2025",
     "question": "most defeats batting second in an ipl edition.list all such instances.",
@@ -2317,6 +2420,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 103,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118820/rr-vs-pbks-59th-match-indian-premier-league-2025",
     "question": "how many wickets have been lost by every team in the middle overs phase in ipl 2025.",
@@ -2346,6 +2450,7 @@
     "difficulty": "Easy"
   },
   {
+    "base_question_id": 104,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118820/rr-vs-pbks-59th-match-indian-premier-league-2025",
     "question": "the 5 highest average run rates over a season by a team in powerplay.",
@@ -2373,6 +2478,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 105,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118820/rr-vs-pbks-59th-match-indian-premier-league-2025",
     "question": "highest powerplay score of rr.",
@@ -2390,6 +2496,7 @@
     "difficulty": "Easy"
   },
   {
+    "base_question_id": 106,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118820/rr-vs-pbks-59th-match-indian-premier-league-2025",
     "question": "5 highest strike rate in ipl 2025 by a batter.(minimum 50 balls faced)",
@@ -2412,6 +2519,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 107,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118820/rr-vs-pbks-59th-match-indian-premier-league-2025",
     "question": "fastest team fifty in ipl 2025",
@@ -2430,6 +2538,7 @@
     "difficulty": "Hard"
   },
   {
+    "base_question_id": 108,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118820/rr-vs-pbks-59th-match-indian-premier-league-2025",
     "question": "list all instances of a team scoring 20 or more runs in 1st over of an ipl inning.list the year, team and runs",
@@ -2461,6 +2570,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 109,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118820/rr-vs-pbks-59th-match-indian-premier-league-2025",
     "question": "list the match in 2013 when hyderabad scored its highest runs in 1st over of 2013",
@@ -2478,6 +2588,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 110,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118820/rr-vs-pbks-59th-match-indian-premier-league-2025",
     "question": "list the 2 instances of most runs given by a punjab bowler in the 1st over of an inning",
@@ -2498,6 +2609,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 111,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118820/rr-vs-pbks-59th-match-indian-premier-league-2025",
     "question": "list bowling stats of Fazalhaq Farooqi in IPL 2025",
@@ -2518,6 +2630,7 @@
     "difficulty": "Easy"
   },
   {
+    "base_question_id": 112,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118820/rr-vs-pbks-59th-match-indian-premier-league-2025",
     "question": "list the instance of most runs aggregated by batsmen 4 to 7 in an ipl match",
@@ -2537,6 +2650,7 @@
     "difficulty": "Hard"
   },
   {
+    "base_question_id": 113,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118820/rr-vs-pbks-59th-match-indian-premier-league-2025",
     "question": "5 Highest totals after being 3 down for < 35 in an IPL innings",
@@ -2559,6 +2673,7 @@
     "difficulty": "Hard"
   },
   {
+    "base_question_id": 114,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118820/rr-vs-pbks-59th-match-indian-premier-league-2025",
     "question": "list all 200-plus first innings totals in IPL matches in Jaipur",
@@ -2583,6 +2698,7 @@
     "difficulty": "Easy"
   },
   {
+    "base_question_id": 115,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/118820/rr-vs-pbks-59th-match-indian-premier-league-2025",
     "question": "list wadhera's all scores against rr in ipl",
@@ -2603,6 +2719,7 @@
     "difficulty": "Easy"
   },
   {
+    "base_question_id": 116,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/115345/kkr-vs-csk-57th-match-indian-premier-league-2025",
     "question": "list instances of csk chasing down a target of 180+.List the teams, target and the year",
@@ -2634,6 +2751,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 117,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/115345/kkr-vs-csk-57th-match-indian-premier-league-2025",
     "question": "give the 3 highest targets chased down after losing first 5 wickets for 75 or lower.list the teams, target and the year.",
@@ -2655,6 +2773,7 @@
     "difficulty": "Hard"
   },
   {
+    "base_question_id": 118,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/115345/kkr-vs-csk-57th-match-indian-premier-league-2025",
     "question": "list the 3 highest runs given by a kkr bowler in an over.list the bowler, runs given, the opponent and the year.",
@@ -2677,6 +2796,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 119,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/115345/kkr-vs-csk-57th-match-indian-premier-league-2025",
     "question": "Of the matches that were played for 20 overs, list the two highest powerplay score by a team losing five or more wickets in Powerplay in IPL.list the teams, runs in pp, the opponent and the year.",
@@ -2698,6 +2818,7 @@
     "difficulty": "Hard"
   },
   {
+    "base_question_id": 120,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/115345/kkr-vs-csk-57th-match-indian-premier-league-2025",
     "question": "Highest SR in debut IPL innings (10+ balls)",
@@ -2716,6 +2837,7 @@
     "difficulty": "Hard"
   },
   {
+    "base_question_id": 121,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/115345/kkr-vs-csk-57th-match-indian-premier-league-2025",
     "question": "5 Highest SR for a player the first time they feature in the playing eleven.minimum 10 balls.list the player, teams, player score and the balls, and the year.",
@@ -2741,6 +2863,7 @@
     "difficulty": "Hard"
   },
   {
+    "base_question_id": 122,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/115345/kkr-vs-csk-57th-match-indian-premier-league-2025",
     "question": "list all instances of a team losing both its openers for nought.list the teams, openers and the year",
@@ -2773,6 +2896,7 @@
     "difficulty": "Hard"
   },
   {
+    "base_question_id": 123,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/115345/kkr-vs-csk-57th-match-indian-premier-league-2025",
     "question": "list the 5 highest strike rates of a player with minimum 10 balls played in their debut ipl match.give the player, their runs and balls in that match, teams in that match, and year",
@@ -2801,6 +2925,7 @@
     "difficulty": "Hard"
   },
   {
+    "base_question_id": 124,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/115345/kkr-vs-csk-57th-match-indian-premier-league-2025",
     "question": "mention every wright's inning for pune.list the match id, player, teams, player score and the balls, and the year.",
@@ -2828,6 +2953,7 @@
     "difficulty": "Easy"
   },
   {
+    "base_question_id": 125,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/115345/kkr-vs-csk-57th-match-indian-premier-league-2025",
     "question": "list the 5 highest strike rates of a player with minimum 10 balls played in their debut ipl inning(the first time they batted in ipl).give the player, their runs and balls in that match, teams in that match, and year.",
@@ -2854,6 +2980,7 @@
     "difficulty": "Hard"
   },
   {
+    "base_question_id": 126,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/115345/kkr-vs-csk-57th-match-indian-premier-league-2025",
     "question": "give the players who did not hit a boundary in the first 20 balls of their innings in ipl 2025.give the player name and their score in that match",
@@ -2873,6 +3000,7 @@
     "difficulty": "Hard"
   },
   {
+    "base_question_id": 127,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/115345/kkr-vs-csk-57th-match-indian-premier-league-2025",
     "question": "which bowlers have taken the most wickets playing for csk?give the top 5 with their wickets for csk",
@@ -2895,6 +3023,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 128,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/115345/kkr-vs-csk-57th-match-indian-premier-league-2025",
     "question": "how many catches and stumpings has ms dhoni inflicted?",
@@ -2913,6 +3042,7 @@
     "difficulty": "Easy"
   },
   {
+    "base_question_id": 129,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/115345/kkr-vs-csk-57th-match-indian-premier-league-2025",
     "question": "4 Highest SR vs a bowler in IPL (50+ balls)give runs and balls too",
@@ -2938,6 +3068,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 130,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/115336/mi-vs-gt-56th-match-indian-premier-league-2025",
     "question": "list all instances of most balls bowled in an over.give balls, bowler, team in the match and the year",
@@ -2962,6 +3093,7 @@
     "difficulty": "Hard"
   },
   {
+    "base_question_id": 131,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/115336/mi-vs-gt-56th-match-indian-premier-league-2025",
     "question": "give the lowest powerplay scores of ipl 2025.give the teams involved in the match, powerplay score with wickets and the city.(consider the matches that were played complete)",
@@ -2987,6 +3119,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 132,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/115336/mi-vs-gt-56th-match-indian-premier-league-2025",
     "question": "first mi batter to be dismissed run out in 2025",
@@ -3004,6 +3137,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 133,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/115318/pbks-vs-lsg-54th-match-indian-premier-league-2025",
     "question": "list punjab's win in dharamsala since 2012",
@@ -3028,6 +3162,7 @@
     "difficulty": "Easy"
   },
   {
+    "base_question_id": 134,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/115318/pbks-vs-lsg-54th-match-indian-premier-league-2025",
     "question": "list 50-plus scores from No.5 or lower for LSG",
@@ -3063,6 +3198,7 @@
     "difficulty": "Hard"
   },
   {
+    "base_question_id": 135,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/115318/pbks-vs-lsg-54th-match-indian-premier-league-2025",
     "question": "5 Most runs for LSG",
@@ -3085,6 +3221,7 @@
     "difficulty": "Easy"
   },
   {
+    "base_question_id": 136,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/115318/pbks-vs-lsg-54th-match-indian-premier-league-2025",
     "question": "list all cricket stadiums to ever host an ipl match grouped by city",
@@ -3165,6 +3302,7 @@
     "difficulty": "Easy"
   },
   {
+    "base_question_id": 137,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/115318/pbks-vs-lsg-54th-match-indian-premier-league-2025",
     "question": "give the highest match aggregate in dharamsala city",
@@ -3185,6 +3323,7 @@
     "difficulty": "Easy"
   },
   {
+    "base_question_id": 138,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/115318/pbks-vs-lsg-54th-match-indian-premier-league-2025",
     "question": "stoinis batting stats in last over of the inning.give runs, balls, dismissals, strike rate, fours and sixes",
@@ -3209,6 +3348,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 139,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/115318/pbks-vs-lsg-54th-match-indian-premier-league-2025",
     "question": "most 50+ consecutive scores by an opener across all editions.give the player, his streak, the scores in that streak and the teams and the year.list all the instances of highest streak",
@@ -3249,6 +3389,7 @@
     "difficulty": "Hard"
   },
   {
+    "base_question_id": 140,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/115318/pbks-vs-lsg-54th-match-indian-premier-league-2025",
     "question": "list murali vijay's top 5 highest scores.mention the runs, balls, teams of that match",
@@ -3273,6 +3414,7 @@
     "difficulty": "Easy"
   },
   {
+    "base_question_id": 141,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/115309/kkr-vs-rr-53rd-match-indian-premier-league-2025",
     "question": "the 2 highest partnerships for the sixth wicket or lower for RR in the IPL. list the partnership runs and the batters involved",
@@ -3292,6 +3434,7 @@
     "difficulty": "Hard"
   },
   {
+    "base_question_id": 142,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/115309/kkr-vs-rr-53rd-match-indian-premier-league-2025",
     "question": "give all instances of a batter hitting 5 sixes in an over",
@@ -3320,6 +3463,7 @@
     "difficulty": "Hard"
   },
   {
+    "base_question_id": 143,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/115302/rcb-vs-csk-52nd-match-indian-premier-league-2025",
     "question": "list all instances of a player hitting 50-plus sixes against a team in IPL",
@@ -3344,6 +3488,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 144,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/115302/rcb-vs-csk-52nd-match-indian-premier-league-2025",
     "question": "dhoni's record in bengaluru.give runs made balls played average strike rate",
@@ -3364,6 +3509,7 @@
     "difficulty": "Easy"
   },
   {
+    "base_question_id": 145,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/115302/rcb-vs-csk-52nd-match-indian-premier-league-2025",
     "question": "Highest partnerships for CSK vs RCB (any wicket)",
@@ -3384,6 +3530,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 146,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/115302/rcb-vs-csk-52nd-match-indian-premier-league-2025",
     "question": "most runs scored in last 2 overs of an ipl inning.give the teams and the year",
@@ -3403,6 +3550,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 147,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/115302/rcb-vs-csk-52nd-match-indian-premier-league-2025",
     "question": "The 4 most expensive over for CSK in IPL",
@@ -3426,6 +3574,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 148,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/115302/rcb-vs-csk-52nd-match-indian-premier-league-2025",
     "question": "most runs conceded by a CSK bowler in an inning in IPL.",
@@ -3444,6 +3593,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 149,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/115302/rcb-vs-csk-52nd-match-indian-premier-league-2025",
     "question": "4 Fastest fifty in IPL history (by balls faced). give the player team and the year",
@@ -3467,6 +3617,7 @@
     "difficulty": "Hard"
   },
   {
+    "base_question_id": 150,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/115302/rcb-vs-csk-52nd-match-indian-premier-league-2025",
     "question": "player with Most runs against an opponent in IPL",
@@ -3487,6 +3638,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 151,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/115302/rcb-vs-csk-52nd-match-indian-premier-league-2025",
     "question": "all instances for the Most consecutive 50-plus scores for RCB in the IPL",
@@ -3506,6 +3658,7 @@
     "difficulty": "Hard"
   },
   {
+    "base_question_id": 152,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/115302/rcb-vs-csk-52nd-match-indian-premier-league-2025",
     "question": "Most 50+ scores against CSK in IPL",
@@ -3528,6 +3681,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 153,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/115300/gt-vs-srh-51st-match-indian-premier-league-2025",
     "question": "Least dot balls played by a team in an IPL innings that played full 20 overs",
@@ -3548,6 +3702,7 @@
     "difficulty": "Hard"
   },
   {
+    "base_question_id": 154,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/115300/gt-vs-srh-51st-match-indian-premier-league-2025",
     "question": "Least dot balls played by a team in an IPL innings that played full 20 overs.list the least 6 instances",
@@ -3572,6 +3727,7 @@
     "difficulty": "Hard"
   },
   {
+    "base_question_id": 155,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/115300/gt-vs-srh-51st-match-indian-premier-league-2025",
     "question": "most sixes conceded by a bowler in an inning",
@@ -3592,6 +3748,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 156,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/115300/gt-vs-srh-51st-match-indian-premier-league-2025",
     "question": "most runs scored by gt after 10 overs in an inning",
@@ -3609,6 +3766,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 157,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/115300/gt-vs-srh-51st-match-indian-premier-league-2025",
     "question": "4 fasteest to reach 4000 runs in terms of balls played",
@@ -3631,6 +3789,7 @@
     "difficulty": "Hard"
   },
   {
+    "base_question_id": 158,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/115300/gt-vs-srh-51st-match-indian-premier-league-2025",
     "question": "average 1st innings score at ahmedabad",
@@ -3648,6 +3807,7 @@
     "difficulty": "Easy"
   },
   {
+    "base_question_id": 159,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/115291/rr-vs-mi-50th-match-indian-premier-league-2025",
     "question": "the 4 Biggest win margins for MI in IPL (by runs)",
@@ -3671,6 +3831,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 160,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/115291/rr-vs-mi-50th-match-indian-premier-league-2025",
     "question": "the 4 Biggest defeat margins for RR in IPL (by runs)",
@@ -3694,6 +3855,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 161,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/115291/rr-vs-mi-50th-match-indian-premier-league-2025",
     "question": "list all instances of a team losing 5 wickets or more inside powerplay in ipl 2025",
@@ -3714,6 +3876,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 162,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/115291/rr-vs-mi-50th-match-indian-premier-league-2025",
     "question": "list all instances of 4 or more batters scoring 40+ runs in an inning.give the teams in the match and the year",
@@ -3736,6 +3899,7 @@
     "difficulty": "Hard"
   },
   {
+    "base_question_id": 163,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/115291/rr-vs-mi-50th-match-indian-premier-league-2025",
     "question": "give batting stats of Hardik Pandya vs RR.give innings runs average strike rate",
@@ -3756,6 +3920,7 @@
     "difficulty": "Easy"
   },
   {
+    "base_question_id": 164,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/115291/rr-vs-mi-50th-match-indian-premier-league-2025",
     "question": "five highest totals at jaipur",
@@ -3778,6 +3943,7 @@
     "difficulty": "Easy"
   },
   {
+    "base_question_id": 165,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/115291/rr-vs-mi-50th-match-indian-premier-league-2025",
     "question": "5 Most consecutive scores of 25 or more in IPL.give players and streak",
@@ -3801,6 +3967,7 @@
     "difficulty": "Hard"
   },
   {
+    "base_question_id": 166,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/115282/csk-vs-pbks-49th-match-indian-premier-league-2025",
     "question": "most wins against csk in chennai.give the team and wins",
@@ -3819,6 +3986,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 167,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/115282/csk-vs-pbks-49th-match-indian-premier-league-2025",
     "question": "list iyer's score in games that were not held in punjab in 2025",
@@ -3855,6 +4023,7 @@
     "difficulty": "Easy"
   },
   {
+    "base_question_id": 168,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/115282/csk-vs-pbks-49th-match-indian-premier-league-2025",
     "question": "5 bowlers with Most wickets in the powerplay in IPL 2025",
@@ -3878,6 +4047,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 169,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/115282/csk-vs-pbks-49th-match-indian-premier-league-2025",
     "question": "the 2 highest first innings team totals in IPL when team got bowled out",
@@ -3898,6 +4068,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 170,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/115282/csk-vs-pbks-49th-match-indian-premier-league-2025",
     "question": "4 bowlers with Most 4-plus wicket hauls in the IPL",
@@ -3921,6 +4092,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 171,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/115282/csk-vs-pbks-49th-match-indian-premier-league-2025",
     "question": "give all instances of Four wickets in an over for a bowler in IPL.give the bowler, team, city and year",
@@ -3945,6 +4117,7 @@
     "difficulty": "Hard"
   },
   {
+    "base_question_id": 172,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/115282/csk-vs-pbks-49th-match-indian-premier-league-2025",
     "question": "3 bowlers with Multiple hat-tricks in IPL",
@@ -3967,6 +4140,7 @@
     "difficulty": "Hard"
   },
   {
+    "base_question_id": 173,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/115282/csk-vs-pbks-49th-match-indian-premier-league-2025",
     "question": "list all instances of CSK getting all-out at Chepauk in IPL",
@@ -3988,6 +4162,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 174,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/115282/csk-vs-pbks-49th-match-indian-premier-league-2025",
     "question": "list all hat-tricks taken by a bowler against csk",
@@ -4005,6 +4180,7 @@
     "difficulty": "Hard"
   },
   {
+    "base_question_id": 175,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/115282/csk-vs-pbks-49th-match-indian-premier-league-2025",
     "question": "list all deepak hooda's score in ipl 2025",
@@ -4028,6 +4204,7 @@
     "difficulty": "Easy"
   },
   {
+    "base_question_id": 176,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/115266/rr-vs-gt-47th-match-indian-premier-league-2025",
     "question": "Least overs taken to complete a 200-plus chase in IPL.give the top 5 with teams of that match city and year",
@@ -4054,6 +4231,7 @@
     "difficulty": "Hard"
   },
   {
+    "base_question_id": 177,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/115266/rr-vs-gt-47th-match-indian-premier-league-2025",
     "question": "list all Successful 200-plus run-chases for RR",
@@ -4080,6 +4258,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 178,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/115266/rr-vs-gt-47th-match-indian-premier-league-2025",
     "question": "minimum innings taken by a player to score a century since their debut.list the player and the innings taken and the score in the century match",
@@ -4101,6 +4280,7 @@
     "difficulty": "Hard"
   },
   {
+    "base_question_id": 179,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/115266/rr-vs-gt-47th-match-indian-premier-league-2025",
     "question": "highest partnership for any wicket for Rajasthan Royals.give the runs and players involved opposition and the year",
@@ -4121,6 +4301,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 180,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/115266/rr-vs-gt-47th-match-indian-premier-league-2025",
     "question": "4 Fastest IPL 100s (by balls).give the player runs self and opposition team city and year",
@@ -4146,6 +4327,7 @@
     "difficulty": "Hard"
   },
   {
+    "base_question_id": 181,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/115266/rr-vs-gt-47th-match-indian-premier-league-2025",
     "question": "list all instances for fastest team 100 for rr.list the opposition and the year and the overs taken for the 100",
@@ -4165,6 +4347,7 @@
     "difficulty": "Hard"
   },
   {
+    "base_question_id": 182,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/115266/rr-vs-gt-47th-match-indian-premier-league-2025",
     "question": "which top 5 overs saw the most runs scored in them in ipl 2025.give the over, runs scored in it, average runs per over, wickets fallen",
@@ -4189,6 +4372,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 183,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/115257/dc-vs-rcb-46th-match-indian-premier-league-2025",
     "question": "which 5 bowler had the worst economy in powerplay in ipl 2025.out of those who bowled atleast 10 overs.give name and economy.",
@@ -4213,6 +4397,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 184,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/115257/dc-vs-rcb-46th-match-indian-premier-league-2025",
     "question": "which 4 players had Best batting average vs a team in IPL (min 500 runs).give the average, runs, the opponent and the player",
@@ -4236,6 +4421,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 185,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/115257/dc-vs-rcb-46th-match-indian-premier-league-2025",
     "question": "10 bowlers with Most wickets in the IPL",
@@ -4264,6 +4450,7 @@
     "difficulty": "Easy"
   },
   {
+    "base_question_id": 186,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/115255/mi-vs-lsg-45th-match-indian-premier-league-2025",
     "question": "the 4 best figures for a bowler against lsg",
@@ -4287,6 +4474,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 187,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/115255/mi-vs-lsg-45th-match-indian-premier-league-2025",
     "question": "sa yadav's batting stats in mumbai.mention innings, runs,average,strike rate.",
@@ -4308,6 +4496,7 @@
     "difficulty": "Easy"
   },
   {
+    "base_question_id": 188,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/115255/mi-vs-lsg-45th-match-indian-premier-league-2025",
     "question": "sixes hit by every team in ipl 2025",
@@ -4335,6 +4524,7 @@
     "difficulty": "Easy"
   },
   {
+    "base_question_id": 189,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/115239/csk-vs-srh-43rd-match-indian-premier-league-2025",
     "question": "list the games in ipl 2025 where no sixes were hit in both innings of the powerplay",
@@ -4355,6 +4545,7 @@
     "difficulty": "Hard"
   },
   {
+    "base_question_id": 190,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/115239/csk-vs-srh-43rd-match-indian-premier-league-2025",
     "question": "which bowlers bowled the most wides in 2025.list the top 5",
@@ -4378,6 +4569,7 @@
     "difficulty": "Easy"
   },
   {
+    "base_question_id": 191,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/115239/csk-vs-srh-43rd-match-indian-premier-league-2025",
     "question": "which bowler has the most wickets in the 1st ball of the innings.mention the bowler and the players he has dismissed in those balls",
@@ -4399,6 +4591,7 @@
     "difficulty": "Hard"
   },
   {
+    "base_question_id": 192,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/115239/csk-vs-srh-43rd-match-indian-premier-league-2025",
     "question": "the 5 players with least strike rate to face 100+ balls in ipl 2025.mention the player, runs, balls, strike rate.",
@@ -4423,6 +4616,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 193,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/115221/srh-vs-mi-41st-match-indian-premier-league-2025",
     "question": "show rg sharma's batting stats while baatting first and batting second since 2024.give innings, runs, strike rate and average",
@@ -4445,6 +4639,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 194,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/115221/srh-vs-mi-41st-match-indian-premier-league-2025",
     "question": "all instances of 140-plus totals after being 4 down for less than 15 in IPL.give score after 4 wickets down and then the final score and the team",
@@ -4467,6 +4662,7 @@
     "difficulty": "Hard"
   },
   {
+    "base_question_id": 195,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/115221/srh-vs-mi-41st-match-indian-premier-league-2025",
     "question": "5 lowest Lowest PP scores for SRH that were played for complete 20 overs. give score wickets city and year",
@@ -4493,6 +4689,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 196,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/115201/mi-vs-csk-38th-match-indian-premier-league-2025",
     "question": "5 players with most player of the match awards.",
@@ -4515,6 +4712,7 @@
     "difficulty": "Easy"
   },
   {
+    "base_question_id": 197,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/115201/mi-vs-csk-38th-match-indian-premier-league-2025",
     "question": "list all 100+ partnerships in mi vs csk matches.",
@@ -4544,6 +4742,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 198,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/115201/mi-vs-csk-38th-match-indian-premier-league-2025",
     "question": "4 players with Most 50+ scores against CSK in IPL",
@@ -4568,6 +4767,7 @@
     "difficulty": "Medium"
   },
   {
+    "base_question_id": 199,
     "db_id": "ipl_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/115201/mi-vs-csk-38th-match-indian-premier-league-2025",
     "question": "how are Dhoni's stats against jj Bumrah in IPL.give balls runs dismissals avg",

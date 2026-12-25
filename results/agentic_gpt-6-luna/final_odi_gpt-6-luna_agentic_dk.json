@@ -2,11 +2,11 @@
  "model": "openai/gpt-6-luna",
  "condition": "DK",
  "condition_meaning": "DK = domain knowledge (agentic: the agent gets the domain-knowledge prompt, schema included)",
- "benchmark": "CricBench ODI, final set: 99 questions x 4 languages = 396 instances (question 11 excluded as a duplicate of question 6)",
+ "benchmark": "CricBench ODI, final set: 99 questions x 4 languages = 396 instances",
  "gold": "data/full_datasets/odi.json",
  "database": "odi.db (sha256 1e389b42...)",
  "metric": "EX = the query executes within the time limit. DMA = the answer contains the gold result: same rows in any order, every gold column present, extra columns and a different column order accepted, floats rounded to 2 decimals (scripts/dma_eval.py)",
- "setting": "AGENTIC: cricbench_agentic_eval.py on text2sql-framework 0.5.0; one tool, execute_sql (read-only); max 50 LLM calls per question; tool results show at most 100 rows; reasoning effort model default; max output tokens model default per call; OpenRouter direct requests (no batching); SQL time limit 20 s; run 2026-12-23. llm_calls = iterations; retries = SQL errors the agent hit. Generated on wc.db, the earlier name of the ODI database. Scored on 2026-12-24 with scripts/dma_eval.py from the saved SQL.",
+ "setting": "AGENTIC: text2sql-framework 0.5.0; one tool, execute_sql (read-only); max 50 LLM calls per question; tool results show at most 100 rows; reasoning effort model default; max output tokens model default per call; OpenRouter direct requests (no batching); SQL time limit 20 s; run 2026-12-23. llm_calls = iterations; retries = SQL errors the agent hit.",
  "summary": {
   "n": 396,
   "EX": 100.0,

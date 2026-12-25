@@ -16,9 +16,7 @@ def load_cricbench(gold_path: str, db_path: str) -> List[Dict[str, Any]]:
 
     - Each base question has 4 language fields (english, hindi, telugu, punjabi)
     - Expand to one instance per language variant (IPL has up to three for Hindi and Telugu)
-    - cluster_id = base_question_id (list index in gold file)
-    - Entries marked "excluded": true (the corrected Test gold) are skipped; the
-      others keep their position in the file as base_question_id
+    - cluster_id = base_question_id (a field of each entry; the ids can have gaps)
     - Log any skipped/empty entries
 
     Args:
@@ -45,11 +43,8 @@ def load_cricbench(gold_path: str, db_path: str) -> List[Dict[str, Any]]:
     instances = []
     languages_to_check = ["english", "hindi", "telugu", "punjabi"]
 
-    excluded = 0
-    for base_idx, entry in enumerate(gold_data):
-        if entry.get("excluded"):
-            excluded += 1
-            continue
+    for entry in gold_data:
+        base_idx = entry["base_question_id"]
 
         # Gold SQL is under "query" or "sql_query"
         gold_sql = entry.get("query") or entry.get("sql_query")
@@ -103,7 +98,6 @@ def load_cricbench(gold_path: str, db_path: str) -> List[Dict[str, Any]]:
                 )
 
     logger.info(
-        f"Loaded {len(instances)} instances from {len(gold_data) - excluded} base questions"
-        + (f" ({excluded} excluded)" if excluded else "")
+        f"Loaded {len(instances)} instances from {len(gold_data)} base questions"
     )
     return instances

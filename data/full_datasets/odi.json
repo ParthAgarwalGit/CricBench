@@ -1,5 +1,6 @@
 [
   {
+    "base_question_id": 0,
     "db_id": "wc_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/20284/nz-vs-eng-final-icc-cricket-world-cup-2019",
     "question": "From 2003, which teams lost successive World Cup finals? Mention the team name and the years of these matches.",
@@ -20,6 +21,7 @@
     ]
   },
   {
+    "base_question_id": 1,
     "db_id": "wc_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/20284/nz-vs-eng-final-icc-cricket-world-cup-2019",
     "question": "When did ties in ODI World Cup matches take place? Mention the year, the two teams playing and the location of the match.",
@@ -43,6 +45,7 @@
     ]
   },
   {
+    "base_question_id": 2,
     "db_id": "wc_db",
     "context_url": "https://www.cricbuzz.com/cricket-series/6732/icc-cricket-world-cup-2023/stats",
     "question": "From the 2002 ODI World Cup onwards, what were the highest successful run chases? Mention the season, winning team, score, opponent and venue.",
@@ -73,6 +76,7 @@
     ]
   },
   {
+    "base_question_id": 3,
     "db_id": "wc_db",
     "context_url": "https://www.cricbuzz.com/cricket-news/136729/stats-rohit-scales-the-six-summit-in-odi-cricket-cricbuzzcom",
     "question": "From the 2002/03 ODI World Cup season onwards, who scored the most centuries in a single ODI World Cup edition? Mention the player name, season and number of centuries.",
@@ -92,6 +96,7 @@
     ]
   },
   {
+    "base_question_id": 4,
     "db_id": "wc_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/20284/nz-vs-eng-final-icc-cricket-world-cup-2019",
     "question": "Which players have the most 50+ scores in a World Cup while batting at No 5 or below? Mention the number of scores, the player and the season.",
@@ -113,6 +118,7 @@
     ]
   },
   {
+    "base_question_id": 5,
     "db_id": "wc_db",
     "context_url": "https://www.cricbuzz.com/cricket-news/131266/stats-the-highest-chases-at-the-odi-world-cup-cricbuzzcom",
     "question": "Which teams recorded the highest powerplay scores in ODI World Cup history after the 2002/03 season? Mention the team, season, opponent and powerplay runs.",
@@ -143,6 +149,7 @@
     ]
   },
   {
+    "base_question_id": 6,
     "db_id": "wc_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/20284/nz-vs-eng-final-icc-cricket-world-cup-2019",
     "question": "Which players have the most wickets in powerplay 1 in the 2019 World Cup? Mention the player name and the number of wickets.",
@@ -165,6 +172,7 @@
     ]
   },
   {
+    "base_question_id": 7,
     "db_id": "wc_db",
     "context_url": "https://www.cricbuzz.com/cricket-series/6732/icc-cricket-world-cup-2023/stats",
     "question": "After Virat Kohli's record 2023/24 World Cup campaign, which players scored the second and third highest runs in a single ODI World Cup edition after the 2002/03 season? Mention the player name, season and total runs.",
@@ -185,6 +193,7 @@
     ]
   },
   {
+    "base_question_id": 8,
     "db_id": "wc_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/20284/nz-vs-eng-final-icc-cricket-world-cup-2019",
     "question": "After JC Archer, MA Wood and CR Woakes, which England bowler recorded the fourth highest wicket tally in a single World Cup edition from 2003 onwards? Mention the player name, season and number of wickets.",
@@ -204,6 +213,7 @@
     ]
   },
   {
+    "base_question_id": 9,
     "db_id": "wc_db",
     "context_url": "https://www.cricbuzz.com/cricket-series/2697/icc-cricket-world-cup-2019/stats",
     "question": "Which team took the highest average number of balls to reach a fifty in the 2019 ODI World Cup? Mention the team and the average balls taken.",
@@ -222,6 +232,7 @@
     ]
   },
   {
+    "base_question_id": 10,
     "db_id": "wc_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/20284/nz-vs-eng-final-icc-cricket-world-cup-2019",
     "question": "In New Zealand's three matches before the 2019 ODI World Cup final, what were their powerplay scores? Mention the stage and the powerplay score.",
@@ -242,30 +253,7 @@
     ]
   },
   {
-    "db_id": "wc_db",
-    "context_url": "https://www.cricbuzz.com/live-cricket-scores/20284/nz-vs-eng-final-icc-cricket-world-cup-2019",
-    "question": "Which players took the most wickets in Powerplay 1 in the 2019 World Cup?",
-    "query": "WITH w AS (SELECT D.bowler_id, COUNT(*) AS wickets FROM Deliveries D JOIN Matches M ON D.match_id = M.match_id WHERE M.season = '2019' AND D.inning <= 2 AND D.over_number < 10 AND D.player_out_id IS NOT NULL AND D.wicket_type NOT IN ('run out','retired hurt','obstructing the field') GROUP BY D.bowler_id), ranked AS (SELECT *, RANK() OVER (ORDER BY wickets DESC) AS rk FROM w) SELECT P.player_name, R.wickets FROM ranked R JOIN Players P ON R.bowler_id = P.player_id WHERE R.rk <= 4 ORDER BY R.wickets DESC, P.player_name;",
-    "difficulty": "Medium",
-    "answer": [
-      "('MJ Henry', 8)",
-      "('CR Woakes', 7)",
-      "('SS Cottrell', 7)",
-      "('JC Archer', 6)",
-      "('TA Boult', 6)"
-    ],
-    "question_english": "Which players took the most wickets in Powerplay 1 in the 2019 World Cup?",
-    "question_hindi": "2019 विश्व कप में पावरप्ले 1 में सबसे अधिक विकेट किसने लिए?",
-    "question_punjabi": "2019 ਵਿਸ਼ਵ ਕੱਪ ਵਿੱਚ ਪਾਵਰਪਲੇ 1 ਵਿੱਚ ਸਭ ਤੋਂ ਵੱਧ ਵਿਕਟਾਂ ਕਿਹੜੇ ਖਿਡਾਰੀਆਂ ਨੇ ਲਈਆਂ?",
-    "question_telugu": "2019 వరల్డ్ కప్పులో పవర్ప్లే 1 లో ఏ క్రీడాకార్లు అన్నిటికన్నా ఎక్కువ వికెట్లు తీసుకున్నారు?",
-    "column_names": [
-      "Player Name",
-      "Wickets"
-    ],
-    "excluded": true,
-    "excluded_reason": "duplicate of question 6 (same question and gold SQL)"
-  },
-  {
+    "base_question_id": 12,
     "db_id": "wc_db",
     "context_url": "https://www.cricbuzz.com/profiles/1457/martin-guptill",
     "question": "What were Martin Guptill's highest scores in the 2015 and 2019 ODI World Cups? Mention the season and the high score.",
@@ -285,6 +273,7 @@
     ]
   },
   {
+    "base_question_id": 13,
     "db_id": "wc_db",
     "context_url": "https://www.cricbuzz.com/cricket-series/2697/icc-cricket-world-cup-2023",
     "question": "Which teams have suffered semifinal defeats in ODI World Cups from the 2002/03 edition onwards? Mention the team name and the number of semifinal defeats.",
@@ -309,6 +298,7 @@
     ]
   },
   {
+    "base_question_id": 14,
     "db_id": "wc_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/6275/ire-vs-eng-15th-match-group-b-icc-cricket-world-cup-2011",
     "question": "Which is the top instance of runs added after the fall of the fifth wicket in the second innings of an ODI World Cup match? Mention the season, teams, venue and runs added.",
@@ -330,6 +320,7 @@
     ]
   },
   {
+    "base_question_id": 15,
     "db_id": "wc_db",
     "context_url": "https://www.cricbuzz.com/profiles/1413/virat-kohli",
     "question": "What are Virat Kohli's batting performances in ODI World Cup knockout matches? Mention the season, stage, runs and balls faced.",
@@ -357,6 +348,7 @@
     ]
   },
   {
+    "base_question_id": 16,
     "db_id": "wc_db",
     "context_url": "https://www.cricbuzz.com/cricket-series/81/icc-world-cup-2007/stats",
     "question": "Which New Zealand players scored the most runs in the 2006/07 ODI World Cup? Mention the player name, season and total runs.",
@@ -377,6 +369,7 @@
     ]
   },
   {
+    "base_question_id": 17,
     "db_id": "wc_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/20282/ind-vs-nz-1st-semi-final-1-v-4-icc-cricket-world-cup-2019",
     "question": "Which were Kane Williamson's two fastest half-centuries in the 2019 ODI World Cup? Mention the opponent, venue and balls taken.",
@@ -397,6 +390,7 @@
     ]
   },
   {
+    "base_question_id": 18,
     "db_id": "wc_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/20282/ind-vs-nz-1st-semi-final-1-v-4-icc-cricket-world-cup-2019",
     "question": "What were the lowest Powerplay 1 scores in the 2019 ODI World Cup? Mention the batting team, opponent, venue and score.",
@@ -420,6 +414,7 @@
     ]
   },
   {
+    "base_question_id": 19,
     "db_id": "wc_db",
     "context_url": "https://www.cricbuzz.com/cricket-series/2697/icc-cricket-world-cup-2023",
     "question": "What are Australia's results in ODI World Cup semifinals from the 2002/03 edition onwards?",
@@ -445,6 +440,7 @@
     ]
   },
   {
+    "base_question_id": 20,
     "db_id": "wc_db",
     "context_url": "https://www.cricbuzz.com/cricket-series/6732/icc-cricket-world-cup-2023/stats",
     "question": "Which batsmen hit the most sixes in a single ODI World Cup edition after 2002/03? Mention the player name, season and number of sixes.",
@@ -465,6 +461,7 @@
     ]
   },
   {
+    "base_question_id": 21,
     "db_id": "wc_db",
     "context_url": "https://www.cricbuzz.com/cricket-series/2816/icc-cricket-world-cup-2019/stats",
     "question": "Which batsmen recorded the highest individual scores in ODI World Cups after 2002/03? Mention the player name, season and score.",
@@ -485,6 +482,7 @@
     ]
   },
   {
+    "base_question_id": 22,
     "db_id": "wc_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/20282/ind-vs-nz-1st-semi-final-1-v-4-icc-cricket-world-cup-2019",
     "question": "What were Jason Roy's scores in the last four matches of the 2019 ODI World Cup? Mention the match stage, opponent and runs scored.",
@@ -507,6 +505,7 @@
     ]
   },
   {
+    "base_question_id": 23,
     "db_id": "wc_db",
     "context_url": "https://www.cricbuzz.com/cricket-series/2816/icc-cricket-world-cup-2019/stats",
     "question": "What were Australia's death overs (41-50) scores when batting first in group-stage matches of the 2019 ODI World Cup? Mention the opponent, venue, runs and wickets lost.",
@@ -532,6 +531,7 @@
     ]
   },
   {
+    "base_question_id": 24,
     "db_id": "wc_db",
     "context_url": "https://en.wikipedia.org/wiki/2023_Cricket_World_Cup_statistics",
     "question": "Which batsmen recorded the most 50-plus scores in a single ODI World Cup edition after 2002/03? Mention the player name, season and number of 50-plus scores.",
@@ -554,6 +554,7 @@
     ]
   },
   {
+    "base_question_id": 25,
     "db_id": "wc_db",
     "context_url": "https://www.cricbuzz.com/cricket-series/6732/icc-cricket-world-cup-2023/stats",
     "question": "Who took the most catches (including wicketkeeper dismissals) in a single ODI World Cup edition? Mention the player name, season and number of catches.",
@@ -573,6 +574,7 @@
     ]
   },
   {
+    "base_question_id": 26,
     "db_id": "wc_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/20283/aus-vs-eng-2nd-semi-final-2-v-3-icc-cricket-world-cup-2019",
     "question": "What were Steve Smith's scores in the knockout matches of the 2015 ODI World Cup?",
@@ -595,6 +597,7 @@
     ]
   },
   {
+    "base_question_id": 27,
     "db_id": "wc_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/20283/aus-vs-eng-2nd-semi-final-2-v-3-icc-cricket-world-cup-2019",
     "question": "What were Aaron Finch's scores against England in ODI World Cups?",
@@ -616,6 +619,7 @@
     ]
   },
   {
+    "base_question_id": 28,
     "db_id": "wc_db",
     "context_url": "https://www.cricbuzz.com/cricket-series/6732/icc-cricket-world-cup-2023/stats",
     "question": "Which players took the most wickets in the middle overs (11-40) in an ODI World Cup edition?",
@@ -638,6 +642,7 @@
     ]
   },
   {
+    "base_question_id": 29,
     "db_id": "wc_db",
     "context_url": "https://www.cricbuzz.com/cricket-series/2697/icc-cricket-world-cup-2019",
     "question": "Which players scored the most runs in knockout matches of the 2019 ODI World Cup?",
@@ -660,6 +665,7 @@
     ]
   },
   {
+    "base_question_id": 30,
     "db_id": "wc_db",
     "context_url": "https://www.cricbuzz.com/cricket-series/6732/icc-cricket-world-cup-2023",
     "question": "What are the highest individual scores in ODI World Cup knockout matches?",
@@ -684,6 +690,7 @@
     ]
   },
   {
+    "base_question_id": 31,
     "db_id": "wc_db",
     "context_url": "https://www.cricbuzz.com/cricket-series/2697/icc-cricket-world-cup-2019",
     "question": "Which bowlers bowled the most dot balls in the 2019 ODI World Cup?",
@@ -706,6 +713,7 @@
     ]
   },
   {
+    "base_question_id": 32,
     "db_id": "wc_db",
     "context_url": "https://www.cricbuzz.com/cricket-series/6732/icc-cricket-world-cup-2023",
     "question": "Which bowlers had the best economy rate in death overs (41-50) in an ODI World Cup edition (minimum 100 balls bowled)?",
@@ -729,6 +737,7 @@
     ]
   },
   {
+    "base_question_id": 33,
     "db_id": "wc_db",
     "context_url": "https://www.cricbuzz.com/cricket-series/2697/icc-cricket-world-cup-2019",
     "question": "Which players scored the most 50+ scores in the 2019 ODI World Cup?",
@@ -751,6 +760,7 @@
     ]
   },
   {
+    "base_question_id": 34,
     "db_id": "wc_db",
     "context_url": "https://www.cricbuzz.com/cricket-series/6732/icc-cricket-world-cup-2023",
     "question": "Which teams have won the most matches while chasing in ODI World Cup history?",
@@ -773,6 +783,7 @@
     ]
   },
   {
+    "base_question_id": 35,
     "db_id": "wc_db",
     "context_url": "https://www.cricbuzz.com/cricket-series/6732/icc-cricket-world-cup-2023",
     "question": "What is the largest lower-order recovery in a successful run chase in ODI World Cup history (runs added after the fall of the fifth wicket)?",
@@ -792,6 +803,7 @@
     ]
   },
   {
+    "base_question_id": 36,
     "db_id": "wc_db",
     "context_url": "https://www.espncricinfo.com/series/icc-cricket-world-cup-2023-24-1367856/england-vs-new-zealand-1st-match-1384392/match-report",
     "question": "What is the highest partnership in a single innings in the 2023 ICC Cricket World Cup?",
@@ -811,6 +823,7 @@
     ]
   },
   {
+    "base_question_id": 37,
     "db_id": "wc_db",
     "context_url": "https://www.espncricinfo.com/records/tournament/bowling-most-wickets-career/icc-cricket-world-cup-2023-24-15338",
     "question": "List most wickets taken by bowlers of a team in a single World Cup Edition from 2002/03 onwards.",
@@ -832,6 +845,7 @@
     ]
   },
   {
+    "base_question_id": 38,
     "db_id": "wc_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/75651/ind-vs-aus-final-icc-cricket-world-cup-2023",
     "question": "Which teams had their only defeat in a World Cup edition from 2002/03 onwards coming in the final?",
@@ -851,6 +865,7 @@
     ]
   },
   {
+    "base_question_id": 39,
     "db_id": "wc_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/75651/ind-vs-aus-final-icc-cricket-world-cup-2023",
     "question": "Who were the top run-scorers in the 2023 ODI World Cup final between India and Australia? Mention the player name, team and runs scored.",
@@ -874,6 +889,7 @@
     ]
   },
   {
+    "base_question_id": 40,
     "db_id": "wc_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/75651/ind-vs-aus-final-icc-cricket-world-cup-2023",
     "question": "Who won the Player of the Match in semifinal and final of a World Cup from 2002/03 onwards?",
@@ -892,6 +908,7 @@
     ]
   },
   {
+    "base_question_id": 41,
     "db_id": "wc_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/75651/ind-vs-aus-final-icc-cricket-world-cup-2023",
     "question": "Who were the leading wicket-takers in the 2023 ODI World Cup final between India and Australia? Mention the player name, team and wickets taken.",
@@ -914,6 +931,7 @@
     ]
   },
   {
+    "base_question_id": 42,
     "db_id": "wc_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/75647/rsa-vs-aus-2nd-semi-final-2nd-v-3rd-icc-cricket-world-cup-2023",
     "question": "What are the lowest win-margins in World Cup knockouts (by wickets)?",
@@ -937,6 +955,7 @@
     ]
   },
   {
+    "base_question_id": 43,
     "db_id": "wc_db",
     "context_url": "https://www.cricbuzz.com/cricket-stats/icc-cricket-world-cup-2023/points-table",
     "question": "Which teams have suffered the most defeats in ODI World Cup semi-finals from the 2002/03 edition onwards? Mention the team and number of defeats.",
@@ -961,6 +980,7 @@
     ]
   },
   {
+    "base_question_id": 44,
     "db_id": "wc_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/75647/rsa-vs-aus-2nd-semi-final-2nd-v-3rd-icc-cricket-world-cup-2023",
     "question": "Which teams have most wins in a single World Cup edition?",
@@ -985,6 +1005,7 @@
     ]
   },
   {
+    "base_question_id": 45,
     "db_id": "wc_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/75647/rsa-vs-aus-2nd-semi-final-2nd-v-3rd-icc-cricket-world-cup-2023",
     "question": "Give stats of AUS vs SA in ODI World Cup matches since 2016?",
@@ -1005,6 +1026,7 @@
     ]
   },
   {
+    "base_question_id": 46,
     "db_id": "wc_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/75647/rsa-vs-aus-2nd-semi-final-2nd-v-3rd-icc-cricket-world-cup-2023",
     "question": "Which teams have qualified for the World Cup finals most often?",
@@ -1027,6 +1049,7 @@
     ]
   },
   {
+    "base_question_id": 47,
     "db_id": "wc_db",
     "context_url": "https://www.cricbuzz.com/cricket-series/6732/icc-cricket-world-cup-2023/stats",
     "question": "Which South African bowlers recorded the 2nd and 3rd most wickets in a single ODI World Cup edition from 2002/03 onwards? Mention the player name, season and wickets taken.",
@@ -1046,6 +1069,7 @@
     ]
   },
   {
+    "base_question_id": 48,
     "db_id": "wc_db",
     "context_url": "https://www.espncricinfo.com/series/icc-cricket-world-cup-2023-24-1367856/australia-vs-south-africa-2nd-semi-final-1384438/full-scorecard",
     "question": "What were the batting performances of Travis Head and David Miller in the 2023 ODI World Cup semi-final between Australia and South Africa?",
@@ -1067,6 +1091,7 @@
     ]
   },
   {
+    "base_question_id": 49,
     "db_id": "wc_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/75647/rsa-vs-aus-2nd-semi-final-2nd-v-3rd-icc-cricket-world-cup-2023",
     "question": "Who were the leading wicket-takers in the 2023 ODI World Cup semi-final between South Africa and Australia? Mention the player name, team and wickets taken.",
@@ -1087,6 +1112,7 @@
     ]
   },
   {
+    "base_question_id": 50,
     "db_id": "wc_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/75647/rsa-vs-aus-2nd-semi-final-2nd-v-3rd-icc-cricket-world-cup-2023",
     "question": "Who were the leading run-scorers in the 2023 ODI World Cup semi-final between South Africa and Australia? Mention the player name, team and runs scored.",
@@ -1110,6 +1136,7 @@
     ]
   },
   {
+    "base_question_id": 51,
     "db_id": "wc_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/75647/rsa-vs-aus-2nd-semi-final-2nd-v-3rd-icc-cricket-world-cup-2023",
     "question": "Who has hit Hundreds for SA in ODI World Cup knockouts from 2002/03 onwards?",
@@ -1129,6 +1156,7 @@
     ]
   },
   {
+    "base_question_id": 52,
     "db_id": "wc_db",
     "context_url": "https://www.icc-cricket.com/tournaments/cricketworldcup/news/maxwell-masterclass-the-fastest-ever-world-cup-century",
     "question": "Which batters scored the fastest centuries (fewest balls faced) in a single innings in the 2023 ICC Cricket World Cup?",
@@ -1155,6 +1183,7 @@
     ]
   },
   {
+    "base_question_id": 53,
     "db_id": "wc_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/75647/rsa-vs-aus-2nd-semi-final-2nd-v-3rd-icc-cricket-world-cup-2023",
     "question": "Which batter hit the most sixes in the 2023 ODI World Cup Semi Final between South Africa and Australia?",
@@ -1173,6 +1202,7 @@
     ]
   },
   {
+    "base_question_id": 54,
     "db_id": "wc_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/75647/rsa-vs-aus-2nd-semi-final-2nd-v-3rd-icc-cricket-world-cup-2023",
     "question": "Which South African batter faced the most balls in the 2023 ODI World Cup Semi Final against Australia?",
@@ -1191,6 +1221,7 @@
     ]
   },
   {
+    "base_question_id": 55,
     "db_id": "wc_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/75647/rsa-vs-aus-2nd-semi-final-2nd-v-3rd-icc-cricket-world-cup-2023",
     "question": "List the Highest individual scores for SA in World Cup knockouts.",
@@ -1213,6 +1244,7 @@
     ]
   },
   {
+    "base_question_id": 56,
     "db_id": "wc_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/75647/rsa-vs-aus-2nd-semi-final-2nd-v-3rd-icc-cricket-world-cup-2023",
     "question": "List the 2nd to 5th highest totals of combined sixes hit in an ODI World Cup match.",
@@ -1237,6 +1269,7 @@
     ]
   },
   {
+    "base_question_id": 57,
     "db_id": "wc_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/75640/ind-vs-nz-1st-semi-final-1st-v-4th-icc-cricket-world-cup-2023",
     "question": "What are the highest aggregates in a World Cup match?",
@@ -1259,6 +1292,7 @@
     ]
   },
   {
+    "base_question_id": 58,
     "db_id": "wc_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/75640/ind-vs-nz-1st-semi-final-1st-v-4th-icc-cricket-world-cup-2023",
     "question": "List the players having the most wickets in a World Cup edition for India.",
@@ -1281,6 +1315,7 @@
     ]
   },
   {
+    "base_question_id": 59,
     "db_id": "wc_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/75640/ind-vs-nz-1st-semi-final-1st-v-4th-icc-cricket-world-cup-2023",
     "question": "List the top 3 venues that have hosted the highest number of World Cup matches.",
@@ -1301,6 +1336,7 @@
     ]
   },
   {
+    "base_question_id": 60,
     "db_id": "wc_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/75640/ind-vs-nz-1st-semi-final-1st-v-4th-icc-cricket-world-cup-2023",
     "question": "List the best bowling returns for India in World Cup ODIs.",
@@ -1321,6 +1357,7 @@
     ]
   },
   {
+    "base_question_id": 61,
     "db_id": "wc_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/75640/ind-vs-nz-1st-semi-final-1st-v-4th-icc-cricket-world-cup-2023",
     "question": "Who has two (or more) World Cup five-fors against an opponent?",
@@ -1341,6 +1378,7 @@
     ]
   },
   {
+    "base_question_id": 62,
     "db_id": "wc_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/75640/ind-vs-nz-1st-semi-final-1st-v-4th-icc-cricket-world-cup-2023",
     "question": "List the top 3 highest team scores in a single World Cup innings.",
@@ -1362,6 +1400,7 @@
     ]
   },
   {
+    "base_question_id": 63,
     "db_id": "wc_db",
     "context_url": "https://www.cricbuzz.com/live-cricket-scores/75640/ind-vs-nz-1st-semi-final-1st-v-4th-icc-cricket-world-cup-2023",
     "question": "List players having most five-fors in World Cups.",
@@ -1381,6 +1420,7 @@
     ]
   },
   {
+    "base_question_id": 64,
     "db_id": "wc_db",
     "context_url": "https://www.cricbuzz.com/cricket-series/2223/icc-cricket-world-cup-2015/stats",
     "question": "What were AB de Villiers' batting stats in the 2015 ODI World Cup? Mention the number of matches played, innings, total runs, hundreds, average, and strike rate.",
@@ -1403,6 +1443,7 @@
     ]
   },
   {
+    "base_question_id": 65,
     "db_id": "wc_db",
     "context_url": "https://www.cricbuzz.com/cricket-series/6732/icc-cricket-world-cup-2023/stats",
     "question": "Which wicketkeeper scored the most runs in a single ODI World Cup edition? Show top 2 by runs.",
@@ -1425,6 +1466,7 @@
     ]
   },
   {
+    "base_question_id": 66,
     "db_id": "wc_db",
     "context_url": "https://en.wikipedia.org/wiki/Cricket_World_Cup#Teams'_performances",
     "question": "Before the 2023 ODI Cricket World Cup, which teams had won the most World Cup semi-final and final matches combined? Return the top 3 teams along with number of matches won.",
@@ -1446,6 +1488,7 @@
     ]
   },
   {
+    "base_question_id": 67,
     "db_id": "wc_db",
     "context_url": "https://i.imgci.com/link_to_database/STATS/WC/BOWLING/WC_BOWL_MOST_WKTS.html?",
     "question": "What are M Muralitharan's overall bowling stats across all ODI World Cup editions?",
@@ -1467,6 +1510,7 @@
     ]
   },
   {
+    "base_question_id": 68,
     "db_id": "wc_db",
     "context_url": "https://www.cricbuzz.com/cricket-series/2697/icc-cricket-world-cup-2019/stats?statsType=mostRuns&teamId=10&seasonSeriesId=2697&matchFormat=2",
     "question": "What are CH Gayle's batting stats in the 2019 ODI World Cup edition? Include matches, innings, runs, average and strike rate.",
@@ -1489,6 +1533,7 @@
     ]
   },
   {
+    "base_question_id": 69,
     "db_id": "wc_db",
     "context_url": "https://www.cricbuzz.com/cricket-series/2697/icc-cricket-world-cup-2019/stats?statsType=lowestEcon&seasonSeriesId=2697&matchFormat=2",
     "question": "What are the best economies for bowlers in the 2019 ODI World Cup (minimum 50 overs bowled)? Show top 5 along with number of matches and wickets.",
@@ -1513,6 +1558,7 @@
     ]
   },
   {
+    "base_question_id": 70,
     "db_id": "wc_db",
     "context_url": "https://www.cricbuzz.com/cricket-news/128544/world-cup-head-to-head-india-vs-australia-cricbuzzcom",
     "question": "What is the head-to-head record between India and Australia in ODI World Cup matches?",
@@ -1533,6 +1579,7 @@
     ]
   },
   {
+    "base_question_id": 71,
     "db_id": "wc_db",
     "context_url": "https://www.cricinfo.com/records/cricket-world-cup-fastest-fifties-1401377",
     "question": "Who were the fastest half-centurions (fewest balls faced) in ODI World Cup history? Show top 5 innings.",
@@ -1557,6 +1604,7 @@
     ]
   },
   {
+    "base_question_id": 72,
     "db_id": "wc_db",
     "context_url": "https://www.cricinfo.com/records/cricket-world-cup-fastest-hundreds-1401412",
     "question": "Who scored the fastest centuries (fewest balls) in ODI World Cup history? Show top 5 innings.",
@@ -1581,6 +1629,7 @@
     ]
   },
   {
+    "base_question_id": 73,
     "db_id": "wc_db",
     "context_url": "https://www.cricinfo.com/records/trophy/individual-most-matches-career/world-cup-12",
     "question": "Who are the top 5 players by most matches played in ODI World Cup history across all editions?",
@@ -1605,6 +1654,7 @@
     ]
   },
   {
+    "base_question_id": 74,
     "db_id": "wc_db",
     "context_url": "https://khelnow.com/cricket/cricketers-played-5-or-more-cricket-world-cups",
     "question": "Which players have appeared in the most ODI World Cup editions in the 2000s? Show top 5 with total matches.",
@@ -1628,6 +1678,7 @@
     ]
   },
   {
+    "base_question_id": 75,
     "db_id": "wc_db",
     "context_url": "https://www.cricinfo.com/records/trophy/batting-most-sixes-career/world-cup-12",
     "question": "Who are the top 5 batters by most sixes hit across all editions of the ODI World Cup?",
@@ -1650,6 +1701,7 @@
     ]
   },
   {
+    "base_question_id": 76,
     "db_id": "wc_db",
     "context_url": "https://www.cricinfo.com/records/trophy/bowling-most-wickets-career/world-cup-12",
     "question": "Who took the most wickets in a single ODI World Cup edition? Show the top 5.",
@@ -1673,6 +1725,7 @@
     ]
   },
   {
+    "base_question_id": 77,
     "db_id": "wc_db",
     "context_url": "https://www.cricinfo.com/records/trophy/batting-most-runs-innings/world-cup-12",
     "question": "What are the highest individual innings scores in ODI World Cup history? Show the top 5.",
@@ -1696,6 +1749,7 @@
     ]
   },
   {
+    "base_question_id": 78,
     "db_id": "wc_db",
     "context_url": "https://www.cricinfo.com/records/trophy/bowling-best-figures-innings/world-cup-12",
     "question": "What are the best bowling figures in a single innings in ODI World Cup history? Show the top 5 including player, season, wickets and runs conceded.",
@@ -1721,6 +1775,7 @@
     ]
   },
   {
+    "base_question_id": 79,
     "db_id": "wc_db",
     "context_url": "https://www.cricinfo.com/records/trophy/fielding-most-catches-career/world-cup-12",
     "question": "Who are the top 5 fielders, including wicketkeepers, by most catches taken across all ODI World Cup editions?",
@@ -1743,6 +1798,7 @@
     ]
   },
   {
+    "base_question_id": 80,
     "db_id": "wc_db",
     "context_url": "https://www.cricinfo.com/records/trophy/team-results-summary/world-cup-12",
     "question": "Which teams have the best win percentage in ODI World Cup history among teams that have played at least 20 matches? Show the top 5.",
@@ -1767,6 +1823,7 @@
     ]
   },
   {
+    "base_question_id": 81,
     "db_id": "wc_db",
     "context_url": "https://www.cricinfo.com/records/trophy/batting-most-hundreds-career/world-cup-12",
     "question": "Who are the top 5 batters by most centuries scored across all ODI World Cup editions?",
@@ -1792,6 +1849,7 @@
     ]
   },
   {
+    "base_question_id": 82,
     "db_id": "wc_db",
     "context_url": "https://www.cricbuzz.com/cricket-news/128575/the-most-run-filled-world-cup-ever-ft-just-one-last-over-finish",
     "question": "Does winning the toss and choosing to bat vs field affect a team's win rate in ODI World Cup matches?",
@@ -1813,6 +1871,7 @@
     ]
   },
   {
+    "base_question_id": 83,
     "db_id": "wc_db",
     "context_url": "https://www.cricinfo.com/records/trophy/team-highest-innings-totals/world-cup-12",
     "question": "What are the highest team totals in a single innings in ODI World Cup history? Show the top 5.",
@@ -1836,6 +1895,7 @@
     ]
   },
   {
+    "base_question_id": 84,
     "db_id": "wc_db",
     "context_url": "https://www.cricinfo.com/records/trophy/team-lowest-innings-totals/world-cup-12",
     "question": "What are the lowest completed (all-out) team innings totals in ODI World Cup history? Show the top 5.",
@@ -1860,6 +1920,7 @@
     ]
   },
   {
+    "base_question_id": 85,
     "db_id": "wc_db",
     "context_url": "https://www.cricinfo.com/records/trophy/batting-most-ducks-career/world-cup-12",
     "question": "Which batters have been dismissed for a duck the most times across all ODI World Cup editions? Show the top 5.",
@@ -1900,6 +1961,7 @@
     ]
   },
   {
+    "base_question_id": 86,
     "db_id": "wc_db",
     "context_url": "https://www.cricinfo.com/records/trophy/bowling-best-career-bowling-average/world-cup-12",
     "question": "Who has the best career bowling average in ODI World Cup history among bowlers with at least 20 wickets? Show the top 5.",
@@ -1924,6 +1986,7 @@
     ]
   },
   {
+    "base_question_id": 87,
     "db_id": "wc_db",
     "context_url": "https://www.howstat.com/cricket/statistics/WorldCup/MiscManOfMatch.asp",
     "question": "Who has won the most Player of the Match awards across all ODI World Cup editions in the 2000s? Show the top 5.",
@@ -1949,6 +2012,7 @@
     ]
   },
   {
+    "base_question_id": 88,
     "db_id": "wc_db",
     "context_url": "https://www.cricinfo.com/records/trophy/keeping-most-dismissals-career/world-cup-12",
     "question": "Which wicketkeepers have the most stumpings across all ODI World Cup editions? Show the top 5.",
@@ -1971,6 +2035,7 @@
     ]
   },
   {
+    "base_question_id": 89,
     "db_id": "wc_db",
     "context_url": "https://www.cricinfo.com/records/headtohead/team-match-results/india-pakistan-6vs7/one-day-internationals-2",
     "question": "What is the head-to-head record between India and Pakistan in ODI World Cup matches?",
@@ -1991,6 +2056,7 @@
     ]
   },
   {
+    "base_question_id": 90,
     "db_id": "wc_db",
     "context_url": "https://www.cricinfo.com/records/trophy/batting-most-fours-career/world-cup-12",
     "question": "Who are the top 5 batters by most fours hit across all ODI World Cup editions?",
@@ -2013,6 +2079,7 @@
     ]
   },
   {
+    "base_question_id": 91,
     "db_id": "wc_db",
     "context_url": "https://www.cricinfo.com/records/trophy/bowling-most-maidens-career/world-cup-12",
     "question": "Which bowlers have bowled the most maiden overs across all ODI World Cup editions? Show the top 5.",
@@ -2036,6 +2103,7 @@
     ]
   },
   {
+    "base_question_id": 92,
     "db_id": "wc_db",
     "context_url": "https://www.cricinfo.com/records/most-player-of-the-match-awards-283470",
     "question": "Who has won the most Player of the Match awards in ODI World Cup semi-finals and finals combined? Show the top 5.",
@@ -2070,6 +2138,7 @@
     ]
   },
   {
+    "base_question_id": 93,
     "db_id": "wc_db",
     "context_url": "https://www.cricinfo.com/records/trophy/team-largest-margins/world-cup-12",
     "question": "What are the biggest winning margins by runs in ODI World Cup history? Show the top 5.",
@@ -2095,6 +2164,7 @@
     ]
   },
   {
+    "base_question_id": 94,
     "db_id": "wc_db",
     "context_url": "https://www.cricinfo.com/records/trophy/batting-highest-career-strike-rate/world-cup-12",
     "question": "Who has the best career batting strike rate in ODI World Cup history among batters with at least 1000 runs? Show the top 5.",
@@ -2119,6 +2189,7 @@
     ]
   },
   {
+    "base_question_id": 95,
     "db_id": "wc_db",
     "context_url": "https://en.wikipedia.org/wiki/List_of_Cricket_World_Cup_finals",
     "question": "Which teams have appeared in the most ODI World Cup finals? Show the top 5.",
@@ -2141,6 +2212,7 @@
     ]
   },
   {
+    "base_question_id": 96,
     "db_id": "wc_db",
     "context_url": "https://www.espncricinfo.com/series/icc-cricket-world-cup-2014-15-509587/new-zealand-vs-west-indies-4th-quarter-final-656489/match-report",
     "question": "What were Trent Boult's bowling figures in the powerplay overs (overs 1-10) during New Zealand's 2015 World Cup quarter-final against West Indies?",
@@ -2165,6 +2237,7 @@
     ]
   },
   {
+    "base_question_id": 97,
     "db_id": "wc_db",
     "context_url": "https://www.cricinfo.com/series/icc-world-cup-2002-03-61124/australia-vs-namibia-31st-match-65263/full-scorecard",
     "question": "What were Glenn McGrath's bowling figures during his 7-wicket haul against Namibia in the 2003 ODI World Cup? Include number of legal balls thrown, runs conceded and wickets taken.",
@@ -2188,6 +2261,7 @@
     ]
   },
   {
+    "base_question_id": 98,
     "db_id": "wc_db",
     "context_url": "https://www.espncricinfo.com/series/icc-cricket-world-cup-2023-24-1367856/india-vs-sri-lanka-33rd-match-1384424/full-scorecard",
     "question": "Who were the top scorers for India in their record 302-run win over Sri Lanka in the 2023 World Cup? Show the top 5.",
@@ -2211,6 +2285,7 @@
     ]
   },
   {
+    "base_question_id": 99,
     "db_id": "wc_db",
     "context_url": "https://www.cricinfo.com/series/icc-cricket-world-cup-2019-1144415/england-vs-new-zealand-final-1144530/live-cricket-score",
     "question": "What were the team totals in each innings of the tied 2019 World Cup Final between England and New Zealand, including the Super Over? Include number of runs made and number of wickets fallen in each inning.",
