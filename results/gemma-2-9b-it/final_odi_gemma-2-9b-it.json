@@ -1,5 +1,5 @@
 {
- "model": "google/gemma-2-9b-it",
+ "model": "gemma-2-9b-it",
  "condition": "SO",
  "condition_meaning": "schema only, no domain knowledge",
  "benchmark": "CricBench ODI, final set: 99 questions x 4 languages = 396 instances",

@@ -1,5 +1,5 @@
 {
- "model": "meta-llama/Llama-3.1-8B-Instruct",
+ "model": "llama-3.1-8b-instruct",
  "condition": "SO",
  "condition_meaning": "schema only, no domain knowledge",
  "benchmark": "CricBench ODI, final set: 99 questions x 4 languages = 396 instances",
