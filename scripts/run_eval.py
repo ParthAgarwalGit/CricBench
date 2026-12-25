@@ -197,14 +197,16 @@ def resolve_db_path(path: str) -> str:
 
     "hf://<owner>/<dataset>/<file>" (e.g. hf://navya-1927/cricbench_databases/ipl.db)
     is downloaded from that Hugging Face dataset on first use and cached by
-    huggingface_hub. A local path must already exist: sqlite3.connect would
+    huggingface_hub. "<dataset>@<commit>" takes the file from that commit. A local path must already exist: sqlite3.connect would
     otherwise create an empty database and every query would fail.
     """
     if path.startswith(HF_PREFIX):
         from huggingface_hub import hf_hub_download
 
         owner, dataset, filename = path[len(HF_PREFIX):].split("/", 2)
-        path = hf_hub_download(repo_id=f"{owner}/{dataset}", filename=filename, repo_type="dataset")
+        dataset, _, revision = dataset.partition("@")
+        path = hf_hub_download(repo_id=f"{owner}/{dataset}", filename=filename, repo_type="dataset",
+                               revision=revision or None)
     if not Path(path).is_file():
         raise FileNotFoundError(f"Database not found: {path}")
     # forward slashes: db_exec opens "file:<path>?mode=ro" as a SQLite URI
