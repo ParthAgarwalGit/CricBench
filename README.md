@@ -14,6 +14,7 @@ schema, no formulas or few-shot examples) and **schema+domain-knowledge (DK)** p
 - **4 languages:** English, and code-mixed **Hindi, Punjabi, Telugu** in their
   native Devanagari, Gurmukhi, and Telugu scripts
 - Every gold query is hand-authored, cross-checked against [ESPNcricinfo](https://www.espncricinfo.com) / [Cricbuzz](https://www.cricbuzz.com), and signed off by a competitive-cricket domain expert
+  (72 of the Test queries are still awaiting this review)
 
 > **Key finding.** Frontier models almost always write SQL that runs (at least 94% of queries in every run), but even the best run returns the right data for
 > only 72.9% of instances (GPT-6 Luna, agentic with domain knowledge on Test). No single model is best on every format. A compact domain-knowledge prompt raised accuracy in
@@ -26,12 +27,11 @@ schema, no formulas or few-shot examples) and **schema+domain-knowledge (DK)** p
 ```
 CricBench/
 ├── data/                        # Gold datasets (NL questions + gold SQL), one file per format
-│   ├── full_datasets/
-│   │   ├── test.json            #  169 base questions, corrected gold (37 excluded, 132 scored)
-│   │   ├── odi.json             #  100 base questions (Q11, a duplicate of Q6, is excluded)
-│   │   ├── t20i.json            #  104 base questions
-│   │   └── ipl.json             #  200 base questions (+ extra code-mixed HI/TE variants)
-│   └── test_gold_audit/         #  audit of the Test gold SQL, and the old (pre-audit) Test gold
+│   └── full_datasets/
+│       ├── test.json            #  169 base questions (132 scored)
+│       ├── odi.json             #  100 base questions (99 scored)
+│       ├── t20i.json            #  104 base questions
+│       └── ipl.json             #  200 base questions (+ extra code-mixed HI/TE variants)
 ├── schemas/                     # SQLite DDL, one file per database
 │   ├── schema_ipl.sql
 │   ├── schema_odi.sql
@@ -60,33 +60,31 @@ CricBench/
 │   ├── codex_client.py          #  OpenAI Responses API (OpenAI, or OpenRouter for any model it serves)
 │   └── local_client.py          #  OpenAI-compatible chat-completions servers (Ollama, vLLM, ...)
 ├── tests/                       # Unit tests: python -m unittest discover tests
-├── results/                     # Final results per model and format, and raw run outputs; see results/README.md
+├── results/                     # Final results per model and format; see results/README.md
 ├── CITATION.cff
 └── LICENSE
 ```
 
 ## Dataset
 
-| Format | Base Q | Instances |
-|:------:|:------:|:---------:|
-| Test   | 169    | 676       |
-| ODI    | 100    | 400       |
-| T20I   | 104    | 416       |
-| IPL    | 200    | 922       |
-| **Total** | **573** | **2,414** |
+| Format | Base Q | Instances | Scored Q | Scored instances |
+|:------:|:------:|:---------:|:--------:|:----------------:|
+| Test   | 169    | 676       | 132      | 528              |
+| ODI    | 100    | 400       | 99       | 396              |
+| T20I   | 104    | 416       | 104      | 416              |
+| IPL    | 200    | 922       | 200      | 922              |
+| **Total** | **573** | **2,414** | **535** | **2,262** |
 
 Accounting: 573 base × 4 languages = 2,292 variants, **+122** additional IPL
 code-mixed Hindi/Telugu variants = 2,414.
 
-`data/full_datasets/test.json` is the corrected Test gold: it has corrected gold SQL where the audit in
-[`data/test_gold_audit/`](data/test_gold_audit/gold_audit_test.md) found an error, and marks 37 questions
-`"excluded": true`: 35 as unanswerable, tied or ambiguous, and Q8 and Q13 because their corrected query returns
-no rows, which DMA would score as correct for any empty answer. The harness skips the excluded questions, so the
-Test results use 132 of the 169 questions (528 instances), with the same `base_question_id`s as the published results.
-The old, pre-audit Test gold is kept as
-[`data/test_gold_audit/test_old_version.json`](data/test_gold_audit/test_old_version.json).
-ODI question 11 repeats question 6 (same question and gold SQL), so it is marked `"excluded": true` in
-`odi.json` and ODI is scored on 99 questions (396 instances).
+38 questions are marked `"excluded": true` with an `excluded_reason`, and the harness skips them:
+
+- **Test, 37 questions:** 35 cannot be answered from the database, have tied results or are ambiguous. For Q8 and Q13 the
+  gold query returns no rows, which DMA would score as correct for any empty answer.
+- **ODI, 1 question:** Q11 repeats Q6.
+
+A question's `base_question_id` is its position in the file, counting the excluded questions.
 
 ### JSON format
 
@@ -100,7 +98,8 @@ Each record in a `data/full_datasets/*.json` file contains:
 | `query` | Gold SQL |
 | `answer` | Gold result rows |
 | `column_names` | Output column labels |
-| `difficulty` | Legacy label (Easy/Medium/Hard); not used in evaluation, retained for reference |
+| `difficulty` | Easy, Medium or Hard; not used in evaluation |
+| `excluded`, `excluded_reason` | Only on questions that are not scored |
 
 > In IPL, the Hindi and Telugu variants are numbered (`question_hindi_1` … `question_hindi_3`,
 > `question_telugu_1` … `question_telugu_3`); every question has `_1`, and some have up to
@@ -125,13 +124,14 @@ DK = schema + domain knowledge, – = no final run.
 | Gemma 2 9B | 2.5 | 4.4 | 0.3 | 3.8 | 0.2 | 1.4 | 0.3 | 2.1 |
 | Llama 3.1 8B | 1.5 | 5.3 | 0.0 | 1.8 | 0.0 | 1.9 | 0.5 | 1.8 |
 
-- Test is scored on the corrected gold (528 instances) and ODI on 99 questions (396 instances); see Dataset.
-  Confidence intervals and execution accuracy are in [`results/final_test_summary.md`](results/final_test_summary.md).
-- The Gemma 2 9B and Llama 3.1 8B Test scores rescore their earlier answers with a 20 s SQL time limit; the other
-  Test runs allow 60 s plus one retry.
+- Confidence intervals and execution accuracy for Test are in [`results/final_test_summary.md`](results/final_test_summary.md).
+- The Gemma 2 9B and Llama 3.1 8B Test runs have a 20 s SQL time limit; the other Test runs allow 60 s plus one retry.
+- Gemma 2 9B and Llama 3.1 8B were limited to 512 output tokens on ODI, T20I and IPL DK, which cut off 89 of their
+  answers.
 - GPT-5.4 Mini's IPL score is a minimum, because many of its saved queries are cut off and cannot be executed.
-- The GPT-6 Luna agent also has raw IPL runs. Scored with the same rule on the current gold, they reach 38.5 (SO) and
-  36.6 (DK), so there the domain-knowledge prompt did not help.
+- On IPL, the GPT-6 Luna agent reaches 38.5 (SO) and 36.6 (DK), so there the domain-knowledge prompt did not help.
+- The GPT-6 Luna agent's T20I and IPL prompts asked both for raw SQL only and for a `sql` code block, which may lower
+  those scores.
 - Run settings differ between formats, so compare models within a column rather than across formats; see
   [`results/README.md`](results/README.md).
 
@@ -142,9 +142,12 @@ The SQLite databases are built from publicly available ball-by-ball data from
 Hugging Face at [`navya-1927/cricbench_databases`](https://huggingface.co/datasets/navya-1927/cricbench_databases)
 (`ipl.db`, `odi.db`, `t20_I.db`, `tests.db`). The harness downloads a database on first
 use when its path in `scripts/config.yaml` is an `hf://` path, and reuses the cached copy afterwards.
-All four are pinned to the July 2026 files that the published scores use. If you download them yourself, take them from
-[that revision](https://huggingface.co/datasets/navya-1927/cricbench_databases/tree/f4162eca480e4f6ebec5c81ada8f8d2301e32fa4):
-the current `t20_I.db` has two extra columns in `Matches` (`series_name` and `gender`) that the benchmark does not use.
+If you download them yourself, use
+[this revision](https://huggingface.co/datasets/navya-1927/cricbench_databases/tree/f4162eca480e4f6ebec5c81ada8f8d2301e32fa4),
+which `config.yaml` pins and the results use.
+
+The Test data starts in December 2001 and does not include every Test since then, so career totals and "first" or
+"debut" questions refer to the matches in the database.
 
 ## Running the evaluation
 
@@ -155,13 +158,13 @@ cd scripts                       # all commands and config paths are relative to
 
 ### SQLite version
 
-Scoring needs **SQLite 3.53.0 or newer**, and the scripts stop on an older one. The published scores were checked on
-SQLite 3.55.0. On older versions the same answer can fail:
+Scoring needs **SQLite 3.53.0 or newer**, and the scripts stop on an older one. On older versions the same answer can
+fail or score differently:
 
 - **Before 3.51.0**, many queries with an `EXISTS` subquery on `Deliveries` run into the time limit. Newer versions turn
   the subquery into a join and finish most of them in seconds.
 - **3.51.0 and 3.51.1** can return [wrong results](https://www.sqlite.org/changes.html) for nested `EXISTS` queries.
-- **Before 3.53.0**, a few saved queries are rejected with "no such column". Later versions run them.
+- **Before 3.53.0**, a few valid queries are rejected with "no such column". Later versions run them.
 
 Python uses the SQLite it was built with, which can be older than the one on your system. Check it, and use a conda-forge
 Python if it is too old:
@@ -190,7 +193,7 @@ python run_eval.py --benchmark ipl --client codex --model-slug openai/gpt-6-luna
 python summarize_condition.py --model openai/gpt-6-luna --benchmark ipl --dk
 ```
 
-- `--benchmark`: `ipl`, `odi`, `t20i`, `test` or `bird` (`cricbench` is accepted as the older name for `ipl`).
+- `--benchmark`: `ipl`, `odi`, `t20i`, `test` or `bird`.
 - `--dk` uses the DK prompt from `evaluation_prompts/`.
 - `--resume` continues an interrupted run. Without it a run starts over, and an existing checkpoint is kept under a
   `.bak.jsonl` name.

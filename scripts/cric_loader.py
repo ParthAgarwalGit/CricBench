@@ -17,7 +17,7 @@ def load_cricbench(gold_path: str, db_path: str) -> List[Dict[str, Any]]:
     - Each base question has 4 language fields (english, hindi, telugu, punjabi)
     - Expand to one instance per language variant (IPL has up to three for Hindi and Telugu)
     - cluster_id = base_question_id (list index in gold file)
-    - Entries marked "excluded": true (the corrected Test gold) are skipped; the
+    - Entries marked "excluded": true are skipped; the
       others keep their position in the file as base_question_id
     - Log any skipped/empty entries
 

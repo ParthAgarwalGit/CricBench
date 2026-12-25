@@ -33,10 +33,7 @@
     172
    ]
   ],
-  "difficulty": "Medium",
-  "audit": {
-   "status": "unchanged"
-  }
+  "difficulty": "Medium"
  },
  {
   "db_id": "tests",
@@ -56,10 +53,7 @@
     50
    ]
   ],
-  "difficulty": "Medium",
-  "audit": {
-   "status": "unchanged"
-  }
+  "difficulty": "Medium"
  },
  {
   "db_id": "tests",
@@ -101,15 +95,7 @@
   ],
   "difficulty": "Medium",
   "excluded": true,
-  "audit": {
-   "status": "excluded",
-   "categories": [
-    "unanswerable"
-   ],
-   "problems": [
-    "Only 7 of the 13 Australia-India series in the data are labelled 'Border-Gavaskar Trophy' (2003/04, 2004/05 and 2018/19 onwards are not)."
-   ]
-  }
+  "excluded_reason": "not answerable from the database"
  },
  {
   "db_id": "tests",
@@ -129,10 +115,7 @@
     28
    ]
   ],
-  "difficulty": "Medium",
-  "audit": {
-   "status": "unchanged"
-  }
+  "difficulty": "Medium"
  },
  {
   "db_id": "tests",
@@ -154,10 +137,7 @@
     "Harbhajan Singh"
    ]
   ],
-  "difficulty": "Hard",
-  "audit": {
-   "status": "unchanged"
-  }
+  "difficulty": "Hard"
  },
  {
   "db_id": "tests",
@@ -459,17 +439,7 @@
   ],
   "difficulty": "Hard",
   "excluded": true,
-  "audit": {
-   "status": "excluded",
-   "categories": [
-    "sql_bug",
-    "unanswerable"
-   ],
-   "problems": [
-    "Adds up a batter's runs over the whole match, not one innings. 'Debut' is the first match in the database, which starts in Dec 2001, so established players such as Langer and Kallis count as debutants.",
-    "Adds up a batter's runs over the whole match, not one innings. 'Debut' is the first match in the database, which starts in Dec 2001, so established players such as Langer and Kallis count as debutants."
-   ]
-  }
+  "excluded_reason": "not answerable from the database"
  },
  {
   "db_id": "tests",
@@ -649,10 +619,7 @@
     "TWM Latham"
    ]
   ],
-  "difficulty": "Hard",
-  "audit": {
-   "status": "unchanged"
-  }
+  "difficulty": "Hard"
  },
  {
   "db_id": "tests",
@@ -676,16 +643,7 @@
    [
     "CH Gayle"
    ]
-  ],
-  "audit": {
-   "status": "corrected",
-   "categories": [
-    "sql_bug"
-   ],
-   "problems": [
-    "The running-total window has no `ORDER BY`, so it is the innings total. The query returns the non-striker on the first ball Lara faced, not on his 400th run."
-   ]
-  }
+  ]
  },
  {
   "db_id": "tests",
@@ -724,18 +682,8 @@
     7
    ]
   ],
-  "audit": {
-   "status": "excluded",
-   "categories": [
-    "sql_bug",
-    "no_rows"
-   ],
-   "problems": [
-    "Groups by `series_name` only, but 108 of 186 series names recur across seasons, so separate series are merged (Dhoni '13 stumpings in a series').",
-    "The corrected query returns no rows. An empty gold result would score any query that returns nothing as correct, so the question is excluded."
-   ]
-  },
-  "excluded": true
+  "excluded": true,
+  "excluded_reason": "the gold query returns no rows, so any empty answer would match"
  },
  {
   "db_id": "tests",
@@ -837,10 +785,7 @@
     "Aamer Jamal"
    ]
   ],
-  "difficulty": "Medium",
-  "audit": {
-   "status": "unchanged"
-  }
+  "difficulty": "Medium"
  },
  {
   "db_id": "tests",
@@ -860,10 +805,7 @@
     24
    ]
   ],
-  "difficulty": "Medium",
-  "audit": {
-   "status": "unchanged"
-  }
+  "difficulty": "Medium"
  },
  {
   "db_id": "tests",
@@ -887,16 +829,7 @@
    [
     6
    ]
-  ],
-  "audit": {
-   "status": "corrected",
-   "categories": [
-    "calendar_year"
-   ],
-   "problems": [
-    "Uses `season = '2023'`, which misses Tests played in 2023 under the 2022/23 and 2023/24 seasons."
-   ]
-  }
+  ]
  },
  {
   "db_id": "tests",
@@ -920,16 +853,7 @@
    [
     "Umar Gul"
    ]
-  ],
-  "audit": {
-   "status": "corrected",
-   "categories": [
-    "sql_bug"
-   ],
-   "problems": [
-    "Running total without `ORDER BY` (as Q7). The 'final century' subquery returns one row per group, so `=` takes an arbitrary one: the answer is a Pakistan bowler, but Cook's final century was against India."
-   ]
-  }
+  ]
  },
  {
   "db_id": "tests",
@@ -952,18 +876,8 @@
     3
    ]
   ],
-  "audit": {
-   "status": "excluded",
-   "categories": [
-    "sql_bug",
-    "no_rows"
-   ],
-   "problems": [
-    "Series names recur across seasons (as Q8).",
-    "The corrected query returns no rows. An empty gold result would score any query that returns nothing as correct, so the question is excluded."
-   ]
-  },
-  "excluded": true
+  "excluded": true,
+  "excluded_reason": "the gold query returns no rows, so any empty answer would match"
  },
  {
   "db_id": "tests",
@@ -1006,16 +920,7 @@
     1152839,
     "Lord's"
    ]
-  ],
-  "audit": {
-   "status": "corrected",
-   "categories": [
-    "sql_bug"
-   ],
-   "problems": [
-    "Only checks inning 1, so it misses the first innings of the side batting second."
-   ]
-  }
+  ]
  },
  {
   "db_id": "tests",
@@ -1033,10 +938,7 @@
     "JH Kallis"
    ]
   ],
-  "difficulty": "Hard",
-  "audit": {
-   "status": "unchanged"
-  }
+  "difficulty": "Hard"
  },
  {
   "db_id": "tests",
@@ -1056,10 +958,7 @@
     16
    ]
   ],
-  "difficulty": "Easy",
-  "audit": {
-   "status": "unchanged"
-  }
+  "difficulty": "Easy"
  },
  {
   "db_id": "tests",
@@ -1119,16 +1018,7 @@
    [
     "AM Fernando"
    ]
-  ],
-  "audit": {
-   "status": "corrected",
-   "categories": [
-    "sql_bug"
-   ],
-   "problems": [
-    "`over_number` starts at 0 in this database, so `over_number = 1` is the second over."
-   ]
-  }
+  ]
  },
  {
   "db_id": "tests",
@@ -1148,10 +1038,7 @@
     282
    ]
   ],
-  "difficulty": "Hard",
-  "audit": {
-   "status": "unchanged"
-  }
+  "difficulty": "Hard"
  },
  {
   "db_id": "tests",
@@ -1174,17 +1061,7 @@
    "FIRST_TWO_MATCHES_NOT_ENFORCED"
   ],
   "excluded": true,
-  "audit": {
-   "status": "excluded",
-   "categories": [
-    "sql_bug",
-    "unanswerable"
-   ],
-   "problems": [
-    "Counts a 'century' over the whole match, not one innings. The first two Tests are the first two in the database (data starts Dec 2001).",
-    "Counts a 'century' over the whole match, not one innings. The first two Tests are the first two in the database (data starts Dec 2001)."
-   ]
-  }
+  "excluded_reason": "not answerable from the database"
  },
  {
   "db_id": "tests",
@@ -1321,10 +1198,7 @@
     "B Muzarabani"
    ]
   ],
-  "difficulty": "Hard",
-  "audit": {
-   "status": "unchanged"
-  }
+  "difficulty": "Hard"
  },
  {
   "db_id": "tests",
@@ -1351,16 +1225,7 @@
     "JE Root",
     68
    ]
-  ],
-  "audit": {
-   "status": "corrected",
-   "categories": [
-    "sql_bug"
-   ],
-   "problems": [
-    "Groups all balls by `player_out_id`, so `SUM(runs_scored)` is the runs off the dismissal ball, not the innings. Almost every dismissal counts as a duck (Root '68 ducks')."
-   ]
-  }
+  ]
  },
  {
   "db_id": "tests",
@@ -1380,17 +1245,7 @@
   ],
   "difficulty": "Hard",
   "excluded": true,
-  "audit": {
-   "status": "excluded",
-   "categories": [
-    "sql_bug",
-    "unanswerable"
-   ],
-   "problems": [
-    "Groups the partnership by ordered (striker, non-striker) pair, which splits each partnership in two. 'The non-striker' of a partnership is not well defined. Only 1 of the 3 Tests in that series is in the data.",
-    "Groups the partnership by ordered (striker, non-striker) pair, which splits each partnership in two. 'The non-striker' of a partnership is not well defined. Only 1 of the 3 Tests in that series is in the data."
-   ]
-  }
+  "excluded_reason": "not answerable from the database"
  },
  {
   "db_id": "tests",
@@ -1410,10 +1265,7 @@
     "Shere Bangla National Stadium, Mirpur"
    ]
   ],
-  "difficulty": "Easy",
-  "audit": {
-   "status": "unchanged"
-  }
+  "difficulty": "Easy"
  },
  {
   "db_id": "tests",
@@ -1443,10 +1295,7 @@
     "RR Pant"
    ]
   ],
-  "difficulty": "Hard",
-  "audit": {
-   "status": "unchanged"
-  }
+  "difficulty": "Hard"
  },
  {
   "db_id": "tests",
@@ -1650,10 +1499,7 @@
     "BKG Mendis"
    ]
   ],
-  "difficulty": "Hard",
-  "audit": {
-   "status": "unchanged"
-  }
+  "difficulty": "Hard"
  },
  {
   "db_id": "tests",
@@ -1673,10 +1519,7 @@
     905
    ]
   ],
-  "difficulty": "Medium",
-  "audit": {
-   "status": "unchanged"
-  }
+  "difficulty": "Medium"
  },
  {
   "db_id": "tests",
@@ -1716,10 +1559,7 @@
     "Sabina Park, Kingston, Jamaica"
    ]
   ],
-  "difficulty": "Easy",
-  "audit": {
-   "status": "unchanged"
-  }
+  "difficulty": "Easy"
  },
  {
   "db_id": "tests",
@@ -1737,10 +1577,7 @@
     "MA Carberry"
    ]
   ],
-  "difficulty": "Hard",
-  "audit": {
-   "status": "unchanged"
-  }
+  "difficulty": "Hard"
  },
  {
   "db_id": "tests",
@@ -1760,10 +1597,7 @@
     8
    ]
   ],
-  "difficulty": "Medium",
-  "audit": {
-   "status": "unchanged"
-  }
+  "difficulty": "Medium"
  },
  {
   "db_id": "tests",
@@ -1785,10 +1619,7 @@
     602
    ]
   ],
-  "difficulty": "Hard",
-  "audit": {
-   "status": "unchanged"
-  }
+  "difficulty": "Hard"
  },
  {
   "db_id": "tests",
@@ -1952,15 +1783,7 @@
   ],
   "difficulty": "Hard",
   "excluded": true,
-  "audit": {
-   "status": "excluded",
-   "categories": [
-    "unanswerable"
-   ],
-   "problems": [
-    "Debut = first match in the database (Dec 2001 onwards), so it lists Langer, Kallis, Chanderpaul and Flintoff."
-   ]
-  }
+  "excluded_reason": "not answerable from the database"
  },
  {
   "db_id": "tests",
@@ -1982,15 +1805,7 @@
   ],
   "difficulty": "Hard",
   "excluded": true,
-  "audit": {
-   "status": "excluded",
-   "categories": [
-    "ambiguous"
-   ],
-   "problems": [
-    "Averages the per-innings run rates, but the question could mean the overall rate. With no minimum, ICC World XI (1 match) wins."
-   ]
-  }
+  "excluded_reason": "ambiguous question"
  },
  {
   "db_id": "tests",
@@ -2020,10 +1835,7 @@
     "SJA Taufel"
    ]
   ],
-  "difficulty": "Medium",
-  "audit": {
-   "status": "unchanged"
-  }
+  "difficulty": "Medium"
  },
  {
   "db_id": "tests",
@@ -2041,10 +1853,7 @@
     387
    ]
   ],
-  "difficulty": "Medium",
-  "audit": {
-   "status": "unchanged"
-  }
+  "difficulty": "Medium"
  },
  {
   "db_id": "tests",
@@ -2068,16 +1877,7 @@
    [
     116
    ]
-  ],
-  "audit": {
-   "status": "corrected",
-   "categories": [
-    "sql_bug"
-   ],
-   "problems": [
-    "'Home Tests' is coded as any Test involving India."
-   ]
-  }
+  ]
  },
  {
   "db_id": "tests",
@@ -2104,16 +1904,7 @@
     "Australia",
     87.5
    ]
-  ],
-  "audit": {
-   "status": "corrected",
-   "categories": [
-    "sql_bug"
-   ],
-   "problems": [
-    "`LIKE '%Perth%'` takes in Perth Stadium and misses WACA rows named without 'Perth'."
-   ]
-  }
+  ]
  },
  {
   "db_id": "tests",
@@ -2133,10 +1924,7 @@
     7
    ]
   ],
-  "difficulty": "Medium",
-  "audit": {
-   "status": "unchanged"
-  }
+  "difficulty": "Medium"
  },
  {
   "db_id": "tests",
@@ -2154,10 +1942,7 @@
     "Brisbane Cricket Ground, Woolloongabba"
    ]
   ],
-  "difficulty": "Hard",
-  "audit": {
-   "status": "unchanged"
-  }
+  "difficulty": "Hard"
  },
  {
   "db_id": "tests",
@@ -2175,10 +1960,7 @@
     "MJ Leach"
    ]
   ],
-  "difficulty": "Hard",
-  "audit": {
-   "status": "unchanged"
-  }
+  "difficulty": "Hard"
  },
  {
   "db_id": "tests",
@@ -2198,10 +1980,7 @@
     55.144032921810705
    ]
   ],
-  "difficulty": "Medium",
-  "audit": {
-   "status": "unchanged"
-  }
+  "difficulty": "Medium"
  },
  {
   "db_id": "tests",
@@ -2223,15 +2002,7 @@
   ],
   "difficulty": "Medium",
   "excluded": true,
-  "audit": {
-   "status": "excluded",
-   "categories": [
-    "dk_conflict"
-   ],
-   "problems": [
-    "Computes the mean score per innings, but the DK prompt defines a batter's average as runs / dismissals. No minimum number of innings."
-   ]
-  }
+  "excluded_reason": "ambiguous question"
  },
  {
   "db_id": "tests",
@@ -2258,16 +2029,7 @@
     "Lord's",
     1967
    ]
-  ],
-  "audit": {
-   "status": "corrected",
-   "categories": [
-    "sql_bug"
-   ],
-   "problems": [
-    "The century check adds a batter's runs over the whole match."
-   ]
-  }
+  ]
  },
  {
   "db_id": "tests",
@@ -2285,10 +2047,7 @@
     "PM Siddle"
    ]
   ],
-  "difficulty": "Hard",
-  "audit": {
-   "status": "unchanged"
-  }
+  "difficulty": "Hard"
  },
  {
   "db_id": "tests",
@@ -2311,17 +2070,7 @@
   ],
   "difficulty": "Hard",
   "excluded": true,
-  "audit": {
-   "status": "excluded",
-   "categories": [
-    "sql_bug",
-    "unanswerable"
-   ],
-   "problems": [
-    "Uses `over_number = 1` (the second over) and any over-1 ball of the debut match, not the bowler's first ball. Debut = first match in the database.",
-    "Uses `over_number = 1` (the second over) and any over-1 ball of the debut match, not the bowler's first ball. Debut = first match in the database."
-   ]
-  }
+  "excluded_reason": "not answerable from the database"
  },
  {
   "db_id": "tests",
@@ -2343,17 +2092,7 @@
   ],
   "difficulty": "Medium",
   "excluded": true,
-  "audit": {
-   "status": "excluded",
-   "categories": [
-    "home_away",
-    "tie"
-   ],
-   "problems": [
-    "Treats `team1` as the home side, but `team1` is the home team in only 638 of the 899 matches (team2 in 225; 36 are at neutral venues).",
-    "The `LIMIT` cut-off falls inside a tie, so which tied row the gold returns is arbitrary."
-   ]
-  }
+  "excluded_reason": "tied results: the LIMIT cut-off falls inside a tie"
  },
  {
   "db_id": "tests",
@@ -2373,15 +2112,7 @@
   ],
   "difficulty": "Hard",
   "excluded": true,
-  "audit": {
-   "status": "excluded",
-   "categories": [
-    "unanswerable"
-   ],
-   "problems": [
-    "False premise: Tendulkar made 74 in his last Test. The gold returns the non-striker at that dismissal."
-   ]
-  }
+  "excluded_reason": "not answerable from the database"
  },
  {
   "db_id": "tests",
@@ -2821,10 +2552,7 @@
     5
    ]
   ],
-  "difficulty": "Medium",
-  "audit": {
-   "status": "unchanged"
-  }
+  "difficulty": "Medium"
  },
  {
   "db_id": "tests",
@@ -2844,10 +2572,7 @@
     120
    ]
   ],
-  "difficulty": "Medium",
-  "audit": {
-   "status": "unchanged"
-  }
+  "difficulty": "Medium"
  },
  {
   "db_id": "tests",
@@ -2922,10 +2647,7 @@
     "Nauman Ali"
    ]
   ],
-  "difficulty": "Medium",
-  "audit": {
-   "status": "unchanged"
-  }
+  "difficulty": "Medium"
  },
  {
   "db_id": "tests",
@@ -2947,15 +2669,7 @@
   ],
   "difficulty": "Medium",
   "excluded": true,
-  "audit": {
-   "status": "excluded",
-   "categories": [
-    "tie"
-   ],
-   "problems": [
-    "The `LIMIT` cut-off falls inside a tie, so which tied row the gold returns is arbitrary."
-   ]
-  }
+  "excluded_reason": "tied results: the LIMIT cut-off falls inside a tie"
  },
  {
   "db_id": "tests",
@@ -2979,16 +2693,7 @@
    [
     347633
    ]
-  ],
-  "audit": {
-   "status": "corrected",
-   "categories": [
-    "sql_bug"
-   ],
-   "problems": [
-    "`AND`/`OR` precedence: `... AND venue LIKE '%Lord%' OR venue LIKE '%Oval%' OR ...` counts every delivery at those grounds."
-   ]
-  }
+  ]
  },
  {
   "db_id": "tests",
@@ -3008,10 +2713,7 @@
     6695
    ]
   ],
-  "difficulty": "Medium",
-  "audit": {
-   "status": "unchanged"
-  }
+  "difficulty": "Medium"
  },
  {
   "db_id": "tests",
@@ -3033,15 +2735,7 @@
   ],
   "difficulty": "Medium",
   "excluded": true,
-  "audit": {
-   "status": "excluded",
-   "categories": [
-    "tie"
-   ],
-   "problems": [
-    "The `LIMIT` cut-off falls inside a tie, so which tied row the gold returns is arbitrary."
-   ]
-  }
+  "excluded_reason": "tied results: the LIMIT cut-off falls inside a tie"
  },
  {
   "db_id": "tests",
@@ -3065,16 +2759,7 @@
    [
     "AJ Strauss"
    ]
-  ],
-  "audit": {
-   "status": "corrected",
-   "categories": [
-    "sql_bug"
-   ],
-   "problems": [
-    "Takes the non-striker from an arbitrary row of the innings, not the ball on which Cook reached 200."
-   ]
-  }
+  ]
  },
  {
   "db_id": "tests",
@@ -3096,15 +2781,7 @@
   ],
   "difficulty": "Medium",
   "excluded": true,
-  "audit": {
-   "status": "excluded",
-   "categories": [
-    "dk_conflict"
-   ],
-   "problems": [
-    "Mean score per innings, not runs / dismissals (as Q41). No minimum number of innings."
-   ]
-  }
+  "excluded_reason": "ambiguous question"
  },
  {
   "db_id": "tests",
@@ -3223,15 +2900,7 @@
   ],
   "difficulty": "Hard",
   "excluded": true,
-  "audit": {
-   "status": "excluded",
-   "categories": [
-    "sql_bug"
-   ],
-   "problems": [
-    "`over_number = 1` is the second over. 'Their very first ball in an innings' more naturally means each bowler's first ball."
-   ]
-  }
+  "excluded_reason": "ambiguous question"
  },
  {
   "db_id": "tests",
@@ -3253,17 +2922,7 @@
   ],
   "difficulty": "Medium",
   "excluded": true,
-  "audit": {
-   "status": "excluded",
-   "categories": [
-    "home_away",
-    "tie"
-   ],
-   "problems": [
-    "Treats `team1` as the home side, but `team1` is the home team in only 638 of the 899 matches (team2 in 225; 36 are at neutral venues).",
-    "The `LIMIT` cut-off falls inside a tie, so which tied row the gold returns is arbitrary."
-   ]
-  }
+  "excluded_reason": "tied results: the LIMIT cut-off falls inside a tie"
  },
  {
   "db_id": "tests",
@@ -3287,16 +2946,7 @@
    [
     "MJ Clarke"
    ]
-  ],
-  "audit": {
-   "status": "corrected",
-   "categories": [
-    "sql_bug"
-   ],
-   "problems": [
-    "`LIMIT 1` without `ORDER BY` returns his first-innings dismissal, not his last innings."
-   ]
-  }
+  ]
  },
  {
   "db_id": "tests",
@@ -3320,10 +2970,7 @@
     "Misbah-ul-Haq"
    ]
   ],
-  "difficulty": "Medium",
-  "audit": {
-   "status": "unchanged"
-  }
+  "difficulty": "Medium"
  },
  {
   "db_id": "tests",
@@ -3343,10 +2990,7 @@
     16
    ]
   ],
-  "difficulty": "Medium",
-  "audit": {
-   "status": "unchanged"
-  }
+  "difficulty": "Medium"
  },
  {
   "db_id": "tests",
@@ -3421,16 +3065,7 @@
     1442215,
     "Multan Cricket Stadium"
    ]
-  ],
-  "audit": {
-   "status": "corrected",
-   "categories": [
-    "sql_bug"
-   ],
-   "problems": [
-    "Only inning 1 counts as a first innings (as Q14)."
-   ]
-  }
+  ]
  },
  {
   "db_id": "tests",
@@ -3454,16 +3089,7 @@
    [
     367
    ]
-  ],
-  "audit": {
-   "status": "corrected",
-   "categories": [
-    "dk_conflict"
-   ],
-   "problems": [
-    "A maiden here requires no extras at all. The DK prompt says byes and leg-byes still leave a maiden."
-   ]
-  }
+  ]
  },
  {
   "db_id": "tests",
@@ -3487,16 +3113,7 @@
    [
     "Z Khan"
    ]
-  ],
-  "audit": {
-   "status": "corrected",
-   "categories": [
-    "sql_bug"
-   ],
-   "problems": [
-    "Running total without `ORDER BY` (as Q7)."
-   ]
-  }
+  ]
  },
  {
   "db_id": "tests",
@@ -3514,10 +3131,7 @@
     "MP Vaughan"
    ]
   ],
-  "difficulty": "Easy",
-  "audit": {
-   "status": "unchanged"
-  }
+  "difficulty": "Easy"
  },
  {
   "db_id": "tests",
@@ -3539,15 +3153,7 @@
   ],
   "difficulty": "Hard",
   "excluded": true,
-  "audit": {
-   "status": "excluded",
-   "categories": [
-    "ambiguous"
-   ],
-   "problems": [
-    "Averages the per-match run rates. Most models compute the overall rate. The question doesn't say which."
-   ]
-  }
+  "excluded_reason": "ambiguous question"
  },
  {
   "db_id": "tests",
@@ -3574,16 +3180,7 @@
     "Australia",
     4.047014503523442
    ]
-  ],
-  "audit": {
-   "status": "corrected",
-   "categories": [
-    "dk_conflict"
-   ],
-   "problems": [
-    "Run rate divides by all balls, including wides and no-balls. Q65 uses legal balls."
-   ]
-  }
+  ]
  },
  {
   "db_id": "tests",
@@ -3607,10 +3204,7 @@
     53
    ]
   ],
-  "difficulty": "Medium",
-  "audit": {
-   "status": "unchanged"
-  }
+  "difficulty": "Medium"
  },
  {
   "db_id": "tests",
@@ -3637,16 +3231,7 @@
     "India",
     27.67857142857143
    ]
-  ],
-  "audit": {
-   "status": "corrected",
-   "categories": [
-    "home_away"
-   ],
-   "problems": [
-    "Treats `team1` as the home side, but `team1` is the home team in only 638 of the 899 matches (team2 in 225; 36 are at neutral venues)."
-   ]
-  }
+  ]
  },
  {
   "db_id": "tests",
@@ -3773,10 +3358,7 @@
     "caught"
    ]
   ],
-  "difficulty": "Medium",
-  "audit": {
-   "status": "unchanged"
-  }
+  "difficulty": "Medium"
  },
  {
   "db_id": "tests",
@@ -3794,10 +3376,7 @@
     2
    ]
   ],
-  "difficulty": "Medium",
-  "audit": {
-   "status": "unchanged"
-  }
+  "difficulty": "Medium"
  },
  {
   "db_id": "tests",
@@ -6517,16 +6096,7 @@
     "Pakistan tour of South Africa",
     13
    ]
-  ],
-  "audit": {
-   "status": "corrected",
-   "categories": [
-    "sql_bug"
-   ],
-   "problems": [
-    "Series names recur across seasons (as Q8)."
-   ]
-  }
+  ]
  },
  {
   "db_id": "tests",
@@ -6550,16 +6120,7 @@
    [
     1015
    ]
-  ],
-  "audit": {
-   "status": "corrected",
-   "categories": [
-    "dk_conflict"
-   ],
-   "problems": [
-    "Maiden definition (as Q62)."
-   ]
-  }
+  ]
  },
  {
   "db_id": "tests",
@@ -6640,10 +6201,7 @@
     "MS Panesar"
    ]
   ],
-  "difficulty": "Easy",
-  "audit": {
-   "status": "unchanged"
-  }
+  "difficulty": "Easy"
  },
  {
   "db_id": "tests",
@@ -6670,16 +6228,7 @@
     "Australia",
     50.427350427350426
    ]
-  ],
-  "audit": {
-   "status": "corrected",
-   "categories": [
-    "home_away"
-   ],
-   "problems": [
-    "Treats `team1` as the home side, but `team1` is the home team in only 638 of the 899 matches (team2 in 225; 36 are at neutral venues)."
-   ]
-  }
+  ]
  },
  {
   "db_id": "tests",
@@ -6699,10 +6248,7 @@
     769
    ]
   ],
-  "difficulty": "Medium",
-  "audit": {
-   "status": "unchanged"
-  }
+  "difficulty": "Medium"
  },
  {
   "db_id": "tests",
@@ -6754,10 +6300,7 @@
     "caught"
    ]
   ],
-  "difficulty": "Medium",
-  "audit": {
-   "status": "unchanged"
-  }
+  "difficulty": "Medium"
  },
  {
   "db_id": "tests",
@@ -6777,10 +6320,7 @@
     14155
    ]
   ],
-  "difficulty": "Medium",
-  "audit": {
-   "status": "unchanged"
-  }
+  "difficulty": "Medium"
  },
  {
   "db_id": "tests",
@@ -6975,10 +6515,7 @@
     "Younis Khan"
    ]
   ],
-  "difficulty": "Hard",
-  "audit": {
-   "status": "unchanged"
-  }
+  "difficulty": "Hard"
  },
  {
   "db_id": "tests",
@@ -7005,16 +6542,7 @@
     "Australia",
     3.3912936644606635
    ]
-  ],
-  "audit": {
-   "status": "corrected",
-   "categories": [
-    "dk_conflict"
-   ],
-   "problems": [
-    "Run rate counts wides and no-balls (as Q66)."
-   ]
-  }
+  ]
  },
  {
   "db_id": "tests",
@@ -7036,15 +6564,7 @@
   ],
   "difficulty": "Medium",
   "excluded": true,
-  "audit": {
-   "status": "excluded",
-   "categories": [
-    "unanswerable"
-   ],
-   "problems": [
-    "Only 1 of the 3 Tests in the 2004 India-Pakistan series is in the data."
-   ]
-  }
+  "excluded_reason": "not answerable from the database"
  },
  {
   "db_id": "tests",
@@ -7171,16 +6691,7 @@
     1479571,
     "Eden Gardens, Kolkata"
    ]
-  ],
-  "audit": {
-   "status": "corrected",
-   "categories": [
-    "sql_bug"
-   ],
-   "problems": [
-    "Only inning 1 counts as a first innings (as Q14)."
-   ]
-  }
+  ]
  },
  {
   "db_id": "tests",
@@ -7207,16 +6718,7 @@
     "A Symonds",
     68.33333333333333
    ]
-  ],
-  "audit": {
-   "status": "corrected",
-   "categories": [
-    "sql_bug"
-   ],
-   "problems": [
-    "Not restricted to matches in India. 'Min 5 matches' is coded as 5 dismissals."
-   ]
-  }
+  ]
  },
  {
   "db_id": "tests",
@@ -7236,10 +6738,7 @@
     18
    ]
   ],
-  "difficulty": "Medium",
-  "audit": {
-   "status": "unchanged"
-  }
+  "difficulty": "Medium"
  },
  {
   "db_id": "tests",
@@ -7259,15 +6758,7 @@
   ],
   "difficulty": "Hard",
   "excluded": true,
-  "audit": {
-   "status": "excluded",
-   "categories": [
-    "unanswerable"
-   ],
-   "problems": [
-    "Tendulkar's first Test century (1990) is before the data starts. The running total also lacks `ORDER BY`."
-   ]
-  }
+  "excluded_reason": "not answerable from the database"
  },
  {
   "db_id": "tests",
@@ -7287,15 +6778,7 @@
   ],
   "difficulty": "Easy",
   "excluded": true,
-  "audit": {
-   "status": "excluded",
-   "categories": [
-    "unanswerable"
-   ],
-   "problems": [
-    "Only one of Kumble's Tests at the Kotla is in the data."
-   ]
-  }
+  "excluded_reason": "not answerable from the database"
  },
  {
   "db_id": "tests",
@@ -7313,10 +6796,7 @@
     "GP Thorpe"
    ]
   ],
-  "difficulty": "Hard",
-  "audit": {
-   "status": "unchanged"
-  }
+  "difficulty": "Hard"
  },
  {
   "db_id": "tests",
@@ -7343,16 +6823,7 @@
     "India",
     60.71428571428571
    ]
-  ],
-  "audit": {
-   "status": "corrected",
-   "categories": [
-    "home_away"
-   ],
-   "problems": [
-    "Treats `team1` as the home side, but `team1` is the home team in only 638 of the 899 matches (team2 in 225; 36 are at neutral venues)."
-   ]
-  }
+  ]
  },
  {
   "db_id": "tests",
@@ -7374,15 +6845,7 @@
   ],
   "difficulty": "Medium",
   "excluded": true,
-  "audit": {
-   "status": "excluded",
-   "categories": [
-    "unanswerable"
-   ],
-   "problems": [
-    "There is no player-of-the-series field. The gold takes the most player-of-the-match awards, tied at 1. Only 1 of the 3 Tests is in the data."
-   ]
-  }
+  "excluded_reason": "not answerable from the database"
  },
  {
   "db_id": "tests",
@@ -7402,10 +6865,7 @@
     523
    ]
   ],
-  "difficulty": "Medium",
-  "audit": {
-   "status": "unchanged"
-  }
+  "difficulty": "Medium"
  },
  {
   "db_id": "tests",
@@ -7423,10 +6883,7 @@
     5
    ]
   ],
-  "difficulty": "Medium",
-  "audit": {
-   "status": "unchanged"
-  }
+  "difficulty": "Medium"
  },
  {
   "db_id": "tests",
@@ -9788,10 +9245,7 @@
     27
    ]
   ],
-  "difficulty": "Hard",
-  "audit": {
-   "status": "unchanged"
-  }
+  "difficulty": "Hard"
  },
  {
   "db_id": "tests",
@@ -9809,10 +9263,7 @@
     "JE Root"
    ]
   ],
-  "difficulty": "Hard",
-  "audit": {
-   "status": "unchanged"
-  }
+  "difficulty": "Hard"
  },
  {
   "db_id": "tests",
@@ -9834,17 +9285,7 @@
   ],
   "difficulty": "Medium",
   "excluded": true,
-  "audit": {
-   "status": "excluded",
-   "categories": [
-    "unanswerable",
-    "tie"
-   ],
-   "problems": [
-    "There were two England-West Indies series in 2004. The data has 2 of the 4 home Tests. Harmison and Giles tie on 10 wickets.",
-    "There were two England-West Indies series in 2004. The data has 2 of the 4 home Tests. Harmison and Giles tie on 10 wickets."
-   ]
-  }
+  "excluded_reason": "not answerable from the database"
  },
  {
   "db_id": "tests",
@@ -9911,16 +9352,7 @@
     1152839,
     "Lord's"
    ]
-  ],
-  "audit": {
-   "status": "corrected",
-   "categories": [
-    "sql_bug"
-   ],
-   "problems": [
-    "Only inning 1 counts as a first innings (as Q14)."
-   ]
-  }
+  ]
  },
  {
   "db_id": "tests",
@@ -9940,10 +9372,7 @@
     22
    ]
   ],
-  "difficulty": "Medium",
-  "audit": {
-   "status": "unchanged"
-  }
+  "difficulty": "Medium"
  },
  {
   "db_id": "tests",
@@ -9970,16 +9399,7 @@
     "Pakistan",
     29.411764705882355
    ]
-  ],
-  "audit": {
-   "status": "corrected",
-   "categories": [
-    "home_away"
-   ],
-   "problems": [
-    "Treats `team1` as the home side, but `team1` is the home team in only 638 of the 899 matches (team2 in 225; 36 are at neutral venues)."
-   ]
-  }
+  ]
  },
  {
   "db_id": "tests",
@@ -10001,15 +9421,7 @@
   ],
   "difficulty": "Medium",
   "excluded": true,
-  "audit": {
-   "status": "excluded",
-   "categories": [
-    "unanswerable"
-   ],
-   "problems": [
-    "No player-of-the-series field (as Q88)."
-   ]
-  }
+  "excluded_reason": "not answerable from the database"
  },
  {
   "db_id": "tests",
@@ -10036,16 +9448,7 @@
     "V Kohli",
     353
    ]
-  ],
-  "audit": {
-   "status": "corrected",
-   "categories": [
-    "sql_bug"
-   ],
-   "problems": [
-    "Requires `team1 = 'England' AND team2 = 'India'`, which misses the 2 Tests stored the other way round."
-   ]
-  }
+  ]
  },
  {
   "db_id": "tests",
@@ -10137,10 +9540,7 @@
     "stumped"
    ]
   ],
-  "difficulty": "Medium",
-  "audit": {
-   "status": "unchanged"
-  }
+  "difficulty": "Medium"
  },
  {
   "db_id": "tests",
@@ -10158,10 +9558,7 @@
     2
    ]
   ],
-  "difficulty": "Easy",
-  "audit": {
-   "status": "unchanged"
-  }
+  "difficulty": "Easy"
  },
  {
   "db_id": "tests",
@@ -10305,10 +9702,7 @@
     "WP Saha"
    ]
   ],
-  "difficulty": "Hard",
-  "audit": {
-   "status": "unchanged"
-  }
+  "difficulty": "Hard"
  },
  {
   "db_id": "tests",
@@ -10335,16 +9729,7 @@
     "England",
     3.4410191944708695
    ]
-  ],
-  "audit": {
-   "status": "corrected",
-   "categories": [
-    "dk_conflict"
-   ],
-   "problems": [
-    "Run rate counts wides and no-balls (as Q66)."
-   ]
-  }
+  ]
  },
  {
   "db_id": "tests",
@@ -10407,16 +9792,7 @@
     1152839,
     "Lord's"
    ]
-  ],
-  "audit": {
-   "status": "corrected",
-   "categories": [
-    "sql_bug"
-   ],
-   "problems": [
-    "Only inning 1 counts as a first innings (as Q14)."
-   ]
-  }
+  ]
  },
  {
   "db_id": "tests",
@@ -10436,15 +9812,7 @@
   ],
   "difficulty": "Hard",
   "excluded": true,
-  "audit": {
-   "status": "excluded",
-   "categories": [
-    "unanswerable"
-   ],
-   "problems": [
-    "Tendulkar's first Test run (1989) is before the data starts."
-   ]
-  }
+  "excluded_reason": "not answerable from the database"
  },
  {
   "db_id": "tests",
@@ -10464,10 +9832,7 @@
     "Basin Reserve, Wellington"
    ]
   ],
-  "difficulty": "Easy",
-  "audit": {
-   "status": "unchanged"
-  }
+  "difficulty": "Easy"
  },
  {
   "db_id": "tests",
@@ -10485,10 +9850,7 @@
     10
    ]
   ],
-  "difficulty": "Easy",
-  "audit": {
-   "status": "unchanged"
-  }
+  "difficulty": "Easy"
  },
  {
   "db_id": "tests",
@@ -10526,15 +9888,7 @@
   ],
   "difficulty": "Medium",
   "excluded": true,
-  "audit": {
-   "status": "excluded",
-   "categories": [
-    "ambiguous"
-   ],
-   "problems": [
-    "'The umpires who have officiated in most matches' - the gold returns a top 5."
-   ]
-  }
+  "excluded_reason": "ambiguous question"
  },
  {
   "db_id": "tests",
@@ -10975,16 +10329,7 @@
    [
     "Zakir Hasan"
    ]
-  ],
-  "audit": {
-   "status": "corrected",
-   "categories": [
-    "sql_bug"
-   ],
-   "problems": [
-    "'Home Tests' is coded as any Test involving India (as Q35)."
-   ]
-  }
+  ]
  },
  {
   "db_id": "tests",
@@ -11011,16 +10356,7 @@
     "India",
     27.67857142857143
    ]
-  ],
-  "audit": {
-   "status": "corrected",
-   "categories": [
-    "home_away"
-   ],
-   "problems": [
-    "Treats `team1` as the home side, but `team1` is the home team in only 638 of the 899 matches (team2 in 225; 36 are at neutral venues)."
-   ]
-  }
+  ]
  },
  {
   "db_id": "tests",
@@ -11042,17 +10378,7 @@
   ],
   "difficulty": "Medium",
   "excluded": true,
-  "audit": {
-   "status": "excluded",
-   "categories": [
-    "unanswerable",
-    "tie"
-   ],
-   "problems": [
-    "No player-of-the-series field (as Q88). The gold row is one of several players on 1 award.",
-    "No player-of-the-series field (as Q88). The gold row is one of several players on 1 award."
-   ]
-  }
+  "excluded_reason": "not answerable from the database"
  },
  {
   "db_id": "tests",
@@ -11072,10 +10398,7 @@
     766
    ]
   ],
-  "difficulty": "Medium",
-  "audit": {
-   "status": "unchanged"
-  }
+  "difficulty": "Medium"
  },
  {
   "db_id": "tests",
@@ -11127,10 +10450,7 @@
     "caught"
    ]
   ],
-  "difficulty": "Medium",
-  "audit": {
-   "status": "unchanged"
-  }
+  "difficulty": "Medium"
  },
  {
   "db_id": "tests",
@@ -11154,16 +10474,7 @@
    [
     87
    ]
-  ],
-  "audit": {
-   "status": "corrected",
-   "categories": [
-    "after_year"
-   ],
-   "problems": [
-    "'after YYYY' is coded as `start_date >= 'YYYY-01-01'`, which includes YYYY itself. Q168 uses YYYY+1, and 94% of the models' answers leave YYYY out."
-   ]
-  }
+  ]
  },
  {
   "db_id": "tests",
@@ -11190,16 +10501,7 @@
     "Australia",
     68
    ]
-  ],
-  "audit": {
-   "status": "corrected",
-   "categories": [
-    "after_year"
-   ],
-   "problems": [
-    "'after YYYY' is coded as `start_date >= 'YYYY-01-01'`, which includes YYYY itself. Q168 uses YYYY+1, and 94% of the models' answers leave YYYY out."
-   ]
-  }
+  ]
  },
  {
   "db_id": "tests",
@@ -11223,16 +10525,7 @@
    [
     66
    ]
-  ],
-  "audit": {
-   "status": "corrected",
-   "categories": [
-    "after_year"
-   ],
-   "problems": [
-    "'after YYYY' is coded as `start_date >= 'YYYY-01-01'`, which includes YYYY itself. Q168 uses YYYY+1, and 94% of the models' answers leave YYYY out."
-   ]
-  }
+  ]
  },
  {
   "db_id": "tests",
@@ -11259,16 +10552,7 @@
     "England",
     152
    ]
-  ],
-  "audit": {
-   "status": "corrected",
-   "categories": [
-    "after_year"
-   ],
-   "problems": [
-    "'after YYYY' is coded as `start_date >= 'YYYY-01-01'`, which includes YYYY itself. Q168 uses YYYY+1, and 94% of the models' answers leave YYYY out."
-   ]
-  }
+  ]
  },
  {
   "db_id": "tests",
@@ -11286,10 +10570,7 @@
     47
    ]
   ],
-  "difficulty": "Easy",
-  "audit": {
-   "status": "unchanged"
-  }
+  "difficulty": "Easy"
  },
  {
   "db_id": "tests",
@@ -11311,17 +10592,7 @@
   ],
   "difficulty": "Easy",
   "excluded": true,
-  "audit": {
-   "status": "excluded",
-   "categories": [
-    "calendar_year",
-    "tie"
-   ],
-   "problems": [
-    "'in YYYY' is coded as `season LIKE 'YYYY%'`, which counts the YYYY/YY+1 season and misses Jan-Mar matches of the YYYY-1/YY season. The DK prompt says to use the year of `start_date`.",
-    "The `LIMIT` cut-off falls inside a tie, so which tied row the gold returns is arbitrary."
-   ]
-  }
+  "excluded_reason": "tied results: the LIMIT cut-off falls inside a tie"
  },
  {
   "db_id": "tests",
@@ -11345,16 +10616,7 @@
    [
     31
    ]
-  ],
-  "audit": {
-   "status": "corrected",
-   "categories": [
-    "after_year"
-   ],
-   "problems": [
-    "'after YYYY' is coded as `start_date >= 'YYYY-01-01'`, which includes YYYY itself. Q168 uses YYYY+1, and 94% of the models' answers leave YYYY out."
-   ]
-  }
+  ]
  },
  {
   "db_id": "tests",
@@ -11374,10 +10636,7 @@
     6
    ]
   ],
-  "difficulty": "Easy",
-  "audit": {
-   "status": "unchanged"
-  }
+  "difficulty": "Easy"
  },
  {
   "db_id": "tests",
@@ -11401,16 +10660,7 @@
    [
     242
    ]
-  ],
-  "audit": {
-   "status": "corrected",
-   "categories": [
-    "after_year"
-   ],
-   "problems": [
-    "'after YYYY' is coded as `start_date >= 'YYYY-01-01'`, which includes YYYY itself. Q168 uses YYYY+1, and 94% of the models' answers leave YYYY out."
-   ]
-  }
+  ]
  },
  {
   "db_id": "tests",
@@ -11430,10 +10680,7 @@
     16
    ]
   ],
-  "difficulty": "Easy",
-  "audit": {
-   "status": "unchanged"
-  }
+  "difficulty": "Easy"
  },
  {
   "db_id": "tests",
@@ -11457,16 +10704,7 @@
    [
     63
    ]
-  ],
-  "audit": {
-   "status": "corrected",
-   "categories": [
-    "after_year"
-   ],
-   "problems": [
-    "'after YYYY' is coded as `start_date >= 'YYYY-01-01'`, which includes YYYY itself. Q168 uses YYYY+1, and 94% of the models' answers leave YYYY out."
-   ]
-  }
+  ]
  },
  {
   "db_id": "tests",
@@ -11501,16 +10739,7 @@
     "South Africa",
     7
    ]
-  ],
-  "audit": {
-   "status": "corrected",
-   "categories": [
-    "calendar_year"
-   ],
-   "problems": [
-    "'in YYYY' is coded as `season LIKE 'YYYY%'`, which counts the YYYY/YY+1 season and misses Jan-Mar matches of the YYYY-1/YY season. The DK prompt says to use the year of `start_date`."
-   ]
-  }
+  ]
  },
  {
   "db_id": "tests",
@@ -11534,16 +10763,7 @@
    [
     194
    ]
-  ],
-  "audit": {
-   "status": "corrected",
-   "categories": [
-    "after_year"
-   ],
-   "problems": [
-    "'after YYYY' is coded as `start_date >= 'YYYY-01-01'`, which includes YYYY itself. Q168 uses YYYY+1, and 94% of the models' answers leave YYYY out."
-   ]
-  }
+  ]
  },
  {
   "db_id": "tests",
@@ -11570,16 +10790,7 @@
     "England",
     82
    ]
-  ],
-  "audit": {
-   "status": "corrected",
-   "categories": [
-    "after_year"
-   ],
-   "problems": [
-    "'after YYYY' is coded as `start_date >= 'YYYY-01-01'`, which includes YYYY itself. Q168 uses YYYY+1, and 94% of the models' answers leave YYYY out."
-   ]
-  }
+  ]
  },
  {
   "db_id": "tests",
@@ -11603,16 +10814,7 @@
    [
     56
    ]
-  ],
-  "audit": {
-   "status": "corrected",
-   "categories": [
-    "after_year"
-   ],
-   "problems": [
-    "'after YYYY' is coded as `start_date >= 'YYYY-01-01'`, which includes YYYY itself. Q168 uses YYYY+1, and 94% of the models' answers leave YYYY out."
-   ]
-  }
+  ]
  },
  {
   "db_id": "tests",
@@ -11639,16 +10841,7 @@
     "England",
     23
    ]
-  ],
-  "audit": {
-   "status": "corrected",
-   "categories": [
-    "after_year"
-   ],
-   "problems": [
-    "'after YYYY' is coded as `start_date >= 'YYYY-01-01'`, which includes YYYY itself. Q168 uses YYYY+1, and 94% of the models' answers leave YYYY out."
-   ]
-  }
+  ]
  },
  {
   "db_id": "tests",
@@ -11672,16 +10865,7 @@
    [
     47
    ]
-  ],
-  "audit": {
-   "status": "corrected",
-   "categories": [
-    "calendar_year"
-   ],
-   "problems": [
-    "'in YYYY' is coded as `season LIKE 'YYYY%'`, which counts the YYYY/YY+1 season and misses Jan-Mar matches of the YYYY-1/YY season. The DK prompt says to use the year of `start_date`."
-   ]
-  }
+  ]
  },
  {
   "db_id": "tests",
@@ -11716,16 +10900,7 @@
     "England",
     9
    ]
-  ],
-  "audit": {
-   "status": "corrected",
-   "categories": [
-    "calendar_year"
-   ],
-   "problems": [
-    "'in YYYY' is coded as `season LIKE 'YYYY%'`, which counts the YYYY/YY+1 season and misses Jan-Mar matches of the YYYY-1/YY season. The DK prompt says to use the year of `start_date`."
-   ]
-  }
+  ]
  },
  {
   "db_id": "tests",
@@ -11747,17 +10922,7 @@
   ],
   "difficulty": "Easy",
   "excluded": true,
-  "audit": {
-   "status": "excluded",
-   "categories": [
-    "calendar_year",
-    "tie"
-   ],
-   "problems": [
-    "'in YYYY' is coded as `season LIKE 'YYYY%'`, which counts the YYYY/YY+1 season and misses Jan-Mar matches of the YYYY-1/YY season. The DK prompt says to use the year of `start_date`.",
-    "The `LIMIT` cut-off falls inside a tie, so which tied row the gold returns is arbitrary."
-   ]
-  }
+  "excluded_reason": "tied results: the LIMIT cut-off falls inside a tie"
  },
  {
   "db_id": "tests",
@@ -11781,16 +10946,7 @@
    [
     29
    ]
-  ],
-  "audit": {
-   "status": "corrected",
-   "categories": [
-    "after_year"
-   ],
-   "problems": [
-    "'after YYYY' is coded as `start_date >= 'YYYY-01-01'`, which includes YYYY itself. Q168 uses YYYY+1, and 94% of the models' answers leave YYYY out."
-   ]
-  }
+  ]
  },
  {
   "db_id": "tests",
@@ -11825,16 +10981,7 @@
     "South Africa",
     9
    ]
-  ],
-  "audit": {
-   "status": "corrected",
-   "categories": [
-    "calendar_year"
-   ],
-   "problems": [
-    "'in YYYY' is coded as `season LIKE 'YYYY%'`, which counts the YYYY/YY+1 season and misses Jan-Mar matches of the YYYY-1/YY season. The DK prompt says to use the year of `start_date`."
-   ]
-  }
+  ]
  },
  {
   "db_id": "tests",
@@ -11858,16 +11005,7 @@
    [
     56
    ]
-  ],
-  "audit": {
-   "status": "corrected",
-   "categories": [
-    "calendar_year"
-   ],
-   "problems": [
-    "'in YYYY' is coded as `season LIKE 'YYYY%'`, which counts the YYYY/YY+1 season and misses Jan-Mar matches of the YYYY-1/YY season. The DK prompt says to use the year of `start_date`."
-   ]
-  }
+  ]
  },
  {
   "db_id": "tests",
@@ -11902,16 +11040,7 @@
     "India",
     12
    ]
-  ],
-  "audit": {
-   "status": "corrected",
-   "categories": [
-    "calendar_year"
-   ],
-   "problems": [
-    "'in YYYY' is coded as `season LIKE 'YYYY%'`, which counts the YYYY/YY+1 season and misses Jan-Mar matches of the YYYY-1/YY season. The DK prompt says to use the year of `start_date`."
-   ]
-  }
+  ]
  },
  {
   "db_id": "tests",
@@ -11935,16 +11064,7 @@
    [
     178
    ]
-  ],
-  "audit": {
-   "status": "corrected",
-   "categories": [
-    "after_year"
-   ],
-   "problems": [
-    "'after YYYY' is coded as `start_date >= 'YYYY-01-01'`, which includes YYYY itself. Q168 uses YYYY+1, and 94% of the models' answers leave YYYY out."
-   ]
-  }
+  ]
  },
  {
   "db_id": "tests",
@@ -12043,16 +11163,7 @@
     "TWM Latham",
     264
    ]
-  ],
-  "audit": {
-   "status": "corrected",
-   "categories": [
-    "after_year"
-   ],
-   "problems": [
-    "'after YYYY' is coded as `start_date >= 'YYYY-01-01'`, which includes YYYY itself. Q168 uses YYYY+1, and 94% of the models' answers leave YYYY out."
-   ]
-  }
+  ]
  },
  {
   "db_id": "tests",
@@ -12110,17 +11221,7 @@
   ],
   "difficulty": "Medium",
   "excluded": true,
-  "audit": {
-   "status": "excluded",
-   "categories": [
-    "after_year",
-    "tie"
-   ],
-   "problems": [
-    "'after YYYY' is coded as `start_date >= 'YYYY-01-01'`, which includes YYYY itself. Q168 uses YYYY+1, and 94% of the models' answers leave YYYY out.",
-    "The `LIMIT` cut-off falls inside a tie, so which tied row the gold returns is arbitrary."
-   ]
-  }
+  "excluded_reason": "tied results: the LIMIT cut-off falls inside a tie"
  },
  {
   "db_id": "tests",
@@ -12178,17 +11279,7 @@
   ],
   "difficulty": "Medium",
   "excluded": true,
-  "audit": {
-   "status": "excluded",
-   "categories": [
-    "after_year",
-    "tie"
-   ],
-   "problems": [
-    "'after YYYY' is coded as `start_date >= 'YYYY-01-01'`, which includes YYYY itself. Q168 uses YYYY+1, and 94% of the models' answers leave YYYY out.",
-    "The `LIMIT` cut-off falls inside a tie, so which tied row the gold returns is arbitrary."
-   ]
-  }
+  "excluded_reason": "tied results: the LIMIT cut-off falls inside a tie"
  },
  {
   "db_id": "tests",
@@ -12246,15 +11337,7 @@
   ],
   "difficulty": "Medium",
   "excluded": true,
-  "audit": {
-   "status": "excluded",
-   "categories": [
-    "tie"
-   ],
-   "problems": [
-    "The `LIMIT` cut-off falls inside a tie, so which tied row the gold returns is arbitrary."
-   ]
-  }
+  "excluded_reason": "tied results: the LIMIT cut-off falls inside a tie"
  },
  {
   "db_id": "tests",
@@ -12353,16 +11436,7 @@
     "Taijul Islam",
     2261
    ]
-  ],
-  "audit": {
-   "status": "corrected",
-   "categories": [
-    "after_year"
-   ],
-   "problems": [
-    "'after YYYY' is coded as `start_date >= 'YYYY-01-01'`, which includes YYYY itself. Q168 uses YYYY+1, and 94% of the models' answers leave YYYY out."
-   ]
-  }
+  ]
  },
  {
   "db_id": "tests",
@@ -12461,16 +11535,7 @@
     "FDM Karunaratne",
     85
    ]
-  ],
-  "audit": {
-   "status": "corrected",
-   "categories": [
-    "after_year"
-   ],
-   "problems": [
-    "'after YYYY' is coded as `start_date >= 'YYYY-01-01'`, which includes YYYY itself. Q168 uses YYYY+1, and 94% of the models' answers leave YYYY out."
-   ]
-  }
+  ]
  },
  {
   "db_id": "tests",
@@ -12528,15 +11593,7 @@
   ],
   "difficulty": "Medium",
   "excluded": true,
-  "audit": {
-   "status": "excluded",
-   "categories": [
-    "ambiguous"
-   ],
-   "problems": [
-    "Includes women's Tests (Shafali Verma and Mandhana in the top 10), although the other questions read as men's Tests."
-   ]
-  }
+  "excluded_reason": "ambiguous question"
  },
  {
   "db_id": "tests",
@@ -12635,18 +11692,7 @@
     "W O'Rourke",
     40.8974358974359
    ]
-  ],
-  "audit": {
-   "status": "corrected",
-   "categories": [
-    "after_year",
-    "dk_conflict"
-   ],
-   "problems": [
-    "Balls include wides and no-balls. The query adds a minimum of 21 wickets that the question doesn't state. Also includes 2015.",
-    "Balls include wides and no-balls. The query adds a minimum of 21 wickets that the question doesn't state. Also includes 2015."
-   ]
-  }
+  ]
  },
  {
   "db_id": "tests",
@@ -12745,16 +11791,7 @@
     "TWM Latham",
     3082
    ]
-  ],
-  "audit": {
-   "status": "corrected",
-   "categories": [
-    "after_year"
-   ],
-   "problems": [
-    "'after YYYY' is coded as `start_date >= 'YYYY-01-01'`, which includes YYYY itself. Q168 uses YYYY+1, and 94% of the models' answers leave YYYY out."
-   ]
-  }
+  ]
  },
  {
   "db_id": "tests",
@@ -12853,16 +11890,7 @@
     "TG Southee",
     157
    ]
-  ],
-  "audit": {
-   "status": "corrected",
-   "categories": [
-    "after_year"
-   ],
-   "problems": [
-    "'after YYYY' is coded as `start_date >= 'YYYY-01-01'`, which includes YYYY itself. Q168 uses YYYY+1, and 94% of the models' answers leave YYYY out."
-   ]
-  }
+  ]
  },
  {
   "db_id": "tests",
@@ -12961,18 +11989,7 @@
     "FDM Karunaratne",
     2532
    ]
-  ],
-  "audit": {
-   "status": "corrected",
-   "categories": [
-    "home_away",
-    "after_year"
-   ],
-   "problems": [
-    "Treats `team1` as the home side, but `team1` is the home team in only 638 of the 899 matches (team2 in 225; 36 are at neutral venues). Also includes 2015.",
-    "Treats `team1` as the home side, but `team1` is the home team in only 638 of the 899 matches (team2 in 225; 36 are at neutral venues). Also includes 2015."
-   ]
-  }
+  ]
  },
  {
   "db_id": "tests",
@@ -13071,16 +12088,7 @@
     "TG Southee",
     68
    ]
-  ],
-  "audit": {
-   "status": "corrected",
-   "categories": [
-    "after_year"
-   ],
-   "problems": [
-    "'after YYYY' is coded as `start_date >= 'YYYY-01-01'`, which includes YYYY itself. Q168 uses YYYY+1, and 94% of the models' answers leave YYYY out."
-   ]
-  }
+  ]
  },
  {
   "db_id": "tests",
@@ -13138,17 +12146,7 @@
   ],
   "difficulty": "Medium",
   "excluded": true,
-  "audit": {
-   "status": "excluded",
-   "categories": [
-    "after_year",
-    "tie"
-   ],
-   "problems": [
-    "Also includes 2015. A non-striker run out counts as not out.",
-    "Also includes 2015. A non-striker run out counts as not out."
-   ]
-  }
+  "excluded_reason": "tied results: the LIMIT cut-off falls inside a tie"
  },
  {
   "db_id": "tests",
@@ -13206,17 +12204,7 @@
   ],
   "difficulty": "Medium",
   "excluded": true,
-  "audit": {
-   "status": "excluded",
-   "categories": [
-    "after_year",
-    "tie"
-   ],
-   "problems": [
-    "'after YYYY' is coded as `start_date >= 'YYYY-01-01'`, which includes YYYY itself. Q168 uses YYYY+1, and 94% of the models' answers leave YYYY out.",
-    "The `LIMIT` cut-off falls inside a tie, so which tied row the gold returns is arbitrary."
-   ]
-  }
+  "excluded_reason": "tied results: the LIMIT cut-off falls inside a tie"
  },
  {
   "db_id": "tests",
@@ -13275,16 +12263,7 @@
     "KS Williamson",
     6738
    ]
-  ],
-  "audit": {
-   "status": "corrected",
-   "categories": [
-    "after_year"
-   ],
-   "problems": [
-    "'after YYYY' is coded as `start_date >= 'YYYY-01-01'`, which includes YYYY itself. Q168 uses YYYY+1, and 94% of the models' answers leave YYYY out."
-   ]
-  }
+  ]
  },
  {
   "db_id": "tests",
@@ -13343,16 +12322,7 @@
     "K Rabada",
     340
    ]
-  ],
-  "audit": {
-   "status": "corrected",
-   "categories": [
-    "after_year"
-   ],
-   "problems": [
-    "'after YYYY' is coded as `start_date >= 'YYYY-01-01'`, which includes YYYY itself. Q168 uses YYYY+1, and 94% of the models' answers leave YYYY out."
-   ]
-  }
+  ]
  },
  {
   "db_id": "tests",
@@ -13411,16 +12381,7 @@
     "UT Khawaja",
     16
    ]
-  ],
-  "audit": {
-   "status": "corrected",
-   "categories": [
-    "after_year"
-   ],
-   "problems": [
-    "'after YYYY' is coded as `start_date >= 'YYYY-01-01'`, which includes YYYY itself. Q168 uses YYYY+1, and 94% of the models' answers leave YYYY out."
-   ]
-  }
+  ]
  },
  {
   "db_id": "tests",
@@ -13479,16 +12440,7 @@
     "Taijul Islam",
     58
    ]
-  ],
-  "audit": {
-   "status": "corrected",
-   "categories": [
-    "after_year"
-   ],
-   "problems": [
-    "'after YYYY' is coded as `start_date >= 'YYYY-01-01'`, which includes YYYY itself. Q168 uses YYYY+1, and 94% of the models' answers leave YYYY out."
-   ]
-  }
+  ]
  },
  {
   "db_id": "tests",
@@ -13547,16 +12499,7 @@
     "AT Carey",
     186
    ]
-  ],
-  "audit": {
-   "status": "corrected",
-   "categories": [
-    "after_year"
-   ],
-   "problems": [
-    "'after YYYY' is coded as `start_date >= 'YYYY-01-01'`, which includes YYYY itself. Q168 uses YYYY+1, and 94% of the models' answers leave YYYY out."
-   ]
-  }
+  ]
  },
  {
   "db_id": "tests",
@@ -13615,16 +12558,7 @@
     "Adelaide Oval",
     11
    ]
-  ],
-  "audit": {
-   "status": "corrected",
-   "categories": [
-    "after_year"
-   ],
-   "problems": [
-    "'after YYYY' is coded as `start_date >= 'YYYY-01-01'`, which includes YYYY itself. Q168 uses YYYY+1, and 94% of the models' answers leave YYYY out."
-   ]
-  }
+  ]
  },
  {
   "db_id": "tests",
@@ -13683,16 +12617,7 @@
     "New Zealand",
     44
    ]
-  ],
-  "audit": {
-   "status": "corrected",
-   "categories": [
-    "after_year"
-   ],
-   "problems": [
-    "'after YYYY' is coded as `start_date >= 'YYYY-01-01'`, which includes YYYY itself. Q168 uses YYYY+1, and 94% of the models' answers leave YYYY out."
-   ]
-  }
+  ]
  },
  {
   "db_id": "tests",
@@ -13751,18 +12676,7 @@
     "SPD Smith",
     149
    ]
-  ],
-  "audit": {
-   "status": "corrected",
-   "categories": [
-    "sql_bug",
-    "after_year"
-   ],
-   "problems": [
-    "Duck logic as in Q21 (Root '239 ducks'). Also includes 2015.",
-    "Duck logic as in Q21 (Root '239 ducks'). Also includes 2015."
-   ]
-  }
+  ]
  },
  {
   "db_id": "tests",
@@ -13821,18 +12735,7 @@
     "JR Hazlewood",
     612
    ]
-  ],
-  "audit": {
-   "status": "corrected",
-   "categories": [
-    "after_year",
-    "dk_conflict"
-   ],
-   "problems": [
-    "Maiden definition (as Q62). Also includes 2015.",
-    "Maiden definition (as Q62). Also includes 2015."
-   ]
-  }
+  ]
  },
  {
   "db_id": "tests",
@@ -13868,10 +12771,7 @@
     16
    ]
   ],
-  "difficulty": "Medium",
-  "audit": {
-   "status": "unchanged"
-  }
+  "difficulty": "Medium"
  },
  {
   "db_id": "tests",
@@ -13930,16 +12830,7 @@
     "J Blackwood",
     583
    ]
-  ],
-  "audit": {
-   "status": "corrected",
-   "categories": [
-    "calendar_year"
-   ],
-   "problems": [
-    "'in YYYY' is coded as `season LIKE 'YYYY%'`, which counts the YYYY/YY+1 season and misses Jan-Mar matches of the YYYY-1/YY season. The DK prompt says to use the year of `start_date`."
-   ]
-  }
+  ]
  },
  {
   "db_id": "tests",
@@ -13977,17 +12868,7 @@
   ],
   "difficulty": "Easy",
   "excluded": true,
-  "audit": {
-   "status": "excluded",
-   "categories": [
-    "calendar_year",
-    "tie"
-   ],
-   "problems": [
-    "'in YYYY' is coded as `season LIKE 'YYYY%'`, which counts the YYYY/YY+1 season and misses Jan-Mar matches of the YYYY-1/YY season. The DK prompt says to use the year of `start_date`.",
-    "The `LIMIT` cut-off falls inside a tie, so which tied row the gold returns is arbitrary."
-   ]
-  }
+  "excluded_reason": "tied results: the LIMIT cut-off falls inside a tie"
  },
  {
   "db_id": "tests",
@@ -14046,16 +12927,7 @@
     "Babar Azam",
     684
    ]
-  ],
-  "audit": {
-   "status": "corrected",
-   "categories": [
-    "calendar_year"
-   ],
-   "problems": [
-    "'in YYYY' is coded as `season LIKE 'YYYY%'`, which counts the YYYY/YY+1 season and misses Jan-Mar matches of the YYYY-1/YY season. The DK prompt says to use the year of `start_date`."
-   ]
-  }
+  ]
  },
  {
   "db_id": "tests",
@@ -14114,16 +12986,7 @@
     "Sri Lanka",
     92
    ]
-  ],
-  "audit": {
-   "status": "corrected",
-   "categories": [
-    "after_year"
-   ],
-   "problems": [
-    "'after YYYY' is coded as `start_date >= 'YYYY-01-01'`, which includes YYYY itself. Q168 uses YYYY+1, and 94% of the models' answers leave YYYY out."
-   ]
-  }
+  ]
  },
  {
   "db_id": "tests",
@@ -14161,17 +13024,7 @@
   ],
   "difficulty": "Easy",
   "excluded": true,
-  "audit": {
-   "status": "excluded",
-   "categories": [
-    "after_year",
-    "tie"
-   ],
-   "problems": [
-    "'after YYYY' is coded as `start_date >= 'YYYY-01-01'`, which includes YYYY itself. Q168 uses YYYY+1, and 94% of the models' answers leave YYYY out.",
-    "The `LIMIT` cut-off falls inside a tie, so which tied row the gold returns is arbitrary."
-   ]
-  }
+  "excluded_reason": "tied results: the LIMIT cut-off falls inside a tie"
  },
  {
   "db_id": "tests",
@@ -14230,16 +13083,7 @@
     "V Kohli",
     1149
    ]
-  ],
-  "audit": {
-   "status": "corrected",
-   "categories": [
-    "after_year"
-   ],
-   "problems": [
-    "'after YYYY' is coded as `start_date >= 'YYYY-01-01'`, which includes YYYY itself. Q168 uses YYYY+1, and 94% of the models' answers leave YYYY out."
-   ]
-  }
+  ]
  },
  {
   "db_id": "tests",
@@ -14298,16 +13142,7 @@
     "K Rabada",
     55
    ]
-  ],
-  "audit": {
-   "status": "corrected",
-   "categories": [
-    "after_year"
-   ],
-   "problems": [
-    "'after YYYY' is coded as `start_date >= 'YYYY-01-01'`, which includes YYYY itself. Q168 uses YYYY+1, and 94% of the models' answers leave YYYY out."
-   ]
-  }
+  ]
  },
  {
   "db_id": "tests",
@@ -14325,9 +13160,6 @@
     32
    ]
   ],
-  "difficulty": "Easy",
-  "audit": {
-   "status": "unchanged"
-  }
+  "difficulty": "Easy"
  }
 ]
