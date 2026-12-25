@@ -7,7 +7,7 @@ confidence intervals and the settings of each run.
 ## Final results
 
 ```
-final_<format>_<model>[_agentic][_dk].json
+final_<format>_<model>[_agentic][_high][_dk].json
 ```
 
 | Part | Values |
@@ -15,6 +15,7 @@ final_<format>_<model>[_agentic][_dk].json
 | `<format>` | `ipl`, `odi`, `t20i` or `test` |
 | `<model>` | The model id, without any provider prefix (`gpt-6-luna`, not `openai/gpt-6-luna`) |
 | `_agentic` | Run with the text2sql-framework agent |
+| `_high` | Run at reasoning effort high (GPT-5.4 Mini on Test and ODI) |
 | `_dk` | Schema + domain-knowledge prompt; without it, schema only |
 
 Each file has the run settings, a `summary` (EX and DMA overall and per language) and one entry per instance in
