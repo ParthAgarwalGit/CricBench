@@ -8,7 +8,7 @@
  "metric": "EX = the query executes within the time limit. DMA = the answer contains the gold result: same rows in any order, every gold column present, extra columns and a different column order accepted, floats rounded to 2 decimals (scripts/dma_eval.py). SQL time limit 20 s. Each record's source says how it was scored: executed = its SQL was executed against the gold; stored = its saved SQL is cut at 500 characters, so it keeps the flags set at run time, which need exactly the gold's columns (a lower bound); unscorable = its saved SQL is cut and it has no usable flags, counted as not correct. reextracted = the response began with prose and the SQL was taken from its first SELECT/WITH line",
  "summary": {
   "n": 922,
-  "EX": 56.29,
+  "EX": 56.4,
   "DMA": 2.06,
   "by_language": {
    "english": {
@@ -23,7 +23,7 @@
    },
    "telugu": {
     "n": 220,
-    "EX": 55.0,
+    "EX": 55.45,
     "DMA": 2.73
    },
    "punjabi": {
@@ -322,7 +322,7 @@
    "question": "ఎంత మంది పంజాబ్ టీం క్రీడాకార్లు ఒక ఐపిఎల్ సీజన్ లో 20+ వికెట్లు తీశారు? వాళ్ళ పేర్లు మరియు తీసుకున్న విక్కెట్లు రాయండి. ",
    "gold_sql": "SELECT T3.player_name, T2.season, COUNT(T1.delivery_id) AS wickets_taken FROM Deliveries AS T1 INNER JOIN Matches AS T2 ON T1.match_id = T2.match_id INNER JOIN Players AS T3 ON T1.bowler_id = T3.player_id WHERE (CASE WHEN T1.bowling_team IN ('Kings XI Punjab','Punjab Kings') THEN 'Punjab Kings' ELSE T1.bowling_team END)='Punjab Kings' AND T1.wicket_type IS NOT NULL AND T1.wicket_type NOT IN ('run out','retired hurt','obstructing the field','retired out') GROUP BY T2.season, T3.player_name HAVING wickets_taken>=20 ORDER BY wickets_taken DESC;",
    "generated_sql": "SELECT p.player_name, SUM(CASE WHEN bowler_id = p.player_id AND wicket_type IS NOT NULL THEN 1 ELSE 0 END) AS wickets\nFROM Deliveries d\nJOIN Players p ON d.bowler_id = p.player_id\nWHERE d.match_id IN (SELECT match_id FROM Matches WHERE season = '2023' AND batting_team = 'Punjab Kings' OR batting_team = 'Punjab Kings')\nGROUP BY p.player_name\nHAVING wickets >= 20\nORDER BY wickets DESC;",
-   "ex_correct": 0,
+   "ex_correct": 1,
    "dma": 0,
    "source": "executed",
    "reextracted": 0
