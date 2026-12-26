@@ -102,6 +102,7 @@ def _request_responses(
     timeout_sec: float,
     max_output_tokens: int = 4096,
     reasoning_effort: str = "low",
+    service_tier: Optional[str] = None,
 ) -> dict:
     api_key = _api_key()
     if not api_key:
@@ -114,6 +115,9 @@ def _request_responses(
         "max_output_tokens": max_output_tokens,
         "reasoning": {"effort": reasoning_effort},
     }
+    # Only a processing tier ("flex": cheaper, slower); it does not change the model's settings.
+    if service_tier:
+        payload["service_tier"] = service_tier
 
     req = urllib.request.Request(
         f"{_base_url()}/responses",
@@ -228,6 +232,7 @@ def call_codex(
     max_output_tokens: int = 4096,
     reasoning_effort: str = "low",
     return_meta: bool = False,
+    service_tier: Optional[str] = None,
 ):
     """
     Returns the response text, or None on an infrastructure failure.
@@ -253,6 +258,7 @@ def call_codex(
                 timeout_sec=timeout_sec,
                 max_output_tokens=max_output_tokens,
                 reasoning_effort=reasoning_effort,
+                service_tier=service_tier,
             )
             response_text = _extract_response_text(response)
             call_meta = _response_meta(response)

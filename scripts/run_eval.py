@@ -169,6 +169,29 @@ def output_stem(model_slug: str, benchmark: str, suffix: str = "") -> str:
     return f"{model_slug.rsplit('/', 1)[-1].replace(':', '-')}_{benchmark}{suffix}"
 
 
+def select_instances(instances: List[dict], only: str) -> List[dict]:
+    """Keep the instances named in --only: comma-separated "<base_question_id>:<language>"
+    or "<base_question_id>:<language>:<variant_num>" (e.g. "4:english,36:hindi"), for
+    rerunning a few answers. Every name has to match an instance."""
+    wanted = []
+    for part in only.split(","):
+        bits = part.strip().split(":")
+        if len(bits) not in (2, 3) or not bits[0].strip().isdigit():
+            raise ValueError(f"--only: cannot read {part!r}; use <id>:<language>[:<variant>]")
+        wanted.append((int(bits[0]), bits[1].strip().lower(),
+                       int(bits[2]) if len(bits) == 3 else None))
+
+    def matches(inst, w):
+        qid, lang, variant = w
+        return (inst["base_question_id"] == qid and str(inst["language"]).lower() == lang
+                and (variant is None or inst.get("variant_num") == variant))
+
+    missing = [w for w in wanted if not any(matches(i, w) for i in instances)]
+    if missing:
+        raise ValueError(f"--only: no instance for {missing}")
+    return [i for i in instances if any(matches(i, w) for w in wanted)]
+
+
 CLIENT_IMPLS = {
     "claude": {
         "call": call_claude,
@@ -241,6 +264,7 @@ def evaluate_benchmark(
     domain_knowledge: bool = False,
     client: str = "claude",
     model_slug: Optional[str] = None,
+    only: Optional[str] = None,
 ) -> None:
     """
     Evaluate one benchmark (CricBench or BIRD).
@@ -267,8 +291,11 @@ def evaluate_benchmark(
         call_kwargs = {"max_output_tokens": codex_cfg.get("max_output_tokens", 4096),
                        "reasoning_effort": codex_cfg.get("reasoning_effort", "low"),
                        "return_meta": True}
+        if codex_cfg.get("service_tier"):
+            call_kwargs["service_tier"] = codex_cfg["service_tier"]
         logger.info(f"  max_output_tokens={call_kwargs['max_output_tokens']}, "
-                    f"reasoning_effort={call_kwargs['reasoning_effort']}")
+                    f"reasoning_effort={call_kwargs['reasoning_effort']}, "
+                    f"service_tier={codex_cfg.get('service_tier') or 'default'}")
     elif client == "local":
         local_cfg = config.get("local", {})
         call_kwargs = {"max_tokens": local_cfg.get("max_tokens", 512),
@@ -319,6 +346,9 @@ def evaluate_benchmark(
         # Load instances
         instances = load_cricbench(gold_path, db_path)
         logger.info(f"Loaded {len(instances)} {benchmark.upper()} instances")
+        if only:
+            instances = select_instances(instances, only)
+            logger.info(f"--only: running {len(instances)} instances")
 
     elif benchmark == "bird":
         raw_checkpoint = outputs_dir / "raw" / f"{output_stem(model_slug, 'bird', suffix)}.jsonl"
@@ -637,6 +667,12 @@ def main():
         help="Which model client to use",
     )
     parser.add_argument(
+        "--only",
+        default=None,
+        help="Run only these CricBench instances: comma-separated "
+             "<base_question_id>:<language>[:<variant_num>], e.g. 4:english,36:hindi",
+    )
+    parser.add_argument(
         "--model-slug",
         default=None,
         help="Model slug to send to the client (defaults by client)",
@@ -656,6 +692,7 @@ def main():
             domain_knowledge=args.dk,
             client=args.client,
             model_slug=args.model_slug,
+            only=args.only,
         )
         logger.info("Evaluation succeeded")
         sys.exit(0)
