@@ -116,8 +116,8 @@ model's SQL and its score for each question. SO = schema only, DK = schema + dom
 | GPT-5.4 Mini | 10.8 | 35.4 | 3.0 | 18.4 | 33.9 | 48.3 | ≥13.3 | – |
 | GPT-5.4 Mini, high reasoning | 36.4 | 61.6 | 18.7 | 29.8 | – | – | – | – |
 | Qwen3-235B | 11.7 | 20.3 | 4.3 | 7.3 | 9.9 | 13.5 | 6.1 | – |
-| Gemma 2 9B | 2.5 | 4.4 | 0.3 | 3.8 | 0.2 | 1.4 | 0.3 | 2.1 |
-| Llama 3.1 8B | 1.5 | 5.3 | 0.0 | 1.8 | 0.0 | 1.9 | 0.5 | 1.8 |
+| Gemma 2 9B | 0.6 | 4.5 | 0.3 | 3.8 | 0.2 | 1.4 | 0.4 | 2.1 |
+| Llama 3.1 8B | 1.3 | 6.1 | 0.0 | 1.8 | 0.0 | 1.9 | 0.1 | 1.8 |
 
 - Confidence intervals and execution accuracy for Test are in [`results/final_test_summary.md`](results/final_test_summary.md).
 - GPT-5.4 Mini's IPL score is a minimum, because many of its saved queries are cut off and cannot be executed.
