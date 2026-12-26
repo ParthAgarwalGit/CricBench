@@ -17,7 +17,7 @@ schema, no formulas or few-shot examples) and **schema+domain-knowledge (DK)** p
 
 > **Key finding.** Frontier models almost always write SQL that runs (at least 94% of queries in every run), but even the best run returns the right data for
 > only 72.9% of instances (GPT-6 Luna, agentic with domain knowledge on Test). No single model is best on every format. A compact domain-knowledge prompt raised accuracy in
-> 31 of the 32 model-format pairs with final results for both (the exception is the GPT-6 Luna agent on ODI), but a large domain-reasoning gap remains.
+> 38 of the 39 model-format pairs with final results for both (the exception is the GPT-6 Luna agent on ODI), but a large domain-reasoning gap remains.
 
 ---
 
@@ -111,7 +111,8 @@ model's SQL and its score for each question. SO = schema only, DK = schema + dom
 | GPT-6 Luna | 39.8 | 64.0 | 20.5 | 30.1 | 55.8 | 69.0 | 27.8 | – |
 | GPT-6 Luna, agentic | 65.9 | 72.9 | 37.1 | 35.4 | 66.1 | 70.9 | 38.5 | – |
 | Claude Sonnet 5.5 | 63.6 | 70.8 | 33.3 | 36.9 | 67.8 | 71.6 | 43.3 | – |
-| DeepSeek V4-Pro | 39.4 | 58.7 | – | – | – | – | – | – |
+| DeepSeek V4-Pro | 39.4 | 58.7 | 5.1 | 16.4 | 11.5 | 28.8 | 6.7 | 25.8 |
+| DeepSeek V4.1-Flash | 22.0 | 51.1 | 8.8 | 21.5 | 24.0 | 33.9 | 9.9 | 35.0 |
 | Claude Haiku 4.5 | 16.9 | 44.5 | 7.1 | 20.7 | 7.2 | 23.8 | 8.0 | – |
 | GPT-5.4 Mini | 10.8 | 35.4 | 3.0 | 18.4 | 33.9 | 48.3 | ≥13.3 | – |
 | GPT-5.4 Mini, high reasoning | 36.4 | 61.6 | 18.7 | 29.8 | – | – | – | – |
@@ -123,6 +124,8 @@ model's SQL and its score for each question. SO = schema only, DK = schema + dom
 - GPT-5.4 Mini's IPL score is a minimum, because many of its saved queries are cut off and cannot be executed.
 - Claude Sonnet 5.5's IPL score includes 135 answers whose SQL was taken from after an explanation; run as returned, as in
   the other formats, it would be 37.3.
+- DeepSeek V4-Pro's Test runs used provider-default reasoning and up to 16,000 output tokens; its ODI, T20I and IPL runs, and
+  all DeepSeek V4.1-Flash runs, had reasoning off and a 4,096-token limit, so V4-Pro's Test scores are not comparable with the rest.
 - Run settings differ between formats, so compare models within a column rather than across formats; see
   [`results/README.md`](results/README.md).
 
