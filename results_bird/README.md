@@ -6,6 +6,9 @@ The BIRD dev-set runs, one folder per model, kept apart from the CricBench forma
 (`question_id`, ...) with the generated SQL, scores or both. BIRD scores need exactly the gold's columns in the gold's order,
 so do not compare them with the CricBench scores.
 
+`gpt-5.4-mini/gpt-5.4-mini_bird.json` is the 400-question run of plain GPT-5.4 Mini. The file does not record its reasoning
+setting, and it is not the high-reasoning Mini run (that is `gpt-5.4-mini/final_bird_gpt-5.4-mini_high.json` below).
+
 ## BIRD with evidence, zero-shot (`final_bird_<model>.json`)
 
 `<model>/final_bird_<model>.json` (`gpt-5.4-mini/final_bird_gpt-5.4-mini_high.json` for Mini, run at high reasoning) holds the Section 5.6 runs: GPT-6.2 Sol, GPT-5.4 Mini, DeepSeek V4 Pro and
