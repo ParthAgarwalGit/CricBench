@@ -6,10 +6,10 @@
  "gold": "data/full_datasets/odi.json",
  "database": "odi.db (sha256 1e389b42...)",
  "metric": "EX = the query executes within the time limit. DMA = the answer contains the gold result: same rows in any order, every gold column present, extra columns and a different column order accepted, floats rounded to 2 decimals (scripts/dma_eval.py)",
- "setting": "reasoning effort high; max output tokens 16000 (reasoning included); OpenRouter sync API; the benchmark's prompts as system and user messages; SQL time limit 20 s; run 2026-12-25.",
+ "setting": "reasoning effort high; max output tokens 16000 (reasoning included); OpenRouter sync API; the benchmark's prompts as system and user messages; SQL time limit 20 s; run 2026-12-25; the 1 answer that reached the 16000-token limit was rerun on 2026-12-26 with 64000 (OpenRouter Batch API).",
  "summary": {
   "n": 396,
-  "EX": 99.75,
+  "EX": 100.0,
   "DMA": 29.8,
   "by_language": {
    "english": {
@@ -25,15 +25,15 @@
     "DMA": 32.32
    },
    "punjabi": {
-    "EX": 98.99,
+    "EX": 100.0,
     "DMA": 28.28
    }
   },
-  "truncated": 1,
+  "truncated": 0,
   "prompt_tokens": 1438889,
-  "output_tokens": 1242567,
-  "reasoning_tokens": 1158080,
-  "cost_usd": 5.762
+  "output_tokens": 1235035,
+  "reasoning_tokens": 1150250,
+  "cost_usd": 5.71
  },
  "records": [
   {
@@ -72,14 +72,14 @@
    "difficulty": "Easy",
    "question": "2003 ਤੋਂ, ਕਿਹੜੀਆਂ ਟੀਮਾਂ ਲਗਾਤਾਰ ਵਿਸ਼ਵ ਕੱਪ ਫਾਈਨਲ ਹਾਰੀਆਂ? ਟੀਮ ਦਾ ਨਾਮ ਅਤੇ ਮੈਚਾਂ ਦੇ ਸਾਲ ਦੱਸੋ।",
    "gold_sql": "WITH f AS (SELECT match_id, team1, team2, match_winner, CAST(strftime('%Y', match_date) AS INTEGER) AS year FROM Matches WHERE stage = 'Final'), so AS (SELECT match_id, batting_team, SUM(CASE WHEN inning > 2 THEN runs_scored + extra_runs ELSE 0 END) AS super_over_runs, SUM(CASE WHEN runs_scored IN (4, 6) THEN 1 ELSE 0 END) AS boundaries FROM Deliveries WHERE match_id IN (SELECT match_id FROM f) GROUP BY match_id, batting_team), w AS (SELECT f.year, f.team1, f.team2, COALESCE(f.match_winner, (SELECT so.batting_team FROM so WHERE so.match_id = f.match_id ORDER BY so.super_over_runs DESC, so.boundaries DESC LIMIT 1)) AS winner FROM f), finals AS (SELECT year, CASE WHEN winner = team1 THEN team2 ELSE team1 END AS losing_team FROM w) SELECT f1.losing_team AS team_name, f1.year AS year1, f2.year AS year2 FROM finals f1 JOIN finals f2 ON f1.losing_team = f2.losing_team AND f2.year = f1.year + 4 ORDER BY team_name;",
-   "generated_sql": "",
-   "ex_correct": 0,
+   "generated_sql": "WITH finals AS (\n  SELECT\n    CAST(strftime('%Y', match_date) AS INTEGER) AS final_year,\n    CASE WHEN match_winner = team1 THEN team2 ELSE team1 END AS losing_team\n  FROM Matches\n  WHERE stage = 'Final'\n    AND CAST(strftime('%Y', match_date) AS INTEGER) >= 2003\n    AND match_winner IS NOT NULL\n),\nsequenced AS (\n  SELECT\n    losing_team,\n    final_year,\n    final_year - 4 * ROW_NUMBER() OVER (\n      PARTITION BY losing_team\n      ORDER BY final_year\n    ) AS grp_key\n  FROM finals\n),\ntagged AS (\n  SELECT\n    losing_team,\n    grp_key,\n    final_year,\n    COUNT(*) OVER (PARTITION BY losing_team, grp_key) AS cnt,\n    GROUP_CONCAT(final_year, ', ') OVER (\n      PARTITION BY losing_team, grp_key\n      ORDER BY final_year\n      ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING\n    ) AS years,\n    ROW_NUMBER() OVER (PARTITION BY losing_team, grp_key ORDER BY final_year DESC) AS rn\n  FROM sequenced\n)\nSELECT losing_team AS team_name, years\nFROM tagged\nWHERE cnt >= 2 AND rn = 1\nORDER BY CAST(SUBSTR(years, 1, 4) AS INTEGER);",
+   "ex_correct": 1,
    "dma": 0,
-   "truncated": true,
+   "truncated": false,
    "input_tokens": 3642,
-   "output_tokens": 16000,
-   "reasoning_tokens": 16000,
-   "cost_usd": 0.0723987
+   "output_tokens": 8468,
+   "reasoning_tokens": 8170,
+   "cost_usd": 0.0204187
   },
   {
    "base_question_id": 0,

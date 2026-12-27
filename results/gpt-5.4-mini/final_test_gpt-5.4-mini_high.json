@@ -6,18 +6,18 @@
  "gold": "data/full_datasets/test.json",
  "database": "tests.db (sha256 f261ce77...)",
  "metric": "EX = the query executes within the time limit. DMA = the answer contains the gold result: same rows in any order, every gold column present, extra columns and a different column order accepted, floats rounded to 2 decimals (scripts/dma_eval.py)",
- "setting": "reasoning effort high; max output tokens 16000 (reasoning included); OpenRouter sync API; the benchmark's prompts as system and user messages; SQL time limit 60 s plus one 300 s retry; run 2026-12-25.",
+ "setting": "reasoning effort high; max output tokens 16000 (reasoning included); OpenRouter sync API; the benchmark's prompts as system and user messages; SQL time limit 60 s plus one 300 s retry; run 2026-12-25; the 2 answers that reached the 16000-token limit were rerun on 2026-12-26 with 64000 (OpenRouter Batch API).",
  "summary": {
   "n": 528,
-  "EX": 99.43,
+  "EX": 99.81,
   "DMA": 36.36,
   "by_language": {
    "english": {
-    "EX": 99.24,
+    "EX": 100.0,
     "DMA": 40.15
    },
    "hindi": {
-    "EX": 99.24,
+    "EX": 100.0,
     "DMA": 34.09
    },
    "punjabi": {
@@ -29,11 +29,11 @@
     "DMA": 36.36
    }
   },
-  "truncated": 2,
+  "truncated": 0,
   "prompt_tokens": 455473,
-  "output_tokens": 1447569,
-  "reasoning_tokens": 1366817,
-  "cost_usd": 6.8557
+  "output_tokens": 1433635,
+  "reasoning_tokens": 1352031,
+  "cost_usd": 6.7517
  },
  "records": [
   {
@@ -3822,14 +3822,14 @@
    "difficulty": "Medium",
    "question": "Who has the highest batting average for Australia against India in India (min 5 matches)?",
    "gold_sql": "WITH city_country(city, country) AS (VALUES ('Abu Dhabi', 'UAE'), ('Adelaide', 'Australia'), ('Ahmedabad', 'India'), ('Antigua', 'West Indies'), ('Auckland', 'New Zealand'), ('Bangalore', 'India'), ('Barbados', 'West Indies'), ('Belfast', 'Ireland'), ('Bengaluru', 'India'), ('Birmingham', 'England'), ('Bloemfontein', 'South Africa'), ('Bogra', 'Bangladesh'), ('Bowral', 'Australia'), ('Bridgetown', 'West Indies'), ('Brisbane', 'Australia'), ('Bristol', 'England'), ('Bulawayo', 'Zimbabwe'), ('Canberra', 'Australia'), ('Canterbury', 'England'), ('Cape Town', 'South Africa'), ('Cardiff', 'England'), ('Carrara', 'Australia'), ('Centurion', 'South Africa'), ('Chandigarh', 'India'), ('Chattogram', 'Bangladesh'), ('Chennai', 'India'), ('Chester-le-Street', 'England'), ('Chittagong', 'Bangladesh'), ('Christchurch', 'New Zealand'), ('Colombo', 'Sri Lanka'), ('Darwin', 'Australia'), ('Delhi', 'India'), ('Dhaka', 'Bangladesh'), ('Dharamsala', 'India'), ('Dominica', 'West Indies'), ('Dublin', 'Ireland'), ('Dunedin', 'New Zealand'), ('Durban', 'South Africa'), ('Faisalabad', 'Pakistan'), ('Fatullah', 'Bangladesh'), ('Galle', 'Sri Lanka'), ('Gqeberha', 'South Africa'), ('Grenada', 'West Indies'), ('Gros Islet', 'West Indies'), ('Guwahati', 'India'), ('Guyana', 'West Indies'), ('Hamilton', 'New Zealand'), ('Harare', 'Zimbabwe'), ('Hobart', 'Australia'), ('Hyderabad', 'India'), ('Indore', 'India'), ('Jamaica', 'West Indies'), ('Johannesburg', 'South Africa'), ('Kandy', 'Sri Lanka'), ('Kanpur', 'India'), ('Karachi', 'Pakistan'), ('Khulna', 'Bangladesh'), ('Kingston', 'West Indies'), ('Kolkata', 'India'), ('Lahore', 'Pakistan'), ('Leeds', 'England'), ('Leicester', 'England'), ('London', 'England'), ('Manchester', 'England'), ('Melbourne', 'Australia'), ('Mirpur', 'Bangladesh'), ('Mount Maunganui', 'New Zealand'), ('Multan', 'Pakistan'), ('Mumbai', 'India'), ('Nagpur', 'India'), ('Napier', 'New Zealand'), ('Navi Mumbai', 'India'), ('North Sound', 'West Indies'), ('Nottingham', 'England'), ('Pallekele', 'Sri Lanka'), ('Perth', 'Australia'), ('Port Elizabeth', 'South Africa'), ('Port of Spain', 'West Indies'), ('Potchefstroom', 'South Africa'), ('Providence', 'West Indies'), ('Pune', 'India'), ('Rajkot', 'India'), ('Ranchi', 'India'), ('Rawalpindi', 'Pakistan'), ('Roseau', 'West Indies'), ('Southampton', 'England'), ('St George''s', 'West Indies'), ('St John''s', 'West Indies'), ('St Kitts', 'West Indies'), ('St Lucia', 'West Indies'), ('St Vincent', 'West Indies'), ('Sydney', 'Australia'), ('Sylhet', 'Bangladesh'), ('Taunton', 'England'), ('Trinidad', 'West Indies'), ('Visakhapatnam', 'India'), ('Wellington', 'New Zealand'), ('Worcester', 'England'), ('Wormsley', 'England')), venue_country(venue, country) AS (VALUES ('Adelaide Oval', 'Australia'), ('Chittagong Divisional Stadium', 'Bangladesh'), ('Dubai International Cricket Stadium', 'UAE'), ('Galle International Stadium', 'Sri Lanka'), ('Harare Sports Club', 'Zimbabwe'), ('Melbourne Cricket Ground', 'Australia'), ('Multan Cricket Stadium', 'Pakistan'), ('Pallekele International Cricket Stadium', 'Sri Lanka'), ('Perth Stadium', 'Australia'), ('Sharjah Cricket Stadium', 'UAE'), ('Sydney Cricket Ground', 'Australia'), ('Sylhet International Cricket Stadium', 'Bangladesh')), match_country AS (SELECT m.match_id, COALESCE(cc.country, vc.country) AS country, CASE WHEN COALESCE(cc.country, vc.country) IN (m.team1, m.team2) THEN COALESCE(cc.country, vc.country) END AS home FROM Matches m LEFT JOIN city_country cc ON cc.city = m.city LEFT JOIN venue_country vc ON m.city IS NULL AND vc.venue = m.venue) SELECT p.player_name, SUM(d.runs_scored) * 1.0 / NULLIF((SELECT COUNT(*) FROM Deliveries x JOIN match_country xc ON xc.match_id = x.match_id WHERE x.player_out_id = p.player_id AND x.bowling_team = 'India' AND xc.country = 'India'), 0) avg FROM Deliveries d JOIN Players p ON d.striker_id = p.player_id JOIN match_country mc ON mc.match_id = d.match_id WHERE d.batting_team = 'Australia' AND d.bowling_team = 'India' AND mc.country = 'India' GROUP BY p.player_id HAVING COUNT(DISTINCT d.match_id) >= 5 ORDER BY avg DESC LIMIT 1",
-   "generated_sql": "",
-   "ex_correct": 0,
+   "generated_sql": "WITH match_set AS (\n    SELECT m.match_id\n    FROM Matches m\n    WHERE (\n        (m.team1 = 'Australia' AND m.team2 = 'India') OR\n        (m.team1 = 'India' AND m.team2 = 'Australia')\n    )\n      AND lower(coalesce(m.city, '')) IN (\n        'ahmedabad', 'bangalore', 'bengaluru', 'bhopal', 'bombay', 'calcutta',\n        'chandigarh', 'chennai', 'cuttack', 'delhi', 'dharamsala', 'gwalior',\n        'guwahati', 'hyderabad', 'indore', 'jaipur', 'kanpur', 'kochi',\n        'kolkata', 'lucknow', 'madras', 'mohali', 'mumbai', 'nagpur',\n        'navi mumbai', 'pune', 'raipur', 'rajkot', 'ranchi',\n        'thiruvananthapuram', 'trivandrum', 'vadodara', 'visakhapatnam', 'vizag'\n    )\n),\nplayer_matches AS (\n    SELECT pim.player_id, COUNT(DISTINCT pim.match_id) AS matches_played\n    FROM PlayerInMatch pim\n    JOIN match_set ms ON ms.match_id = pim.match_id\n    WHERE pim.team_name = 'Australia'\n    GROUP BY pim.player_id\n),\nruns AS (\n    SELECT d.striker_id AS player_id, SUM(d.runs_scored) AS runs_scored\n    FROM Deliveries d\n    JOIN match_set ms ON ms.match_id = d.match_id\n    WHERE d.batting_team = 'Australia'\n      AND d.bowling_team = 'India'\n      AND d.wides = 0\n      AND d.noballs = 0\n    GROUP BY d.striker_id\n),\ndismissals AS (\n    SELECT d.player_out_id AS player_id, COUNT(*) AS dismissals\n    FROM Deliveries d\n    JOIN match_set ms ON ms.match_id = d.match_id\n    WHERE d.batting_team = 'Australia'\n      AND d.bowling_team = 'India'\n      AND d.player_out_id IS NOT NULL\n      AND COALESCE(d.wicket_type, '') <> 'retired hurt'\n      AND d.wides = 0\n      AND d.noballs = 0\n    GROUP BY d.player_out_id\n),\nstats AS (\n    SELECT\n        p.player_name,\n        pm.matches_played,\n        COALESCE(r.runs_scored, 0) AS runs_scored,\n        COALESCE(di.dismissals, 0) AS dismissals,\n        1.0 * COALESCE(r.runs_scored, 0) / NULLIF(COALESCE(di.dismissals, 0), 0) AS batting_average\n    FROM player_matches pm\n    JOIN Players p ON p.player_id = pm.player_id\n    LEFT JOIN runs r ON r.player_id = pm.player_id\n    LEFT JOIN dismissals di ON di.player_id = pm.player_id\n    WHERE pm.matches_played >= 5\n)\nSELECT player_name, batting_average\nFROM stats\nORDER BY (dismissals = 0) DESC, batting_average DESC, runs_scored DESC, matches_played DESC\nLIMIT 1;",
+   "ex_correct": 1,
    "dma": 0,
-   "truncated": true,
+   "truncated": false,
    "input_tokens": 855,
-   "output_tokens": 16000,
-   "reasoning_tokens": 16000,
-   "cost_usd": 0.0726413
+   "output_tokens": 11575,
+   "reasoning_tokens": 10876,
+   "cost_usd": 0.0263644
   },
   {
    "base_question_id": 82,
@@ -3957,14 +3957,14 @@
    "difficulty": "Hard",
    "question": "नासिर हुसैन की आखिरी टेस्ट पारी में आउट होने पर नॉन-स्ट्राइकर पर कौन था?",
    "gold_sql": "SELECT p_ns.player_name FROM Deliveries d JOIN Players p_s ON d.striker_id = p_s.player_id JOIN Players p_ns ON d.non_striker_id = p_ns.player_id JOIN Matches m ON d.match_id = m.match_id WHERE p_s.player_name = 'N Hussain' AND m.start_date = (SELECT MAX(start_date) FROM Matches m2 JOIN PlayerInMatch pim ON m2.match_id = pim.match_id JOIN Players p2 ON pim.player_id = p2.player_id WHERE p2.player_name = 'N Hussain') AND d.wicket_type IS NOT NULL AND d.wicket_type NOT IN ('run out','retired hurt','obstructing the field') AND d.wicket_type NOT IN ('run out','retired hurt','obstructing the field') AND d.wicket_type NOT IN ('run out','retired hurt','obstructing the field') ORDER BY d.delivery_id DESC LIMIT 1",
-   "generated_sql": "",
-   "ex_correct": 0,
+   "generated_sql": "WITH last_dismissal AS (\n  SELECT d.non_striker_id\n  FROM Deliveries d\n  JOIN Matches m ON m.match_id = d.match_id\n  JOIN Players p ON p.player_id = d.player_out_id\n  WHERE p.player_name = 'Nasser Hussain'\n    AND m.team_type = 'international'\n  ORDER BY COALESCE(m.end_date, m.start_date) DESC,\n           m.start_date DESC,\n           d.inning DESC,\n           d.over_number DESC,\n           d.ball_number DESC,\n           d.delivery_id DESC\n  LIMIT 1\n)\nSELECT p.player_name\nFROM last_dismissal ld\nJOIN Players p ON p.player_id = ld.non_striker_id;",
+   "ex_correct": 1,
    "dma": 0,
-   "truncated": true,
+   "truncated": false,
    "input_tokens": 863,
-   "output_tokens": 16000,
-   "reasoning_tokens": 16000,
-   "cost_usd": 0.0726472
+   "output_tokens": 6491,
+   "reasoning_tokens": 6338,
+   "cost_usd": 0.0149284
   },
   {
    "base_question_id": 86,

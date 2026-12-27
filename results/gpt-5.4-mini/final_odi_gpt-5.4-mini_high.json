@@ -6,18 +6,18 @@
  "gold": "data/full_datasets/odi.json",
  "database": "odi.db (sha256 1e389b42...)",
  "metric": "EX = the query executes within the time limit. DMA = the answer contains the gold result: same rows in any order, every gold column present, extra columns and a different column order accepted, floats rounded to 2 decimals (scripts/dma_eval.py)",
- "setting": "reasoning effort high; max output tokens 16000 (reasoning included); OpenRouter sync API; the benchmark's prompts as system and user messages; SQL time limit 20 s; run 2026-12-25.",
+ "setting": "reasoning effort high; max output tokens 16000 (reasoning included); OpenRouter sync API; the benchmark's prompts as system and user messages; SQL time limit 20 s; run 2026-12-25; the 5 answers that reached the 16000-token limit were rerun on 2026-12-26 with 64000 (OpenRouter Batch API).",
  "summary": {
   "n": 396,
-  "EX": 98.74,
+  "EX": 100.0,
   "DMA": 18.69,
   "by_language": {
    "english": {
-    "EX": 97.98,
+    "EX": 100.0,
     "DMA": 19.19
    },
    "hindi": {
-    "EX": 97.98,
+    "EX": 100.0,
     "DMA": 16.16
    },
    "telugu": {
@@ -25,15 +25,15 @@
     "DMA": 20.2
    },
    "punjabi": {
-    "EX": 98.99,
+    "EX": 100.0,
     "DMA": 19.19
    }
   },
-  "truncated": 5,
+  "truncated": 0,
   "prompt_tokens": 271481,
-  "output_tokens": 1785777,
-  "reasoning_tokens": 1698557,
-  "cost_usd": 8.2396
+  "output_tokens": 1763694,
+  "reasoning_tokens": 1674693,
+  "cost_usd": 8.0086
  },
  "records": [
   {
@@ -282,14 +282,14 @@
    "difficulty": "Easy",
    "question": "Which players have the most 50+ scores in a World Cup while batting at No 5 or below? Mention the number of scores, the player and the season.",
    "gold_sql": "WITH batter_innings AS (SELECT D.match_id, D.batting_team, D.striker_id, MIN(D.delivery_id) AS first_ball, SUM(D.runs_scored) AS runs FROM Deliveries D GROUP BY D.match_id, D.batting_team, D.striker_id), positions AS (SELECT match_id, batting_team, striker_id, runs, ROW_NUMBER() OVER (PARTITION BY match_id, batting_team ORDER BY first_ball) AS batting_pos FROM batter_innings) SELECT P.player_name, M.season, COUNT(*) AS fifties FROM positions POS JOIN Matches M ON POS.match_id = M.match_id JOIN Players P ON POS.striker_id = P.player_id WHERE POS.runs >= 50 AND POS.batting_pos >= 5 GROUP BY P.player_name, M.season ORDER BY fifties DESC LIMIT 3;",
-   "generated_sql": "",
-   "ex_correct": 0,
+   "generated_sql": "WITH appearances AS (\n    SELECT match_id, inning, striker_id AS player_id, delivery_id * 10 + 1 AS seq\n    FROM Deliveries\n    UNION ALL\n    SELECT match_id, inning, non_striker_id AS player_id, delivery_id * 10 + 2 AS seq\n    FROM Deliveries\n),\nfirst_appearances AS (\n    SELECT match_id, inning, player_id, MIN(seq) AS first_seq\n    FROM appearances\n    GROUP BY match_id, inning, player_id\n),\nbatting_positions AS (\n    SELECT match_id, inning, player_id,\n           ROW_NUMBER() OVER (\n               PARTITION BY match_id, inning\n               ORDER BY first_seq, player_id\n           ) AS batting_position\n    FROM first_appearances\n),\ninnings_scores AS (\n    SELECT match_id, inning, striker_id AS player_id, SUM(runs_scored) AS runs\n    FROM Deliveries\n    GROUP BY match_id, inning, striker_id\n),\nplayer_fifties AS (\n    SELECT m.season, bp.player_id, p.player_name, COUNT(*) AS fifty_plus_scores\n    FROM batting_positions bp\n    JOIN innings_scores s\n      ON s.match_id = bp.match_id\n     AND s.inning = bp.inning\n     AND s.player_id = bp.player_id\n    JOIN Matches m\n      ON m.match_id = bp.match_id\n    JOIN Players p\n      ON p.player_id = bp.player_id\n    WHERE bp.batting_position >= 5\n      AND s.runs >= 50\n    GROUP BY m.season, bp.player_id, p.player_name\n),\nranked AS (\n    SELECT season, player_name, fifty_plus_scores,\n           RANK() OVER (PARTITION BY season ORDER BY fifty_plus_scores DESC) AS rnk\n    FROM player_fifties\n)\nSELECT fifty_plus_scores, player_name, season\nFROM ranked\nWHERE rnk = 1\nORDER BY season, player_name;",
+   "ex_correct": 1,
    "dma": 0,
-   "truncated": true,
+   "truncated": false,
    "input_tokens": 679,
-   "output_tokens": 16000,
-   "reasoning_tokens": 16000,
-   "cost_usd": 0.0725092
+   "output_tokens": 15953,
+   "reasoning_tokens": 15538,
+   "cost_usd": 0.0361489
   },
   {
    "base_question_id": 4,
@@ -312,14 +312,14 @@
    "difficulty": "Easy",
    "question": "ਨੰਬਰ 5 ਜਾਂ ਇਸ ਤੋਂ ਹੇਠਾਂ ਬੱਲੇਬਾਜ਼ੀ ਕਰਦਿਆਂ ਵਿਸ਼ਵ ਕੱਪ ਵਿੱਚ ਸਭ ਤੋਂ ਵੱਧ 50+ ਸਕੋਰ ਕਿਹੜੇ ਖਿਡਾਰੀਆਂ ਦੇ ਹਨ? ਸਕੋਰਾਂ ਦੀ ਗਿਣਤੀ, ਖਿਡਾਰੀ ਦਾ ਨਾਮ ਅਤੇ ਸੀਜ਼ਨ ਦੱਸੋ।",
    "gold_sql": "WITH batter_innings AS (SELECT D.match_id, D.batting_team, D.striker_id, MIN(D.delivery_id) AS first_ball, SUM(D.runs_scored) AS runs FROM Deliveries D GROUP BY D.match_id, D.batting_team, D.striker_id), positions AS (SELECT match_id, batting_team, striker_id, runs, ROW_NUMBER() OVER (PARTITION BY match_id, batting_team ORDER BY first_ball) AS batting_pos FROM batter_innings) SELECT P.player_name, M.season, COUNT(*) AS fifties FROM positions POS JOIN Matches M ON POS.match_id = M.match_id JOIN Players P ON POS.striker_id = P.player_id WHERE POS.runs >= 50 AND POS.batting_pos >= 5 GROUP BY P.player_name, M.season ORDER BY fifties DESC LIMIT 3;",
-   "generated_sql": "",
-   "ex_correct": 0,
+   "generated_sql": "WITH appearance_events AS (\n    SELECT\n        match_id,\n        inning,\n        delivery_id AS seq,\n        striker_id AS player_id,\n        0 AS role_order\n    FROM Deliveries\n    UNION ALL\n    SELECT\n        match_id,\n        inning,\n        delivery_id AS seq,\n        non_striker_id AS player_id,\n        1 AS role_order\n    FROM Deliveries\n),\nfirst_appearance AS (\n    SELECT\n        match_id,\n        inning,\n        player_id,\n        seq,\n        role_order\n    FROM (\n        SELECT\n            match_id,\n            inning,\n            player_id,\n            seq,\n            role_order,\n            ROW_NUMBER() OVER (\n                PARTITION BY match_id, inning, player_id\n                ORDER BY seq, role_order\n            ) AS rn\n        FROM appearance_events\n    )\n    WHERE rn = 1\n),\nbatting_order AS (\n    SELECT\n        match_id,\n        inning,\n        player_id,\n        ROW_NUMBER() OVER (\n            PARTITION BY match_id, inning\n            ORDER BY seq, role_order, player_id\n        ) AS batting_position\n    FROM first_appearance\n),\ninnings_scores AS (\n    SELECT\n        match_id,\n        inning,\n        striker_id AS player_id,\n        SUM(runs_scored) AS runs\n    FROM Deliveries\n    GROUP BY match_id, inning, striker_id\n),\nfifties AS (\n    SELECT\n        m.season,\n        s.player_id,\n        COUNT(*) AS fifty_plus_scores\n    FROM innings_scores s\n    JOIN batting_order bo\n        ON bo.match_id = s.match_id\n       AND bo.inning = s.inning\n       AND bo.player_id = s.player_id\n    JOIN Matches m\n        ON m.match_id = s.match_id\n    WHERE bo.batting_position >= 5\n      AND s.runs >= 50\n    GROUP BY m.season, s.player_id\n),\nranked AS (\n    SELECT\n        season,\n        player_id,\n        fifty_plus_scores,\n        RANK() OVER (\n            PARTITION BY season\n            ORDER BY fifty_plus_scores DESC\n        ) AS rnk\n    FROM fifties\n)\nSELECT\n    r.fifty_plus_scores AS score_count,\n    p.player_name,\n    r.season\nFROM ranked r\nJOIN Players p\n    ON p.player_id = r.player_id\nWHERE r.rnk = 1\nORDER BY r.season, score_count DESC, p.player_name;",
+   "ex_correct": 1,
    "dma": 0,
-   "truncated": true,
+   "truncated": false,
    "input_tokens": 720,
-   "output_tokens": 16000,
-   "reasoning_tokens": 16000,
-   "cost_usd": 0.07254
+   "output_tokens": 13929,
+   "reasoning_tokens": 13411,
+   "cost_usd": 0.0316102
   },
   {
    "base_question_id": 4,
@@ -2142,14 +2142,14 @@
    "difficulty": "Easy",
    "question": "What is the highest partnership in a single innings in the 2023 ICC Cricket World Cup?",
    "gold_sql": "WITH pair_runs AS ( SELECT M.match_id, D.inning, CASE WHEN p1.player_name < p2.player_name THEN p1.player_name ELSE p2.player_name END AS partner_1, CASE WHEN p1.player_name < p2.player_name THEN p2.player_name ELSE p1.player_name END AS partner_2, SUM(D.runs_scored + D.extra_runs) AS partnership_runs FROM Deliveries D JOIN Matches M ON D.match_id = M.match_id JOIN Players p1 ON D.striker_id = p1.player_id JOIN Players p2 ON D.non_striker_id = p2.player_id WHERE M.season = '2023/24' GROUP BY M.match_id, D.inning, CASE WHEN p1.player_name < p2.player_name THEN p1.player_name ELSE p2.player_name END, CASE WHEN p1.player_name < p2.player_name THEN p2.player_name ELSE p1.player_name END ) SELECT partner_1, partner_2, partnership_runs FROM pair_runs ORDER BY partnership_runs DESC LIMIT 1;",
-   "generated_sql": "",
-   "ex_correct": 0,
+   "generated_sql": "WITH ball_events AS (\n  SELECT\n    d.match_id,\n    d.inning,\n    d.over_number,\n    d.delivery_id,\n    d.runs_scored + d.extra_runs AS ball_runs,\n    CASE WHEN d.wicket_type IS NOT NULL AND d.wicket_type <> '' THEN 1 ELSE 0 END AS wicket_flag\n  FROM Deliveries d\n  JOIN Matches m ON m.match_id = d.match_id\n  WHERE m.season = '2023 ICC Cricket World Cup'\n     OR m.season LIKE '%2023%Cricket World Cup%'\n),\nsequenced AS (\n  SELECT\n    match_id,\n    inning,\n    over_number,\n    delivery_id,\n    ball_runs,\n    SUM(wicket_flag) OVER (\n      PARTITION BY match_id, inning\n      ORDER BY over_number, delivery_id\n      ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW\n    ) - wicket_flag AS partnership_id\n  FROM ball_events\n),\npartnerships AS (\n  SELECT\n    match_id,\n    inning,\n    partnership_id,\n    SUM(ball_runs) AS partnership_runs\n  FROM sequenced\n  GROUP BY match_id, inning, partnership_id\n)\nSELECT MAX(partnership_runs) AS highest_partnership_runs\nFROM partnerships;",
+   "ex_correct": 1,
    "dma": 0,
-   "truncated": true,
+   "truncated": false,
    "input_tokens": 664,
-   "output_tokens": 16000,
-   "reasoning_tokens": 16000,
-   "cost_usd": 0.072498
+   "output_tokens": 13046,
+   "reasoning_tokens": 12781,
+   "cost_usd": 0.0296025
   },
   {
    "base_question_id": 36,
@@ -2157,14 +2157,14 @@
    "difficulty": "Easy",
    "question": "2023 ICC क्रिकेट विश्व कप में एक पारी में सबसे बड़ी साझेदारी कौन सी है?",
    "gold_sql": "WITH pair_runs AS ( SELECT M.match_id, D.inning, CASE WHEN p1.player_name < p2.player_name THEN p1.player_name ELSE p2.player_name END AS partner_1, CASE WHEN p1.player_name < p2.player_name THEN p2.player_name ELSE p1.player_name END AS partner_2, SUM(D.runs_scored + D.extra_runs) AS partnership_runs FROM Deliveries D JOIN Matches M ON D.match_id = M.match_id JOIN Players p1 ON D.striker_id = p1.player_id JOIN Players p2 ON D.non_striker_id = p2.player_id WHERE M.season = '2023/24' GROUP BY M.match_id, D.inning, CASE WHEN p1.player_name < p2.player_name THEN p1.player_name ELSE p2.player_name END, CASE WHEN p1.player_name < p2.player_name THEN p2.player_name ELSE p1.player_name END ) SELECT partner_1, partner_2, partnership_runs FROM pair_runs ORDER BY partnership_runs DESC LIMIT 1;",
-   "generated_sql": "WITH delivery_ordered AS (\n    SELECT\n        d.match_id,\n        d.inning,\n        d.over_number,\n        d.ball_number,\n        d.delivery_id,\n        d.striker_id,\n        d.non_striker_id,\n        d.runs_scored + d.extra_runs AS total_runs,\n        CASE\n            WHEN d.wicket_type IS NOT NULL\n             AND d.wicket_type NOT IN ('retired hurt')\n            THEN 1\n            ELSE 0\n        END AS wicket_flag,\n        SUM(\n            CASE\n                WHEN d.wicket_type IS NOT NULL\n                 AND d.wicket_type NOT IN ('retired hurt')\n                THEN 1\n                ELSE 0\n            END\n        ) OVER (\n            PARTITION BY d.match_id, d.inning\n            ORDER BY d.over_number, d.ball_number, d.delivery_id\n            ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW\n        ) AS wickets_so_far\n    FROM Deliveries d\n    JOIN Matches m\n      ON m.match_id = d.match_id\n    WHERE m.season = '2023 ICC Cricket World Cup'\n),\npartnership_rows AS (\n    SELECT\n        *,\n        wickets_so_far - wicket_flag AS partnership_id\n    FROM delivery_ordered\n),\npartnership_totals AS (\n    SELECT\n        match_id,\n        inning,\n        partnership_id,\n        SUM(total_runs) AS partnership_runs\n    FROM partnership_rows\n    GROUP BY match_id, inning, partnership_id\n),\npartnership_start AS (\n    SELECT\n        match_id,\n        inning,\n        partnership_id,\n        striker_id,\n        non_striker_id,\n        ROW_NUMBER() OVER (\n            PARTITION BY match_id, inning, partnership_id\n            ORDER BY over_number, ball_number, delivery_id\n        ) AS rn\n    FROM partnership_rows\n)\nSELECT\n    m.match_id,\n    m.match_date,\n    m.team1,\n    m.team2,\n    pt.inning,\n    p1.player_id AS batter1_id,\n    p1.player_name AS batter1",
-   "ex_correct": 0,
+   "generated_sql": "WITH ordered AS (\n  SELECT\n    d.match_id,\n    d.inning,\n    d.over_number,\n    d.ball_number,\n    d.delivery_id,\n    d.striker_id,\n    d.non_striker_id,\n    d.runs_scored,\n    d.extra_runs,\n    CASE\n      WHEN d.player_out_id IS NOT NULL AND COALESCE(d.wicket_type, '') <> 'retired hurt' THEN 1\n      ELSE 0\n    END AS wicket_flag,\n    m.match_date,\n    m.team1,\n    m.team2,\n    m.stage,\n    ROW_NUMBER() OVER (\n      PARTITION BY d.match_id, d.inning\n      ORDER BY d.over_number, d.ball_number, d.delivery_id\n    ) AS seq\n  FROM Deliveries d\n  JOIN Matches m\n    ON m.match_id = d.match_id\n  WHERE m.season LIKE '%2023%'\n    AND m.season LIKE '%World Cup%'\n),\nsegmented AS (\n  SELECT\n    *,\n    SUM(wicket_flag) OVER (\n      PARTITION BY match_id, inning\n      ORDER BY seq\n      ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW\n    ) - wicket_flag AS partnership_group\n  FROM ordered\n),\npartnerships AS (\n  SELECT\n    match_id,\n    inning,\n    partnership_group,\n    SUM(runs_scored + extra_runs) AS partnership_runs,\n    MIN(seq) AS start_seq\n  FROM segmented\n  GROUP BY match_id, inning, partnership_group\n),\npartnership_pairs AS (\n  SELECT\n    p.match_id,\n    p.inning,\n    p.partnership_runs,\n    s.match_date,\n    s.team1,\n    s.team2,\n    s.stage,\n    s.striker_id AS player1_id,\n    s.non_striker_id AS player2_id\n  FROM partnerships p\n  JOIN segmented s\n    ON s.match_id = p.match_id\n   AND s.inning = p.inning\n   AND s.seq = p.start_seq\n),\nranked AS (\n  SELECT\n    *,\n    DENSE_RANK() OVER (ORDER BY partnership_runs DESC) AS rnk\n  FROM partnership_pairs\n)\nSELECT\n  r.match_id,\n  r.match_date,\n  r.stage,\n  r.team1,\n  r.team2,\n  r.inning,\n  r.partnership_runs,\n  p1.player_name AS player1_name,\n  p1.player_id AS player1_id,\n  p2.player_name AS player2_name,\n  p2.player_id AS player2_id\nFROM ranked r\nJOIN Players p1\n  ON p1.player_id = r.player1_id\nJOIN Players p2\n  ON p2.player_id = r.player2_id\nWHERE r.rnk = 1\nORDER BY r.partnership_runs DESC, r.match_date, r.match_id, r.inning;",
+   "ex_correct": 1,
    "dma": 0,
-   "truncated": true,
+   "truncated": false,
    "input_tokens": 665,
-   "output_tokens": 16000,
-   "reasoning_tokens": 15576,
-   "cost_usd": 0.0724988
+   "output_tokens": 7333,
+   "reasoning_tokens": 6732,
+   "cost_usd": 0.0167486
   },
   {
    "base_question_id": 36,
@@ -3837,14 +3837,14 @@
    "difficulty": "Medium",
    "question": "2015 के ODI विश्व कप में AB de Villiers' के बल्लेबाजी आँकड़े क्या थे? इसमें खेले गए मैचों की संख्या, पारियाँ, कुल रन, शतक, बल्लेबाजी औसत और स्ट्राइक रेट बताइए।",
    "gold_sql": "WITH innings AS (SELECT D.striker_id, D.match_id, D.inning, SUM(D.runs_scored) AS runs, SUM(CASE WHEN D.wides = 0 THEN 1 ELSE 0 END) AS balls, MAX(CASE WHEN D.player_out_id = D.striker_id AND D.wicket_type != 'retired hurt' THEN 1 ELSE 0 END) AS dismissed FROM Deliveries D JOIN Matches M ON D.match_id = M.match_id JOIN Players P ON D.striker_id = P.player_id WHERE P.player_name = 'AB de Villiers' AND M.season = '2014/15' GROUP BY D.striker_id, D.match_id, D.inning) SELECT COUNT(DISTINCT match_id) AS matches, COUNT(*) AS innings, SUM(runs) AS total_runs, SUM(CASE WHEN runs >= 100 THEN 1 ELSE 0 END) AS hundreds, ROUND(SUM(runs) * 1.0 / NULLIF(SUM(dismissed), 0), 2) AS avg, ROUND(SUM(runs) * 100.0 / NULLIF(SUM(balls), 0), 2) AS sr FROM innings;",
-   "generated_sql": "",
-   "ex_correct": 0,
+   "generated_sql": "WITH target_player AS (\n  SELECT MIN(player_id) AS player_id\n  FROM Players\n  WHERE player_name = 'AB de Villiers'\n),\nmatch_count AS (\n  SELECT COUNT(DISTINCT pm.match_id) AS matches_played\n  FROM PlayerInMatch pm\n  JOIN Matches m ON m.match_id = pm.match_id\n  CROSS JOIN target_player tp\n  WHERE m.season = '2015'\n    AND pm.player_id = tp.player_id\n),\ninnings_stats AS (\n  SELECT\n    d.match_id,\n    d.inning,\n    SUM(d.runs_scored) AS runs_in_innings,\n    SUM(CASE WHEN d.wides = 0 AND d.noballs = 0 THEN 1 ELSE 0 END) AS balls_faced,\n    MAX(CASE\n          WHEN d.player_out_id = tp.player_id\n           AND COALESCE(d.wicket_type, '') <> 'retired hurt'\n          THEN 1 ELSE 0\n        END) AS dismissed\n  FROM Deliveries d\n  JOIN Matches m ON m.match_id = d.match_id\n  CROSS JOIN target_player tp\n  WHERE m.season = '2015'\n    AND d.striker_id = tp.player_id\n  GROUP BY d.match_id, d.inning\n)\nSELECT\n  mc.matches_played,\n  COUNT(*) AS innings,\n  SUM(runs_in_innings) AS total_runs,\n  SUM(CASE WHEN runs_in_innings >= 100 THEN 1 ELSE 0 END) AS hundreds,\n  ROUND(CAST(SUM(runs_in_innings) AS REAL) / NULLIF(SUM(dismissed), 0), 2) AS batting_average,\n  ROUND(CAST(SUM(runs_in_innings) AS REAL) * 100.0 / NULLIF(SUM(balls_faced), 0), 2) AS strike_rate\nFROM innings_stats\nCROSS JOIN match_count mc;",
+   "ex_correct": 1,
    "dma": 0,
-   "truncated": true,
+   "truncated": false,
    "input_tokens": 699,
-   "output_tokens": 16000,
-   "reasoning_tokens": 16000,
-   "cost_usd": 0.0725242
+   "output_tokens": 7656,
+   "reasoning_tokens": 7250,
+   "cost_usd": 0.0174881
   },
   {
    "base_question_id": 64,
