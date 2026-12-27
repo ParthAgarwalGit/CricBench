@@ -63,6 +63,7 @@ CricBench/
 │   └── update_tables.py         #  recomputes the score tables from the result files
 ├── tests/                       # Unit tests: python -m unittest discover tests
 ├── results/                     # Final results per model and format; see results/README.md
+├── results_bird/                # BIRD dev-set runs per model, kept apart from the CricBench formats
 ├── CITATION.cff
 └── LICENSE
 ```
@@ -104,6 +105,7 @@ Each record in a `data/full_datasets/*.json` file contains:
 
 Data Match Accuracy (DMA, %). Every score comes from a `final_*` file in [`results/`](results/README.md), which holds the
 model's SQL and its score for each question. SO = schema only, DK = schema + domain knowledge, – = no final run.
+BIRD results live in [`results_bird/`](results_bird/README.md), apart from the CricBench formats.
 
 | Model | Test SO | Test DK | ODI SO | ODI DK | T20I SO | T20I DK | IPL SO | IPL DK |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|

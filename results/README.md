@@ -44,6 +44,4 @@ databases, and [`tools/update_tables.py`](../tools/update_tables.py) compares th
 
 ## BIRD
 
-`<model>_bird.json` holds the same models' runs on the BIRD dev set, for comparison. The records follow the BIRD fields
-(`question_id`, ...) with the generated SQL, scores or both. BIRD scores need exactly the gold's columns in the gold's order,
-so do not compare them with the CricBench scores.
+The BIRD runs are kept apart from the CricBench formats, in [`results_bird/`](../results_bird/README.md).
