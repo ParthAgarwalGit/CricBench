@@ -6,7 +6,7 @@
  "gold": "data/full_datasets/ipl.json",
  "database": "ipl.db (sha256 1c73a286...)",
  "metric": "EX = the query executes within the time limit. DMA = the answer contains the gold result: same rows in any order, every gold column present, extra columns and a different column order accepted, floats rounded to 2 decimals (scripts/dma_eval.py)",
- "setting": "OpenRouter model deepseek/deepseek-v4.1-flash-1214, served by DeepSeek (BYOK); temperature 0; reasoning off; max output tokens 4096; SQL time limit 20 s; run 2026-12-24. Not directly comparable with the DeepSeek V4-Pro Test run, which used provider-default reasoning and sampling and max output tokens 16000",
+ "setting": "OpenRouter model deepseek/deepseek-v4.1-flash-1214, served by DeepSeek (BYOK); temperature 0; reasoning off; max output tokens 4096; SQL time limit 20 s; run 2026-12-24",
  "summary": {
   "n": 922,
   "EX": 94.58,

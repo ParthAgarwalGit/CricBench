@@ -15,7 +15,7 @@ final_<format>_<model>[_agentic][_high][_dk].json
 | `<format>` | `ipl`, `odi`, `t20i` or `test` |
 | `<model>` | The model id, without any provider prefix (`gpt-6-luna`, not `openai/gpt-6-luna`) |
 | `_agentic` | Run with the text2sql-framework agent |
-| `_high` | Run at reasoning effort high (GPT-5.4 Mini on Test and ODI) |
+| `_high` | Run at reasoning effort high (GPT-5.4 Mini on Test, ODI and T20I) |
 | `_dk` | Schema + domain-knowledge prompt; without it, schema only |
 
 Each file has the run settings, a `summary` (EX and DMA overall and per language) and one entry per instance in
@@ -33,20 +33,20 @@ databases, and [`tools/update_tables.py`](../tools/update_tables.py) compares th
   (`unscorable`). `reextracted` marks answers that began with prose, where the SQL starts at the first `SELECT` or `WITH`
   line. This applies to IPL only; the other formats run such an answer as it is, and it fails. It matters for Claude
   Sonnet 5.5, where 135 answers are marked: its IPL score is 43.3 with this step and 37.3 without it.
-- **Gemma 2 9B and Llama 3.1 8B** ran with a limit of 512 output tokens on ODI, T20I and IPL DK. The answers that
-  reached it were rerun with 4096; each file's `setting` (`condition_meaning` in IPL) says how many. On ODI and T20I,
-  `truncated` marks the 15 that still reach 4096. The IPL files have no token counts, so how many still reach it there
-  is not recorded. All of them are scored like any other answer.
-- **DeepSeek V4-Pro** (snapshot 0813) on ODI, T20I and IPL, and **DeepSeek V4.1-Flash** (snapshot 1214), ran with temperature 0,
-  reasoning off and a limit of 4,096 output tokens. The V4-Pro Test runs used provider defaults (reasoning on) and 16,000 tokens.
-  The IPL files of both have no `source` or `reextracted` field: every answer was run as returned, and all of them start with SQL.
+- **Gemma 2 9B and Llama 3.1 8B** ran with a limit of 512 output tokens on every format. The answers that reached it
+  were rerun with 4096; each file's `setting` (`condition_meaning` in IPL) says how many. On Test, ODI and T20I,
+  `truncated` marks the 23 that still reach 4096. The IPL files have no token counts; the IPL SO files say how many
+  still reach it (8, all Llama), and for IPL DK it is not recorded. All of them are scored like any other answer.
 - **GPT-5.4 Mini on IPL** has 637 answers that are `stored` or `unscorable`, so its score is a minimum.
 - **GPT-5.4 Mini** used reasoning tokens on T20I (reasoning effort low). It used none on Test, and its short ODI answers
   (about 200 output tokens) suggest none there either, so its T20I score is not comparable with the other two.
+- **DeepSeek V4-Pro** (snapshot 0813) ran on every format with reasoning effort high and a limit of 64,000 output tokens, which
+  no answer reached. Temperature 0 was sent on Test and none on ODI, T20I and IPL, which makes no difference: DeepSeek
+  [ignores the temperature](https://api-docs.deepseek.com/guides/thinking_mode) when reasoning is on. **DeepSeek V4.1-Flash**
+  (snapshot 1214) ran on every format with temperature 0, reasoning off and a limit of 4,096. The IPL files of both have no
+  `source` or `reextracted` field, because every answer was run as returned.
 - **Qwen3-235B on IPL** has 895 of the 922 instances. The 27 missing ones are the third Hindi and Telugu variants.
 
 ## BIRD
 
-`<model>_bird.json` holds the same models' runs on the BIRD dev set, for comparison. The records follow the BIRD fields
-(`question_id`, ...) with the generated SQL, scores or both. BIRD scores need exactly the gold's columns in the gold's order,
-so do not compare them with the CricBench scores.
+The BIRD runs are kept apart from the CricBench formats, in [`results_bird/`](../results_bird/README.md).
