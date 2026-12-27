@@ -8,11 +8,11 @@ so do not compare them with the CricBench scores.
 
 ## BIRD with evidence, zero-shot (`final_bird_<model>.json`)
 
-`<model>/final_bird_<model>.json` holds the Section 5.6 runs: GPT-6.2 Sol, GPT-5.4 Mini, DeepSeek V4 Pro and
+`<model>/final_bird_<model>.json` (`gpt-5.4-mini/final_bird_gpt-5.4-mini_high.json` for Mini, run at high reasoning) holds the Section 5.6 runs: GPT-6.2 Sol, GPT-5.4 Mini, DeepSeek V4 Pro and
 DeepSeek V4.1 Flash on 767 BIRD dev questions (50% of dev_20240627), with each question's BIRD `evidence` hint
 added to the prompt as "External knowledge: ...". Zero-shot, schema read from the database.
 
-- Question set: [`bird_50pct_ids.json`](bird_50pct_ids.json). It is the 400-question subset used by the
+- Question set: [`bird_half767_ids.json`](bird_half767_ids.json). It is the 400-question subset used by the
   `<model>_bird.json` files plus 367 more drawn with seed 42, so the difficulty mix matches dev
   (463 simple, 232 moderate, 72 challenging); all 11 databases are covered.
 - Scoring: these files use the same tolerant DMA as the CricBench results (every gold column present,

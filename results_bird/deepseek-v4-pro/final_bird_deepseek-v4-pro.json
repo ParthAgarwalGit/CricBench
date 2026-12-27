@@ -1,5 +1,5 @@
 {
- "model": "deepseek-v4-pro-0813",
+ "model": "deepseek-v4-pro",
  "condition": "evidence",
  "condition_meaning": "zero-shot, schema + the question + BIRD's evidence (\"External knowledge: ...\") in the user message; no examples",
  "benchmark": "BIRD dev (dev_20240627), 50% subset: 767 of 1,534 questions = the 400-question subset (manifest_bird_n400_seed42) + 367 more drawn with seed 42 so difficulty matches dev (463 simple, 232 moderate, 72 challenging); question ids in bird_half767_ids.json",
