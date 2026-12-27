@@ -37,6 +37,8 @@ databases, and [`tools/update_tables.py`](../tools/update_tables.py) compares th
   were rerun with 4096; each file's `setting` (`condition_meaning` in IPL) says how many. On Test, ODI and T20I,
   `truncated` marks the 23 that still reach 4096. The IPL files have no token counts; the IPL SO files say how many
   still reach it (8, all Llama), and for IPL DK it is not recorded. All of them are scored like any other answer.
+- **GPT-5.4 Mini at default reasoning** (`final_<format>_gpt-5.4-mini[_dk].json`) is kept here but left out of the
+  score tables, which show only GPT-5.4 Mini at high reasoning.
 - **GPT-5.4 Mini on IPL** has 637 answers that are `stored` or `unscorable`, so its score is a minimum.
 - **GPT-5.4 Mini** used reasoning tokens on T20I (reasoning effort low). It used none on Test, and its short ODI answers
   (about 200 output tokens) suggest none there either, so its T20I score is not comparable with the other two.

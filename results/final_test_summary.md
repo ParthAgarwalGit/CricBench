@@ -10,7 +10,6 @@ All numbers are on 132 base questions x 4 languages (English and code-mixed Hind
 | GPT-6 Luna | 100.0 | 39.8 | 98.7 | 64.0 | +24.2 [+17.4, +31.2] |
 | Claude Sonnet 5.5 | 98.1 | 63.6 | 98.1 | 70.8 | +7.2 [+3.0, +11.6] |
 | Claude Haiku 4.5 | 93.9 | 16.9 | 91.7 | 44.5 | +27.7 [+20.8, +34.7] |
-| GPT-5.4 Mini | 96.4 | 10.8 | 95.5 | 35.4 | +24.6 [+18.8, +30.9] |
 | GPT-5.4 Mini, high reasoning | 99.8 | 36.4 | 99.8 | 61.6 | +25.2 [+18.4, +32.2] |
 | DeepSeek V4-Pro | 99.2 | 39.4 | 98.9 | 58.7 | +19.3 [+13.3, +25.8] |
 | Qwen3-235B | 85.0 | 12.7 | 82.0 | 16.7 | +4.0 [+0.2, +7.6] |
@@ -38,8 +37,6 @@ All numbers are on 132 base questions x 4 languages (English and code-mixed Hind
 | Claude Sonnet 5.5 | DK | 75.0 | 73.5 | 62.1 | 72.7 |
 | Claude Haiku 4.5 | SO | 22.7 | 15.2 | 13.6 | 15.9 |
 | Claude Haiku 4.5 | DK | 49.2 | 48.5 | 40.2 | 40.2 |
-| GPT-5.4 Mini | SO | 13.6 | 11.4 | 9.8 | 8.3 |
-| GPT-5.4 Mini | DK | 40.9 | 33.3 | 31.8 | 35.6 |
 | GPT-5.4 Mini, high reasoning | SO | 40.2 | 34.1 | 34.8 | 36.4 |
 | GPT-5.4 Mini, high reasoning | DK | 65.2 | 56.8 | 60.6 | 63.6 |
 | DeepSeek V4-Pro | SO | 40.2 | 41.7 | 39.4 | 36.4 |
@@ -58,8 +55,7 @@ All numbers are on 132 base questions x 4 languages (English and code-mixed Hind
 - **GPT-6 Luna agentic** (`results/agentic_gpt-6-luna/final_test_gpt-6-luna_agentic.json`, `_dk.json`): text2sql-framework @ aaaea46, its native agent loop and execute_sql tool; same SO/DK prompt with the schema (final query asked in a sql code block); read-only database, 100-row cap and 60 s per tool query, 50-iteration cap; provider defaults; OpenRouter sync API, 8 in parallel; final SQL scored with the single-shot scorer (SQL time limit 60 s plus one 300 s retry).
 - **Claude Sonnet 5.5** (`results/claude-sonnet-5.5/final_test_claude-sonnet-5.5.json`, `_dk.json`): provider-default adaptive thinking (effort high); max output tokens 16000; OpenRouter Batch API (2 answers through the sync endpoint with the same request); SQL time limit 60 s plus one 300 s retry.
 - **Claude Haiku 4.5** (`results/claude-haiku-4.5/final_test_claude-haiku-4.5.json`, `_dk.json`): OpenRouter sync API; the benchmark's prompts as system and user messages; provider-default reasoning and sampling; max output tokens 16000; SQL time limit 60 s plus one 300 s retry.
-- **GPT-5.4 Mini** (`results/gpt-5.4-mini/final_test_gpt-5.4-mini.json`, `_dk.json`): OpenRouter sync API; the benchmark's prompts as system and user messages; provider-default reasoning and sampling; max output tokens 16000; SQL time limit 60 s plus one 300 s retry.
-- **GPT-5.4 Mini, high reasoning** (`results/gpt-5.4-mini/final_test_gpt-5.4-mini_high.json`, `_high_dk.json`): reasoning effort high; otherwise as GPT-5.4 Mini. The 2 schema-only answers that reached the 16000-token limit were rerun with 64000 (OpenRouter Batch API).
+- **GPT-5.4 Mini, high reasoning** (`results/gpt-5.4-mini/final_test_gpt-5.4-mini_high.json`, `_high_dk.json`): reasoning effort high; OpenRouter sync API; the benchmark's prompts as system and user messages; provider-default sampling; max output tokens 16000; SQL time limit 60 s plus one 300 s retry. The 2 schema-only answers that reached the 16000-token limit were rerun with 64000 (OpenRouter Batch API).
 - **DeepSeek V4-Pro** (`results/deepseek-v4-pro/final_test_deepseek-v4-pro.json`, `_dk.json`): OpenRouter sync API; the benchmark's prompts as system and user messages; provider-default reasoning and sampling; max output tokens 16000; SQL time limit 60 s plus one 300 s retry.
 - **Qwen3-235B** (`results/qwen3-235b-a22b-2507/final_test_qwen3-235b-a22b-2507.json`, `_dk.json`): temperature 0 (top_p and top_k not sent); max output tokens 17000; OpenRouter sync API, DeepInfra only; the benchmark's prompts as system and user messages; SQL time limit 60 s plus one 300 s retry; run 2026-12-27.
 - **Gemma 2 9B** (`results/gemma-2-9b-it/final_test_gemma-2-9b-it.json`, `_dk.json`): local vLLM 0.26.0 on SLURM, bf16, temperature 0, max output tokens 512; SQL time limit 20 s.

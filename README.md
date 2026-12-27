@@ -115,14 +115,12 @@ BIRD results live in [`results_bird/`](results_bird/README.md), apart from the C
 | Claude Sonnet 5.5 | 63.6 | 70.8 | 33.3 | 36.9 | 67.8 | 71.6 | 43.3 | – |
 | DeepSeek V4-Pro | 39.4 | 58.7 | – | – | – | – | – | – |
 | Claude Haiku 4.5 | 16.9 | 44.5 | 7.1 | 20.7 | 7.2 | 23.8 | 8.0 | – |
-| GPT-5.4 Mini | 10.8 | 35.4 | 3.0 | 18.4 | 33.9 | 48.3 | ≥13.3 | – |
 | GPT-5.4 Mini, high reasoning | 36.4 | 61.6 | 18.7 | 29.8 | – | – | – | – |
 | Qwen3-235B | 12.7 | 16.7 | 4.8 | 8.6 | 9.9 | 13.5 | 6.1 | – |
 | Gemma 2 9B | 0.6 | 4.5 | 0.3 | 3.8 | 0.2 | 1.4 | 0.4 | 2.1 |
 | Llama 3.1 8B | 1.3 | 6.1 | 0.0 | 1.8 | 0.0 | 1.9 | 0.1 | 1.8 |
 
 - Confidence intervals and execution accuracy for Test are in [`results/final_test_summary.md`](results/final_test_summary.md).
-- GPT-5.4 Mini's IPL score is a minimum, because many of its saved queries are cut off and cannot be executed.
 - Claude Sonnet 5.5's IPL score includes 135 answers whose SQL was taken from after an explanation; run as returned, as in
   the other formats, it would be 37.3.
 - Run settings differ between formats, so compare models within a column rather than across formats; see

@@ -29,7 +29,6 @@ MODELS = {
     "Claude Sonnet 5.5": ("claude-sonnet-5.5", "claude-sonnet-5.5"),
     "Claude Haiku 4.5": ("claude-haiku-4.5", "claude-haiku-4.5"),
     "DeepSeek V4-Pro": ("deepseek-v4-pro", "deepseek-v4-pro"),
-    "GPT-5.4 Mini": ("gpt-5.4-mini", "gpt-5.4-mini"),
     "GPT-5.4 Mini, high reasoning": ("gpt-5.4-mini", "gpt-5.4-mini_high"),
     "Qwen3-235B": ("qwen3-235b-a22b-2507", "qwen3-235b-a22b-2507"),
     "Gemma 2 9B": ("gemma-2-9b-it", "gemma-2-9b-it"),
