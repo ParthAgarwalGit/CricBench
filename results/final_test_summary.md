@@ -12,7 +12,8 @@ All numbers are on 132 base questions x 4 languages (English and code-mixed Hind
 | Claude Haiku 4.5 | 93.9 | 16.9 | 91.7 | 44.5 | +27.7 [+20.8, +34.7] |
 | GPT-5.4 Mini | 96.4 | 10.8 | 95.5 | 35.4 | +24.6 [+18.8, +30.9] |
 | GPT-5.4 Mini, high reasoning | 99.8 | 36.4 | 99.8 | 61.6 | +25.2 [+18.4, +32.2] |
-| DeepSeek V4-Pro | 99.2 | 39.4 | 98.9 | 58.7 | +19.3 [+13.3, +25.8] |
+| DeepSeek V4-Pro | 97.9 | 38.8 | 97.7 | 60.6 | +21.8 [+15.2, +28.4] |
+| DeepSeek V4.1-Flash | 96.6 | 22.0 | 96.2 | 51.1 | +29.2 [+22.7, +35.8] |
 | Qwen3-235B | 85.0 | 12.7 | 82.0 | 16.7 | +4.0 [+0.2, +7.6] |
 | Gemma 2 9B | 87.7 | 0.6 | 74.4 | 4.5 | +4.0 [+1.1, +7.4] |
 | Llama 3.1 8B | 76.1 | 1.3 | 76.3 | 6.1 | +4.7 [+2.3, +7.4] |
@@ -42,8 +43,10 @@ All numbers are on 132 base questions x 4 languages (English and code-mixed Hind
 | GPT-5.4 Mini | DK | 40.9 | 33.3 | 31.8 | 35.6 |
 | GPT-5.4 Mini, high reasoning | SO | 40.2 | 34.1 | 34.8 | 36.4 |
 | GPT-5.4 Mini, high reasoning | DK | 65.2 | 56.8 | 60.6 | 63.6 |
-| DeepSeek V4-Pro | SO | 40.2 | 41.7 | 39.4 | 36.4 |
-| DeepSeek V4-Pro | DK | 57.6 | 59.1 | 59.8 | 58.3 |
+| DeepSeek V4-Pro | SO | 37.9 | 39.4 | 40.9 | 37.1 |
+| DeepSeek V4-Pro | DK | 64.4 | 54.5 | 63.6 | 59.8 |
+| DeepSeek V4.1-Flash | SO | 24.2 | 18.2 | 26.5 | 18.9 |
+| DeepSeek V4.1-Flash | DK | 53.8 | 52.3 | 48.5 | 50.0 |
 | Qwen3-235B | SO | 20.5 | 17.4 | 3.8 | 9.1 |
 | Qwen3-235B | DK | 17.4 | 17.4 | 14.4 | 17.4 |
 | Gemma 2 9B | SO | 1.5 | 0.0 | 0.8 | 0.0 |
@@ -60,7 +63,8 @@ All numbers are on 132 base questions x 4 languages (English and code-mixed Hind
 - **Claude Haiku 4.5** (`results/claude-haiku-4.5/final_test_claude-haiku-4.5.json`, `_dk.json`): OpenRouter sync API; the benchmark's prompts as system and user messages; provider-default reasoning and sampling; max output tokens 16000; SQL time limit 60 s plus one 300 s retry.
 - **GPT-5.4 Mini** (`results/gpt-5.4-mini/final_test_gpt-5.4-mini.json`, `_dk.json`): OpenRouter sync API; the benchmark's prompts as system and user messages; provider-default reasoning and sampling; max output tokens 16000; SQL time limit 60 s plus one 300 s retry.
 - **GPT-5.4 Mini, high reasoning** (`results/gpt-5.4-mini/final_test_gpt-5.4-mini_high.json`, `_high_dk.json`): reasoning effort high; otherwise as GPT-5.4 Mini. The 2 schema-only answers that reached the 16000-token limit were rerun with 64000 (OpenRouter Batch API).
-- **DeepSeek V4-Pro** (`results/deepseek-v4-pro/final_test_deepseek-v4-pro.json`, `_dk.json`): OpenRouter sync API; the benchmark's prompts as system and user messages; provider-default reasoning and sampling; max output tokens 16000; SQL time limit 60 s plus one 300 s retry.
+- **DeepSeek V4-Pro** (`results/deepseek-v4-pro/final_test_deepseek-v4-pro.json`, `_dk.json`): OpenRouter sync API, snapshot 0813 served by DeepSeek; the benchmark's prompts as system and user messages; reasoning on (effort high); temperature 0 sent, which DeepSeek ignores when reasoning is on; max output tokens 64000; SQL time limit 60 s plus one 300 s retry; run 2026-12-27.
+- **DeepSeek V4.1-Flash** (`results/deepseek-v4.1-flash-1214/final_test_deepseek-v4.1-flash-1214.json`, `_dk.json`): OpenRouter sync API, snapshot 1214 served by DeepSeek; the benchmark's prompts as system and user messages; reasoning off; temperature 0 sent; max output tokens 4096; SQL time limit 60 s plus one 300 s retry.
 - **Qwen3-235B** (`results/qwen3-235b-a22b-2507/final_test_qwen3-235b-a22b-2507.json`, `_dk.json`): temperature 0 (top_p and top_k not sent); max output tokens 17000; OpenRouter sync API, DeepInfra only; the benchmark's prompts as system and user messages; SQL time limit 60 s plus one 300 s retry; run 2026-12-27.
 - **Gemma 2 9B** (`results/gemma-2-9b-it/final_test_gemma-2-9b-it.json`, `_dk.json`): local vLLM 0.26.0 on SLURM, bf16, temperature 0, max output tokens 512; SQL time limit 20 s.
 - **Llama 3.1 8B** (`results/llama-3.1-8b-instruct/final_test_llama-3.1-8b-instruct.json`, `_dk.json`): local vLLM 0.26.0 on SLURM, bf16, temperature 0, max output tokens 512, except the answers that reached 512 (8 SO, 4 DK): those were run again with 4096, and 5 SO and 3 DK still reach it; SQL time limit 20 s.
