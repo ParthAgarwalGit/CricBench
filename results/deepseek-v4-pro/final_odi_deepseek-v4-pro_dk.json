@@ -6,7 +6,7 @@
  "gold": "data/full_datasets/odi.json",
  "database": "odi.db (sha256 1e389b42...)",
  "metric": "EX = the query executes within the time limit. DMA = the answer contains the gold result: same rows in any order, every gold column present, extra columns and a different column order accepted, floats rounded to 2 decimals (scripts/dma_eval.py)",
- "setting": "OpenRouter model deepseek/deepseek-v4-pro-0813, served by DeepSeek (BYOK); reasoning effort high; temperature and top_p not sent (model defaults 1.0 and 1.0); max output tokens 64000; SQL time limit 20 s; run 2026-12-26",
+ "setting": "OpenRouter model deepseek/deepseek-v4-pro-0813, served by DeepSeek (BYOK); reasoning on (effort high); temperature not sent (default 1.0); top_p not sent (default 1.0); DeepSeek ignores both when reasoning is on; max output tokens 64000; SQL time limit 20 s; run 2026-12-26",
  "summary": {
   "n": 396,
   "EX": 99.75,

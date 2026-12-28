@@ -127,7 +127,8 @@ BIRD results live in [`results_bird/`](results_bird/README.md), apart from the C
 - Claude Sonnet 5.5's IPL score includes 135 answers whose SQL was taken from after an explanation; run as returned, as in
   the other formats, it would be 37.3.
 - DeepSeek V4-Pro ran with reasoning on (effort high) and up to 64,000 output tokens on every format. All DeepSeek V4.1-Flash
-  runs had reasoning off and a 4,096-token limit, so do not compare the two models directly.
+  runs had reasoning off, temperature 0 and a 4,096-token limit (16,000 for two answers that reached it), so do not compare the
+  two models directly.
 - Run settings differ between formats, so compare models within a column rather than across formats; see
   [`results/README.md`](results/README.md).
 
