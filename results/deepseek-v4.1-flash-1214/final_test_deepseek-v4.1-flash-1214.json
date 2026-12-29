@@ -9,8 +9,8 @@
  "setting": "OpenRouter model deepseek/deepseek-v4.1-flash-1214, served by DeepSeek (BYOK); reasoning off; temperature 0 sent; top_p not sent (default 1.0); max output tokens 4096; SQL time limit 60 s plus one 300 s retry; run 2026-12-24",
  "summary": {
   "n": 528,
-  "EX": 96.59,
-  "DMA": 21.97,
+  "EX": 96.97,
+  "DMA": 22.16,
   "by_language": {
    "english": {
     "EX": 97.73,
@@ -21,8 +21,8 @@
     "DMA": 18.18
    },
    "telugu": {
-    "EX": 96.21,
-    "DMA": 18.94
+    "EX": 97.73,
+    "DMA": 19.7
    },
    "punjabi": {
     "EX": 96.21,
@@ -350,8 +350,8 @@
    "question": "బ్రాయన్ లారా అతన 400వ పరుగు సంపాదించినప్పుడు నాన్ స్ట్రయికర్ ఎవరు?",
    "gold_sql": "SELECT p.player_name FROM (SELECT d.delivery_id, d.non_striker_id, SUM(d.runs_scored) OVER (PARTITION BY d.match_id, d.inning, d.striker_id ORDER BY d.delivery_id) cum FROM Deliveries d JOIN Players s ON s.player_id = d.striker_id WHERE s.player_name = 'BC Lara') t JOIN Players p ON p.player_id = t.non_striker_id WHERE t.cum >= 400 ORDER BY t.delivery_id LIMIT 1",
    "generated_sql": "SELECT p.player_name\nFROM Deliveries d\nJOIN Players p ON p.player_id = d.non_striker_id\nWHERE d.striker_id = (SELECT player_id FROM Players WHERE player_name = 'BC Lara')\n  AND d.wides = 0 AND d.noballs = 0\n  AND (\n    SELECT COALESCE(SUM(d2.runs_scored), 0)\n    FROM Deliveries d2\n    WHERE d2.match_id = d.match_id\n      AND d2.inning = d.inning\n      AND d2.striker_id = d.striker_id\n      AND d2.wides = 0 AND d2.noballs = 0\n      AND (d2.over_number < d.over_number OR (d2.over_number = d.over_number AND d2.ball_number <= d.ball_number))\n  ) >= 400\nORDER BY d.match_id, d.inning, d.over_number, d.ball_number\nLIMIT 1;",
-   "ex_correct": 0,
-   "dma": 0,
+   "ex_correct": 1,
+   "dma": 1,
    "truncated": false,
    "input_tokens": 901,
    "output_tokens": 216,
@@ -966,7 +966,7 @@
    "question": "ఆస్ట్రేలియా కి వ్యతిరేకంగా అన్నిటికన్నా కన్నా ఎక్కువ టెస్ట్ డక్కులు ఏ క్రీడాకారుడు దగ్గర ఉన్నాయి?",
    "gold_sql": "SELECT p.player_name, COUNT(*) ducks FROM Deliveries d JOIN Players p ON p.player_id = d.player_out_id LEFT JOIN (SELECT match_id, inning, striker_id, SUM(runs_scored) r FROM Deliveries GROUP BY 1,2,3) i ON i.match_id = d.match_id AND i.inning = d.inning AND i.striker_id = d.player_out_id WHERE d.bowling_team = 'Australia' AND COALESCE(i.r, 0) = 0 GROUP BY p.player_id ORDER BY ducks DESC LIMIT 1",
    "generated_sql": "SELECT p.player_name, COUNT(*) AS ducks\nFROM Deliveries d\nJOIN Matches m ON m.match_id = d.match_id\nJOIN Players p ON p.player_id = d.player_out_id\nWHERE m.gender = 'male'\n  AND m.team_type = 'international'\n  AND (m.team1 = 'Australia' OR m.team2 = 'Australia')\n  AND d.wicket_type = 'bowled'\n  AND d.runs_scored = 0\n  AND d.extra_runs = 0\n  AND d.wides = 0\n  AND d.noballs = 0\n  AND d.player_out_id IS NOT NULL\n  AND NOT EXISTS (\n      SELECT 1\n      FROM Deliveries d2\n      WHERE d2.match_id = d.match_id\n        AND d2.inning = d.inning\n        AND d2.batting_team = d.batting_team\n        AND d2.striker_id = d.player_out_id\n        AND (\n            d2.over_number < d.over_number\n            OR (d2.over_number = d.over_number AND d2.ball_number < d.ball_number)\n            OR (d2.over_number = d.over_number AND d2.ball_number = d.ball_number AND d2.delivery_id < d.delivery_id)\n        )\n        AND (d2.runs_scored > 0 OR d2.extra_runs > 0)\n  )\nGROUP BY p.player_id, p.player_name\nORDER BY ducks DESC\nLIMIT 1;",
-   "ex_correct": 0,
+   "ex_correct": 1,
    "dma": 0,
    "truncated": false,
    "input_tokens": 928,

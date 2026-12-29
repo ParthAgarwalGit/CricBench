@@ -8,7 +8,7 @@
  "metric": "EX = the query executes within the time limit. DMA = the answer contains the gold result: same rows in any order, every gold column present, extra columns and a different column order accepted, floats rounded to 2 decimals (scripts/dma_eval.py). SQL time limit 20 s. Each record's source says how it was scored: executed = its SQL was executed against the gold; stored = its saved SQL is cut at 500 characters, so it keeps the flags set at run time, which need exactly the gold's columns (a lower bound); unscorable = its saved SQL is cut and it has no usable flags, counted as not correct. reextracted = the response began with prose and the SQL was taken from its first SELECT/WITH line",
  "summary": {
   "n": 922,
-  "EX": 56.4,
+  "EX": 56.51,
   "DMA": 2.06,
   "by_language": {
    "english": {
@@ -23,7 +23,7 @@
    },
    "telugu": {
     "n": 220,
-    "EX": 55.45,
+    "EX": 55.91,
     "DMA": 2.73
    },
    "punjabi": {
@@ -7394,7 +7394,7 @@
    "question": "ప్లేయింగ్ 11 లో అతన డెబ్యూ మ్యాచ్లో అన్నిటికన్నా ఎక్కువ స్ట్రైక్ రేట్ ఉన్న 5 క్రీడాకార్లు ఎవరు (కనీసం 10 బంతులు)? క్రీడాకార్ల పేరు, టీం, స్కోర్, బంతులు మరియు సంవత్సరం రాయండి. ",
    "gold_sql": "SELECT player_name, team, opponent, player_score, balls_faced, season FROM ( WITH DebutMatches AS ( SELECT T1.\"player_id\", T1.\"match_id\", ROW_NUMBER() OVER (PARTITION BY T1.\"player_id\" ORDER BY T2.\"match_date\") AS rn FROM \"PlayerInMatch\" AS T1 JOIN \"Matches\" AS T2 ON T1.\"match_id\" = T2.\"match_id\" ), BattingStats AS ( SELECT \"match_id\", \"striker_id\", \"batting_team\", \"bowling_team\", SUM(\"runs_scored\") AS player_score, COUNT(CASE WHEN \"wides\" = 0 THEN 1 END) AS balls_faced, SUM(\"runs_scored\") * 100.0 / COUNT(CASE WHEN \"wides\" = 0 THEN 1 END) AS strike_rate FROM \"Deliveries\" WHERE \"inning\" <= 2 GROUP BY \"match_id\", \"striker_id\" ) SELECT T4.\"player_name\" AS player_name, T2.batting_team AS team, T2.bowling_team AS opponent, T2.player_score AS player_score, T2.balls_faced AS balls_faced, T3.\"season\" AS season, T2.strike_rate AS strike_rate FROM DebutMatches AS T1 JOIN BattingStats AS T2 ON T1.\"match_id\" = T2.\"match_id\" AND T1.\"player_id\" = T2.\"striker_id\" JOIN \"Matches\" AS T3 ON T1.\"match_id\" = T3.\"match_id\" JOIN \"Players\" AS T4 ON T1.\"player_id\" = T4.\"player_id\" WHERE T1.rn = 1 AND T2.balls_faced >= 10 ) ORDER BY strike_rate DESC LIMIT 5",
    "generated_sql": "SELECT p.player_name, pt.team_name, SUM(d.runs_scored) AS score, COUNT(CASE WHEN d.wides = 0 THEN 1 END) AS balls\nFROM Players p\nJOIN PlayerInMatch pt ON p.player_id = pt.player_id\nJOIN Deliveries d ON p.player_id = d.striker_id\nWHERE d.inning <= 2\nGROUP BY p.player_name, pt.team_name\nHAVING COUNT(CASE WHEN d.wides = 0 THEN 1 END) >= 10\nORDER BY (SUM(d.runs_scored) * 100.0 / NULLIF(COUNT(CASE WHEN d.wides = 0 THEN 1 END),0)) DESC\nLIMIT 5;",
-   "ex_correct": 0,
+   "ex_correct": 1,
    "dma": 0,
    "source": "executed",
    "reextracted": 0

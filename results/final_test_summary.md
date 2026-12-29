@@ -13,10 +13,10 @@ All numbers are on 132 base questions x 4 languages (English and code-mixed Hind
 | GPT-5.4 Mini | 96.4 | 10.8 | 95.5 | 35.4 | +24.6 [+18.8, +30.9] |
 | GPT-5.4 Mini, high reasoning | 99.8 | 36.4 | 99.8 | 61.6 | +25.2 [+18.4, +32.2] |
 | DeepSeek V4-Pro | 97.9 | 38.8 | 97.7 | 60.6 | +21.8 [+15.2, +28.4] |
-| DeepSeek V4.1-Flash | 96.6 | 22.0 | 96.2 | 51.1 | +29.2 [+22.7, +35.8] |
-| Qwen3-235B | 85.0 | 12.7 | 82.0 | 16.7 | +4.0 [+0.2, +7.6] |
-| Gemma 2 9B | 87.7 | 0.6 | 74.4 | 4.5 | +4.0 [+1.1, +7.4] |
-| Llama 3.1 8B | 76.1 | 1.3 | 76.3 | 6.1 | +4.7 [+2.3, +7.4] |
+| DeepSeek V4.1-Flash | 97.0 | 22.2 | 96.4 | 51.1 | +29.0 [+22.5, +35.6] |
+| Qwen3-235B | 85.2 | 12.7 | 82.2 | 16.7 | +4.0 [+0.2, +7.6] |
+| Gemma 2 9B | 88.1 | 0.6 | 74.4 | 4.5 | +4.0 [+1.1, +7.4] |
+| Llama 3.1 8B | 76.3 | 1.3 | 76.7 | 6.1 | +4.7 [+2.3, +7.4] |
 
 ## Agentic (GPT-6 Luna in text2sql-framework) vs single-shot
 
@@ -45,7 +45,7 @@ All numbers are on 132 base questions x 4 languages (English and code-mixed Hind
 | GPT-5.4 Mini, high reasoning | DK | 65.2 | 56.8 | 60.6 | 63.6 |
 | DeepSeek V4-Pro | SO | 37.9 | 39.4 | 40.9 | 37.1 |
 | DeepSeek V4-Pro | DK | 64.4 | 54.5 | 63.6 | 59.8 |
-| DeepSeek V4.1-Flash | SO | 24.2 | 18.2 | 26.5 | 18.9 |
+| DeepSeek V4.1-Flash | SO | 24.2 | 18.2 | 26.5 | 19.7 |
 | DeepSeek V4.1-Flash | DK | 53.8 | 52.3 | 48.5 | 50.0 |
 | Qwen3-235B | SO | 20.5 | 17.4 | 3.8 | 9.1 |
 | Qwen3-235B | DK | 17.4 | 17.4 | 14.4 | 17.4 |

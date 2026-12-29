@@ -26,13 +26,16 @@ column order are accepted.
 To check the scores, [`tools/rescore_results.py`](../tools/rescore_results.py) reruns the saved SQL against the pinned
 databases, and [`tools/update_tables.py`](../tools/update_tables.py) compares the published tables with these files.
 
+- **Answers close to the time limit** can pass or fail depending on the machine. An answer counts as executed when it
+  finished under the limit in five runs on its own on SQLite 3.55.0; `tools/rescore_results.py` keeps a saved verdict
+  that only times out on a slower machine.
 - **Settings differ between formats**, so compare models within a format. The `setting` field lists what was recorded for
   each run.
 - **IPL files** have two more fields per record. `source` says whether the score comes from running the SQL (`executed`)
   or, for SQL that was saved in shortened form, from the score set at run time (`stored`) or counts as wrong
   (`unscorable`). `reextracted` marks answers that began with prose, where the SQL starts at the first `SELECT` or `WITH`
   line. This applies to IPL only; the other formats run such an answer as it is, and it fails. It matters for Claude
-  Sonnet 5.5, where 135 answers are marked: its IPL score is 43.3 with this step and 37.3 without it.
+  Sonnet 5.5, where 136 answers are marked: its IPL score is 43.3 with this step and 37.3 without it.
 - **Gemma 2 9B and Llama 3.1 8B** ran with a limit of 512 output tokens on every format. The answers that reached it
   were rerun with 4096; each file's `setting` (`condition_meaning` in IPL) says how many. On Test, ODI and T20I,
   `truncated` marks the 23 that still reach 4096. The IPL files have no token counts; the IPL SO files say how many
@@ -53,7 +56,8 @@ databases, and [`tools/update_tables.py`](../tools/update_tables.py) compares th
   4,096 limit (IPL DK question 126, Telugu variant 1, and ODI SO question 87, English) and were rerun with 16,000; no answer of
   either model is cut off now. The IPL files of both have no `source` or `reextracted` field, because every answer was run as
   returned.
-- **Qwen3-235B on IPL** has 895 of the 922 instances. The 27 missing ones are the third Hindi and Telugu variants.
+- **Qwen3-235B on IPL** has 895 of the 922 instances, and its scores are over those 895. The 27 missing ones are the third
+  Hindi and Telugu variants (25 Hindi, 2 Telugu), which were never sent to the model; they need a rerun.
 
 ## BIRD
 

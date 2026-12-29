@@ -9,7 +9,7 @@
  "setting": "local vLLM on SLURM, temperature 0, max output tokens 512, except the 1 answer that reached 512: it was rerun on 2026-12-25 with 4096; the others ended under 512, so at temperature 0 a higher limit leaves them as they were; SQL time limit 20 s",
  "summary": {
   "n": 416,
-  "EX": 53.85,
+  "EX": 54.33,
   "DMA": 1.44,
   "by_language": {
    "english": {
@@ -17,7 +17,7 @@
     "DMA": 2.88
    },
    "hindi": {
-    "EX": 54.81,
+    "EX": 55.77,
     "DMA": 0.0
    },
    "telugu": {
@@ -25,7 +25,7 @@
     "DMA": 0.0
    },
    "punjabi": {
-    "EX": 50.0,
+    "EX": 50.96,
     "DMA": 2.88
    }
   },
@@ -4872,7 +4872,7 @@
    "question": "T20Is में 1000 से अधिक रन बनाने और 50 से अधिक विकेट लेने वाले खिलाड़ी कौन हैं?",
    "gold_sql": "WITH cb AS (SELECT striker_id, SUM(runs_scored) AS career_runs FROM Deliveries GROUP BY striker_id), cw AS (SELECT bowler_id, COUNT(CASE WHEN player_out_id IS NOT NULL AND wicket_type NOT IN ('run out', 'retired hurt', 'retired out', 'obstructing the field') THEN 1 END) AS career_wickets FROM Deliveries GROUP BY bowler_id) SELECT p.player_name, cb.career_runs, cw.career_wickets FROM cb JOIN cw ON cb.striker_id = cw.bowler_id JOIN Players p ON cb.striker_id = p.player_id WHERE cb.career_runs >= 1000 AND cw.career_wickets >= 50 ORDER BY cb.career_runs DESC;",
    "generated_sql": "SELECT p.player_name\nFROM Players p\nJOIN Deliveries d ON p.player_id = d.striker_id\nGROUP BY p.player_name\nHAVING SUM(d.runs_scored) > 1000 AND (SELECT COUNT(*) FROM Deliveries x WHERE x.player_out_id = p.player_id) > 50;",
-   "ex_correct": 0,
+   "ex_correct": 1,
    "dma": 0,
    "truncated": false,
    "input_tokens": 3439,
@@ -4900,7 +4900,7 @@
    "question": "T20Is ਵਿੱਚ 1000 ਤੋਂ ਵੱਧ ਰਨ ਬਣਾਉਣ ਅਤੇ 50 ਤੋਂ ਵੱਧ ਵਿਕਟਾਂ ਲੈਣ ਵਾਲੇ ਖਿਡਾਰੀ ਕਿਹੜੇ ਹਨ?",
    "gold_sql": "WITH cb AS (SELECT striker_id, SUM(runs_scored) AS career_runs FROM Deliveries GROUP BY striker_id), cw AS (SELECT bowler_id, COUNT(CASE WHEN player_out_id IS NOT NULL AND wicket_type NOT IN ('run out', 'retired hurt', 'retired out', 'obstructing the field') THEN 1 END) AS career_wickets FROM Deliveries GROUP BY bowler_id) SELECT p.player_name, cb.career_runs, cw.career_wickets FROM cb JOIN cw ON cb.striker_id = cw.bowler_id JOIN Players p ON cb.striker_id = p.player_id WHERE cb.career_runs >= 1000 AND cw.career_wickets >= 50 ORDER BY cb.career_runs DESC;",
    "generated_sql": "SELECT p.player_name\nFROM Players p\nJOIN Deliveries d ON p.player_id = d.striker_id\nGROUP BY p.player_name\nHAVING SUM(d.runs_scored) > 1000 AND (SELECT COUNT(*) FROM Deliveries x WHERE x.player_out_id = p.player_id) > 50;",
-   "ex_correct": 0,
+   "ex_correct": 1,
    "dma": 0,
    "truncated": false,
    "input_tokens": 3461,

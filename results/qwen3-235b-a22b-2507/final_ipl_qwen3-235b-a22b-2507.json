@@ -8,12 +8,12 @@
  "metric": "EX = the query executes within the time limit. DMA = the answer contains the gold result: same rows in any order, every gold column present, extra columns and a different column order accepted, floats rounded to 2 decimals (scripts/dma_eval.py). SQL time limit 20 s. Each record's source says how it was scored: executed = its SQL was executed against the gold; stored = its saved SQL is cut at 500 characters, so it keeps the flags set at run time, which need exactly the gold's columns (a lower bound); unscorable = its saved SQL is cut and it has no usable flags, counted as not correct. reextracted = the response began with prose and the SQL was taken from its first SELECT/WITH line",
  "summary": {
   "n": 895,
-  "EX": 91.51,
+  "EX": 91.62,
   "DMA": 6.15,
   "by_language": {
    "english": {
     "n": 200,
-    "EX": 92.0,
+    "EX": 92.5,
     "DMA": 6.0
    },
    "hindi": {
@@ -32,20 +32,14 @@
     "DMA": 8.0
    }
   },
-  "rows_executed": 894,
+  "rows_executed": 895,
   "rows_stored_score": 0,
-  "rows_unscorable": 1,
+  "rows_unscorable": 0,
   "rows_sql_reextracted": 0,
   "duplicates": 0,
-  "DMA_is_lower_bound": true
+  "DMA_is_lower_bound": false
  },
- "unscorable_rows": [
-  [
-   75,
-   "english",
-   1
-  ]
- ],
+ "unscorable_rows": [],
  "records": [
   {
    "base_question_id": 0,
@@ -4436,9 +4430,9 @@
    "question": "kl rahul record against mumbai.list his total runs strike rate and average.",
    "gold_sql": "WITH k AS (SELECT player_id FROM Players WHERE player_name LIKE 'KL Rahul%')\nSELECT SUM(CASE WHEN d.striker_id = k.player_id THEN d.runs_scored ELSE 0 END) AS total_runs,\n       SUM(CASE WHEN d.striker_id = k.player_id THEN d.runs_scored ELSE 0 END) * 100.0\n         / NULLIF(COUNT(CASE WHEN d.striker_id = k.player_id AND d.wides = 0 THEN 1 END), 0) AS strike_rate,\n       SUM(CASE WHEN d.striker_id = k.player_id THEN d.runs_scored ELSE 0 END) * 1.0\n         / NULLIF(COUNT(CASE WHEN d.player_out_id = k.player_id AND d.wicket_type <> 'retired hurt' THEN 1 END), 0) AS batting_average\nFROM Deliveries d CROSS JOIN k\nWHERE d.bowling_team = 'Mumbai Indians' AND d.inning <= 2\n  AND (d.striker_id = k.player_id OR d.player_out_id = k.player_id)",
    "generated_sql": "SELECT \n    SUM(d.runs_scored) AS total_runs,\n    CAST(SUM(d.runs_scored) AS FLOAT) * 100 / COUNT(d.delivery_id) AS strike_rate,\n    CAST(SUM(d.runs_scored) AS FLOAT) / COUNT(CASE WHEN d.wicket_type IS NOT NULL AND d.striker_id = p.player_id THEN 1 END) AS average\nFROM Players p\nJOIN Deliveries d ON p.player_id = d.striker_id\nJOIN Matches m ON d.match_id = m.match_id\nWHERE p.player_name = 'KL Rahul'\n  AND (m.team1 = 'Mumbai Indians' OR m.team2 = 'Mumbai Indians')\n  AND d.wicket_type IS NOT NULL;",
-   "ex_correct": 0,
+   "ex_correct": 1,
    "dma": 0,
-   "source": "unscorable",
+   "source": "executed",
    "reextracted": 0
   },
   {

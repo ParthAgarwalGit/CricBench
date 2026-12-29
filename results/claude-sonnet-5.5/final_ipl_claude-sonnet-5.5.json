@@ -8,7 +8,7 @@
  "metric": "EX = the query executes within the time limit. DMA = the answer contains the gold result: same rows in any order, every gold column present, extra columns and a different column order accepted, floats rounded to 2 decimals (scripts/dma_eval.py). SQL time limit 20 s. Each record's source says how it was scored: executed = its SQL was executed against the gold; stored = its saved SQL is cut at 500 characters, so it keeps the flags set at run time, which need exactly the gold's columns (a lower bound); unscorable = its saved SQL is cut and it has no usable flags, counted as not correct. reextracted = the response began with prose and the SQL was taken from its first SELECT/WITH line",
  "summary": {
   "n": 922,
-  "EX": 94.36,
+  "EX": 94.47,
   "DMA": 43.28,
   "by_language": {
    "english": {
@@ -23,7 +23,7 @@
    },
    "telugu": {
     "n": 220,
-    "EX": 95.45,
+    "EX": 95.91,
     "DMA": 39.09
    },
    "punjabi": {
@@ -32,12 +32,12 @@
     "DMA": 43.5
    }
   },
-  "rows_executed": 920,
-  "rows_stored_score": 2,
+  "rows_executed": 922,
+  "rows_stored_score": 0,
   "rows_unscorable": 0,
-  "rows_sql_reextracted": 135,
+  "rows_sql_reextracted": 136,
   "duplicates": 0,
-  "DMA_is_lower_bound": true
+  "DMA_is_lower_bound": false
  },
  "unscorable_rows": [],
  "records": [
@@ -763,11 +763,11 @@
    "difficulty": "Medium",
    "question": "IPL ప్లేఆఫ్స్‌్‌్‌లో పరుగులు తేడాతో అన్నిటి కన్నా తక్కువ విజయాలు రాయండి.",
    "gold_sql": "SELECT \"team1\", \"team2\", \"match_winner\", \"result_margin\" FROM \"Matches\" WHERE \"stage\" != 'Group' AND \"result_type\" = 'runs' ORDER BY \"result_margin\" ASC LIMIT 5",
-   "generated_sql": "Interpretation: the question asks, in IPL playoffs, for the smallest win by runs (the lowest-margin win). I'll return the playoff matches won by runs with the minimum margin.\n\nSELECT match_id, season, match_date, team1, team2, match_winner, result_type, result_margin\nFROM Matches\nWHERE stage <> 'Group'\n  AND result_type = 'runs'\n  AND result_margin = (\n    SELECT MIN(result_margin)\n    FROM Matches\n    WHERE stage <> 'Group'\n      AND result_type = 'runs'\n      AND result_margin IS NOT NULL\n  );",
-   "ex_correct": 0,
+   "generated_sql": "SELECT match_id, season, match_date, team1, team2, match_winner, result_type, result_margin\nFROM Matches\nWHERE stage <> 'Group'\n  AND result_type = 'runs'\n  AND result_margin = (\n    SELECT MIN(result_margin)\n    FROM Matches\n    WHERE stage <> 'Group'\n      AND result_type = 'runs'\n      AND result_margin IS NOT NULL\n  );",
+   "ex_correct": 1,
    "dma": 0,
-   "source": "stored",
-   "reextracted": 0
+   "source": "executed",
+   "reextracted": 1
   },
   {
    "base_question_id": 11,
@@ -8579,7 +8579,7 @@
    "generated_sql": "SELECT d.match_id, m.season, m.match_date, d.inning, d.over_number, d.striker_id, p.player_name, d.bowler_id, b.player_name AS bowler_name, COUNT(*) AS sixes\nFROM Deliveries d\nJOIN Matches m ON m.match_id = d.match_id\nJOIN Players p ON p.player_id = d.striker_id\nJOIN Players b ON b.player_id = d.bowler_id\nWHERE d.runs_scored = 6\n  AND d.wides = 0\nGROUP BY d.match_id, d.inning, d.over_number, d.striker_id, d.bowler_id\nHAVING COUNT(*) = 5\nORDER BY m.match_date, d.match_id, d.inning, d.over_number;",
    "ex_correct": 1,
    "dma": 0,
-   "source": "stored",
+   "source": "executed",
    "reextracted": 0
   },
   {

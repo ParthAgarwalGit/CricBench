@@ -8,7 +8,7 @@
  "setting": "local vLLM 0.26.0 on SLURM, bf16, temperature 0, max output tokens 512, except the 8 answers that reached 512: those were run again with 4096 (5 still reached it); the others ended under 512, so at temperature 0 a higher limit leaves them as they were; SQL time limit 20 s; rerun 2026-12-26 (replaces an earlier run whose generation settings were not recorded)",
  "summary": {
   "n": 528,
-  "EX": 76.14,
+  "EX": 76.33,
   "DMA": 1.33,
   "by_language": {
    "english": {
@@ -20,7 +20,7 @@
     "DMA": 0.76
    },
    "punjabi": {
-    "EX": 75.0,
+    "EX": 75.76,
     "DMA": 0.76
    },
    "telugu": {
@@ -2395,7 +2395,7 @@
    "question": "ਉਨ੍ਹਾਂ ਖਿਡਾਰੀਆਂ ਦੀ ਸੂਚੀ ਬਣਾਓ ਜਿਨ੍ਹਾਂ ਨੇ ਇੱਕ ਲੜੀ ਵਿੱਚ 10 ਕੈਚ ਲਏ ਹਨ।",
    "gold_sql": "SELECT p.player_name, m.series_name, COUNT(*) catches FROM FielderDismissals fd JOIN Players p ON fd.fielder_id = p.player_id JOIN Deliveries d ON fd.delivery_id = d.delivery_id JOIN Matches m ON d.match_id = m.match_id WHERE d.wicket_type = 'caught' GROUP BY p.player_id, m.series_name, m.season HAVING catches >= 10",
    "generated_sql": "SELECT P.player_name \nFROM Players P \nJOIN FielderDismissals FD ON P.player_id = FD.fielder_id \nJOIN Deliveries D ON FD.delivery_id = D.delivery_id \nWHERE D.match_id IN (SELECT match_id FROM PlayerInMatch WHERE team_name = (SELECT team1 FROM Matches WHERE series_name = 'Border-Gavaskar Trophy')) \nAND D.wides = 0 AND D.noballs = 0 \nAND FD.fielder_id IN (SELECT fielder_id FROM FielderDismissals WHERE wicket_type IN ('caught', 'stumped', 'lbw', 'hit wicket')) \nGROUP BY P.player_id \nHAVING COUNT(DISTINCT D.delivery_id) = 10",
-   "ex_correct": 0,
+   "ex_correct": 1,
    "dma": 0,
    "truncated": false
   },
