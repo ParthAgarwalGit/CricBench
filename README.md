@@ -17,7 +17,7 @@ schema, no formulas or few-shot examples) and **schema+domain-knowledge (DK)** p
 
 > **Key finding.** Frontier models almost always write SQL that runs (at least 94% of queries in every run), but even the best run returns the right data for
 > only 72.9% of instances (GPT-6 Luna, agentic with domain knowledge on Test). No single model is best on every format. A compact domain-knowledge prompt raised accuracy in
-> 42 of the 43 model-format pairs with final results for both (the exception is the GPT-6 Luna agent on ODI), but a large domain-reasoning gap remains.
+> 43 of the 44 model-format pairs with final results for both (the exception is the GPT-6 Luna agent on ODI), but a large domain-reasoning gap remains.
 
 ---
 
@@ -117,13 +117,14 @@ BIRD results live in [`results_bird/`](results_bird/README.md), apart from the C
 | DeepSeek V4.1-Flash | 22.0 | 51.1 | 8.8 | 21.5 | 24.0 | 33.9 | 9.9 | 35.0 |
 | Claude Haiku 4.5 | 16.9 | 44.5 | 7.1 | 20.7 | 7.2 | 23.8 | 8.0 | – |
 | GPT-5.4 Mini | 10.8 | 35.4 | 3.0 | 18.4 | 33.9 | 48.3 | ≥13.3 | – |
-| GPT-5.4 Mini, high reasoning | 36.4 | 61.6 | 18.7 | 29.8 | 50.2 | 63.7 | – | – |
+| GPT-5.4 Mini, high reasoning | 36.4 | 61.6 | 18.7 | 29.8 | 50.2 | 63.7 | 28.7 | 55.6 |
 | Qwen3-235B | 12.7 | 16.7 | 4.8 | 8.6 | 9.9 | 13.5 | 6.1 | – |
 | Gemma 2 9B | 0.6 | 4.5 | 0.3 | 3.8 | 0.2 | 1.4 | 0.4 | 2.1 |
 | Llama 3.1 8B | 1.3 | 6.1 | 0.0 | 1.8 | 0.0 | 1.9 | 0.1 | 1.8 |
 
 - Confidence intervals and execution accuracy for Test are in [`results/final_test_summary.md`](results/final_test_summary.md).
-- GPT-5.4 Mini's IPL score is a minimum, because many of its saved queries are cut off and cannot be executed.
+- GPT-5.4 Mini's IPL score is a minimum, because many of its saved queries are cut off and cannot be executed. This does not
+  apply to its high-reasoning IPL runs, where every query was saved in full.
 - Claude Sonnet 5.5's IPL score includes 135 answers whose SQL was taken from after an explanation; run as returned, as in
   the other formats, it would be 37.3.
 - DeepSeek V4-Pro ran with reasoning on (effort high) and up to 64,000 output tokens on every format. All DeepSeek V4.1-Flash
