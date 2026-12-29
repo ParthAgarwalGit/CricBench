@@ -65,6 +65,22 @@ class RescoreResults(unittest.TestCase):
             self.assertEqual((fixed["summary"]["EX"], fixed["summary"]["DMA"]), (75.0, 50.0))
             self.assertIn("0 verdicts differ", self.rescore(folder))
 
+    def test_left_out_and_unexecuted_answers_are_reported(self):
+        expected = {(0, "english", 1), (0, "hindi", 1), (0, "hindi", 2), (0, "telugu", 1)}
+        records = [{"base_question_id": 0, "language": lang, "variant_num": v, "gold_sql": GOLD,
+                    "ex_correct": 1, "dma": 1, "source": source}
+                   for lang, v, source in (("english", None, "executed"), ("hindi", 1, "executed"),
+                                           ("telugu", 1, "stored"))]
+        scores = rescore_results.summary_scores(records)
+        data = {"summary": {"n": 3, **scores.pop(None), "by_language": scores}, "records": records}
+        self.assertEqual(rescore_results.file_problems(data, {0: GOLD}, expected),
+                         ["1 of 4 instances missing: 0 hindi 2", "1 answers not executed (source stored or unscorable)"])
+        data["records"].append({**records[1], "variant_num": 2, "source": "executed"})
+        data["records"][2]["source"] = "executed"
+        data["summary"]["n"] = 4
+        data["summary"].update(rescore_results.summary_scores(data["records"])[None])
+        self.assertEqual(rescore_results.file_problems(data, {0: GOLD}, expected), [])
+
 
 class UpdateTables(unittest.TestCase):
     def test_published_tables_match_the_result_files(self):
