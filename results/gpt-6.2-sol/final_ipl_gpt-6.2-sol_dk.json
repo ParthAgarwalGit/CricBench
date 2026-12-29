@@ -9,7 +9,7 @@
  "setting": "reasoning effort medium; max output tokens 4096 (reasoning included); longest answer 941 tokens, none cut off; OpenRouter Batch API; the benchmark's prompts; SQL time limit 20 s; run 2026-12-29.",
  "summary": {
   "n": 922,
-  "EX": 99.46,
+  "EX": 99.57,
   "DMA": 62.58,
   "by_language": {
    "english": {
@@ -24,7 +24,7 @@
    },
    "telugu": {
     "n": 220,
-    "EX": 99.09,
+    "EX": 99.55,
     "DMA": 55.45
    },
    "punjabi": {
@@ -11360,7 +11360,7 @@
    "question": "IPL లో ఒక టీముకి వ్యతిరేకంగా 50 కన్నా ఎక్కువ సిక్సులు కొట్టిన అన్నీ క్రీడాకారులు రాయండి.",
    "gold_sql": "SELECT T2.\"player_name\", CASE WHEN T1.\"bowling_team\" IN ('Delhi Daredevils', 'Delhi Capitals') THEN 'Delhi Capitals' WHEN T1.\"bowling_team\" IN ('Kings XI Punjab', 'Punjab Kings') THEN 'Punjab Kings' WHEN T1.\"bowling_team\" IN ('Sunrisers Hyderabad') THEN 'Sunrisers Hyderabad' WHEN T1.\"bowling_team\" IN ('Rising Pune Supergiant', 'Rising Pune Supergiants') THEN 'Rising Pune Supergiant' WHEN T1.\"bowling_team\" IN ('Royal Challengers Bangalore', 'Royal Challengers Bengaluru') THEN 'Royal Challengers Bengaluru' ELSE T1.\"bowling_team\" END AS \"opponent_team\", COUNT(T1.\"delivery_id\") AS \"total_sixes\" FROM Deliveries AS T1 INNER JOIN Players AS T2 ON T1.\"striker_id\" = T2.\"player_id\" WHERE T1.\"runs_scored\" = 6 GROUP BY T2.\"player_name\", \"opponent_team\" HAVING COUNT(T1.\"delivery_id\") >= 50 ORDER BY \"total_sixes\" DESC",
    "generated_sql": "SELECT p.player_name\nFROM Players AS p\nWHERE EXISTS (\n    SELECT 1\n    FROM Deliveries AS d\n    WHERE d.striker_id = p.player_id\n      AND d.inning <= 2\n      AND d.runs_scored = 6\n    GROUP BY d.bowling_team\n    HAVING COUNT(*) > 50\n)\nORDER BY p.player_name, p.player_id;",
-   "ex_correct": 0,
+   "ex_correct": 1,
    "dma": 0,
    "source": "executed",
    "reextracted": 0,

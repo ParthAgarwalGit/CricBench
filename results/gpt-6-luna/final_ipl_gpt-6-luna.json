@@ -9,7 +9,7 @@
  "setting": "reasoning effort medium; max output tokens 16000 (reasoning included); OpenRouter Batch API; the benchmark's prompts; SQL time limit 20 s; run 2026-12-27 to 2026-12-28.",
  "summary": {
   "n": 922,
-  "EX": 98.7,
+  "EX": 98.92,
   "DMA": 30.48,
   "by_language": {
    "english": {
@@ -19,12 +19,12 @@
    },
    "hindi": {
     "n": 302,
-    "EX": 97.68,
+    "EX": 98.01,
     "DMA": 32.78
    },
    "telugu": {
     "n": 220,
-    "EX": 99.09,
+    "EX": 99.55,
     "DMA": 24.09
    },
    "punjabi": {
@@ -2418,7 +2418,7 @@
    "question": "IPL प्लेऑफ़ में MI की सबसे बड़ी ओपनिंग साझेदारियाँ दिखाओ।",
    "gold_sql": "WITH MI_Playoff_Innings AS (\n  SELECT DISTINCT\n    T1.match_id,\n    T2.inning\n  FROM Matches AS T1\n  INNER JOIN Deliveries AS T2\n    ON T1.match_id = T2.match_id\n  WHERE\n    T1.stage <> 'Group' AND T2.batting_team = 'Mumbai Indians'\n), First_Wicket_Deliveries AS (\n  SELECT\n    match_id,\n    inning,\n    MIN(delivery_id) AS first_wicket_delivery\n  FROM Deliveries\n  WHERE\n    player_out_id IS NOT NULL\n  GROUP BY\n    match_id,\n    inning\n), Opening_Partnerships AS (\n  SELECT\n    T1.match_id,\n    T1.inning,\n    SUM(T3.runs_scored + T3.extra_runs) AS partnership_runs\n  FROM MI_Playoff_Innings AS T1\n  LEFT JOIN First_Wicket_Deliveries AS T2\n    ON T1.match_id = T2.match_id AND T1.inning = T2.inning\n  INNER JOIN Deliveries AS T3\n    ON T1.match_id = T3.match_id AND T1.inning = T3.inning\n  WHERE\n    T3.delivery_id < T2.first_wicket_delivery OR T2.first_wicket_delivery IS NULL\n  GROUP BY\n    T1.match_id,\n    T1.inning\n), Opening_Batsmen AS (\n  SELECT\n    match_id,\n    inning,\n    striker_id,\n    non_striker_id\n  FROM Deliveries\n  WHERE\n    over_number = 0 AND ball_number = 1\n)\nSELECT\n  p1.player_name AS \"Batsman 1\",\n  p2.player_name AS \"Batsman 2\",\n  op.partnership_runs AS \"Partnership Runs\",\n  CASE WHEN m.team1 = 'Mumbai Indians' THEN m.team2 ELSE m.team1 END AS \"Opponent\",\n  m.match_date AS \"Match Date\"\nFROM Opening_Partnerships AS op\nINNER JOIN Opening_Batsmen AS ob\n  ON op.match_id = ob.match_id AND op.inning = ob.inning\nINNER JOIN Matches AS m\n  ON op.match_id = m.match_id\nINNER JOIN Players AS p1\n  ON ob.striker_id = p1.player_id\nINNER JOIN Players AS p2\n  ON ob.non_striker_id = p2.player_id\nORDER BY\n  \"Partnership Runs\" DESC\nLIMIT 5;",
    "generated_sql": "WITH playoff_innings AS (\n    SELECT\n        m.match_id,\n        m.season,\n        m.match_date,\n        m.stage,\n        d.inning,\n        d.batting_team,\n        d.bowling_team\n    FROM Matches AS m\n    JOIN Deliveries AS d ON d.match_id = m.match_id\n    WHERE d.batting_team IN ('MI', 'Mumbai Indians')\n      AND (\n          LOWER(COALESCE(m.stage, '')) LIKE '%qualif%'\n          OR LOWER(COALESCE(m.stage, '')) LIKE '%eliminat%'\n          OR LOWER(COALESCE(m.stage, '')) LIKE '%final%'\n          OR LOWER(COALESCE(m.stage, '')) LIKE '%playoff%'\n      )\n    GROUP BY m.match_id, d.inning\n),\nfirst_deliveries AS (\n    SELECT\n        d.match_id,\n        d.inning,\n        d.striker_id,\n        d.non_striker_id,\n        ROW_NUMBER() OVER (\n            PARTITION BY d.match_id, d.inning\n            ORDER BY d.delivery_id\n        ) AS rn\n    FROM Deliveries AS d\n),\nopening_pairs AS (\n    SELECT\n        match_id,\n        inning,\n        striker_id AS opener1_id,\n        non_striker_id AS opener2_id\n    FROM first_deliveries\n    WHERE rn = 1\n)\nSELECT\n    pi.match_id,\n    pi.season,\n    pi.match_date,\n    pi.stage,\n    pi.inning,\n    pi.bowling_team AS opponent,\n    p1.player_name AS opener1,\n    p2.player_name AS opener2,\n    SUM(d.runs_scored + d.extra_runs) AS partnership_runs\nFROM playoff_innings AS pi\nJOIN opening_pairs AS op\n  ON op.match_id = pi.match_id\n AND op.inning = pi.inning\nJOIN Deliveries AS d\n  ON d.match_id = pi.match_id\n AND d.inning = pi.inning\n AND d.delivery_id <= COALESCE(\n     (\n         SELECT MIN(w.delivery_id)\n         FROM Deliveries AS w\n         WHERE w.match_id = pi.match_id\n           AND w.inning = pi.inning\n           AND w.player_out_id IS NOT NULL\n     ),\n     (\n         SELECT MAX(last_delivery.delivery_id)\n         FROM Deliveries AS last_delivery\n         WHERE last_delivery.match_id = pi.match_id\n           AND last_delivery.inning = pi.inning\n     )\n )\nJOIN Players AS p1 ON p1.player_id = op.opener1_id\nJOIN Players AS p2 ON p2.player_id = op.opener2_id\nGROUP BY\n    pi.match_id,\n    pi.season,\n    pi.match_date,\n    pi.stage,\n    pi.inning,\n    pi.bowling_team,\n    p1.player_name,\n    p2.player_name\nORDER BY partnership_runs DESC, pi.season, pi.match_date;",
-   "ex_correct": 0,
+   "ex_correct": 1,
    "dma": 0,
    "source": "executed",
    "reextracted": 0,
@@ -9728,7 +9728,7 @@
    "question": "ఏ ఉదాహరణాలలో ఒక టీం యొక్క ఇద్దరు ఓపెనర్లు ఏ పరుగులు సంపాదిచ్చలేకపోయారు? టీం, ఓపెనర్స్ మరియు సంవత్సరం రాయండి. ",
    "gold_sql": "WITH first_ball AS (\n  SELECT match_id, inning, MIN(delivery_id) AS fid FROM Deliveries WHERE inning <= 2 GROUP BY match_id, inning),\nopeners AS (\n  SELECT d.match_id, d.inning, d.batting_team, d.striker_id AS o1, d.non_striker_id AS o2\n  FROM Deliveries d JOIN first_ball f ON d.delivery_id = f.fid),\nruns AS (\n  SELECT match_id, inning, striker_id, SUM(runs_scored) AS r FROM Deliveries WHERE inning <= 2 GROUP BY match_id, inning, striker_id),\nouts AS (\n  SELECT DISTINCT match_id, inning, player_out_id FROM Deliveries\n  WHERE inning <= 2 AND player_out_id IS NOT NULL AND wicket_type <> 'retired hurt')\nSELECT m.season, o.batting_team, p1.player_name, p2.player_name\nFROM openers o JOIN Matches m ON m.match_id = o.match_id\nJOIN Players p1 ON p1.player_id = o.o1 JOIN Players p2 ON p2.player_id = o.o2\nLEFT JOIN runs r1 ON r1.match_id = o.match_id AND r1.inning = o.inning AND r1.striker_id = o.o1\nLEFT JOIN runs r2 ON r2.match_id = o.match_id AND r2.inning = o.inning AND r2.striker_id = o.o2\nWHERE COALESCE(r1.r, 0) = 0 AND COALESCE(r2.r, 0) = 0\n  AND EXISTS (SELECT 1 FROM outs x WHERE x.match_id = o.match_id AND x.inning = o.inning AND x.player_out_id = o.o1)\n  AND EXISTS (SELECT 1 FROM outs x WHERE x.match_id = o.match_id AND x.inning = o.inning AND x.player_out_id = o.o2)\nORDER BY m.match_date",
    "generated_sql": "WITH ranked_deliveries AS (\n    SELECT\n        match_id,\n        inning,\n        batting_team,\n        striker_id,\n        non_striker_id,\n        ROW_NUMBER() OVER (\n            PARTITION BY match_id, inning\n            ORDER BY over_number, delivery_id\n        ) AS rn\n    FROM Deliveries\n),\nopeners AS (\n    SELECT\n        match_id,\n        inning,\n        batting_team,\n        striker_id AS opener1_id,\n        non_striker_id AS opener2_id\n    FROM ranked_deliveries\n    WHERE rn = 1\n)\nSELECT\n    o.batting_team AS team,\n    p1.player_name AS opener1,\n    p2.player_name AS opener2,\n    m.season AS year\nFROM openers AS o\nJOIN Matches AS m ON m.match_id = o.match_id\nJOIN Players AS p1 ON p1.player_id = o.opener1_id\nJOIN Players AS p2 ON p2.player_id = o.opener2_id\nWHERE NOT EXISTS (\n    SELECT 1\n    FROM Deliveries AS d\n    WHERE d.match_id = o.match_id\n      AND d.inning = o.inning\n      AND d.batting_team = o.batting_team\n      AND d.striker_id = o.opener1_id\n      AND d.runs_scored <> 0\n)\nAND NOT EXISTS (\n    SELECT 1\n    FROM Deliveries AS d\n    WHERE d.match_id = o.match_id\n      AND d.inning = o.inning\n      AND d.batting_team = o.batting_team\n      AND d.striker_id = o.opener2_id\n      AND d.runs_scored <> 0\n);",
-   "ex_correct": 0,
+   "ex_correct": 1,
    "dma": 0,
    "source": "executed",
    "reextracted": 0,

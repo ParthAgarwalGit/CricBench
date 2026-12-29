@@ -9,13 +9,13 @@
  "setting": "reasoning effort medium; max output tokens 4096 (reasoning included); longest answer 1080 tokens, none cut off; OpenRouter Batch API; the benchmark's prompts; SQL time limit 20 s; run 2026-12-27.",
  "summary": {
   "n": 922,
-  "EX": 98.81,
-  "DMA": 46.85,
+  "EX": 98.92,
+  "DMA": 46.96,
   "by_language": {
    "english": {
     "n": 200,
-    "EX": 98.5,
-    "DMA": 49.5
+    "EX": 99.0,
+    "DMA": 50.0
    },
    "hindi": {
     "n": 302,
@@ -1160,8 +1160,8 @@
    "question": "List the matches in which bumrah went wicketless.",
    "gold_sql": "SELECT m.venue, m.match_date FROM Matches m WHERE m.match_id IN (SELECT d.match_id FROM Deliveries d JOIN Players p ON p.player_id=d.bowler_id WHERE p.player_name='JJ Bumrah' AND d.inning <= 2 GROUP BY d.match_id HAVING SUM(CASE WHEN d.wicket_type IS NOT NULL AND d.wicket_type NOT IN ('run out','retired hurt','retired out','obstructing the field') THEN 1 ELSE 0 END) = 0) ORDER BY m.match_date DESC",
    "generated_sql": "SELECT m.match_id, m.season, m.match_date, m.team1, m.team2, m.venue\nFROM Matches AS m\nWHERE EXISTS (\n    SELECT 1\n    FROM Deliveries AS d\n    JOIN Players AS p ON p.player_id = d.bowler_id\n    WHERE d.match_id = m.match_id\n      AND LOWER(TRIM(p.player_name)) LIKE '%bumrah'\n    GROUP BY d.bowler_id\n    HAVING SUM(\n        CASE\n            WHEN LOWER(TRIM(d.wicket_type)) NOT IN (\n                '', 'run out', 'retired hurt', 'obstructing the field'\n            ) THEN 1\n            ELSE 0\n        END\n    ) = 0\n)\nORDER BY m.match_date, m.match_id;",
-   "ex_correct": 0,
-   "dma": 0,
+   "ex_correct": 1,
+   "dma": 1,
    "source": "executed",
    "reextracted": 0,
    "truncated": false,
