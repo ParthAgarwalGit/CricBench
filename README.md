@@ -17,7 +17,7 @@ schema, no formulas or few-shot examples) and **schema+domain-knowledge (DK)** p
 
 > **Key finding.** Frontier models almost always write SQL that runs (at least 94% of queries in every run), but even the best run returns the right data for
 > only 72.9% of instances (GPT-6 Luna, agentic with domain knowledge on Test). No single model is best on every format. A compact domain-knowledge prompt raised accuracy in
-> 42 of the 43 model-format pairs with final results for both (the exception is the GPT-6 Luna agent on ODI), but a large domain-reasoning gap remains.
+> 43 of the 44 model-format pairs with final results for both (the exception is the GPT-6 Luna agent on ODI), but a large domain-reasoning gap remains.
 
 ---
 
@@ -115,7 +115,7 @@ BIRD results live in [`results_bird/`](results_bird/README.md), apart from the C
 | Claude Sonnet 5.5 | 63.6 | 70.8 | 33.3 | 36.9 | 67.8 | 71.6 | 43.3 | – |
 | DeepSeek V4-Pro | 38.8 | 60.6 | 19.9 | 28.8 | 53.4 | 67.3 | 30.2 | 58.9 |
 | DeepSeek V4.1-Flash | 22.0 | 51.1 | 8.8 | 21.5 | 24.0 | 33.9 | 9.9 | 35.0 |
-| Claude Haiku 4.5 | 16.9 | 44.5 | 7.1 | 20.7 | 7.2 | 23.8 | 8.0 | – |
+| Claude Haiku 4.5 | 16.9 | 44.5 | 7.1 | 20.7 | 7.2 | 23.8 | 8.0 | 28.5 |
 | GPT-5.4 Mini | 10.8 | 35.4 | 3.0 | 18.4 | 33.9 | 48.3 | ≥13.3 | – |
 | GPT-5.4 Mini, high reasoning | 36.4 | 61.6 | 18.7 | 29.8 | 50.2 | 63.7 | – | – |
 | Qwen3-235B | 12.7 | 16.7 | 4.8 | 8.6 | 9.9 | 13.5 | 6.1 | – |
