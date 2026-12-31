@@ -8,7 +8,7 @@
  "setting": "local vLLM 0.26.0 on SLURM, bf16, temperature 0, max output tokens 512; SQL time limit 20 s; rerun 2026-12-26 (replaces an earlier run whose generation settings were not recorded)",
  "summary": {
   "n": 528,
-  "EX": 88.07,
+  "EX": 88.26,
   "DMA": 0.57,
   "by_language": {
    "english": {
@@ -24,7 +24,7 @@
     "DMA": 0.76
    },
    "telugu": {
-    "EX": 88.64,
+    "EX": 89.39,
     "DMA": 0.0
    }
   },
@@ -5354,7 +5354,7 @@
    "question": "2015 తరువాత అన్నిటికన్నా ఎక్కువ క్యాచులు తీసుకున్న 5 క్రీడాకార్లు ఎవరు?",
    "gold_sql": "SELECT p.player_name, COUNT(*) as catches FROM FielderDismissals fd JOIN Players p ON fd.fielder_id = p.player_id JOIN Deliveries d ON fd.delivery_id = d.delivery_id JOIN Matches m ON d.match_id = m.match_id WHERE d.wicket_type = 'caught' AND m.start_date >= '2016-01-01' GROUP BY p.player_id ORDER BY catches DESC LIMIT 5",
    "generated_sql": "SELECT fielder_id, COUNT(*) AS catches\nFROM FielderDismissals\nJOIN Deliveries ON FielderDismissals.delivery_id = Deliveries.delivery_id\nWHERE Deliveries.match_id IN (SELECT match_id FROM Matches WHERE season >= '2015')\nAND fielder_dismissal_id IN (SELECT fielder_dismissal_id FROM FielderDismissals WHERE wicket_type = 'caught')\nGROUP BY fielder_id\nORDER BY catches DESC\nLIMIT 5;",
-   "ex_correct": 0,
+   "ex_correct": 1,
    "dma": 0,
    "truncated": false
   },

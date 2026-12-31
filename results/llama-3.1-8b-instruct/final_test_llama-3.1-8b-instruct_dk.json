@@ -8,7 +8,7 @@
  "setting": "local vLLM 0.26.0 on SLURM, bf16, temperature 0, max output tokens 512, except the 4 answers that reached 512: those were run again with 4096 (3 still reached it); the others ended under 512, so at temperature 0 a higher limit leaves them as they were; SQL time limit 20 s; rerun 2026-12-26 (replaces an earlier run whose generation settings were not recorded)",
  "summary": {
   "n": 528,
-  "EX": 76.7,
+  "EX": 76.89,
   "DMA": 6.06,
   "by_language": {
    "english": {
@@ -20,7 +20,7 @@
     "DMA": 6.82
    },
    "punjabi": {
-    "EX": 71.21,
+    "EX": 71.97,
     "DMA": 3.79
    },
    "telugu": {
@@ -4947,7 +4947,7 @@
    "question": "2015 ਤੋਂ ਬਾਅਦ ਸਭ ਤੋਂ ਵਧੀਆ ਸਟ੍ਰਾਈਕ ਰੇਟ (ਗੇਂਦ ਪ੍ਰਤੀ ਵਿਕਟ) ਵਾਲੇ 10 ਗੇਂਦਬਾਜ਼ਾਂ ਦੀ ਸੂਚੀ ਬਣਾਓ।",
    "gold_sql": "SELECT p.player_name, COUNT(CASE WHEN d.wides = 0 AND d.noballs = 0 THEN 1 END) * 1.0 / SUM(CASE WHEN d.player_out_id IS NOT NULL AND d.wicket_type NOT IN ('run out','retired hurt','retired not out','obstructing the field','handled the ball','timed out','hit the ball twice') THEN 1 ELSE 0 END) sr FROM Deliveries d JOIN Players p ON d.bowler_id = p.player_id JOIN Matches m ON d.match_id = m.match_id WHERE m.start_date >= '2016-01-01' GROUP BY p.player_id HAVING SUM(CASE WHEN d.player_out_id IS NOT NULL AND d.wicket_type NOT IN ('run out','retired hurt','retired not out','obstructing the field','handled the ball','timed out','hit the ball twice') THEN 1 ELSE 0 END) > 20 ORDER BY sr ASC LIMIT 10",
    "generated_sql": "SELECT \n  p.player_name,\n  SUM(CASE WHEN d.wides = 0 AND d.noballs = 0 THEN 1 END) * 1.0 / \n  NULLIF(\n    (SELECT COUNT(*) \n     FROM Deliveries x \n     JOIN FielderDismissals fd ON x.delivery_id = fd.delivery_id \n     WHERE x.match_id = d.match_id AND x.inning = d.inning AND x.bowler_id = d.bowler_id \n     AND x.wicket_type NOT IN \n       ('run out','retired hurt','retired out','obstructing the field',\n        'handled the ball','timed out','hit the ball twice')), 0) AS strike_rate\nFROM \n  Deliveries d \n  JOIN Players p ON d.bowler_id = p.player_id\nWHERE \n  STRFTIME('%Y', d.match_id) > 2015\nGROUP BY \n  p.player_id, p.player_name\nORDER BY \n  strike_rate DESC\nLIMIT 10;",
-   "ex_correct": 0,
+   "ex_correct": 1,
    "dma": 0,
    "truncated": false
   },

@@ -15,8 +15,8 @@ All numbers are on 132 base questions x 4 languages (English and code-mixed Hind
 | DeepSeek V4-Pro | 97.9 | 38.8 | 97.7 | 60.6 | +21.8 [+15.2, +28.4] |
 | DeepSeek V4.1-Flash | 97.0 | 22.2 | 96.4 | 51.1 | +29.0 [+22.5, +35.6] |
 | Qwen3-235B | 85.2 | 12.7 | 82.2 | 16.7 | +4.0 [+0.2, +7.6] |
-| Gemma 2 9B | 88.1 | 0.6 | 74.4 | 4.5 | +4.0 [+1.1, +7.4] |
-| Llama 3.1 8B | 76.3 | 1.3 | 76.7 | 6.1 | +4.7 [+2.3, +7.4] |
+| Gemma 2 9B | 88.3 | 0.6 | 74.4 | 4.5 | +4.0 [+1.1, +7.4] |
+| Llama 3.1 8B | 76.3 | 1.3 | 76.9 | 6.1 | +4.7 [+2.3, +7.4] |
 
 ## Agentic (GPT-6 Luna in text2sql-framework) vs single-shot
 
