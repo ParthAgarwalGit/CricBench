@@ -15,7 +15,7 @@ final_<format>_<model>[_agentic][_high][_dk].json
 | `<format>` | `ipl`, `odi`, `t20i` or `test` |
 | `<model>` | The model id, without any provider prefix (`gpt-6-luna`, not `openai/gpt-6-luna`) |
 | `_agentic` | Run with the text2sql-framework agent |
-| `_high` | Run at reasoning effort high (GPT-5.4 Mini on every format) |
+| `_high` | Run at reasoning effort high (GPT-5.4 Mini on Test, ODI and T20I) |
 | `_dk` | Schema + domain-knowledge prompt; without it, schema only |
 
 Each file has the run settings, a `summary` (EX and DMA overall and per language) and one entry per instance in
@@ -37,8 +37,7 @@ databases, and [`tools/update_tables.py`](../tools/update_tables.py) compares th
   were rerun with 4096; each file's `setting` (`condition_meaning` in IPL) says how many. On Test, ODI and T20I,
   `truncated` marks the 23 that still reach 4096. The IPL files have no token counts; the IPL SO files say how many
   still reach it (8, all Llama), and for IPL DK it is not recorded. All of them are scored like any other answer.
-- **GPT-5.4 Mini on IPL** has 637 answers that are `stored` or `unscorable`, so its score is a minimum. Its `_high` IPL files have
-  no `source` or `reextracted` field, because every answer was saved in full and run as returned.
+- **GPT-5.4 Mini on IPL** has 637 answers that are `stored` or `unscorable`, so its score is a minimum.
 - **GPT-5.4 Mini** used reasoning tokens on T20I (reasoning effort low). It used none on Test, and its short ODI answers
   (about 200 output tokens) suggest none there either, so its T20I score is not comparable with the other two.
 - **DeepSeek V4-Pro** (snapshot 0813) and **DeepSeek V4.1-Flash** (snapshot 1214) ran with these settings, the same for SO and DK:
@@ -54,7 +53,6 @@ databases, and [`tools/update_tables.py`](../tools/update_tables.py) compares th
   4,096 limit (IPL DK question 126, Telugu variant 1, and ODI SO question 87, English) and were rerun with 16,000; no answer of
   either model is cut off now. The IPL files of both have no `source` or `reextracted` field, because every answer was run as
   returned.
-- **Qwen3-235B on IPL** has 895 of the 922 instances. The 27 missing ones are the third Hindi and Telugu variants.
 
 ## BIRD
 
