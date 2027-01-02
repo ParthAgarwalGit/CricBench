@@ -9,13 +9,13 @@
  "setting": "OpenRouter model deepseek/deepseek-v4-pro-0813, served by DeepSeek (BYOK); reasoning on (effort high); temperature not sent (default 1.0); top_p not sent (default 1.0); DeepSeek ignores both when reasoning is on; max output tokens 64000; SQL time limit 20 s; run 2026-12-26",
  "summary": {
   "n": 922,
-  "EX": 98.59,
-  "DMA": 58.89,
+  "EX": 98.7,
+  "DMA": 59.0,
   "by_language": {
    "english": {
     "n": 200,
-    "EX": 98.0,
-    "DMA": 65.0
+    "EX": 98.5,
+    "DMA": 65.5
    },
    "hindi": {
     "n": 302,
@@ -10771,13 +10771,14 @@
    "difficulty": "Medium",
    "question": "most sixes conceded by a bowler in an inning",
    "gold_sql": "SELECT T2.\"player_name\", COUNT(T1.\"delivery_id\") FROM Deliveries AS T1 INNER JOIN Players AS T2 ON T1.\"bowler_id\" = T2.\"player_id\" WHERE T1.\"runs_scored\" = 6 GROUP BY T1.\"match_id\", T1.\"inning\", T2.\"player_name\" ORDER BY COUNT(T1.\"delivery_id\") DESC LIMIT 1;",
-   "generated_sql": ":\nSELECT p.player_name, d.match_id, d.inning, COUNT(*) AS sixes_conceded\nFROM Deliveries d\nJOIN Players p ON d.bowler_id = p.player_id\nWHERE d.inning <= 2\n  AND d.runs_scored = 6\nGROUP BY d.bowler_id, p.player_name, d.match_id, d.inning\nORDER BY sixes_conceded DESC\nLIMIT 1;",
-   "ex_correct": 0,
-   "dma": 0,
+   "generated_sql": "SELECT p.player_name, d.match_id, d.inning, COUNT(*) AS sixes_conceded\nFROM Deliveries d\nJOIN Players p ON d.bowler_id = p.player_id\nWHERE d.inning <= 2\n  AND d.runs_scored = 6\nGROUP BY d.bowler_id, p.player_name, d.match_id, d.inning\nORDER BY sixes_conceded DESC\nLIMIT 1;",
+   "ex_correct": 1,
+   "dma": 1,
    "truncated": false,
    "input_tokens": 3973,
    "output_tokens": 2509,
-   "reasoning_tokens": 2416
+   "reasoning_tokens": 2416,
+   "reextracted": 1
   },
   {
    "base_question_id": 155,
