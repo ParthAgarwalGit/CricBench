@@ -9,7 +9,7 @@
  "setting": "OpenRouter model deepseek/deepseek-v4.1-flash-1214, served by DeepSeek (BYOK); reasoning off; temperature 0 sent; top_p not sent (default 1.0); max output tokens 4096; SQL time limit 60 s plus one 300 s retry; run 2026-12-24",
  "summary": {
   "n": 528,
-  "EX": 96.21,
+  "EX": 96.4,
   "DMA": 51.14,
   "by_language": {
    "english": {
@@ -17,7 +17,7 @@
     "DMA": 53.79
    },
    "hindi": {
-    "EX": 96.97,
+    "EX": 97.73,
     "DMA": 52.27
    },
    "telugu": {
@@ -952,7 +952,7 @@
    "question": "ऑस्ट्रेलिया के खिलाफ सबसे ज़्यादा टेस्ट डक किस खिलाड़ी के नाम हैं?",
    "gold_sql": "SELECT p.player_name, COUNT(*) ducks FROM Deliveries d JOIN Players p ON p.player_id = d.player_out_id LEFT JOIN (SELECT match_id, inning, striker_id, SUM(runs_scored) r FROM Deliveries GROUP BY 1,2,3) i ON i.match_id = d.match_id AND i.inning = d.inning AND i.striker_id = d.player_out_id WHERE d.bowling_team = 'Australia' AND COALESCE(i.r, 0) = 0 GROUP BY p.player_id ORDER BY ducks DESC LIMIT 1",
    "generated_sql": "SELECT p.player_name, COUNT(*) AS ducks\nFROM (\n    SELECT d.match_id, d.inning, d.striker_id, SUM(d.runs_scored) AS inns_runs\n    FROM Deliveries d\n    GROUP BY d.match_id, d.inning, d.striker_id\n) inn\nJOIN Deliveries d2 ON d2.match_id = inn.match_id AND d2.inning = inn.inning AND d2.striker_id = inn.striker_id\nJOIN Players p ON p.player_id = inn.striker_id\nWHERE inn.inns_runs = 0\n  AND EXISTS (\n      SELECT 1 FROM Deliveries x\n      WHERE x.match_id = inn.match_id AND x.inning = inn.inning\n        AND x.player_out_id = inn.striker_id\n  )\n  AND EXISTS (\n      SELECT 1 FROM Matches m\n      WHERE m.match_id = inn.match_id\n        AND (m.team1 = 'Australia' OR m.team2 = 'Australia')\n  )\nGROUP BY p.player_id, p.player_name\nORDER BY ducks DESC\nLIMIT 1;",
-   "ex_correct": 0,
+   "ex_correct": 1,
    "dma": 0,
    "truncated": false,
    "input_tokens": 3374,

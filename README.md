@@ -114,7 +114,7 @@ BIRD results live in [`results_bird/`](results_bird/README.md), apart from the C
 | GPT-6 Luna, agentic | 65.9 | 72.9 | 37.1 | 35.4 | 66.1 | 70.9 | 46.1 | 59.0 |
 | Claude Sonnet 5.5 | 63.6 | 70.8 | 33.3 | 36.9 | 67.8 | 71.6 | 43.3 | – |
 | DeepSeek V4-Pro | 38.8 | 60.6 | 19.9 | 28.8 | 53.4 | 67.3 | 30.2 | 58.9 |
-| DeepSeek V4.1-Flash | 22.0 | 51.1 | 8.8 | 21.5 | 24.0 | 33.9 | 9.9 | 35.0 |
+| DeepSeek V4.1-Flash | 22.2 | 51.1 | 8.8 | 21.5 | 24.0 | 33.9 | 9.9 | 35.0 |
 | Claude Haiku 4.5 | 16.9 | 44.5 | 7.1 | 20.7 | 7.2 | 23.8 | 8.0 | – |
 | GPT-5.4 Mini | 10.8 | 35.4 | 3.0 | 18.4 | 33.9 | 48.3 | ≥13.3 | – |
 | GPT-5.4 Mini, high reasoning | 36.4 | 61.6 | 18.7 | 29.8 | 50.2 | 63.7 | 28.7 | 55.6 |
@@ -125,7 +125,7 @@ BIRD results live in [`results_bird/`](results_bird/README.md), apart from the C
 - Confidence intervals and execution accuracy for Test are in [`results/final_test_summary.md`](results/final_test_summary.md).
 - GPT-5.4 Mini's IPL score is a minimum, because many of its saved queries are cut off and cannot be executed. This does not
   apply to its high-reasoning IPL runs, where every query was saved in full.
-- Claude Sonnet 5.5's IPL score includes 135 answers whose SQL was taken from after an explanation; run as returned, as in
+- Claude Sonnet 5.5's IPL score includes 136 answers whose SQL was taken from after an explanation; run as returned, as in
   the other formats, it would be 37.3.
 - DeepSeek V4-Pro ran with reasoning on (effort high) and up to 64,000 output tokens on every format. All DeepSeek V4.1-Flash
   runs had reasoning off, temperature 0 and a 4,096-token limit (16,000 for two answers that reached it), so do not compare the
