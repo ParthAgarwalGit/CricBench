@@ -112,8 +112,8 @@ BIRD results live in [`results_bird/`](results_bird/README.md), apart from the C
 | GPT-6.2 Sol | 51.9 | 69.1 | 24.2 | 35.9 | 59.4 | 68.5 | 47.0 | 62.6 |
 | GPT-6 Luna | 39.8 | 64.0 | 20.5 | 30.1 | 55.8 | 69.0 | 30.5 | 56.2 |
 | GPT-6 Luna, agentic | 65.9 | 72.9 | 37.1 | 35.4 | 66.1 | 70.9 | 46.1 | 59.0 |
-| Claude Sonnet 5.5 | 63.6 | 70.8 | 33.3 | 36.9 | 67.8 | 71.6 | 43.3 | – |
-| DeepSeek V4-Pro | 38.8 | 60.6 | 19.9 | 28.8 | 53.4 | 67.3 | 30.2 | 58.9 |
+| Claude Sonnet 5.5 | 63.6 | 71.0 | 33.3 | 36.9 | 67.8 | 71.6 | 43.3 | – |
+| DeepSeek V4-Pro | 38.8 | 60.6 | 19.9 | 28.8 | 53.4 | 67.3 | 30.2 | 59.0 |
 | DeepSeek V4.1-Flash | 22.2 | 51.1 | 8.8 | 21.5 | 24.0 | 33.9 | 9.9 | 35.0 |
 | Claude Haiku 4.5 | 16.9 | 44.5 | 7.1 | 20.7 | 7.2 | 23.8 | 7.9 | – |
 | GPT-5.4 Mini | 10.8 | 35.4 | 3.0 | 18.4 | 33.9 | 48.3 | ≥13.3 | – |
@@ -125,8 +125,8 @@ BIRD results live in [`results_bird/`](results_bird/README.md), apart from the C
 - Confidence intervals and execution accuracy for Test are in [`results/final_test_summary.md`](results/final_test_summary.md).
 - GPT-5.4 Mini's IPL score is a minimum, because many of its saved queries are cut off and cannot be executed. This does not
   apply to its high-reasoning IPL runs, where every query was saved in full.
-- Claude Sonnet 5.5's IPL score includes 136 answers whose SQL was taken from after an explanation; run as returned, as in
-  the other formats, it would be 37.3.
+- Claude Sonnet 5.5's IPL score includes 136 answers whose SQL was taken from after an explanation; run as returned, it
+  would be 37.3. The same step applies to every file (two other answers); see [`results/README.md`](results/README.md).
 - DeepSeek V4-Pro ran with reasoning on (effort high) and up to 64,000 output tokens on every format. All DeepSeek V4.1-Flash
   runs had reasoning off, temperature 0 and a 4,096-token limit (16,000 for two answers that reached it), so do not compare the
   two models directly.
@@ -215,7 +215,8 @@ python agentic_eval.py --model openai/gpt-6-luna
 
 The prompt asks for raw SQL only. Responses are scored as returned: SQL inside a code fence is
 extracted, and anything else (an explanation before the query, or a refusal) is executed as is and
-usually fails. The IPL results are the exception; see [`results/README.md`](results/README.md).
+usually fails. The published results also drop any text before the first line that begins with `SELECT` or `WITH`;
+see [`results/README.md`](results/README.md).
 `summarize_condition.py` reports how many responses did not start with SQL, so this can be reported alongside
 EX and DMA.
 

@@ -8,7 +8,7 @@ All numbers are on 132 base questions x 4 languages (English and code-mixed Hind
 |---|---:|---:|---:|---:|---:|
 | GPT-6.2 Sol | 99.6 | 51.9 | 99.4 | 69.1 | +17.2 [+11.4, +23.1] |
 | GPT-6 Luna | 100.0 | 39.8 | 98.7 | 64.0 | +24.2 [+17.4, +31.2] |
-| Claude Sonnet 5.5 | 98.1 | 63.6 | 98.1 | 70.8 | +7.2 [+3.0, +11.6] |
+| Claude Sonnet 5.5 | 98.1 | 63.6 | 98.3 | 71.0 | +7.4 [+3.2, +11.7] |
 | Claude Haiku 4.5 | 93.9 | 16.9 | 91.7 | 44.5 | +27.7 [+20.8, +34.7] |
 | GPT-5.4 Mini | 96.4 | 10.8 | 95.5 | 35.4 | +24.6 [+18.8, +30.9] |
 | GPT-5.4 Mini, high reasoning | 99.8 | 36.4 | 99.8 | 61.6 | +25.2 [+18.4, +32.2] |
@@ -36,7 +36,7 @@ All numbers are on 132 base questions x 4 languages (English and code-mixed Hind
 | GPT-6 Luna agentic | SO | 69.7 | 65.2 | 63.6 | 65.2 |
 | GPT-6 Luna agentic | DK | 74.2 | 71.2 | 75.8 | 70.5 |
 | Claude Sonnet 5.5 | SO | 69.7 | 68.2 | 49.2 | 67.4 |
-| Claude Sonnet 5.5 | DK | 75.0 | 73.5 | 62.1 | 72.7 |
+| Claude Sonnet 5.5 | DK | 75.0 | 73.5 | 62.1 | 73.5 |
 | Claude Haiku 4.5 | SO | 22.7 | 15.2 | 13.6 | 15.9 |
 | Claude Haiku 4.5 | DK | 49.2 | 48.5 | 40.2 | 40.2 |
 | GPT-5.4 Mini | SO | 13.6 | 11.4 | 9.8 | 8.3 |

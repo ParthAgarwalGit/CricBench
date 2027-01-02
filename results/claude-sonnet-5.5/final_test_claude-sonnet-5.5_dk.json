@@ -9,8 +9,8 @@
  "setting": "provider-default adaptive thinking (effort high); max output tokens 16000; OpenRouter Batch API (2 answers through the sync endpoint with the same request); SQL time limit 60 s plus one 300 s retry",
  "summary": {
   "n": 528,
-  "EX": 98.11,
-  "DMA": 70.83,
+  "EX": 98.3,
+  "DMA": 71.02,
   "by_language": {
    "english": {
     "EX": 97.73,
@@ -25,8 +25,8 @@
     "DMA": 62.12
    },
    "telugu": {
-    "EX": 97.73,
-    "DMA": 72.73
+    "EX": 98.48,
+    "DMA": 73.48
    }
   },
   "truncated": 0,
@@ -1526,14 +1526,15 @@
    "difficulty": "Hard",
    "question": "టెస్ట్ ఇతిహాసలో ఏ బ్యాట్స్మ్యాన్ ఒక బౌలర్ కి వ్యతిరేకంగా అన్నిటికన్నా ఎక్కువ పరుగులు సంపాదించాడు?",
    "gold_sql": "SELECT p_s.player_name, p_b.player_name, SUM(d.runs_scored) as total_runs FROM Deliveries d JOIN Players p_s ON d.striker_id = p_s.player_id JOIN Players p_b ON d.bowler_id = p_b.player_id GROUP BY d.striker_id, d.bowler_id ORDER BY total_runs DESC LIMIT 1",
-   "generated_sql": "Question (Telugu): \"Which batsman has scored the most runs against a single bowler in Test history?\"\n\nSELECT ps.player_name AS batsman, pb.player_name AS bowler, SUM(d.runs_scored) AS total_runs\nFROM Deliveries d\nJOIN Players ps ON d.striker_id = ps.player_id\nJOIN Players pb ON d.bowler_id = pb.player_id\nGROUP BY d.striker_id, d.bowler_id, ps.player_name, pb.player_name\nORDER BY total_runs DESC\nLIMIT 1;",
-   "ex_correct": 0,
-   "dma": 0,
+   "generated_sql": "SELECT ps.player_name AS batsman, pb.player_name AS bowler, SUM(d.runs_scored) AS total_runs\nFROM Deliveries d\nJOIN Players ps ON d.striker_id = ps.player_id\nJOIN Players pb ON d.bowler_id = pb.player_id\nGROUP BY d.striker_id, d.bowler_id, ps.player_name, pb.player_name\nORDER BY total_runs DESC\nLIMIT 1;",
+   "ex_correct": 1,
+   "dma": 1,
    "truncated": false,
    "input_tokens": 5590,
    "output_tokens": 199,
    "reasoning_tokens": 0,
-   "cost_usd": 0.006585
+   "cost_usd": 0.006585,
+   "reextracted": 1
   },
   {
    "base_question_id": 33,
