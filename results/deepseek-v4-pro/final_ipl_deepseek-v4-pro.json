@@ -9,12 +9,12 @@
  "setting": "OpenRouter model deepseek/deepseek-v4-pro-0813, served by DeepSeek (BYOK); reasoning on (effort high); temperature not sent (default 1.0); top_p not sent (default 1.0); DeepSeek ignores both when reasoning is on; max output tokens 64000; SQL time limit 20 s; run 2026-12-26",
  "summary": {
   "n": 922,
-  "EX": 98.05,
+  "EX": 98.16,
   "DMA": 30.15,
   "by_language": {
    "english": {
     "n": 200,
-    "EX": 97.0,
+    "EX": 97.5,
     "DMA": 34.5
    },
    "hindi": {
@@ -6092,7 +6092,7 @@
    "question": "how many balls did tm head take to get to his fifty in the match of rr and srh in 2025",
    "gold_sql": "WITH PlayerInnings AS (SELECT SUM(T1.runs_scored) OVER (ORDER BY T1.over_number, T1.ball_number) AS cumulative_runs, SUM(CASE WHEN T1.wides = 0 THEN 1 ELSE 0 END) OVER (ORDER BY T1.over_number, T1.ball_number) AS balls_faced FROM Deliveries AS T1 INNER JOIN Matches AS T2 ON T1.match_id = T2.match_id INNER JOIN Players AS T3 ON T1.striker_id = T3.player_id WHERE T3.player_name LIKE 'TM Head%' AND T2.season = '2025' AND ((CASE WHEN T2.team1 = 'Deccan Chargers' THEN 'Sunrisers Hyderabad' ELSE T2.team1 END = 'Sunrisers Hyderabad' AND T2.team2 = 'Rajasthan Royals') OR (T2.team1 = 'Rajasthan Royals' AND CASE WHEN T2.team2 = 'Deccan Chargers' THEN 'Sunrisers Hyderabad' ELSE T2.team2 END = 'Sunrisers Hyderabad'))) SELECT balls_faced FROM PlayerInnings WHERE cumulative_runs >= 50 LIMIT 1",
    "generated_sql": "WITH head AS (\n  SELECT player_id\n  FROM Players\n  WHERE LOWER(player_name) LIKE '%head%'\n  LIMIT 1\n),\ntarget_match AS (\n  SELECT match_id\n  FROM Matches\n  WHERE season = '2025'\n    AND (\n      LOWER(team1) LIKE '%srh%'\n      OR LOWER(team1) LIKE '%sunrisers%'\n      OR LOWER(team1) LIKE '%hyderabad%'\n      OR LOWER(team2) LIKE '%srh%'\n      OR LOWER(team2) LIKE '%sunrisers%'\n      OR LOWER(team2) LIKE '%hyderabad%'\n    )\n    AND (\n      LOWER(team1) LIKE '%rr%'\n      OR LOWER(team1) LIKE '%rajasthan%'\n      OR LOWER(team1) LIKE '%royals%'\n      OR LOWER(team2) LIKE '%rr%'\n      OR LOWER(team2) LIKE '%rajasthan%'\n      OR LOWER(team2) LIKE '%royals%'\n    )\n  LIMIT 1\n),\nhead_balls AS (\n  SELECT\n    d.delivery_id,\n    d.runs_scored,\n    SUM(d.runs_scored) OVER (\n      ORDER BY d.delivery_id\n      ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW\n    ) AS cumulative_runs,\n    COUNT(*) OVER (\n      ORDER BY d.delivery_id\n      ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW\n    ) AS balls_faced\n  FROM Deliveries d\n  JOIN head ON d.striker_id = head.player_id\n  JOIN target_match ON d.match_id = target_match.match_id\n  WHERE d.wides = 0\n    AND d.noballs = 0\n)\nSELECT balls_faced\nFROM head_balls\nWHERE cumulative_runs >= 50\nORDER BY delivery_id\nLIMIT 1;",
-   "ex_correct": 0,
+   "ex_correct": 1,
    "dma": 0,
    "truncated": false,
    "input_tokens": 766,

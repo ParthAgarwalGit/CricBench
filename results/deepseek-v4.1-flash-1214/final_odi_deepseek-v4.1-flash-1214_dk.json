@@ -9,11 +9,11 @@
  "setting": "OpenRouter model deepseek/deepseek-v4.1-flash-1214, served by DeepSeek (BYOK); reasoning off; temperature 0 sent; top_p not sent (default 1.0); max output tokens 4096; SQL time limit 20 s; run 2026-12-24",
  "summary": {
   "n": 396,
-  "EX": 98.48,
+  "EX": 99.24,
   "DMA": 21.46,
   "by_language": {
    "english": {
-    "EX": 98.99,
+    "EX": 100.0,
     "DMA": 22.22
    },
    "hindi": {
@@ -21,11 +21,11 @@
     "DMA": 23.23
    },
    "telugu": {
-    "EX": 97.98,
+    "EX": 98.99,
     "DMA": 18.18
    },
    "punjabi": {
-    "EX": 97.98,
+    "EX": 98.99,
     "DMA": 22.22
    }
   },
@@ -4746,7 +4746,7 @@
    "question": "Which batters have been dismissed for a duck the most times across all ODI World Cup editions? Show the top 5.",
    "gold_sql": "WITH innings AS (SELECT D.striker_id, D.match_id, D.inning, SUM(D.runs_scored) AS runs, MAX(CASE WHEN D.player_out_id = D.striker_id AND D.wicket_type NOT IN ('retired hurt') THEN 1 ELSE 0 END) AS dismissed FROM Deliveries D GROUP BY D.striker_id, D.match_id, D.inning), c AS (SELECT striker_id, COUNT(*) AS ducks FROM innings WHERE runs = 0 AND dismissed = 1 GROUP BY striker_id), ranked AS (SELECT *, RANK() OVER (ORDER BY ducks DESC) AS rk FROM c) SELECT P.player_name AS player, R.ducks FROM ranked R JOIN Players P ON R.striker_id = P.player_id WHERE R.rk <= 5 ORDER BY R.ducks DESC, P.player_name;",
    "generated_sql": "SELECT p.player_name, COUNT(*) AS ducks\nFROM Deliveries d\nJOIN Players p ON p.player_id = d.player_out_id\nWHERE d.player_out_id IS NOT NULL\n  AND d.wicket_type NOT IN ('retired hurt','retired not out')\n  AND d.inning <= 2\n  AND d.runs_scored = 0\n  AND NOT EXISTS (\n      SELECT 1 FROM Deliveries d2\n      WHERE d2.match_id = d.match_id\n        AND d2.inning = d.inning\n        AND d2.striker_id = d.player_out_id\n        AND d2.delivery_id < d.delivery_id\n        AND d2.runs_scored > 0\n  )\nGROUP BY p.player_id, p.player_name\nORDER BY ducks DESC\nLIMIT 5;",
-   "ex_correct": 0,
+   "ex_correct": 1,
    "dma": 0,
    "truncated": false,
    "input_tokens": 3718,
@@ -4774,7 +4774,7 @@
    "question": "అన్ని ODI ప్రపంచకప్ ఎడిషన్లలో అత్యధిక సార్లు డక్ (సున్నా) కు అవుటైన బ్యాట్స్‌మెన్ ఎవరు? టాప్ 5 చూపించండి.",
    "gold_sql": "WITH innings AS (SELECT D.striker_id, D.match_id, D.inning, SUM(D.runs_scored) AS runs, MAX(CASE WHEN D.player_out_id = D.striker_id AND D.wicket_type NOT IN ('retired hurt') THEN 1 ELSE 0 END) AS dismissed FROM Deliveries D GROUP BY D.striker_id, D.match_id, D.inning), c AS (SELECT striker_id, COUNT(*) AS ducks FROM innings WHERE runs = 0 AND dismissed = 1 GROUP BY striker_id), ranked AS (SELECT *, RANK() OVER (ORDER BY ducks DESC) AS rk FROM c) SELECT P.player_name AS player, R.ducks FROM ranked R JOIN Players P ON R.striker_id = P.player_id WHERE R.rk <= 5 ORDER BY R.ducks DESC, P.player_name;",
    "generated_sql": "SELECT p.player_name, COUNT(*) AS ducks\nFROM Deliveries d\nJOIN Players p ON p.player_id = d.player_out_id\nWHERE d.player_out_id IS NOT NULL\n  AND d.wicket_type NOT IN ('retired hurt','retired not out')\n  AND d.inning <= 2\n  AND d.runs_scored = 0\n  AND NOT EXISTS (\n      SELECT 1 FROM Deliveries d2\n      WHERE d2.match_id = d.match_id\n        AND d2.inning = d.inning\n        AND d2.striker_id = d.player_out_id\n        AND d2.delivery_id < d.delivery_id\n        AND d2.runs_scored > 0\n  )\nGROUP BY p.player_id, p.player_name\nORDER BY ducks DESC\nLIMIT 5;",
-   "ex_correct": 0,
+   "ex_correct": 1,
    "dma": 0,
    "truncated": false,
    "input_tokens": 3776,
@@ -4788,7 +4788,7 @@
    "question": "ਸਾਰੇ ODI ਵਿਸ਼ਵ ਕੱਪ ਐਡੀਸ਼ਨਾਂ ਵਿੱਚ ਸਭ ਤੋਂ ਵੱਧ ਵਾਰ ਡੱਕ (ਸਿਫ਼ਰ) 'ਤੇ ਆਊਟ ਹੋਣ ਵਾਲੇ ਬੱਲੇਬਾਜ਼ ਕੌਣ ਹਨ? ਟਾਪ 5 ਦਿਖਾਓ।",
    "gold_sql": "WITH innings AS (SELECT D.striker_id, D.match_id, D.inning, SUM(D.runs_scored) AS runs, MAX(CASE WHEN D.player_out_id = D.striker_id AND D.wicket_type NOT IN ('retired hurt') THEN 1 ELSE 0 END) AS dismissed FROM Deliveries D GROUP BY D.striker_id, D.match_id, D.inning), c AS (SELECT striker_id, COUNT(*) AS ducks FROM innings WHERE runs = 0 AND dismissed = 1 GROUP BY striker_id), ranked AS (SELECT *, RANK() OVER (ORDER BY ducks DESC) AS rk FROM c) SELECT P.player_name AS player, R.ducks FROM ranked R JOIN Players P ON R.striker_id = P.player_id WHERE R.rk <= 5 ORDER BY R.ducks DESC, P.player_name;",
    "generated_sql": "SELECT p.player_name, COUNT(*) AS ducks\nFROM Deliveries d\nJOIN Players p ON p.player_id = d.player_out_id\nWHERE d.player_out_id IS NOT NULL\n  AND d.wicket_type NOT IN ('retired hurt','retired not out')\n  AND d.inning <= 2\n  AND d.runs_scored = 0\n  AND NOT EXISTS (\n      SELECT 1 FROM Deliveries d2\n      WHERE d2.match_id = d.match_id\n        AND d2.inning = d.inning\n        AND d2.striker_id = d.player_out_id\n        AND d2.delivery_id < d.delivery_id\n        AND d2.wides = 0\n  )\nGROUP BY p.player_id, p.player_name\nORDER BY ducks DESC\nLIMIT 5;",
-   "ex_correct": 0,
+   "ex_correct": 1,
    "dma": 0,
    "truncated": false,
    "input_tokens": 3787,

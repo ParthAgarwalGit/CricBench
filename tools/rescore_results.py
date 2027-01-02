@@ -9,9 +9,10 @@ verdicts (EX and DMA) with the saved ones.
 3. Every query whose verdict differs from a saved one is run again on its own, so that other
    queries cannot slow it down. That last run counts.
 
-Each file is also checked for duplicate records, gold SQL that differs from the dataset, and
-a summary that does not match its records. Saved verdicts of IPL records marked "stored" or
-"unscorable" are skipped, because their full SQL was not saved.
+Each file is also checked for instances of its format that it leaves out, duplicate records,
+gold SQL that differs from the dataset, and a summary that does not match its records. Saved
+verdicts of IPL records marked "stored" or "unscorable" are skipped and counted, because their
+full SQL was not saved.
 
 Usage (needs the SQLite version in README.md, pyyaml and huggingface_hub; about 260 MB of
 databases are downloaded on first use):
@@ -38,6 +39,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS = ROOT / "scripts"
 sys.path.insert(0, str(SCRIPTS))
 
+from cric_loader import load_cricbench  # noqa: E402
 from db_exec import execute_sql, require_sqlite  # noqa: E402
 from dma_eval import dma_match  # noqa: E402
 
@@ -127,10 +129,23 @@ def summary_scores(records) -> dict:
     return {g: {"EX": percent(rs, "ex_correct"), "DMA": percent(rs, "dma")} for g, rs in groups.items()}
 
 
-def file_problems(data, gold) -> list:
+def instance(record) -> tuple:
+    """(question, language, variant) of a record or a dataset instance; a single variant is 1."""
+    return record["base_question_id"], record["language"], record.get("variant_num") or 1
+
+
+def file_problems(data, gold, expected=()) -> list:
+    """expected: the instances of the format, as instance() gives them."""
     records, summary, problems = data["records"], data["summary"], []
-    if len({(r["base_question_id"], r["language"], r.get("variant_num")) for r in records}) != len(records):
+    if len({instance(r) for r in records}) != len(records):
         problems.append("duplicate records")
+    missing = sorted(set(expected) - {instance(r) for r in records}, key=str)
+    if missing:
+        shown = ", ".join(f"{q} {lang} {v}" for q, lang, v in missing[:30])
+        problems.append(f"{len(missing)} of {len(expected)} instances missing: {shown}{' ...' if len(missing) > 30 else ''}")
+    unscored = sum(r.get("source") in ("stored", "unscorable") for r in records)
+    if unscored:
+        problems.append(f"{unscored} answers not executed (source stored or unscorable)")
     wrong = {r["base_question_id"] for r in records if r["gold_sql"] != gold.get(r["base_question_id"])}
     if wrong:
         problems.append(f"gold SQL differs from the dataset for questions {sorted(wrong)}")
@@ -160,13 +175,15 @@ def main():
     if not files:
         raise SystemExit("No result files match --files.")
     Path(args.cache).parent.mkdir(parents=True, exist_ok=True)
-    cache, gold, dbs, results = Cache(args.cache), {}, {}, []
+    cache, gold, expected, dbs, results = Cache(args.cache), {}, {}, {}, []
     for path in files:
         fmt = Path(path).name.split("_")[1]
         if fmt not in gold:
             entry = CRIC_FORMATS[fmt]
-            questions = json.loads((SCRIPTS / paths[entry["gold_key"]]).read_text(encoding="utf-8"))
+            gold_path = SCRIPTS / paths[entry["gold_key"]]
+            questions = json.loads(gold_path.read_text(encoding="utf-8"))
             gold[fmt] = {q["base_question_id"]: q["query"] for q in questions}
+            expected[fmt] = {instance(i) for i in load_cricbench(str(gold_path), "")}
             db = paths[entry["db_key"]]
             dbs[fmt] = resolve_db_path(db if db.startswith("hf://") else str(SCRIPTS / db))
         data, save = read_result(path)
@@ -199,7 +216,7 @@ def main():
     corrected = kept = skipped = 0
     for path, fmt, data, save, lim in results:
         changes, records = [], data["records"]
-        for problem in file_problems(data, gold[fmt]):
+        for problem in file_problems(data, gold[fmt], expected[fmt]):
             print(f"{path}: {problem}")
         for r in records:
             if r.get("source") in ("stored", "unscorable") or r["base_question_id"] not in gold[fmt]:

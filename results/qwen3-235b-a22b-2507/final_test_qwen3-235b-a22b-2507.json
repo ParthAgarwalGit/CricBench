@@ -9,7 +9,7 @@
  "setting": "temperature 0 (top_p and top_k not sent); max output tokens 17000; OpenRouter sync API, DeepInfra only; the benchmark's prompts as system and user messages; SQL time limit 60 s plus one 300 s retry; run 2026-12-27.",
  "summary": {
   "n": 528,
-  "EX": 85.04,
+  "EX": 85.23,
   "DMA": 12.69,
   "by_language": {
    "english": {
@@ -17,7 +17,7 @@
     "DMA": 20.45
    },
    "hindi": {
-    "EX": 84.09,
+    "EX": 84.85,
     "DMA": 17.42
    },
    "punjabi": {
@@ -616,7 +616,7 @@
    "question": "वह मैच पहचानें जिसमें एक टीम पहली पारी में 100 से कम रन पर आउट होने के बावजूद जीती।",
    "gold_sql": "SELECT DISTINCT m.match_id, m.venue FROM Matches m JOIN (SELECT d.match_id, d.batting_team, MIN(d.inning) AS inning FROM Deliveries d GROUP BY d.match_id, d.batting_team) fi ON fi.match_id = m.match_id AND fi.batting_team = m.match_winner JOIN Deliveries d ON d.match_id = fi.match_id AND d.inning = fi.inning GROUP BY m.match_id HAVING SUM(d.runs_scored + d.extra_runs) < 100",
    "generated_sql": "SELECT DISTINCT m.match_id\nFROM Matches m\nWHERE EXISTS (\n    SELECT 1\n    FROM Deliveries d\n    WHERE d.match_id = m.match_id\n      AND d.inning = 1\n      AND d.batting_team IN (m.team1, m.team2)\n      AND d.wicket_type NOT IN ('retired hurt', 'obstructing the field', 'run out')\n    GROUP BY d.match_id, d.batting_team\n    HAVING SUM(d.runs_scored + d.extra_runs) < 100\n)\nAND m.match_winner IS NOT NULL\nAND m.match_winner IN (\n    SELECT d.batting_team\n    FROM Deliveries d\n    WHERE d.match_id = m.match_id\n      AND d.inning = 2\n    GROUP BY d.batting_team\n    HAVING SUM(d.runs_scored + d.extra_runs) > (\n        SELECT SUM(d2.runs_scored + d2.extra_runs)\n        FROM Deliveries d2\n        WHERE d2.match_id = m.match_id\n          AND d2.inning = 1\n          AND d2.batting_team = d.batting_team\n    )\n)",
-   "ex_correct": 0,
+   "ex_correct": 1,
    "dma": 0,
    "truncated": false,
    "input_tokens": 918,
