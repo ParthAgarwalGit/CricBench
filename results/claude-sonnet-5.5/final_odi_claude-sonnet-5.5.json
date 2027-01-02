@@ -6,7 +6,7 @@
  "gold": "data/full_datasets/odi.json",
  "database": "odi.db (sha256 1e389b42...)",
  "metric": "EX = the query executes within the time limit. DMA = the answer contains the gold result: same rows in any order, every gold column present, extra columns and a different column order accepted, floats rounded to 2 decimals (scripts/dma_eval.py)",
- "setting": "adaptive thinking (default; no thinking field sent); max output tokens not sent (model default); OpenRouter Batch API; SQL time limit 20 s; run 2026-12-22. Token counts were not recorded for this run.",
+ "setting": "adaptive thinking (default; no thinking field sent); max output tokens not sent (model default; longest answer 2027 tokens, none cut off); OpenRouter Batch API; SQL time limit 20 s; run 2026-12-22. Token counts were recovered afterwards from the OpenRouter batch results.",
  "summary": {
   "n": 396,
   "EX": 99.49,
@@ -30,8 +30,8 @@
    }
   },
   "truncated": null,
-  "prompt_tokens": null,
-  "output_tokens": null,
+  "prompt_tokens": 611911,
+  "output_tokens": 239330,
   "upstream_cost_usd": null
  },
  "records": [
@@ -45,8 +45,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1470,
+   "output_tokens": 711
   },
   {
    "base_question_id": 0,
@@ -58,8 +58,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1495,
+   "output_tokens": 883
   },
   {
    "base_question_id": 0,
@@ -71,8 +71,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1608,
+   "output_tokens": 900
   },
   {
    "base_question_id": 0,
@@ -84,8 +84,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1539,
+   "output_tokens": 1056
   },
   {
    "base_question_id": 1,
@@ -97,8 +97,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1473,
+   "output_tokens": 321
   },
   {
    "base_question_id": 1,
@@ -110,8 +110,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1498,
+   "output_tokens": 321
   },
   {
    "base_question_id": 1,
@@ -123,8 +123,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1620,
+   "output_tokens": 248
   },
   {
    "base_question_id": 1,
@@ -136,8 +136,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1527,
+   "output_tokens": 245
   },
   {
    "base_question_id": 2,
@@ -149,8 +149,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1484,
+   "output_tokens": 698
   },
   {
    "base_question_id": 2,
@@ -162,8 +162,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1521,
+   "output_tokens": 748
   },
   {
    "base_question_id": 2,
@@ -175,8 +175,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1672,
+   "output_tokens": 560
   },
   {
    "base_question_id": 2,
@@ -188,8 +188,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1572,
+   "output_tokens": 742
   },
   {
    "base_question_id": 3,
@@ -201,8 +201,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1493,
+   "output_tokens": 785
   },
   {
    "base_question_id": 3,
@@ -214,8 +214,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1528,
+   "output_tokens": 477
   },
   {
    "base_question_id": 3,
@@ -227,8 +227,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1739,
+   "output_tokens": 762
   },
   {
    "base_question_id": 3,
@@ -240,8 +240,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1582,
+   "output_tokens": 491
   },
   {
    "base_question_id": 4,
@@ -253,8 +253,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1481,
+   "output_tokens": 1170
   },
   {
    "base_question_id": 4,
@@ -266,8 +266,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1542,
+   "output_tokens": 1294
   },
   {
    "base_question_id": 4,
@@ -279,8 +279,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1725,
+   "output_tokens": 1104
   },
   {
    "base_question_id": 4,
@@ -292,8 +292,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1616,
+   "output_tokens": 1224
   },
   {
    "base_question_id": 5,
@@ -305,8 +305,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1491,
+   "output_tokens": 657
   },
   {
    "base_question_id": 5,
@@ -318,8 +318,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1544,
+   "output_tokens": 565
   },
   {
    "base_question_id": 5,
@@ -331,8 +331,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1708,
+   "output_tokens": 559
   },
   {
    "base_question_id": 5,
@@ -344,8 +344,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1592,
+   "output_tokens": 595
   },
   {
    "base_question_id": 6,
@@ -357,8 +357,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1479,
+   "output_tokens": 550
   },
   {
    "base_question_id": 6,
@@ -370,8 +370,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1506,
+   "output_tokens": 850
   },
   {
    "base_question_id": 6,
@@ -383,8 +383,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1652,
+   "output_tokens": 603
   },
   {
    "base_question_id": 6,
@@ -396,8 +396,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1566,
+   "output_tokens": 786
   },
   {
    "base_question_id": 7,
@@ -409,8 +409,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1508,
+   "output_tokens": 529
   },
   {
    "base_question_id": 7,
@@ -422,8 +422,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1570,
+   "output_tokens": 494
   },
   {
    "base_question_id": 7,
@@ -435,8 +435,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1792,
+   "output_tokens": 462
   },
   {
    "base_question_id": 7,
@@ -448,8 +448,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1636,
+   "output_tokens": 426
   },
   {
    "base_question_id": 8,
@@ -461,8 +461,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1509,
+   "output_tokens": 760
   },
   {
    "base_question_id": 8,
@@ -474,8 +474,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1569,
+   "output_tokens": 645
   },
   {
    "base_question_id": 8,
@@ -487,8 +487,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1745,
+   "output_tokens": 556
   },
   {
    "base_question_id": 8,
@@ -500,8 +500,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1608,
+   "output_tokens": 647
   },
   {
    "base_question_id": 9,
@@ -513,8 +513,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1483,
+   "output_tokens": 1107
   },
   {
    "base_question_id": 9,
@@ -526,8 +526,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1516,
+   "output_tokens": 1168
   },
   {
    "base_question_id": 9,
@@ -539,8 +539,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1692,
+   "output_tokens": 1155
   },
   {
    "base_question_id": 9,
@@ -552,8 +552,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1544,
+   "output_tokens": 1080
   },
   {
    "base_question_id": 10,
@@ -565,8 +565,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1486,
+   "output_tokens": 1087
   },
   {
    "base_question_id": 10,
@@ -578,8 +578,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1522,
+   "output_tokens": 1010
   },
   {
    "base_question_id": 10,
@@ -591,8 +591,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1650,
+   "output_tokens": 708
   },
   {
    "base_question_id": 10,
@@ -604,8 +604,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1574,
+   "output_tokens": 841
   },
   {
    "base_question_id": 12,
@@ -617,8 +617,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1480,
+   "output_tokens": 730
   },
   {
    "base_question_id": 12,
@@ -630,8 +630,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1510,
+   "output_tokens": 646
   },
   {
    "base_question_id": 12,
@@ -643,8 +643,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1611,
+   "output_tokens": 716
   },
   {
    "base_question_id": 12,
@@ -656,8 +656,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1545,
+   "output_tokens": 649
   },
   {
    "base_question_id": 13,
@@ -669,8 +669,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1492,
+   "output_tokens": 560
   },
   {
    "base_question_id": 13,
@@ -682,8 +682,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1505,
+   "output_tokens": 500
   },
   {
    "base_question_id": 13,
@@ -695,8 +695,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1676,
+   "output_tokens": 382
   },
   {
    "base_question_id": 13,
@@ -708,8 +708,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1548,
+   "output_tokens": 282
   },
   {
    "base_question_id": 14,
@@ -721,8 +721,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1492,
+   "output_tokens": 1273
   },
   {
    "base_question_id": 14,
@@ -734,8 +734,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1545,
+   "output_tokens": 1029
   },
   {
    "base_question_id": 14,
@@ -747,8 +747,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1742,
+   "output_tokens": 1003
   },
   {
    "base_question_id": 14,
@@ -760,8 +760,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1586,
+   "output_tokens": 1100
   },
   {
    "base_question_id": 15,
@@ -773,8 +773,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1482,
+   "output_tokens": 544
   },
   {
    "base_question_id": 15,
@@ -786,8 +786,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1510,
+   "output_tokens": 667
   },
   {
    "base_question_id": 15,
@@ -799,8 +799,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1639,
+   "output_tokens": 670
   },
   {
    "base_question_id": 15,
@@ -812,8 +812,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1563,
+   "output_tokens": 516
   },
   {
    "base_question_id": 16,
@@ -825,8 +825,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1480,
+   "output_tokens": 431
   },
   {
    "base_question_id": 16,
@@ -838,8 +838,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1526,
+   "output_tokens": 453
   },
   {
    "base_question_id": 16,
@@ -851,8 +851,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1661,
+   "output_tokens": 160
   },
   {
    "base_question_id": 16,
@@ -864,8 +864,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1555,
+   "output_tokens": 413
   },
   {
    "base_question_id": 17,
@@ -877,8 +877,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1487,
+   "output_tokens": 1185
   },
   {
    "base_question_id": 17,
@@ -890,8 +890,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1521,
+   "output_tokens": 889
   },
   {
    "base_question_id": 17,
@@ -903,8 +903,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1659,
+   "output_tokens": 1020
   },
   {
    "base_question_id": 17,
@@ -916,8 +916,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1557,
+   "output_tokens": 1096
   },
   {
    "base_question_id": 18,
@@ -929,8 +929,8 @@
    "ex_correct": 0,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1484,
+   "output_tokens": 810
   },
   {
    "base_question_id": 18,
@@ -942,8 +942,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1514,
+   "output_tokens": 662
   },
   {
    "base_question_id": 18,
@@ -955,8 +955,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1648,
+   "output_tokens": 879
   },
   {
    "base_question_id": 18,
@@ -968,8 +968,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1553,
+   "output_tokens": 590
   },
   {
    "base_question_id": 19,
@@ -981,8 +981,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1470,
+   "output_tokens": 472
   },
   {
    "base_question_id": 19,
@@ -994,8 +994,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1489,
+   "output_tokens": 420
   },
   {
    "base_question_id": 19,
@@ -1007,8 +1007,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1592,
+   "output_tokens": 485
   },
   {
    "base_question_id": 19,
@@ -1020,8 +1020,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1511,
+   "output_tokens": 387
   },
   {
    "base_question_id": 20,
@@ -1033,8 +1033,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1484,
+   "output_tokens": 536
   },
   {
    "base_question_id": 20,
@@ -1046,8 +1046,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1529,
+   "output_tokens": 578
   },
   {
    "base_question_id": 20,
@@ -1059,8 +1059,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1695,
+   "output_tokens": 683
   },
   {
    "base_question_id": 20,
@@ -1072,8 +1072,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1567,
+   "output_tokens": 505
   },
   {
    "base_question_id": 21,
@@ -1085,8 +1085,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1479,
+   "output_tokens": 508
   },
   {
    "base_question_id": 21,
@@ -1098,8 +1098,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1528,
+   "output_tokens": 402
   },
   {
    "base_question_id": 21,
@@ -1111,8 +1111,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1677,
+   "output_tokens": 428
   },
   {
    "base_question_id": 21,
@@ -1124,8 +1124,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1558,
+   "output_tokens": 440
   },
   {
    "base_question_id": 22,
@@ -1137,8 +1137,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1485,
+   "output_tokens": 957
   },
   {
    "base_question_id": 22,
@@ -1150,8 +1150,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1513,
+   "output_tokens": 1027
   },
   {
    "base_question_id": 22,
@@ -1163,8 +1163,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1629,
+   "output_tokens": 918
   },
   {
    "base_question_id": 22,
@@ -1176,8 +1176,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1562,
+   "output_tokens": 829
   },
   {
    "base_question_id": 23,
@@ -1189,8 +1189,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1498,
+   "output_tokens": 598
   },
   {
    "base_question_id": 23,
@@ -1202,8 +1202,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1551,
+   "output_tokens": 675
   },
   {
    "base_question_id": 23,
@@ -1215,8 +1215,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1691,
+   "output_tokens": 658
   },
   {
    "base_question_id": 23,
@@ -1228,8 +1228,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1613,
+   "output_tokens": 602
   },
   {
    "base_question_id": 24,
@@ -1241,8 +1241,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1493,
+   "output_tokens": 806
   },
   {
    "base_question_id": 24,
@@ -1254,8 +1254,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1546,
+   "output_tokens": 650
   },
   {
    "base_question_id": 24,
@@ -1267,8 +1267,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1715,
+   "output_tokens": 853
   },
   {
    "base_question_id": 24,
@@ -1280,8 +1280,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1594,
+   "output_tokens": 925
   },
   {
    "base_question_id": 25,
@@ -1293,8 +1293,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1485,
+   "output_tokens": 600
   },
   {
    "base_question_id": 25,
@@ -1306,8 +1306,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1520,
+   "output_tokens": 580
   },
   {
    "base_question_id": 25,
@@ -1319,8 +1319,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1679,
+   "output_tokens": 537
   },
   {
    "base_question_id": 25,
@@ -1332,8 +1332,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1573,
+   "output_tokens": 572
   },
   {
    "base_question_id": 26,
@@ -1345,8 +1345,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1469,
+   "output_tokens": 486
   },
   {
    "base_question_id": 26,
@@ -1358,8 +1358,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1483,
+   "output_tokens": 773
   },
   {
    "base_question_id": 26,
@@ -1371,8 +1371,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1543,
+   "output_tokens": 447
   },
   {
    "base_question_id": 26,
@@ -1384,8 +1384,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1502,
+   "output_tokens": 710
   },
   {
    "base_question_id": 27,
@@ -1397,8 +1397,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1460,
+   "output_tokens": 530
   },
   {
    "base_question_id": 27,
@@ -1410,8 +1410,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1483,
+   "output_tokens": 685
   },
   {
    "base_question_id": 27,
@@ -1423,8 +1423,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1527,
+   "output_tokens": 335
   },
   {
    "base_question_id": 27,
@@ -1436,8 +1436,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1499,
+   "output_tokens": 642
   },
   {
    "base_question_id": 28,
@@ -1449,8 +1449,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1469,
+   "output_tokens": 740
   },
   {
    "base_question_id": 28,
@@ -1462,8 +1462,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1488,
+   "output_tokens": 538
   },
   {
    "base_question_id": 28,
@@ -1475,8 +1475,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1617,
+   "output_tokens": 547
   },
   {
    "base_question_id": 28,
@@ -1488,8 +1488,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1540,
+   "output_tokens": 524
   },
   {
    "base_question_id": 29,
@@ -1501,8 +1501,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1466,
+   "output_tokens": 364
   },
   {
    "base_question_id": 29,
@@ -1514,8 +1514,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1481,
+   "output_tokens": 328
   },
   {
    "base_question_id": 29,
@@ -1527,8 +1527,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1583,
+   "output_tokens": 446
   },
   {
    "base_question_id": 29,
@@ -1540,8 +1540,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1523,
+   "output_tokens": 511
   },
   {
    "base_question_id": 30,
@@ -1553,8 +1553,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1460,
+   "output_tokens": 406
   },
   {
    "base_question_id": 30,
@@ -1566,8 +1566,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1485,
+   "output_tokens": 438
   },
   {
    "base_question_id": 30,
@@ -1579,8 +1579,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1567,
+   "output_tokens": 401
   },
   {
    "base_question_id": 30,
@@ -1592,8 +1592,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1519,
+   "output_tokens": 762
   },
   {
    "base_question_id": 31,
@@ -1605,8 +1605,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1466,
+   "output_tokens": 620
   },
   {
    "base_question_id": 31,
@@ -1618,8 +1618,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1472,
+   "output_tokens": 464
   },
   {
    "base_question_id": 31,
@@ -1631,8 +1631,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1577,
+   "output_tokens": 622
   },
   {
    "base_question_id": 31,
@@ -1644,8 +1644,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1506,
+   "output_tokens": 615
   },
   {
    "base_question_id": 32,
@@ -1657,8 +1657,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1484,
+   "output_tokens": 691
   },
   {
    "base_question_id": 32,
@@ -1670,8 +1670,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1507,
+   "output_tokens": 701
   },
   {
    "base_question_id": 32,
@@ -1683,8 +1683,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1665,
+   "output_tokens": 662
   },
   {
    "base_question_id": 32,
@@ -1696,8 +1696,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1549,
+   "output_tokens": 812
   },
   {
    "base_question_id": 33,
@@ -1709,8 +1709,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1464,
+   "output_tokens": 749
   },
   {
    "base_question_id": 33,
@@ -1722,8 +1722,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1473,
+   "output_tokens": 431
   },
   {
    "base_question_id": 33,
@@ -1735,8 +1735,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1559,
+   "output_tokens": 518
   },
   {
    "base_question_id": 33,
@@ -1748,8 +1748,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1513,
+   "output_tokens": 802
   },
   {
    "base_question_id": 34,
@@ -1761,8 +1761,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1461,
+   "output_tokens": 507
   },
   {
    "base_question_id": 34,
@@ -1774,8 +1774,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1486,
+   "output_tokens": 487
   },
   {
    "base_question_id": 34,
@@ -1787,8 +1787,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1600,
+   "output_tokens": 485
   },
   {
    "base_question_id": 34,
@@ -1800,8 +1800,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1522,
+   "output_tokens": 642
   },
   {
    "base_question_id": 35,
@@ -1813,8 +1813,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1483,
+   "output_tokens": 1239
   },
   {
    "base_question_id": 35,
@@ -1826,8 +1826,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1521,
+   "output_tokens": 1211
   },
   {
    "base_question_id": 35,
@@ -1839,8 +1839,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1669,
+   "output_tokens": 1219
   },
   {
    "base_question_id": 35,
@@ -1852,8 +1852,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1568,
+   "output_tokens": 1090
   },
   {
    "base_question_id": 36,
@@ -1865,8 +1865,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1468,
+   "output_tokens": 745
   },
   {
    "base_question_id": 36,
@@ -1878,8 +1878,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1486,
+   "output_tokens": 1325
   },
   {
    "base_question_id": 36,
@@ -1891,8 +1891,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1585,
+   "output_tokens": 733
   },
   {
    "base_question_id": 36,
@@ -1904,8 +1904,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1510,
+   "output_tokens": 706
   },
   {
    "base_question_id": 37,
@@ -1917,8 +1917,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1473,
+   "output_tokens": 515
   },
   {
    "base_question_id": 37,
@@ -1930,8 +1930,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1497,
+   "output_tokens": 771
   },
   {
    "base_question_id": 37,
@@ -1943,8 +1943,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1640,
+   "output_tokens": 597
   },
   {
    "base_question_id": 37,
@@ -1956,8 +1956,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1540,
+   "output_tokens": 465
   },
   {
    "base_question_id": 38,
@@ -1969,8 +1969,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1471,
+   "output_tokens": 815
   },
   {
    "base_question_id": 38,
@@ -1982,8 +1982,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1486,
+   "output_tokens": 700
   },
   {
    "base_question_id": 38,
@@ -1995,8 +1995,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1613,
+   "output_tokens": 718
   },
   {
    "base_question_id": 38,
@@ -2008,8 +2008,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1514,
+   "output_tokens": 714
   },
   {
    "base_question_id": 39,
@@ -2021,8 +2021,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1482,
+   "output_tokens": 518
   },
   {
    "base_question_id": 39,
@@ -2034,8 +2034,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1519,
+   "output_tokens": 471
   },
   {
    "base_question_id": 39,
@@ -2047,8 +2047,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1655,
+   "output_tokens": 497
   },
   {
    "base_question_id": 39,
@@ -2060,8 +2060,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1566,
+   "output_tokens": 522
   },
   {
    "base_question_id": 40,
@@ -2073,8 +2073,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1471,
+   "output_tokens": 480
   },
   {
    "base_question_id": 40,
@@ -2086,8 +2086,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1489,
+   "output_tokens": 433
   },
   {
    "base_question_id": 40,
@@ -2099,8 +2099,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1602,
+   "output_tokens": 587
   },
   {
    "base_question_id": 40,
@@ -2112,8 +2112,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1531,
+   "output_tokens": 521
   },
   {
    "base_question_id": 41,
@@ -2125,8 +2125,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1485,
+   "output_tokens": 547
   },
   {
    "base_question_id": 41,
@@ -2138,8 +2138,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1528,
+   "output_tokens": 651
   },
   {
    "base_question_id": 41,
@@ -2151,8 +2151,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1689,
+   "output_tokens": 578
   },
   {
    "base_question_id": 41,
@@ -2164,8 +2164,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1579,
+   "output_tokens": 835
   },
   {
    "base_question_id": 42,
@@ -2177,8 +2177,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1463,
+   "output_tokens": 488
   },
   {
    "base_question_id": 42,
@@ -2190,8 +2190,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1488,
+   "output_tokens": 426
   },
   {
    "base_question_id": 42,
@@ -2203,8 +2203,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1611,
+   "output_tokens": 350
   },
   {
    "base_question_id": 42,
@@ -2216,8 +2216,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1514,
+   "output_tokens": 317
   },
   {
    "base_question_id": 43,
@@ -2229,8 +2229,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1489,
+   "output_tokens": 596
   },
   {
    "base_question_id": 43,
@@ -2242,8 +2242,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1517,
+   "output_tokens": 625
   },
   {
    "base_question_id": 43,
@@ -2255,8 +2255,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1686,
+   "output_tokens": 681
   },
   {
    "base_question_id": 43,
@@ -2268,8 +2268,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1555,
+   "output_tokens": 510
   },
   {
    "base_question_id": 44,
@@ -2281,8 +2281,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1455,
+   "output_tokens": 218
   },
   {
    "base_question_id": 44,
@@ -2294,8 +2294,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1478,
+   "output_tokens": 248
   },
   {
    "base_question_id": 44,
@@ -2307,8 +2307,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1566,
+   "output_tokens": 248
   },
   {
    "base_question_id": 44,
@@ -2320,8 +2320,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1504,
+   "output_tokens": 354
   },
   {
    "base_question_id": 45,
@@ -2333,8 +2333,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1464,
+   "output_tokens": 939
   },
   {
    "base_question_id": 45,
@@ -2346,8 +2346,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1503,
+   "output_tokens": 449
   },
   {
    "base_question_id": 45,
@@ -2359,8 +2359,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1544,
+   "output_tokens": 532
   },
   {
    "base_question_id": 45,
@@ -2372,8 +2372,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1543,
+   "output_tokens": 442
   },
   {
    "base_question_id": 46,
@@ -2385,8 +2385,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1456,
+   "output_tokens": 311
   },
   {
    "base_question_id": 46,
@@ -2398,8 +2398,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1489,
+   "output_tokens": 312
   },
   {
    "base_question_id": 46,
@@ -2411,8 +2411,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1582,
+   "output_tokens": 465
   },
   {
    "base_question_id": 46,
@@ -2424,8 +2424,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1499,
+   "output_tokens": 355
   },
   {
    "base_question_id": 47,
@@ -2437,8 +2437,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1500,
+   "output_tokens": 672
   },
   {
    "base_question_id": 47,
@@ -2450,8 +2450,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1553,
+   "output_tokens": 724
   },
   {
    "base_question_id": 47,
@@ -2463,8 +2463,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1763,
+   "output_tokens": 694
   },
   {
    "base_question_id": 47,
@@ -2476,8 +2476,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1597,
+   "output_tokens": 514
   },
   {
    "base_question_id": 48,
@@ -2489,8 +2489,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1482,
+   "output_tokens": 1373
   },
   {
    "base_question_id": 48,
@@ -2502,8 +2502,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1534,
+   "output_tokens": 890
   },
   {
    "base_question_id": 48,
@@ -2515,8 +2515,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1697,
+   "output_tokens": 837
   },
   {
    "base_question_id": 48,
@@ -2528,8 +2528,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1577,
+   "output_tokens": 881
   },
   {
    "base_question_id": 49,
@@ -2541,8 +2541,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1491,
+   "output_tokens": 849
   },
   {
    "base_question_id": 49,
@@ -2554,8 +2554,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1542,
+   "output_tokens": 574
   },
   {
    "base_question_id": 49,
@@ -2567,8 +2567,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1713,
+   "output_tokens": 567
   },
   {
    "base_question_id": 49,
@@ -2580,8 +2580,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1591,
+   "output_tokens": 813
   },
   {
    "base_question_id": 50,
@@ -2593,8 +2593,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1489,
+   "output_tokens": 930
   },
   {
    "base_question_id": 50,
@@ -2606,8 +2606,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1533,
+   "output_tokens": 398
   },
   {
    "base_question_id": 50,
@@ -2619,8 +2619,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1679,
+   "output_tokens": 439
   },
   {
    "base_question_id": 50,
@@ -2632,8 +2632,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1574,
+   "output_tokens": 595
   },
   {
    "base_question_id": 51,
@@ -2645,8 +2645,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1473,
+   "output_tokens": 659
   },
   {
    "base_question_id": 51,
@@ -2658,8 +2658,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1494,
+   "output_tokens": 488
   },
   {
    "base_question_id": 51,
@@ -2671,8 +2671,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1597,
+   "output_tokens": 764
   },
   {
    "base_question_id": 51,
@@ -2684,8 +2684,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1514,
+   "output_tokens": 507
   },
   {
    "base_question_id": 52,
@@ -2697,8 +2697,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1482,
+   "output_tokens": 1205
   },
   {
    "base_question_id": 52,
@@ -2710,8 +2710,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1498,
+   "output_tokens": 968
   },
   {
    "base_question_id": 52,
@@ -2723,8 +2723,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1633,
+   "output_tokens": 1131
   },
   {
    "base_question_id": 52,
@@ -2736,8 +2736,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1536,
+   "output_tokens": 1159
   },
   {
    "base_question_id": 53,
@@ -2749,8 +2749,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1476,
+   "output_tokens": 249
   },
   {
    "base_question_id": 53,
@@ -2762,8 +2762,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1523,
+   "output_tokens": 431
   },
   {
    "base_question_id": 53,
@@ -2775,8 +2775,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1640,
+   "output_tokens": 477
   },
   {
    "base_question_id": 53,
@@ -2788,8 +2788,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1551,
+   "output_tokens": 486
   },
   {
    "base_question_id": 54,
@@ -2801,8 +2801,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1472,
+   "output_tokens": 544
   },
   {
    "base_question_id": 54,
@@ -2814,8 +2814,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1529,
+   "output_tokens": 588
   },
   {
    "base_question_id": 54,
@@ -2827,8 +2827,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1660,
+   "output_tokens": 527
   },
   {
    "base_question_id": 54,
@@ -2840,8 +2840,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1550,
+   "output_tokens": 567
   },
   {
    "base_question_id": 55,
@@ -2853,8 +2853,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1459,
+   "output_tokens": 695
   },
   {
    "base_question_id": 55,
@@ -2866,8 +2866,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1498,
+   "output_tokens": 448
   },
   {
    "base_question_id": 55,
@@ -2879,8 +2879,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1592,
+   "output_tokens": 572
   },
   {
    "base_question_id": 55,
@@ -2892,8 +2892,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1519,
+   "output_tokens": 473
   },
   {
    "base_question_id": 56,
@@ -2905,8 +2905,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1470,
+   "output_tokens": 293
   },
   {
    "base_question_id": 56,
@@ -2918,8 +2918,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1501,
+   "output_tokens": 412
   },
   {
    "base_question_id": 56,
@@ -2931,8 +2931,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1627,
+   "output_tokens": 285
   },
   {
    "base_question_id": 56,
@@ -2944,8 +2944,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1528,
+   "output_tokens": 515
   },
   {
    "base_question_id": 57,
@@ -2957,8 +2957,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1454,
+   "output_tokens": 275
   },
   {
    "base_question_id": 57,
@@ -2970,8 +2970,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1472,
+   "output_tokens": 271
   },
   {
    "base_question_id": 57,
@@ -2983,8 +2983,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1542,
+   "output_tokens": 351
   },
   {
    "base_question_id": 57,
@@ -2996,8 +2996,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1499,
+   "output_tokens": 345
   },
   {
    "base_question_id": 58,
@@ -3009,8 +3009,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1457,
+   "output_tokens": 567
   },
   {
    "base_question_id": 58,
@@ -3022,8 +3022,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1495,
+   "output_tokens": 545
   },
   {
    "base_question_id": 58,
@@ -3035,8 +3035,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1604,
+   "output_tokens": 590
   },
   {
    "base_question_id": 58,
@@ -3048,8 +3048,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1523,
+   "output_tokens": 524
   },
   {
    "base_question_id": 59,
@@ -3061,8 +3061,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1462,
+   "output_tokens": 168
   },
   {
    "base_question_id": 59,
@@ -3074,8 +3074,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1488,
+   "output_tokens": 167
   },
   {
    "base_question_id": 59,
@@ -3087,8 +3087,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1601,
+   "output_tokens": 189
   },
   {
    "base_question_id": 59,
@@ -3100,8 +3100,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1517,
+   "output_tokens": 159
   },
   {
    "base_question_id": 60,
@@ -3113,8 +3113,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1457,
+   "output_tokens": 687
   },
   {
    "base_question_id": 60,
@@ -3126,8 +3126,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1491,
+   "output_tokens": 741
   },
   {
    "base_question_id": 60,
@@ -3139,8 +3139,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1572,
+   "output_tokens": 801
   },
   {
    "base_question_id": 60,
@@ -3152,8 +3152,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1504,
+   "output_tokens": 650
   },
   {
    "base_question_id": 61,
@@ -3165,8 +3165,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1459,
+   "output_tokens": 515
   },
   {
    "base_question_id": 61,
@@ -3178,8 +3178,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1495,
+   "output_tokens": 733
   },
   {
    "base_question_id": 61,
@@ -3191,8 +3191,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1640,
+   "output_tokens": 532
   },
   {
    "base_question_id": 61,
@@ -3204,8 +3204,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1537,
+   "output_tokens": 504
   },
   {
    "base_question_id": 62,
@@ -3217,8 +3217,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1458,
+   "output_tokens": 107
   },
   {
    "base_question_id": 62,
@@ -3230,8 +3230,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1483,
+   "output_tokens": 407
   },
   {
    "base_question_id": 62,
@@ -3243,8 +3243,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1575,
+   "output_tokens": 226
   },
   {
    "base_question_id": 62,
@@ -3256,8 +3256,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1525,
+   "output_tokens": 387
   },
   {
    "base_question_id": 63,
@@ -3269,8 +3269,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1451,
+   "output_tokens": 553
   },
   {
    "base_question_id": 63,
@@ -3282,8 +3282,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1483,
+   "output_tokens": 464
   },
   {
    "base_question_id": 63,
@@ -3295,8 +3295,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1586,
+   "output_tokens": 271
   },
   {
    "base_question_id": 63,
@@ -3308,8 +3308,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1513,
+   "output_tokens": 552
   },
   {
    "base_question_id": 64,
@@ -3321,8 +3321,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1495,
+   "output_tokens": 1422
   },
   {
    "base_question_id": 64,
@@ -3334,8 +3334,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1547,
+   "output_tokens": 1228
   },
   {
    "base_question_id": 64,
@@ -3347,8 +3347,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1695,
+   "output_tokens": 1423
   },
   {
    "base_question_id": 64,
@@ -3360,8 +3360,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1593,
+   "output_tokens": 1535
   },
   {
    "base_question_id": 65,
@@ -3373,8 +3373,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1475,
+   "output_tokens": 690
   },
   {
    "base_question_id": 65,
@@ -3386,8 +3386,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1510,
+   "output_tokens": 535
   },
   {
    "base_question_id": 65,
@@ -3399,8 +3399,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1645,
+   "output_tokens": 678
   },
   {
    "base_question_id": 65,
@@ -3412,8 +3412,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1534,
+   "output_tokens": 719
   },
   {
    "base_question_id": 66,
@@ -3425,8 +3425,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1495,
+   "output_tokens": 440
   },
   {
    "base_question_id": 66,
@@ -3438,8 +3438,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1558,
+   "output_tokens": 572
   },
   {
    "base_question_id": 66,
@@ -3451,8 +3451,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1778,
+   "output_tokens": 491
   },
   {
    "base_question_id": 66,
@@ -3464,8 +3464,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1604,
+   "output_tokens": 526
   },
   {
    "base_question_id": 67,
@@ -3477,8 +3477,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1466,
+   "output_tokens": 1349
   },
   {
    "base_question_id": 67,
@@ -3490,8 +3490,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1485,
+   "output_tokens": 1012
   },
   {
    "base_question_id": 67,
@@ -3503,8 +3503,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1576,
+   "output_tokens": 1249
   },
   {
    "base_question_id": 67,
@@ -3516,8 +3516,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1510,
+   "output_tokens": 1071
   },
   {
    "base_question_id": 68,
@@ -3529,8 +3529,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1484,
+   "output_tokens": 1319
   },
   {
    "base_question_id": 68,
@@ -3542,8 +3542,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1528,
+   "output_tokens": 2027
   },
   {
    "base_question_id": 68,
@@ -3555,8 +3555,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1653,
+   "output_tokens": 1729
   },
   {
    "base_question_id": 68,
@@ -3568,8 +3568,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1571,
+   "output_tokens": 1500
   },
   {
    "base_question_id": 69,
@@ -3581,8 +3581,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1492,
+   "output_tokens": 740
   },
   {
    "base_question_id": 69,
@@ -3594,8 +3594,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1565,
+   "output_tokens": 883
   },
   {
    "base_question_id": 69,
@@ -3607,8 +3607,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1705,
+   "output_tokens": 823
   },
   {
    "base_question_id": 69,
@@ -3620,8 +3620,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1567,
+   "output_tokens": 1115
   },
   {
    "base_question_id": 70,
@@ -3633,8 +3633,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1463,
+   "output_tokens": 352
   },
   {
    "base_question_id": 70,
@@ -3646,8 +3646,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1496,
+   "output_tokens": 336
   },
   {
    "base_question_id": 70,
@@ -3659,8 +3659,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1593,
+   "output_tokens": 418
   },
   {
    "base_question_id": 70,
@@ -3672,8 +3672,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1522,
+   "output_tokens": 369
   },
   {
    "base_question_id": 71,
@@ -3685,8 +3685,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1477,
+   "output_tokens": 1185
   },
   {
    "base_question_id": 71,
@@ -3698,8 +3698,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1526,
+   "output_tokens": 987
   },
   {
    "base_question_id": 71,
@@ -3711,8 +3711,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1681,
+   "output_tokens": 1133
   },
   {
    "base_question_id": 71,
@@ -3724,8 +3724,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1566,
+   "output_tokens": 966
   },
   {
    "base_question_id": 72,
@@ -3737,8 +3737,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1474,
+   "output_tokens": 1017
   },
   {
    "base_question_id": 72,
@@ -3750,8 +3750,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1511,
+   "output_tokens": 1177
   },
   {
    "base_question_id": 72,
@@ -3763,8 +3763,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1640,
+   "output_tokens": 1158
   },
   {
    "base_question_id": 72,
@@ -3776,8 +3776,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1547,
+   "output_tokens": 1079
   },
   {
    "base_question_id": 73,
@@ -3789,8 +3789,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1465,
+   "output_tokens": 125
   },
   {
    "base_question_id": 73,
@@ -3802,8 +3802,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1498,
+   "output_tokens": 222
   },
   {
    "base_question_id": 73,
@@ -3815,8 +3815,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1622,
+   "output_tokens": 128
   },
   {
    "base_question_id": 73,
@@ -3828,8 +3828,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1527,
+   "output_tokens": 241
   },
   {
    "base_question_id": 74,
@@ -3841,8 +3841,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1474,
+   "output_tokens": 401
   },
   {
    "base_question_id": 74,
@@ -3854,8 +3854,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1534,
+   "output_tokens": 414
   },
   {
    "base_question_id": 74,
@@ -3867,8 +3867,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1642,
+   "output_tokens": 407
   },
   {
    "base_question_id": 74,
@@ -3880,8 +3880,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1543,
+   "output_tokens": 425
   },
   {
    "base_question_id": 75,
@@ -3893,8 +3893,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1468,
+   "output_tokens": 123
   },
   {
    "base_question_id": 75,
@@ -3906,8 +3906,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1500,
+   "output_tokens": 228
   },
   {
    "base_question_id": 75,
@@ -3919,8 +3919,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1607,
+   "output_tokens": 127
   },
   {
    "base_question_id": 75,
@@ -3932,8 +3932,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1521,
+   "output_tokens": 251
   },
   {
    "base_question_id": 76,
@@ -3945,8 +3945,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1465,
+   "output_tokens": 181
   },
   {
    "base_question_id": 76,
@@ -3958,8 +3958,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1501,
+   "output_tokens": 310
   },
   {
    "base_question_id": 76,
@@ -3971,8 +3971,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1579,
+   "output_tokens": 290
   },
   {
    "base_question_id": 76,
@@ -3984,8 +3984,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1513,
+   "output_tokens": 181
   },
   {
    "base_question_id": 77,
@@ -3997,8 +3997,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1465,
+   "output_tokens": 126
   },
   {
    "base_question_id": 77,
@@ -4010,8 +4010,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1524,
+   "output_tokens": 126
   },
   {
    "base_question_id": 77,
@@ -4023,8 +4023,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1589,
+   "output_tokens": 120
   },
   {
    "base_question_id": 77,
@@ -4036,8 +4036,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1518,
+   "output_tokens": 126
   },
   {
    "base_question_id": 78,
@@ -4049,8 +4049,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1483,
+   "output_tokens": 556
   },
   {
    "base_question_id": 78,
@@ -4062,8 +4062,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1531,
+   "output_tokens": 519
   },
   {
    "base_question_id": 78,
@@ -4075,8 +4075,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1705,
+   "output_tokens": 253
   },
   {
    "base_question_id": 78,
@@ -4088,8 +4088,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1573,
+   "output_tokens": 485
   },
   {
    "base_question_id": 79,
@@ -4101,8 +4101,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1476,
+   "output_tokens": 439
   },
   {
    "base_question_id": 79,
@@ -4114,8 +4114,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1513,
+   "output_tokens": 383
   },
   {
    "base_question_id": 79,
@@ -4127,8 +4127,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1620,
+   "output_tokens": 491
   },
   {
    "base_question_id": 79,
@@ -4140,8 +4140,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1534,
+   "output_tokens": 523
   },
   {
    "base_question_id": 80,
@@ -4153,8 +4153,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1478,
+   "output_tokens": 584
   },
   {
    "base_question_id": 80,
@@ -4166,8 +4166,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1519,
+   "output_tokens": 625
   },
   {
    "base_question_id": 80,
@@ -4179,8 +4179,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1693,
+   "output_tokens": 356
   },
   {
    "base_question_id": 80,
@@ -4192,8 +4192,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1542,
+   "output_tokens": 637
   },
   {
    "base_question_id": 81,
@@ -4205,8 +4205,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1466,
+   "output_tokens": 184
   },
   {
    "base_question_id": 81,
@@ -4218,8 +4218,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1499,
+   "output_tokens": 331
   },
   {
    "base_question_id": 81,
@@ -4231,8 +4231,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1605,
+   "output_tokens": 179
   },
   {
    "base_question_id": 81,
@@ -4244,8 +4244,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1519,
+   "output_tokens": 194
   },
   {
    "base_question_id": 82,
@@ -4257,8 +4257,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1473,
+   "output_tokens": 360
   },
   {
    "base_question_id": 82,
@@ -4270,8 +4270,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1521,
+   "output_tokens": 562
   },
   {
    "base_question_id": 82,
@@ -4283,8 +4283,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1677,
+   "output_tokens": 384
   },
   {
    "base_question_id": 82,
@@ -4296,8 +4296,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1543,
+   "output_tokens": 261
   },
   {
    "base_question_id": 83,
@@ -4309,8 +4309,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1467,
+   "output_tokens": 107
   },
   {
    "base_question_id": 83,
@@ -4322,8 +4322,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1512,
+   "output_tokens": 152
   },
   {
    "base_question_id": 83,
@@ -4335,8 +4335,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1597,
+   "output_tokens": 105
   },
   {
    "base_question_id": 83,
@@ -4348,8 +4348,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1521,
+   "output_tokens": 153
   },
   {
    "base_question_id": 84,
@@ -4361,8 +4361,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1472,
+   "output_tokens": 549
   },
   {
    "base_question_id": 84,
@@ -4374,8 +4374,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1524,
+   "output_tokens": 545
   },
   {
    "base_question_id": 84,
@@ -4387,8 +4387,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1622,
+   "output_tokens": 431
   },
   {
    "base_question_id": 84,
@@ -4400,8 +4400,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1536,
+   "output_tokens": 540
   },
   {
    "base_question_id": 85,
@@ -4413,8 +4413,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1473,
+   "output_tokens": 835
   },
   {
    "base_question_id": 85,
@@ -4426,8 +4426,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1511,
+   "output_tokens": 772
   },
   {
    "base_question_id": 85,
@@ -4439,8 +4439,8 @@
    "ex_correct": 0,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1648,
+   "output_tokens": 906
   },
   {
    "base_question_id": 85,
@@ -4452,8 +4452,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1536,
+   "output_tokens": 748
   },
   {
    "base_question_id": 86,
@@ -4465,8 +4465,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1478,
+   "output_tokens": 644
   },
   {
    "base_question_id": 86,
@@ -4478,8 +4478,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1523,
+   "output_tokens": 340
   },
   {
    "base_question_id": 86,
@@ -4491,8 +4491,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1695,
+   "output_tokens": 632
   },
   {
    "base_question_id": 86,
@@ -4504,8 +4504,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1542,
+   "output_tokens": 675
   },
   {
    "base_question_id": 87,
@@ -4517,8 +4517,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1476,
+   "output_tokens": 456
   },
   {
    "base_question_id": 87,
@@ -4530,8 +4530,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1527,
+   "output_tokens": 399
   },
   {
    "base_question_id": 87,
@@ -4543,8 +4543,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1641,
+   "output_tokens": 442
   },
   {
    "base_question_id": 87,
@@ -4556,8 +4556,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1549,
+   "output_tokens": 486
   },
   {
    "base_question_id": 88,
@@ -4569,8 +4569,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1472,
+   "output_tokens": 266
   },
   {
    "base_question_id": 88,
@@ -4582,8 +4582,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1509,
+   "output_tokens": 284
   },
   {
    "base_question_id": 88,
@@ -4595,8 +4595,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1619,
+   "output_tokens": 284
   },
   {
    "base_question_id": 88,
@@ -4608,8 +4608,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1527,
+   "output_tokens": 298
   },
   {
    "base_question_id": 89,
@@ -4621,8 +4621,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1465,
+   "output_tokens": 250
   },
   {
    "base_question_id": 89,
@@ -4634,8 +4634,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1491,
+   "output_tokens": 360
   },
   {
    "base_question_id": 89,
@@ -4647,8 +4647,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1589,
+   "output_tokens": 404
   },
   {
    "base_question_id": 89,
@@ -4660,8 +4660,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1520,
+   "output_tokens": 414
   },
   {
    "base_question_id": 90,
@@ -4673,8 +4673,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1465,
+   "output_tokens": 261
   },
   {
    "base_question_id": 90,
@@ -4686,8 +4686,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1499,
+   "output_tokens": 233
   },
   {
    "base_question_id": 90,
@@ -4699,8 +4699,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1601,
+   "output_tokens": 301
   },
   {
    "base_question_id": 90,
@@ -4712,8 +4712,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1520,
+   "output_tokens": 308
   },
   {
    "base_question_id": 91,
@@ -4725,8 +4725,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1473,
+   "output_tokens": 639
   },
   {
    "base_question_id": 91,
@@ -4738,8 +4738,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1509,
+   "output_tokens": 744
   },
   {
    "base_question_id": 91,
@@ -4751,8 +4751,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1622,
+   "output_tokens": 557
   },
   {
    "base_question_id": 91,
@@ -4764,8 +4764,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1526,
+   "output_tokens": 606
   },
   {
    "base_question_id": 92,
@@ -4777,8 +4777,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1477,
+   "output_tokens": 464
   },
   {
    "base_question_id": 92,
@@ -4790,8 +4790,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1534,
+   "output_tokens": 413
   },
   {
    "base_question_id": 92,
@@ -4803,8 +4803,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1642,
+   "output_tokens": 431
   },
   {
    "base_question_id": 92,
@@ -4816,8 +4816,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1557,
+   "output_tokens": 444
   },
   {
    "base_question_id": 93,
@@ -4829,8 +4829,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1467,
+   "output_tokens": 114
   },
   {
    "base_question_id": 93,
@@ -4842,8 +4842,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1499,
+   "output_tokens": 115
   },
   {
    "base_question_id": 93,
@@ -4855,8 +4855,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1609,
+   "output_tokens": 119
   },
   {
    "base_question_id": 93,
@@ -4868,8 +4868,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1507,
+   "output_tokens": 96
   },
   {
    "base_question_id": 94,
@@ -4881,8 +4881,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1478,
+   "output_tokens": 583
   },
   {
    "base_question_id": 94,
@@ -4894,8 +4894,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1528,
+   "output_tokens": 232
   },
   {
    "base_question_id": 94,
@@ -4907,8 +4907,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1716,
+   "output_tokens": 716
   },
   {
    "base_question_id": 94,
@@ -4920,8 +4920,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1563,
+   "output_tokens": 527
   },
   {
    "base_question_id": 95,
@@ -4933,8 +4933,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1465,
+   "output_tokens": 276
   },
   {
    "base_question_id": 95,
@@ -4946,8 +4946,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1499,
+   "output_tokens": 362
   },
   {
    "base_question_id": 95,
@@ -4959,8 +4959,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1601,
+   "output_tokens": 394
   },
   {
    "base_question_id": 95,
@@ -4972,8 +4972,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1508,
+   "output_tokens": 375
   },
   {
    "base_question_id": 96,
@@ -4985,8 +4985,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1493,
+   "output_tokens": 1440
   },
   {
    "base_question_id": 96,
@@ -4998,8 +4998,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1592,
+   "output_tokens": 1080
   },
   {
    "base_question_id": 96,
@@ -5011,8 +5011,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1680,
+   "output_tokens": 1047
   },
   {
    "base_question_id": 96,
@@ -5024,8 +5024,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1563,
+   "output_tokens": 1055
   },
   {
    "base_question_id": 97,
@@ -5037,8 +5037,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1506,
+   "output_tokens": 384
   },
   {
    "base_question_id": 97,
@@ -5050,8 +5050,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1566,
+   "output_tokens": 829
   },
   {
    "base_question_id": 97,
@@ -5063,8 +5063,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1773,
+   "output_tokens": 895
   },
   {
    "base_question_id": 97,
@@ -5076,8 +5076,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1586,
+   "output_tokens": 727
   },
   {
    "base_question_id": 98,
@@ -5089,8 +5089,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1481,
+   "output_tokens": 539
   },
   {
    "base_question_id": 98,
@@ -5102,8 +5102,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1536,
+   "output_tokens": 462
   },
   {
    "base_question_id": 98,
@@ -5115,8 +5115,8 @@
    "ex_correct": 1,
    "dma": 0,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1692,
+   "output_tokens": 251
   },
   {
    "base_question_id": 98,
@@ -5128,8 +5128,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1543,
+   "output_tokens": 509
   },
   {
    "base_question_id": 99,
@@ -5141,8 +5141,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1498,
+   "output_tokens": 466
   },
   {
    "base_question_id": 99,
@@ -5154,8 +5154,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1586,
+   "output_tokens": 684
   },
   {
    "base_question_id": 99,
@@ -5167,8 +5167,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1816,
+   "output_tokens": 738
   },
   {
    "base_question_id": 99,
@@ -5180,8 +5180,8 @@
    "ex_correct": 1,
    "dma": 1,
    "truncated": null,
-   "input_tokens": null,
-   "output_tokens": null
+   "input_tokens": 1643,
+   "output_tokens": 296
   }
  ]
 }
